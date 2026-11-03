@@ -4,12 +4,15 @@
   const installLink = document.querySelector('[data-android-install]');
   const installHelp = document.querySelector('[data-pwa-install-help]');
   const appBase = document.querySelector('meta[name="application-base-url"]')?.content;
+  const scriptVersion = document.currentScript ? new URL(document.currentScript.src).searchParams.get('v') : null;
   let installPrompt = null;
 
   if ('serviceWorker' in navigator && appBase) {
     window.addEventListener('load', () => {
       const base = new URL(appBase, window.location.href);
-      navigator.serviceWorker.register(new URL('sw.js', base), { scope: base.pathname }).catch(() => {});
+      const worker = new URL('sw.js', base);
+      if (scriptVersion) worker.searchParams.set('v', scriptVersion);
+      navigator.serviceWorker.register(worker, { scope: base.pathname }).catch(() => {});
     }, { once: true });
   }
 
