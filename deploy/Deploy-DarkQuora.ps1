@@ -1,0 +1,107 @@
+[CmdletBinding()]
+param([switch]$PreviewOnly)
+
+$ErrorActionPreference = 'Stop'
+$Server = '194.36.184.22'
+$Port = 65002
+$User = 'u709919885'
+$IdentityFile = if ($env:DARKQUORA_SSH_KEY) { $env:DARKQUORA_SSH_KEY } else { Join-Path $env:USERPROFILE '.ssh\id_ed25519' }
+$ProjectRoot = Split-Path -Parent $PSScriptRoot
+$RemoteScript = Join-Path $PSScriptRoot 'remote-deploy.sh'
+$LogDirectory = Join-Path $PSScriptRoot 'logs'
+$null = New-Item -ItemType Directory -Force -Path $LogDirectory
+$LocalLog = Join-Path $LogDirectory ("deploy-{0}.log" -f (Get-Date -Format 'yyyyMMdd-HHmmss'))
+
+function Write-Log([string]$Message) {
+    $line = "[{0}] {1}" -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $Message
+    Write-Host $line
+    Add-Content -LiteralPath $LocalLog -Value $line -Encoding UTF8
+}
+
+function Invoke-Remote([string[]]$Arguments) {
+    $scriptText = Get-Content -LiteralPath $RemoteScript -Raw
+    # Normalize both CRLF and bare CR before piping script text to the remote shell.
+    $scriptText = $scriptText.Replace("`r`n", "`n").Replace("`r", "`n")
+    if (-not $scriptText.EndsWith("`n")) { $scriptText += "`n" }
+    if ($scriptText.Contains("`r")) { throw 'Could not normalize remote Bash script to Unix LF line endings.' }
+    $sshArguments = @('-o', 'BatchMode=yes', '-o', 'IdentitiesOnly=yes', '-o', 'ConnectTimeout=15', '-i', $IdentityFile, '-p', [string]$Port, "$User@$Server", "tr -d '\015' | bash -s --") + $Arguments
+    $output = $scriptText | & ssh.exe @sshArguments 2>&1
+    $code = $LASTEXITCODE
+    $text = ($output | Out-String).TrimEnd()
+    if ($text) {
+        Write-Host $text
+        Add-Content -LiteralPath $LocalLog -Value $text -Encoding UTF8
+    }
+    if ($code -ne 0) {
+        if ($text -match 'Permission denied \(publickey') {
+            throw "SSH public-key authentication failed for $User@$Server`:$Port. Add the matching public key to Hostinger and retry. No password or passphrase is stored by this deployment tool."
+        }
+        throw "Remote command failed with exit code $code. Review $LocalLog and the remote log if the server script started."
+    }
+    return $text
+}
+
+try {
+    if (-not (Get-Command ssh.exe -ErrorAction SilentlyContinue)) { throw 'OpenSSH ssh.exe is required.' }
+    if (-not (Get-Command git.exe -ErrorAction SilentlyContinue)) { throw 'git.exe is required.' }
+    if (-not (Test-Path -LiteralPath $RemoteScript)) { throw "Remote script is missing: $RemoteScript" }
+    if (-not (Test-Path -LiteralPath $IdentityFile)) { throw "SSH private key not found: $IdentityFile. Set DARKQUORA_SSH_KEY to your key path. The key itself and its passphrase are never copied or stored by this script." }
+
+    $branch = (& git.exe -C $ProjectRoot branch --show-current).Trim()
+    if ($branch -ne 'main') { throw "Checkout main before deploying; current branch is '$branch'." }
+    $localHead = (& git.exe -C $ProjectRoot rev-parse HEAD).Trim()
+
+    Write-Log "Previewing the server's main branch with SSH key $IdentityFile. Local uncommitted files are not included or modified."
+    $preview = Invoke-Remote -Arguments @('preview')
+    $commitMatch = [regex]::Match($preview, 'PREVIEW_COMMIT=([0-9a-f]{40})')
+    if (-not $commitMatch.Success) { throw 'The server preview did not provide a valid commit ID.' }
+    $commit = $commitMatch.Groups[1].Value
+    if ($localHead -ne $commit) { throw "Local HEAD ($localHead) differs from the server main commit ($commit). Push the intended commit first." }
+    Write-Log 'Preview completed. Production files and deployed marker were not changed.'
+    if ($PreviewOnly) {
+        Write-Log "Preview-only run complete. Log: $LocalLog"
+        exit 0
+    }
+
+    $deletionMatch = [regex]::Match($preview, 'PREVIEW_DELETED_COUNT=(\d+)')
+    $deletionCount = if ($deletionMatch.Success) { [int]$deletionMatch.Groups[1].Value } else { 0 }
+    $migrations = @($preview -split "`r?`n" | Where-Object { $_ -match '^database/migrations/' })
+    $migrationPending = $preview -match 'MIGRATION_STATUS_PENDING=true'
+    $approveMigrations = 'no'
+
+    if ($migrationPending) {
+        Write-Host "`nThe production database has pending migrations. The status appears in the preview above; this script will not run them."
+        if ($migrations.Count -gt 0) {
+            Write-Host 'Migration files changed in this release:'
+            $migrations | ForEach-Object { Write-Host "  $_" }
+        }
+        if ((Read-Host 'Type APPROVE MIGRATIONS to approve proceeding with this release') -cne 'APPROVE MIGRATIONS') {
+            throw 'Cancelled because pending migration changes were not approved.'
+        }
+        $approveMigrations = 'yes'
+    }
+    $approveDeletions = 'no'
+    if ($deletionCount -gt 0) {
+        Write-Host "`n$deletionCount tracked deletion(s) are listed above. Existing live copies will be backed up first."
+        if ((Read-Host 'Type APPROVE DELETIONS to back up and remove those files') -cne 'APPROVE DELETIONS') {
+            throw 'Cancelled; no deleted files were removed.'
+        }
+        $approveDeletions = 'yes'
+    }
+    Write-Host "`nReview the complete file list above. Only listed changed application files will be copied."
+    $confirmation = "DEPLOY $($commit.Substring(0, 12))"
+    if ((Read-Host "Type '$confirmation' to deploy this exact commit") -cne $confirmation) {
+        throw 'Cancelled before production files were changed.'
+    }
+    $deployOutput = Invoke-Remote -Arguments @('deploy', $commit, $approveDeletions, $approveMigrations)
+    if ($deployOutput -notmatch '(?m)^RESULT: SUCCESS\s*$') {
+        throw 'Remote deployment exited without an explicit RESULT: SUCCESS; check the deployment log and marker before retrying.'
+    }
+    if ($deployOutput -notmatch [regex]::Escape("Deployed marker updated to $commit")) {
+        throw 'Remote deployment did not confirm the expected deployed-commit marker; inspect the remote log before retrying.'
+    }
+    Write-Log "Deployment succeeded for $commit. Log: $LocalLog"
+} catch {
+    Write-Log "FAILED: $($_.Exception.Message)"
+    exit 1
+}

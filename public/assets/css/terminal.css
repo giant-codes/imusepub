@@ -36,17 +36,34 @@ body:has(.q-landing) .dq-crt { opacity: .72; }
 }
 @keyframes dq-blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
 
+/* Live parts of the boot line: the clock and the reader count. Every digit flips inside its own
+   clipped box, so the line never shifts. The clock only ever counts up, so it always flips
+   upward; the reader count follows its own direction. Both inherit the line colour. */
+.dq-pulse, .dq-clock { display: inline-block; }
+.dq-clock-sep { display: inline-block; }
+.dq-pulse-digit { display: inline-block; width: 1ch; height: 1em; overflow: hidden; vertical-align: -.2em; }
+.dq-pulse-digit > span { display: block; height: 1em; line-height: 1em; text-align: center; }
+.dq-pulse-comma { display: inline-block; }
+.dq-pulse-digit.is-up > span { animation: dq-flip-up .3s cubic-bezier(.2,.7,.3,1); }
+.dq-pulse-digit.is-down > span { animation: dq-flip-down .3s cubic-bezier(.2,.7,.3,1); }
+@keyframes dq-flip-up { from { transform: translateY(100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes dq-flip-down { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
 /* The rotating hero strapline must not shove the search box and chips down. */
 .q-hero-copy h1 em[data-typing] { display: inline-block; min-height: 1.38em; }
 @media (max-width: 700px) { .q-hero-copy h1 em[data-typing] { min-height: 2.7em; } }
 
 /* Boot line under the hero strapline. */
-.dq-terminal { display: flex; align-items: center; gap: 9px; margin: 2px 0 14px; color: #74dfae; font-size: 11px; letter-spacing: .015em; }
-.dq-terminal-prompt { flex: 0 0 auto; color: var(--dq-green, #35f58a); }
+.dq-terminal { display: flex; align-items: center; gap: 9px; margin: 2px 0 14px; color: #00c5d4; font-size: 11px; letter-spacing: .015em; }
+.dq-terminal-prompt { flex: 0 0 auto; color: #35f58a; }
 .dq-terminal-body { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dq-terminal-body .dq-clock { color: #ff4d4d; }
+.dq-terminal-body .dq-pulse { color: #35f58a; }
 @media (max-width: 700px) {
-  .dq-terminal { font-size: 10px; }
-  .dq-terminal-body { white-space: normal; overflow: visible; }
+  .dq-terminal { display: grid !important; grid-template-columns: max-content minmax(0, 1fr); align-items: start; column-gap: 9px; font-size: 10px; }
+  .dq-terminal-prompt { grid-column: 1; grid-row: 1; }
+  .dq-terminal-body { grid-column: 2; grid-row: 1; }
+  .dq-terminal-body { white-space: pre; overflow: visible; }
 }
 
 /* Prompt glyph on the landing eyebrow. */
@@ -112,6 +129,7 @@ body:has(.q-landing) .q-landing-eyebrow::before { content: '\258C'; margin-right
 
 @media (prefers-reduced-motion: reduce) {
   .dq-caret, .dq-ticker-track, .dq-ticker-label, .dq-ticker { animation: none; }
+  .dq-pulse-digit > span { animation: none; }
   .dq-ticker-track { transform: none; }
   .dq-progress { transition: none; }
   /* With the marquee off, anything past the first screenful would be clipped with no way to

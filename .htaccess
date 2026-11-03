@@ -16,6 +16,14 @@ DirectoryIndex index.php
     Require all denied
 </FilesMatch>
 
+<IfModule mod_headers.c>
+    # The worker script must never sit in the HTTP cache, or a deploy is not picked up.
+    <FilesMatch "(?i)^sw\.js$">
+        Header set Cache-Control "no-cache, must-revalidate"
+        Header set Service-Worker-Allowed "/darkquora/"
+    </FilesMatch>
+</IfModule>
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteBase /darkquora/

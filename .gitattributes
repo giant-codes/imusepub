@@ -1,5 +1,8 @@
 * text=auto eol=lf
 
+# The deployment runner pipes this Bash script from Windows over SSH.
+/deploy/remote-deploy.sh text eol=lf
+
 *.blade.php diff=html
 *.css diff=css
 *.html diff=html

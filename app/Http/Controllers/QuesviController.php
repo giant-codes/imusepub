@@ -206,10 +206,51 @@ class QuesviController extends Controller
         return response()->view('quesvi.people', compact('people', 'viewer', 'search') + ['seo' => $this->seo('People', 'Meet members sharing public questions and answers.')])->header('Cache-Control', 'private, no-store');
     }
 
+    /**
+     * Put the landing page's on-brand topics first.
+     *
+     * The feed is otherwise a random draw across the whole archive, so a visitor's opening
+     * batches were a mixed bag. This keeps the window on the topics the audience actually trades
+     * in and lets the rest of the archive follow — random inside each band, so a visit still
+     * feels fresh, and rarity-weighted so the biggest bucket cannot bury the smaller ones.
+     */
+    private function leadWithPriorityTopics(Builder $query, int $seed): void
+    {
+        $topics = (array) config('quesvi.feed.lead_topics', []);
+        if ($topics === []) {
+            return;
+        }
+
+        // One correlated subquery, reused through its alias: the smallest matching topic's pool
+        // size, or NULL when the thread carries none of them.
+        $case = 'CASE lt.slug';
+        $bindings = [];
+        foreach ($topics as $slug => $size) {
+            $case .= ' WHEN ? THEN '.max(1, (int) $size);
+            $bindings[] = $slug;
+        }
+        $case .= ' ELSE NULL END';
+
+        $rank = '(SELECT MIN('.$case.') FROM question_topics AS lqt JOIN topics AS lt ON lt.id = lqt.topic_id '
+            .'WHERE lqt.question_id = q.id)';
+
+        // Band first (a NULL rank means off-brand), then a rarity-weighted random, then id.
+        $query->selectRaw($rank.' AS lead_rank', $bindings)
+            ->orderByRaw('lead_rank IS NULL ASC')
+            ->orderByRaw('RAND('.$seed.') * COALESCE(lead_rank, 4000) ASC')
+            ->orderBy('q.id');
+    }
+
     private function feed(Request $request, ?int $viewerId, string $heading, bool $member = false, ?object $topic = null, bool $personal = false)
     {
-        $data = $request->validate(['q' => ['nullable', 'string', 'max:100'], 'sort' => ['nullable', 'in:popular,new,unanswered'], 'page' => ['nullable', 'integer', 'min:1', 'max:10000'], 'topic' => ['nullable', 'string', 'max:90']]);
+        $data = $request->validate(['q' => ['nullable', 'string', 'max:100'], 'sort' => ['nullable', 'in:popular,new,unanswered'], 'page' => ['nullable', 'integer', 'min:1', 'max:10000'], 'topic' => ['nullable', 'string', 'max:90'], 'feed_seed' => ['nullable', 'integer', 'min:1', 'max:2147483647']]);
         $sort = $data['sort'] ?? 'new';
+        $randomizeLanding = $request->routeIs('root')
+            && ! isset($data['sort'])
+            && trim((string) ($data['q'] ?? '')) === '';
+        $feedSeed = $randomizeLanding
+            ? (int) ($data['feed_seed'] ?? random_int(1, 2147483647))
+            : null;
         if ($request->routeIs('root') && ! isset($data['sort'])) {
             $sort = 'popular';
         }
@@ -239,10 +280,21 @@ class QuesviController extends Controller
             });
         }
         if ($sort === 'popular') {
-            // Keep older public questions in the feed too. The previous 30-day
-            // cutoff made the homepage appear to have only a handful of pages.
-            $query->orderByDesc('q.rank_score')->orderByDesc('q.created_at')->orderByDesc('q.id');
+            if ($randomizeLanding) {
+                // The landing page is the shop window: lead with the on-brand topics so the
+                // opening batches stay on carding, hacking, methods, banking, cards and cashout
+                // instead of a random draw across all 6,500 threads.
+                $this->leadWithPriorityTopics($query, $feedSeed);
+            } else {
+                // Keep older public questions in the feed too. The previous 30-day
+                // cutoff made the homepage appear to have only a handful of pages.
+                $query->orderByDesc('q.rank_score')->orderByDesc('q.created_at')->orderByDesc('q.id');
+            }
         }
+
+        // Render the public landing archive in 100-question batches. Other feeds
+        // retain their existing page size.
+        $pageSize = $request->routeIs('root') ? 100 : 15;
 
         $viewer = $this->access->viewer($request);
         // A guide, if this topic has one, gets a block above everything else.
@@ -324,9 +376,14 @@ class QuesviController extends Controller
             );
             $questions->withQueryString();
         } else {
-            $questions = $query->orderByDesc('q.published_at')->orderByDesc('q.id')->paginate(15)->withQueryString();
+            $questions = $query->orderByDesc('q.published_at')->orderByDesc('q.id')->paginate($pageSize)->withQueryString();
         }
         $this->decorate($questions->getCollection(), $viewer?->id);
+        if ($randomizeLanding && $request->boolean('feed_fragment')) {
+            return response()->view('quesvi._feed-cards', compact('questions', 'viewer'))
+                ->header('Cache-Control', 'no-store, max-age=0')
+                ->header('X-Feed-Has-More', $questions->hasMorePages() ? '1' : '0');
+        }
         $topics = Cache::remember('public-feed:topics:v1', now()->addMinutes(5), fn () => TopicIcons::order(DB::table('topics as t')
             ->leftJoin('topic_admin_metadata as m', 'm.topic_id', '=', 't.id')
             ->select('t.id', 't.slug', 't.name', 'm.icon', 'm.featured')
@@ -382,7 +439,9 @@ class QuesviController extends Controller
             }
         }
 
-        return response()->view('quesvi.feed', compact('questions', 'topics', 'heading', 'sort', 'notice', 'topic', 'member', 'seo', 'viewer', 'topThreads', 'blockOpen', 'hubGuide'))->header('Cache-Control', $this->cacheControl($viewer));
+        $cacheControl = $randomizeLanding ? 'no-store, max-age=0' : $this->cacheControl($viewer);
+
+        return response()->view('quesvi.feed', compact('questions', 'topics', 'heading', 'sort', 'notice', 'topic', 'member', 'seo', 'viewer', 'topThreads', 'blockOpen', 'hubGuide', 'feedSeed'))->header('Cache-Control', $cacheControl);
     }
 
     public function topics(Request $request)

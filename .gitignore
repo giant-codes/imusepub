@@ -67,6 +67,9 @@ yarn-error.log*
 /.vscode/
 /.zed/
 
+# Deployment logs can contain server paths and deployment file lists
+/deploy/logs/
+
 # Operating system files
 .DS_Store
 Thumbs.db

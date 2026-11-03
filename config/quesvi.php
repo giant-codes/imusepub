@@ -24,6 +24,21 @@ return [
             'myntra-carding-indian-fashion-returns',
         ],
     ],
+    // The landing feed leads with these topics so the shop window stays on-brand. Each value is
+    // that topic's rough pool size, used only as a rarity bias: rare topics surface earlier, so
+    // the much larger `method` bucket cannot swamp the opening batches.
+    'feed'=>[
+        'lead_topics'=>[
+            'carding'=>273,
+            'hacking'=>11,
+            'method'=>2247,
+            'methods'=>31,
+            'banks'=>272,
+            'cards'=>203,
+            'cashout'=>179,
+        ],
+    ],
+
     // Cookie-free analytics. Off until a provider is set; see layouts/_head.blade.php.
     'analytics'=>[
         'provider'=>env('ANALYTICS_PROVIDER','none'),          // none | plausible | umami

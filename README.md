@@ -28,4 +28,10 @@ Telegram dashboard pages read cached local posts without waiting for external AP
 Application code is in app/Http/Controllers, app/Services, app/Models, routes, and resources/views. Responsive styling is public/assets/css/responsive.css. The previous standalone PHP source is preserved in a recovery folder outside the Apache web root.
 After changing .env (including mail or Telegram settings), run php artisan config:clear or php artisan config:cache before testing the new settings. Configuration is cached for the current XAMPP installation.
 
+## Hostinger deployment
+
+From PowerShell in this checkout, run `.\deploy\Deploy-DarkQuora.ps1`. The script checks that local `main` matches `hostinger/main`, fetches that branch into the server staging checkout, and displays a preview before asking for approval. Add your SSH public key to Hostinger; authentication uses OpenSSH and never stores a password or key passphrase. Use `.\deploy\Deploy-DarkQuora.ps1 -PreviewOnly` to stop after the preview.
+
+The deployment copies only changed tracked application files. It excludes `.env`, all `.htaccess` files, Laravel `storage`, `vendor`, uploads, SQL/database backups, and secrets. Deleted tracked files require a separate approval and are backed up before removal. Pending migrations are listed for approval and are never run by the script. After copying, Laravel caches are rebuilt and the HTTPS home page is checked; only then is `.darkquora-deployed-commit` advanced. Local deployment logs are written under `deploy/logs/`, with server logs under the domain directory's `deployment-logs/`.
+
 <!-- Hostinger Git deployment verification: 2026-11-03 -->

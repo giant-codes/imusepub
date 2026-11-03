@@ -1,6 +1,9 @@
-/* A network-only worker enables installation without caching private discussions. */
+/* A network-first worker: installable without caching private discussions.
+   Navigations bypass the HTTP cache, because the anonymous feed is served with
+   `max-age=120, stale-while-revalidate=600` and no validator — without this a reload can hand
+   back a pre-deploy page for several minutes. */
 const CACHE_PREFIX = 'dark-quora-pwa-';
-const CACHE_VERSION = 'dark-quora-pwa-v1';
+const CACHE_VERSION = 'dark-quora-pwa-v2';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(self.skipWaiting());
@@ -19,5 +22,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   if (new URL(event.request.url).origin !== self.location.origin) return;
-  event.respondWith(fetch(event.request));
+  // `no-cache` means "revalidate", not "do not store": private discussions are still never held
+  // in a Cache Storage bucket, and a reload always reflects the current deploy.
+  const options = event.request.mode === 'navigate' ? { cache: 'no-cache' } : undefined;
+  event.respondWith(fetch(event.request, options));
 });

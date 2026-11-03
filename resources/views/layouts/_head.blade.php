@@ -84,6 +84,7 @@
 <script src="{{ app_url('assets/js/typing.js?v='.filemtime(public_path('assets/js/typing.js'))) }}" defer></script>
 <script src="{{ app_url('assets/js/atmosphere.js?v='.filemtime(public_path('assets/js/atmosphere.js'))) }}" defer></script>
 <script src="{{ app_url('assets/js/ticker.js?v='.filemtime(public_path('assets/js/ticker.js'))) }}" defer></script>
+<script src="{{ app_url('assets/js/reader-pulse.js?v='.filemtime(public_path('assets/js/reader-pulse.js'))) }}" defer></script>
 @if(!empty($pageSeo['structured_data']))<script type="application/ld+json">{!! json_encode($pageSeo['structured_data'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}</script>@endif
 @php
     $analytics = config('quesvi.analytics', []);

@@ -34,7 +34,46 @@
     }
   };
 
+  const terminalSegments = (text) => {
+    const time = text.match(/^(\d{2}:\d{2}:\d{2})/);
+    const readers = text.match(/(\d[\d,]*)( reading now)/);
+    if (!time || !readers) return null;
+
+    const colored = [
+      { start: time.index, end: time.index + time[0].length, className: 'dq-clock' },
+      { start: readers.index, end: readers.index + readers[1].length, className: 'dq-pulse' },
+    ].sort((a, b) => a.start - b.start);
+    const segments = [];
+    let offset = 0;
+    colored.forEach((part) => {
+      if (part.start > offset) segments.push({ start: offset, end: part.start, className: 'dq-typed-fragment' });
+      segments.push(part);
+      offset = part.end;
+    });
+    if (offset < text.length) segments.push({ start: offset, end: text.length, className: 'dq-typed-fragment' });
+
+    return segments;
+  };
+
   const typeInto = async (el, text, i, per) => {
+    const terminal = el.closest('.dq-terminal-body') ? terminalSegments(text) : null;
+    if (terminal) {
+      const segments = terminal.map((part) => {
+        const node = document.createElement('span');
+        node.className = part.className;
+        return { ...part, node };
+      });
+      el.textContent = '';
+      el.append(...segments.map((part) => part.node));
+      for (let index = i; index < text.length; index += 1) {
+        const part = segments.find((candidate) => index >= candidate.start && index < candidate.end);
+        if (part) part.node.textContent += text[index];
+        await wait(per);
+      }
+
+      return;
+    }
+
     for (; i < text.length; i += 1) {
       el.textContent = text.slice(0, i + 1);
       await wait(per);
@@ -57,6 +96,10 @@
 
     while (true) {
       await typeInto(typed, list[index], 0, TYPE_MS);
+      // Signal completion so late modules (the live reader counter) can take the text over
+      // without racing the typewriter for it.
+      el.dataset.typingDone = '1';
+      document.dispatchEvent(new CustomEvent('dq:typed', { detail: { el } }));
       await wait(HOLD_MS);
       if (list.length < 2) { return; }
       for (let i = list[index].length; i >= 0; i -= 1) {
