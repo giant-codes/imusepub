@@ -45,8 +45,18 @@ class DashboardController extends Controller
     {
         $userId = (int) $request->user()->id;
         $access = app(ContentAccess::class);
-        $tab = $request->validate(['tab' => ['nullable', 'in:for-you,following,latest,trending']])['tab'] ?? 'for-you';
-        [$questions, $feedNotice] = app(QuesviController::class)->dashboardQuestions($request, $tab);
+        $feedInput = $request->validate([
+            'tab' => ['nullable', 'in:for-you,following,latest,trending'],
+            'feed_seed' => ['nullable', 'integer', 'min:1', 'max:2147483647'],
+        ]);
+        $tab = $feedInput['tab'] ?? 'for-you';
+        $feedSeed = (int) ($feedInput['feed_seed'] ?? random_int(1, 2147483647));
+        [$questions, $feedNotice] = app(QuesviController::class)->dashboardQuestions($request, $tab, $feedSeed);
+        if ($tab === 'for-you') {
+            // Keep one shuffled order while paging, but omit the seed from the base dashboard
+            // URL so a normal refresh starts a fresh set of recommendations.
+            $questions->appends(['feed_seed' => $feedSeed]);
+        }
 
         if ($request->boolean('feed_fragment')) {
             return response()->view('dashboard.feed-fragment', compact('questions', 'feedNotice') + [

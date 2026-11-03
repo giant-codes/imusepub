@@ -40,7 +40,7 @@
 
     <nav class="member-feed-tabs" aria-label="Question feeds">
       @foreach($tabLabels as $key => $label)
-      <a href="{{ request()->fullUrlWithQuery(['tab' => $key, 'page' => null]) }}" @if($dashboardTab === $key) aria-current="page" @endif>{{ $label }}</a>
+      <a href="{{ request()->fullUrlWithQuery(['tab' => $key, 'page' => null, 'feed_seed' => null]) }}" @if($dashboardTab === $key) aria-current="page" @endif>{{ $label }}</a>
       @endforeach
     </nav>
     @if($feedNotice)<p class="member-feed-notice" role="status">{{ $feedNotice }}</p>@endif

@@ -26,6 +26,9 @@ class QuesviController extends Controller
     /** Threads shown in the hub index block. */
     private const BLOCK_SIZE = 20;
 
+    /** Landing and member feeds use the same batch size. */
+    private const LANDING_PAGE_SIZE = 100;
+
     /** Halved on hubs that carry a guide, which already links the topic's best ten. */
     private const BLOCK_SIZE_GUIDE = 10;
 
@@ -127,10 +130,10 @@ class QuesviController extends Controller
         return $this->feed($request, (int) $request->user()->id, 'Member questions', true);
     }
 
-    public function dashboardQuestions(Request $request, string $tab)
+    public function dashboardQuestions(Request $request, string $tab, int $feedSeed)
     {
         $viewerId = (int) $request->user()->id;
-        $query = $this->questions($viewerId);
+        $query = $this->questions($viewerId, $tab === 'trending');
         $notice = null;
 
         if ($tab === 'for-you') {
@@ -139,14 +142,14 @@ class QuesviController extends Controller
                 $q->whereExists(fn (Builder $x) => $x->selectRaw('1')->from('question_topics as qt')->join('topic_follows as tf', 'tf.topic_id', '=', 'qt.topic_id')->whereColumn('qt.question_id', 'q.id')->where('tf.user_id', $viewerId))
                     ->orWhereExists(fn (Builder $x) => $x->selectRaw('1')->from('user_followers as uf')->whereColumn('uf.user_id', 'q.user_id')->where('uf.follower_user_id', $viewerId));
             });
-            if ((clone $preferred)->exists()) {
-                // Keep the feed populated when a member follows only a small number
-                // of topics or people. Put matching questions first, then fill the
-                // page with the rest of the recent community questions.
-                $query->orderByRaw('CASE WHEN EXISTS (SELECT 1 FROM question_topics AS qt JOIN topic_follows AS tf ON tf.topic_id = qt.topic_id WHERE qt.question_id = q.id AND tf.user_id = ?) OR EXISTS (SELECT 1 FROM user_followers AS uf WHERE uf.user_id = q.user_id AND uf.follower_user_id = ?) THEN 0 ELSE 1 END ASC', [$viewerId, $viewerId]);
-            } else {
+            $hasPreferred = (clone $preferred)->exists();
+            if (! $hasPreferred) {
                 $notice = 'Follow topics or members to personalize this feed. Showing recent questions for now.';
             }
+            // Use the same topic-led random rotation as the public landing feed. Followed
+            // topics and members are promoted within each topic band, so personalization
+            // does not push the landing page's focus out of the opening feed.
+            $this->leadWithPriorityTopics($query, $feedSeed, $hasPreferred ? $viewerId : null);
         } elseif ($tab === 'following') {
             $query->where(function (Builder $q) use ($viewerId) {
                 $q->whereExists(fn (Builder $x) => $x->selectRaw('1')->from('question_followers as qf')->whereColumn('qf.question_id', 'q.id')->where('qf.user_id', $viewerId))
@@ -163,7 +166,7 @@ class QuesviController extends Controller
             $query->orderByDesc('engagement_score');
         }
 
-        $questions = $query->orderByDesc('q.published_at')->orderByDesc('q.id')->paginate(9)->withQueryString();
+        $questions = $query->orderByDesc('q.published_at')->orderByDesc('q.id')->paginate(self::LANDING_PAGE_SIZE)->withQueryString();
         $this->decorate($questions->getCollection(), $viewerId);
 
         return [$questions, $notice];
@@ -214,7 +217,7 @@ class QuesviController extends Controller
      * in and lets the rest of the archive follow — random inside each band, so a visit still
      * feels fresh, and rarity-weighted so the biggest bucket cannot bury the smaller ones.
      */
-    private function leadWithPriorityTopics(Builder $query, int $seed): void
+    private function leadWithPriorityTopics(Builder $query, int $seed, ?int $viewerId = null): void
     {
         $topics = (array) config('quesvi.feed.lead_topics', []);
         if ($topics === []) {
@@ -234,10 +237,16 @@ class QuesviController extends Controller
         $rank = '(SELECT MIN('.$case.') FROM question_topics AS lqt JOIN topics AS lt ON lt.id = lqt.topic_id '
             .'WHERE lqt.question_id = q.id)';
 
-        // Band first (a NULL rank means off-brand), then a rarity-weighted random, then id.
+        // Band first (a NULL rank means off-brand), then followed content within that band,
+        // then a rarity-weighted random order and finally id.
         $query->selectRaw($rank.' AS lead_rank', $bindings)
-            ->orderByRaw('lead_rank IS NULL ASC')
-            ->orderByRaw('RAND('.$seed.') * COALESCE(lead_rank, 4000) ASC')
+            ->orderByRaw('lead_rank IS NULL ASC');
+
+        if ($viewerId !== null) {
+            $query->orderByRaw('CASE WHEN EXISTS (SELECT 1 FROM question_topics AS pqt JOIN topic_follows AS ptf ON ptf.topic_id = pqt.topic_id WHERE pqt.question_id = q.id AND ptf.user_id = ?) OR EXISTS (SELECT 1 FROM user_followers AS puf WHERE puf.user_id = q.user_id AND puf.follower_user_id = ?) THEN 0 ELSE 1 END ASC', [$viewerId, $viewerId]);
+        }
+
+        $query->orderByRaw('RAND('.$seed.') * COALESCE(lead_rank, 4000) ASC')
             ->orderBy('q.id');
     }
 
@@ -294,7 +303,7 @@ class QuesviController extends Controller
 
         // Render the public landing archive in 100-question batches. Other feeds
         // retain their existing page size.
-        $pageSize = $request->routeIs('root') ? 100 : 15;
+        $pageSize = $request->routeIs('root') ? self::LANDING_PAGE_SIZE : 15;
 
         $viewer = $this->access->viewer($request);
         // A guide, if this topic has one, gets a block above everything else.
