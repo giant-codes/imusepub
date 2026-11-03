@@ -15,7 +15,7 @@
             <li><strong>A broken reference.</strong> Report an unavailable source, moved public resource, or expired discussion link.</li>
             <li><strong>A factual error.</strong> Explain what is incorrect and provide evidence or appropriate context.</li>
             <li><strong>A factual error.</strong> Something stated flatly that is not true.</li>
-            <li><strong>A misattribution.</strong> A post credited to the wrong handle, or an imported post that belongs to you.</li>
+            <li><strong>A misattribution.</strong> A post credited to the wrong handle, or a post that is actually yours.</li>
         </ul>
 
         <h2>How to send one</h2>

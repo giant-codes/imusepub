@@ -16,7 +16,7 @@
         <h2>What to use it for</h2>
         <ul>
             <li>Corrections that are awkward to post publicly — see <a href="{{ app_url('corrections') }}">corrections</a> for the faster routes first.</li>
-            <li>Attribution: an imported post that is actually yours, and you want it credited to your account.</li>
+            <li>Attribution: a post that is actually yours, and you want it credited to your account.</li>
             <li>Account trouble that the normal reset flow cannot reach: a lost email, a locked account, a duplicate you want merged.</li>
             <li>Moderation appeals. Include the URL and what you think was wrong with the call.</li>
             <li>Anyone who wants to write for the guide side of the site, rather than just posting. Say what you know and link something you have written.</li>

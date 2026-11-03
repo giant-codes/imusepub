@@ -34,7 +34,7 @@
         <h2>Why we hold it</h2>
         <ul>
             <li>To run your account: signing in, verifying email, resetting a password.</li>
-            <li>To show your posts, and to attribute them correctly if they were imported from the archive.</li>
+            <li>To show your posts, and to attribute them correctly to the handle that wrote them.</li>
             <li>To send the emails you would expect — verification, a reply to a thread you follow, a private message, and nothing else unless you opt in.</li>
             <li>To keep the place clean: rate limits, duplicate detection, spam and abuse handling.</li>
             <li>To count things honestly. The figures on the <a href="{{ app_url('about') }}">about page</a> and in the footer are real counts, not estimates.</li>
@@ -62,7 +62,7 @@
             <li><strong>Email preferences.</strong> Notification categories can be switched off individually from your settings; account-critical mail such as verification always sends.</li>
             <li><strong>Correction.</strong> Username, email, country, bio and avatar are all editable from your profile.</li>
             <li><strong>Deletion.</strong> Ask via <a href="{{ app_url('contact') }}">contact</a> and we will remove the account. Tell us whether the posts should stay (attributed to the handle) or come down with it.</li>
-            <li><strong>Imported attribution.</strong> If an imported post is actually yours and you want it credited to your account, say so — the <a href="{{ app_url('editorial-policy') }}">editorial policy</a> explains the archive this applies to.</li>
+            <li><strong>Attribution.</strong> If a post is actually yours and you want it credited to your account, say so — the <a href="{{ app_url('editorial-policy') }}">editorial policy</a> explains the archive this applies to.</li>
         </ul>
 
         <h2>Children</h2>

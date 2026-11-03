@@ -53,7 +53,7 @@
         <h2>What verification does not do</h2>
         <ul>
             <li><strong>It does not reorder the hub grid.</strong> The grid is ordered by engagement. Verification only affects the top-20 block, and only by exclusion once it goes stale.</li>
-            <li><strong>It does not change the date shown.</strong> An imported 2015 thread verified today is still a 2015 thread; only the verification line is new.</li>
+            <li><strong>It does not change the date shown.</strong> A 2015 thread verified today is still a 2015 thread; only the verification line is new.</li>
             <li><strong>It does not validate technical or operational claims.</strong> Member confirmation does not establish that a claim is accurate, lawful, or safe to follow.</li>
             <li><strong>It cannot be bought or backdated.</strong> The date is whatever the third confirmation or the moderator's action wrote.</li>
         </ul>

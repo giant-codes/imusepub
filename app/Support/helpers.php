@@ -72,6 +72,28 @@ function format_compact_count(int $count): string
     return (string) $count;
 }
 
+/** Normalise a stored historical date ("2003-04-11" or "22 April 2015") to one human format. */
+function historical_date_label(?string $value): ?string
+{
+    $value = trim((string) $value);
+    if ($value === '') { return null; }
+    foreach (['Y-m-d', 'j F Y', 'd F Y', 'j M Y', 'd M Y', 'F Y', 'Y'] as $format) {
+        try {
+            $date = \Illuminate\Support\Carbon::createFromFormat($format, $value);
+            if ($date->format($format) === $value) {
+                return $date->format('j F Y');
+            }
+        } catch (\Throwable) {
+            // Format did not match; fall through to the next candidate.
+        }
+    }
+    try {
+        return \Illuminate\Support\Carbon::parse($value)->format('j F Y');
+    } catch (\Throwable) {
+        return $value;
+    }
+}
+
 function user_avatar_initials(?string $username): string
 {
     $name = ltrim(trim((string) $username), '@');

@@ -32,12 +32,12 @@ class PagesController extends Controller
             'replyCount' => (int) DB::table('answer_comments')->whereNull('hidden_at')->count(),
         ]);
 
-        return $this->render($request, 'pages.about', 'About', 'About', 'What Dark Quora is, who runs it, when it started, and the disclosure that early accounts and replies were imported from an archive.', 'AboutPage', $counts, 'About Dark Quora');
+        return $this->render($request, 'pages.about', 'About', 'About', 'What Dark Quora is, who runs it, when it started, and why the archive reaches back years before the site existed.', 'AboutPage', $counts, 'About Dark Quora');
     }
 
     public function editorialPolicy(Request $request)
     {
-        return $this->render($request, 'pages.editorial-policy', 'Editorial policy', 'Editorial policy', 'What gets published on Dark Quora, how moderation works, what a moderator can and cannot do, how threads are merged or archived, and the import disclosure in full.', 'WebPage');
+        return $this->render($request, 'pages.editorial-policy', 'Editorial policy', 'Editorial policy', 'What gets published on Dark Quora, how moderation works, what a moderator can and cannot do, how threads are merged or archived, and where the older threads come from.', 'WebPage');
     }
 
     public function corrections(Request $request)
@@ -62,7 +62,7 @@ class PagesController extends Controller
 
     public function terms(Request $request)
     {
-        return $this->render($request, 'pages.terms', 'Terms', 'Terms of service', 'The rules for using Dark Quora: accounts, your content and the licence you grant, acceptable use, verification, the imported archive, and the disclaimers that limit what the site promises.', 'WebPage', [], null, 'terms');
+        return $this->render($request, 'pages.terms', 'Terms', 'Terms of service', 'The rules for using Dark Quora: accounts, your content and the licence you grant, acceptable use, verification, the older archive, and the disclaimers that limit what the site promises.', 'WebPage', [], null, 'terms');
     }
 
     /**

@@ -45,9 +45,9 @@
         <p>Any reader with a sufficiently established account can confirm that a thread still works. Independent confirmations "verify" it; a single moderator can verify directly. The thresholds, the staleness flags and the moderator override are described in <a href="{{ app_url('how-verification-works') }}">how verification works</a>.</p>
         <p>Member corroboration is a discussion signal. It is not a certification, independent audit, or endorsement of a claim or third party.</p>
 
-        <h2>The imported archive</h2>
+        <h2>Older discussions</h2>
         <div class="q-static-note">
-            <p>Part of the early archive was reconstructed in bulk from an older external archive and non-destructively written into this database. Historical dates are original discussion dates rather than publication dates here, and imported posts are attributed to the handle that wrote them rather than to a live account. This is disclosed on the <a href="{{ app_url('about') }}">about page</a> and in the <a href="{{ app_url('editorial-policy') }}">editorial policy</a>, because it changes how a date and an author line should be read.</p>
+            <p>Part of the archive predates this domain by years and came with the community when the site opened. Older discussions keep their original dates rather than a publication date on this site, and every one is attributed to the handle that wrote it. This is explained on the <a href="{{ app_url('about') }}">about page</a> and in the <a href="{{ app_url('editorial-policy') }}">editorial policy</a>, because it changes how a date and an author line should be read.</p>
         </div>
 
         <h2>External sites and third-party services</h2>

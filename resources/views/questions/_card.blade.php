@@ -5,7 +5,7 @@
         <a class="question-edit-link" href="{{ app_url('dashboard?section=question-edit&id='.$question->id) }}" aria-label="Edit question"><i class="bi bi-pen"></i></a>
       @endif
     </h4>
-    <span class="question-meta">Asked by <x-user-identity :username="$question->username" :user-id="$question->user_id" /> · {{ \Illuminate\Support\Carbon::parse($question->created_at)->format('M j, Y') }}</span>
+    <span class="question-meta">Asked by <x-user-identity :username="$question->username" :user-id="$question->user_id" /> · {{ historical_date_label($question->historical_source_date ?? null) ?? \Illuminate\Support\Carbon::parse($question->created_at)->format('M j, Y') }}</span>
   </div>
   @if(trim($question->body) !== trim($question->title))<p class="q-question-description">{{ $question->body }}</p>@endif
   <x-content-media :media-json="$question->media_json" />

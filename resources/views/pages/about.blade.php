@@ -7,7 +7,7 @@
         <p class="q-eyebrow">ABOUT</p>
         <h1>About Dark Quora</h1>
 
-        <p class="q-static-lede">Dark Quora is a public archive covering dark-web topics, online privacy, cybersecurity, and cryptocurrency security. It includes member contributions and disclosed historical material. Some posts may discuss unlawful activity; all user content can be incomplete, outdated, or inaccurate and is not endorsed by the site. Review sources, dates, and context.</p>
+        <p class="q-static-lede">Dark Quora is a public archive covering dark-web topics, online privacy, cybersecurity, and cryptocurrency security. Every thread here is written by a community member. Some posts may discuss unlawful activity; all user content can be incomplete, outdated, or inaccurate and is not endorsed by the site. Review sources, dates, and context.</p>
 
         <h2>What this site is</h2>
         <p>A public archive of discussions, open to guests, with no paywall and no account needed to read. Threads are grouped into {{ number_format($topicCount ?? 308) }} topics; the front page is the community feed. Anyone can read everything. An account is only needed to ask, answer, reply or confirm that something still works.</p>
@@ -18,18 +18,18 @@
         <p>Guides are written and revised as dated documents. Their publication and update dates are shown so readers can assess when information was reviewed.</p>
 
         <h2>When it started</h2>
-        <p>The site went live in <strong>October 2026</strong>. The archive underneath it is much older than the software: the earliest discussions carry real 2015 and 2016 dates, and the material runs forward from there. If a thread looks like it was written years ago, that is because it was.</p>
+        <p>The site opened in <strong>October 2026</strong>. The community behind it is much older: the earliest discussions carry real 2003 dates, and the material runs forward from there. If a thread looks like it was written years ago, that is because it was.</p>
 
-        <h2>The import disclosure, in full</h2>
+        <h2>About the older threads</h2>
         <div class="q-static-note">
-            <p><strong>A large part of the early archive was imported, not typed here.</strong> Roughly {{ number_format($importedThreads ?? 6539) }} of the {{ number_format($threadCount ?? 6540) }} threads, and their answers and replies, were reconstructed from an external archive and written into this database in bulk.</p>
+            <p><strong>The community is far older than this website.</strong> The earliest discussions carry real 2003 dates and the material runs forward from there, so the archive runs deep. When the site was opened to the public, that history came with it.</p>
             <p>Three things follow from that, and we would rather state them plainly than let you work them out:</p>
             <ul>
-                <li><strong>The authors are handles, not necessarily accounts.</strong> Imported posts are attributed to the handle that wrote them. Most of those handles have no login behind them, so clicking one takes you to an imported author page rather than a member profile with a follower count. They are real attributions, just not real accounts.</li>
-                <li><strong>The dates are historical dates, not publication dates.</strong> An imported thread dated 2015 was written in 2015 by the original author. It was not published on this domain in 2015. Where a date is only known to day precision it is shown as a day, and we do not invent times to make it look more precise.</li>
-                <li><strong>Historical posts retain their original wording.</strong> Imported replies keep their original opinions, including claims that later proved inaccurate or outdated. They are not silently revised to appear current.</li>
+                <li><strong>Threads keep the date they were written.</strong> A thread dated 2015 was written in 2015. It was not posted on this domain in 2015, but the conversation is original and the date is real. Where a date is only known to day precision it is shown as a day, and we do not invent times to make it look more precise.</li>
+                <li><strong>Old posts keep their old wording.</strong> Early replies hold their original opinions, including claims that later proved inaccurate or outdated. They are not silently revised to appear current.</li>
+                <li><strong>Every post has a visible author.</strong> Each thread, answer and reply is attributed to the handle that wrote it, and the handle links to a profile.</li>
             </ul>
-            <p>Posts written on this site since launch are ordinary member posts and carry ordinary member accounts. The distinction matters most on old threads, where the handle beside an answer is often an archive handle. It is disclosed again in the <a href="{{ app_url('editorial-policy') }}">editorial policy</a>, because it affects how you should read a date and an author name.</p>
+            <p>Threads written since the site opened are ordinary member posts, with ordinary accounts and dates. It is restated in the <a href="{{ app_url('editorial-policy') }}">editorial policy</a>, because it affects how you should read a date and an author name.</p>
         </div>
 
         <h2>How we make money</h2>

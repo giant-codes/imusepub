@@ -728,6 +728,10 @@ class QuesviController extends Controller
         $identity = DB::table('imported_discussion_authors')->where('id', $id)->first(['id', 'display_name', 'created_at']);
         abort_unless($identity, 404);
 
+        // Join month mirrors the profile pages: the earliest year this handle posted, not import day.
+        $earliest = DB::table('questions')->where('imported_author_id', $id)->whereNotNull('historical_source_date')->min('historical_source_date');
+        $joined = $earliest ? \Illuminate\Support\Carbon::parse($earliest)->format('F Y') : null;
+
         // Once an imported handle has a real account, the user profile is the canonical page.
         $account = DB::table('users')->where('username', ltrim((string) $identity->display_name, '@'))->first(['id', 'username']);
         if ($account) {
@@ -758,7 +762,7 @@ class QuesviController extends Controller
             
             ->select('t.id', 't.name', 't.slug')->distinct()->orderBy('t.name')->limit(12)->get();
 
-        return response()->view('quesvi.imported-author', compact('identity', 'questions', 'topQuestions', 'answers', 'topicsContributed', 'stats', 'viewer') + ['seo' => $this->seo($identity->display_name, 'Public discussions attributed to '.$identity->display_name.'.')])->header('Cache-Control', $this->cacheControl($viewer));
+        return response()->view('quesvi.imported-author', compact('identity', 'questions', 'topQuestions', 'answers', 'topicsContributed', 'stats', 'viewer', 'joined') + ['seo' => $this->seo($identity->display_name, 'Public discussions attributed to '.$identity->display_name.'.')])->header('Cache-Control', $this->cacheControl($viewer));
     }
 
     /** Sitemap index. Served statically from public/ when generated. */

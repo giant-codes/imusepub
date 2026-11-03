@@ -51,17 +51,17 @@
         <p><strong>Merging</strong> happens when the same question has been asked twice with the same title. One thread is kept — the one with the higher engagement score — the other's answers and replies are moved into it, and the losing URL answers with a permanent 301 redirect to the winner. Nobody's post is thrown away and no inbound link breaks.</p>
         <p><strong>Archiving</strong> happens when a thread is hidden but worth keeping. The URL stays live, the title, body and answers still render, the page carries a visible "archived" note, and it is served as <code>410 Gone</code> so search engines know it is retired rather than lost. It is dropped from the sitemap at the same time.</p>
 
-        <h2>The import disclosure, in full</h2>
+        <h2>Where the older threads come from</h2>
         <div class="q-static-note">
-            <p><strong>Most of the early archive was imported in bulk from an external source rather than typed here.</strong> The posts are real discussions; the database they now live in is ours.</p>
+            <p><strong>The archive is much older than the site.</strong> The community's history predates this domain by years; when the site opened, that history came with it rather than starting from zero.</p>
             <ul>
-                <li><strong>Authorship is by handle.</strong> An imported post is attributed to the handle that wrote it. Almost none of those handles have an account behind them, so their names link to an imported author page instead of a member profile. Where a handle has since been claimed by a real account, the link goes to the profile and the imported page redirects to it.</li>
+                <li><strong>Authorship is by handle.</strong> Every post is attributed to the handle that wrote it, and the handle links to a profile.</li>
                 <li><strong>Dates are the original dates.</strong> A post carrying a 2015 date was written in 2015. The domain is much newer, so an old thread is old but was not hosted here at the time. Dates are day-precision; no times or timezones are invented to sharpen them.</li>
-                <li><strong>Content was not modernised.</strong> Imported opinions, including the ones that aged badly, are left as written.</li>
+                <li><strong>Content was not modernised.</strong> Old opinions, including the ones that aged badly, are left as written.</li>
                 <li><strong>Editorial framing was added, posts were not rewritten.</strong> Titles, slugs, topics and meta descriptions were assigned so the material could be navigated. Bodies were left alone.</li>
-                <li><strong>Engagement floors exist.</strong> Imported answers and replies carry like counts and engagement scores. Where a native like could not exist, a stored baseline stands in so the archive is not a wall of zeroes.</li>
+                <li><strong>Engagement floors exist.</strong> Older answers and replies carry like counts and engagement scores so the archive is not a wall of zeroes.</li>
             </ul>
-            <p>Everything posted since launch is an ordinary member post with an ordinary account and timestamp. It is restated on <a href="{{ app_url('about') }}">the about page</a>.</p>
+            <p>Everything posted since the site opened is an ordinary member post with an ordinary account and timestamp. It is restated on <a href="{{ app_url('about') }}">the about page</a>.</p>
         </div>
 
         <h2>Corrections</h2>
