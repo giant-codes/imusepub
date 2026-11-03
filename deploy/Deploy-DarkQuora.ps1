@@ -58,6 +58,21 @@ try {
     $commit = $commitMatch.Groups[1].Value
     if ($localHead -ne $commit) { throw "Local HEAD ($localHead) differs from the server main commit ($commit). Push the intended commit first." }
     Write-Log 'Preview completed. Production files and deployed marker were not changed.'
+    if ($preview -match '(?m)^PREVIEW_UP_TO_DATE=true\s*$') {
+        Write-Log ('Already up to date ' + [char]0x2014 + ' nothing to deploy.')
+        if ($PreviewOnly) { Write-Log "Preview-only run complete. Log: $LocalLog" }
+        exit 0
+    }
+    $deployableMatch = [regex]::Match($preview, 'PREVIEW_DEPLOYABLE_COUNT=(\d+)')
+    $deployableCount = if ($deployableMatch.Success) { [int]$deployableMatch.Groups[1].Value } else { -1 }
+    if ($deployableCount -eq 0) {
+        if ($preview -match '(?m)^PREVIEW_MARKER_MATCHES_HEAD=true\s*$') {
+            Write-Host "`nNo deployable files were found for $commit; it is already the deployed commit, so the deployed marker stays unchanged."
+        } else {
+            Write-Host "`nNo deployable files were found for $commit; only protected or excluded paths changed."
+            Write-Host 'Review this list before the deployed marker advances.'
+        }
+    }
     if ($PreviewOnly) {
         Write-Log "Preview-only run complete. Log: $LocalLog"
         exit 0
@@ -97,8 +112,12 @@ try {
     if ($deployOutput -notmatch '(?m)^RESULT: SUCCESS\s*$') {
         throw 'Remote deployment exited without an explicit RESULT: SUCCESS; check the deployment log and marker before retrying.'
     }
-    if ($deployOutput -notmatch [regex]::Escape("Deployed marker updated to $commit")) {
+    $markerUpdatedValue = if ($deployOutput -match '(?m)^MARKER_UPDATED=(true|false)\s*$') { $Matches[1] } else { 'true' }
+    if ($markerUpdatedValue -eq 'true' -and $deployOutput -notmatch [regex]::Escape("Deployed marker updated to $commit")) {
         throw 'Remote deployment did not confirm the expected deployed-commit marker; inspect the remote log before retrying.'
+    }
+    if ($markerUpdatedValue -eq 'false') {
+        Write-Log "Remote reported no deployed-marker update was required for the already-deployed commit $commit."
     }
     Write-Log "Deployment succeeded for $commit. Log: $LocalLog"
 } catch {

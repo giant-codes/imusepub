@@ -91,14 +91,39 @@ if printf '%s\n' "$MIGRATION_STATUS" | grep -q 'Pending'; then
 else
     echo 'MIGRATION_STATUS_PENDING=false'
 fi
+PREVIEW_CHANGED_COUNT="$(wc -l < "$CHANGED_FILE" | tr -d ' ')"
+PREVIEW_DEPLOYABLE_COUNT=$((PREVIEW_CHANGED_COUNT + $(wc -l < "$DELETED_FILE" | tr -d ' ')))
+PREVIEW_MARKER_MATCHES_HEAD=false
+if [ -f "$MARKER" ] && [ "$(tr -d '\r\n' < "$MARKER")" = "$HEAD_COMMIT" ]; then PREVIEW_MARKER_MATCHES_HEAD=true; fi
+if [ "$PREVIEW_MARKER_MATCHES_HEAD" = true ] && [ "$PREVIEW_DEPLOYABLE_COUNT" -eq 0 ] && ! printf '%s\n' "$MIGRATION_STATUS" | grep -q 'Pending'; then
+    echo 'PREVIEW_UP_TO_DATE=true'
+else
+    echo 'PREVIEW_UP_TO_DATE=false'
+fi
 echo "PREVIEW_COMMIT=$HEAD_COMMIT"
 echo "PREVIEW_DELETED_COUNT=$(wc -l < "$DELETED_FILE" | tr -d ' ')"
+echo "PREVIEW_CHANGED_COUNT=$PREVIEW_CHANGED_COUNT"
+echo "PREVIEW_DEPLOYABLE_COUNT=$PREVIEW_DEPLOYABLE_COUNT"
+echo "PREVIEW_MARKER_MATCHES_HEAD=$PREVIEW_MARKER_MATCHES_HEAD"
 if [ "$MODE" = preview ]; then exit 0; fi
 [ "$MODE" = deploy ] || fail "Unknown mode: $MODE"
 [ "$EXPECTED" = "$HEAD_COMMIT" ] || fail 'main changed after preview; preview again.'
 [ "$APPROVE_MIGRATIONS" = yes ] || ! printf '%s\n' "$MIGRATION_STATUS" | grep -q 'Pending' || fail 'Production has pending migrations and they were not approved.'
 if [ -s "$DELETED_FILE" ] && [ "$APPROVE_DELETIONS" != yes ]; then fail 'Deleted files are unapproved; nothing was removed.'; fi
-[ -s "$CHANGED_FILE" ] || [ -s "$DELETED_FILE" ] || { echo 'Nothing to deploy.'; exit 0; }
+if [ ! -s "$CHANGED_FILE" ] && [ ! -s "$DELETED_FILE" ]; then
+    if [ "$PREVIEW_MARKER_MATCHES_HEAD" = true ]; then
+        echo "Nothing to deploy: the deployed marker already matches $HEAD_COMMIT."
+        echo 'MARKER_UPDATED=false'
+        exit 0
+    fi
+    echo "No deployable files were found between $DEPLOYED and $HEAD_COMMIT; only protected or excluded paths changed."
+    echo "Advancing the deployed marker to $HEAD_COMMIT after this reviewed run."
+    printf '%s\n' "$HEAD_COMMIT" > "$MARKER.tmp.$$" || fail 'Could not write deployed marker.'
+    mv -f -- "$MARKER.tmp.$$" "$MARKER" || fail 'Could not update deployed marker.'
+    DEPLOYED_MARKER_COMMIT="$HEAD_COMMIT"
+    echo 'MARKER_UPDATED=true'
+    exit 0
+fi
 mkdir -p "$LIVE" "$BACKUPS"
 if [ -s "$CHANGED_FILE" ]; then
     tr '\n' '\0' < "$CHANGED_FILE" > "$CHANGED_NUL"
@@ -127,4 +152,5 @@ case "$HTTP_CODE" in 2??|3??) echo "Live HTTP verification passed: $HTTP_CODE" ;
 printf '%s\n' "$HEAD_COMMIT" > "$MARKER.tmp.$$" || fail 'Could not write deployed marker.'
 mv -f -- "$MARKER.tmp.$$" "$MARKER" || fail 'Could not update deployed marker.'
 DEPLOYED_MARKER_COMMIT="$HEAD_COMMIT"
+echo 'MARKER_UPDATED=true'
 exit 0

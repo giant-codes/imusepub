@@ -34,4 +34,6 @@ From PowerShell in this checkout, run `.\deploy\Deploy-DarkQuora.ps1`. The scrip
 
 The deployment copies only changed tracked application files. It excludes `.env`, all `.htaccess` files, Laravel `storage`, `vendor`, uploads, SQL/database backups, and secrets. Deleted tracked files require a separate approval and are backed up before removal. Pending migrations are listed for approval and are never run by the script. After copying, Laravel caches are rebuilt and the HTTPS home page is checked; only then is `.darkquora-deployed-commit` advanced. Local deployment logs are written under `deploy/logs/`, with server logs under the domain directory's `deployment-logs/`.
 
+If the deployed commit already matches `hostinger/main` with no pending changes, the script prints `Already up to date — nothing to deploy.` and exits without asking for approval; the deployed marker is left unchanged. A newer commit that only touches protected or excluded paths is reported as having no deployable files, and its `.darkquora-deployed-commit` marker advances only after the reviewed approval.
+
 <!-- Hostinger Git deployment verification: 2026-11-03 -->
