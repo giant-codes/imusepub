@@ -374,7 +374,9 @@
   resize();
   if (reduced.matches) drawStatic();
   start();
-  addEventListener('resize', () => { resize(); if (reduced.matches) drawStatic(); }, { passive: true });
+  const resizeBackground = () => { resize(); if (reduced.matches) drawStatic(); };
+  addEventListener('resize', resizeBackground, { passive: true });
+  window.visualViewport?.addEventListener('resize', resizeBackground, { passive: true });
   document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
   reduced.addEventListener?.('change', () => { if (reduced.matches) { stop(); drawStatic(); } else start(); });
 })();
