@@ -2,29 +2,118 @@
   'use strict';
 
   const cache = new Map();
-  const maxAge = 300000;
+  const prefetchAttempts = new Set();
+  const prefetchQueue = [];
+  const maxAge = 45000;
+  const maxCachedPages = 10;
+  const maxPrefetchesPerPage = 12;
+  const maxConcurrentPrefetches = 3;
+  let activePrefetches = 0;
   let activeNavigation = 0;
   const questionLinkSelector = '[data-question-link],.q-question-card .q-title a,.q-question-card .q-card-image > a,.q-question-card a.q-answer-count,.q-related-list a,.q-hub-top-list a,.question-card .q-question-title > a:not(.question-edit-link),a[href*="section=question&id="]';
-  const linkSelector = `.member-dashboard-sidebar a[href],.q-admin-sidebar a[href],${questionLinkSelector}`;
+  const linkSelector = 'a[href]';
   const isQuestionLink = (link) => Boolean(link?.matches(questionLinkSelector));
   const syncRelatedDisclosure = () => {
     const isPhone = matchMedia('(max-width: 767px)').matches;
     document.querySelectorAll('[data-mobile-collapsed]').forEach((details) => { details.open = !isPhone; });
   };
-  const navigationLink = (link) => Boolean(link && (
-    link.closest('.member-dashboard-sidebar,.q-admin-sidebar') ||
-    link.matches('[data-question-link],.q-question-card .q-title a,.q-question-card .q-card-image > a,.q-question-card a.q-answer-count,.q-related-list a,.q-hub-top-list a,.question-card .q-question-title > a:not(.question-edit-link),a[href*="section=question&id="]')
-  ));
+
+  const pagePreloader = document.createElement('div');
+  pagePreloader.className = 'dq-page-preloader';
+  pagePreloader.hidden = true;
+  pagePreloader.setAttribute('aria-hidden', 'true');
+  pagePreloader.setAttribute('role', 'status');
+  pagePreloader.setAttribute('aria-label', 'Loading page');
+  const preloaderHud = document.createElement('div');
+  preloaderHud.className = 'dq-page-preloader__hud';
+  preloaderHud.setAttribute('aria-hidden', 'true');
+  const preloaderArc = document.createElement('span');
+  preloaderArc.className = 'dq-page-preloader__arc';
+  const preloaderLogo = document.createElement('img');
+  preloaderLogo.className = 'dq-page-preloader__logo';
+  preloaderLogo.alt = '';
+  const applicationBase = document.querySelector('meta[name="application-base-url"]')?.content || `${location.origin}/`;
+  preloaderLogo.src = new URL('assets/img/dark-quora-mark.png', applicationBase).href;
+  preloaderHud.append(preloaderArc, preloaderLogo);
+  pagePreloader.append(preloaderHud);
+  document.body.append(pagePreloader);
+
+  const pendingNativeLoadKey = 'dq-page-preloader-started-at';
+  const preloaderDelay = () => {
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const connectionType = connection?.effectiveType || '';
+    if (connection?.saveData || /^(?:slow-2g|2g)$/.test(connectionType) || (connection?.rtt || 0) > 500) return 850;
+    if (connectionType === '3g') return 1300;
+    return 1800;
+  };
+  let preloaderHideTimer = 0;
+  let preloaderShowTimer = 0;
+  const markNativeNavigationStart = () => {
+    try { sessionStorage.setItem(pendingNativeLoadKey, String(Date.now())); } catch (_) { /* Private mode can block session storage. */ }
+  };
+  const clearNativeNavigationStart = () => {
+    try { sessionStorage.removeItem(pendingNativeLoadKey); } catch (_) { /* Private mode can block session storage. */ }
+  };
+  const carrySlowRequestToNextDocument = () => {
+    try {
+      const startedAt = Number(sessionStorage.getItem(pendingNativeLoadKey));
+      if (startedAt && Date.now() - startedAt >= preloaderDelay()) {
+        // Carry only the time spent waiting for the response, not the new page's
+        // script and asset startup time, into the document that is about to replace us.
+        sessionStorage.setItem(pendingNativeLoadKey, String(Date.now() - preloaderDelay()));
+      } else {
+        sessionStorage.removeItem(pendingNativeLoadKey);
+      }
+    } catch (_) { /* Private mode can block session storage. */ }
+  };
+  const schedulePagePreloader = (requestId = null) => {
+    window.clearTimeout(preloaderShowTimer);
+    preloaderShowTimer = window.setTimeout(() => {
+      if (requestId !== null && requestId !== activeNavigation) return;
+      showPagePreloader();
+    }, preloaderDelay());
+  };
+  const showPagePreloader = () => {
+    window.clearTimeout(preloaderHideTimer);
+    pagePreloader.hidden = false;
+    pagePreloader.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('dq-page-loading');
+    requestAnimationFrame(() => pagePreloader.classList.add('is-visible'));
+  };
+  const hidePagePreloader = () => {
+    window.clearTimeout(preloaderShowTimer);
+    pagePreloader.classList.remove('is-visible');
+    pagePreloader.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('dq-page-loading');
+    window.clearTimeout(preloaderHideTimer);
+    preloaderHideTimer = window.setTimeout(() => { pagePreloader.hidden = true; }, 180);
+  };
+  window.addEventListener('pageshow', hidePagePreloader);
+  try {
+    const startedAt = Number(sessionStorage.getItem(pendingNativeLoadKey));
+    sessionStorage.removeItem(pendingNativeLoadKey);
+    if (startedAt && Date.now() - startedAt >= preloaderDelay() && Date.now() - startedAt < 15000) showPagePreloader();
+  } catch (_) { /* Private mode can block session storage. */ }
+
+  const navigationLink = (link) => Boolean(link?.matches('a[href]'));
+  const isStaticAssetPath = (path) => /\.(?:avif|css|csv|docx?|gif|ico|jpe?g|js|json|m3u8|mp3|mp4|pdf|png|svg|txt|webmanifest|webp|zip)$/i.test(path);
   const eligibleLink = (link) => {
-    if (!navigationLink(link) || link.target || link.hasAttribute('download')) return false;
+    if (!navigationLink(link) || link.target || link.hasAttribute('download') || link.relList.contains('external')) return false;
+    if (link.closest('[data-no-instant-navigation]') || link.matches('[data-no-instant-navigation],[data-report-modal],[data-open-answer-discussion]')) return false;
     const url = new URL(link.href, location.href);
-    return url.origin === location.origin && url.href !== location.href;
+    if (!['http:', 'https:'].includes(url.protocol) || url.origin !== location.origin || url.href === location.href) return false;
+    if (url.hash && url.pathname === location.pathname && url.search === location.search) return false;
+    if (isStaticAssetPath(url.pathname)) return false;
+    if (/^(?:\/auth(?:\/|$)|\/verify(?:\/|$))/.test(url.pathname) || /\/(?:logout|reset)\/?$/.test(url.pathname)) return false;
+    if (url.pathname.endsWith('/reset') && url.searchParams.has('token')) return false;
+    return true;
   };
 
   const fetchPage = (url) => {
     const key = new URL(url, location.href).href;
     const cached = cache.get(key);
     if (cached && Date.now() - cached.createdAt < maxAge) return cached.promise;
+    cache.delete(key);
 
     const promise = fetch(key, {
       credentials: 'same-origin',
@@ -40,12 +129,39 @@
     });
 
     cache.set(key, { createdAt: Date.now(), promise });
+    while (cache.size > maxCachedPages) cache.delete(cache.keys().next().value);
     return promise;
+  };
+
+  const drainPrefetchQueue = () => {
+    while (activePrefetches < maxConcurrentPrefetches && prefetchQueue.length) {
+      const key = prefetchQueue.shift();
+      const cached = cache.get(key);
+      if (cached && Date.now() - cached.createdAt < maxAge) continue;
+      activePrefetches++;
+      fetchPage(key)
+        .catch(() => prefetchAttempts.delete(key))
+        .finally(() => {
+          activePrefetches--;
+          drainPrefetchQueue();
+        });
+    }
+  };
+
+  const prefetchPage = (url) => {
+    const key = new URL(url, location.href).href;
+    const cached = cache.get(key);
+    if (cached && Date.now() - cached.createdAt < maxAge) return;
+    if (prefetchAttempts.has(key) || prefetchAttempts.size >= maxPrefetchesPerPage) return;
+    prefetchAttempts.add(key);
+    prefetchQueue.push(key);
+    drainPrefetchQueue();
   };
 
   const renderPage = async (url, pushHistory, requestId) => {
     const page = await fetchPage(url);
     if (requestId !== activeNavigation) return;
+    carrySlowRequestToNextDocument();
     if (pushHistory) {
       history.replaceState({ ...(history.state || {}), sidebarNavigation: true }, '', location.href);
       history.pushState({ sidebarNavigation: true }, '', page.url);
@@ -77,6 +193,8 @@
     }
     currentContent.innerHTML = nextContent.innerHTML;
     document.body.className = parsed.body.className;
+    prefetchAttempts.clear();
+    prefetchQueue.length = 0;
     // Swapped content does not re-run scripts, so anything that binds to the new DOM
     // (typing, tickers, counters) listens for this instead of running once at load.
     document.dispatchEvent(new CustomEvent('dq:content-swapped'));
@@ -104,22 +222,23 @@
         document.body.append(script);
       });
     }
+    clearNativeNavigationStart();
+    hidePagePreloader();
   };
 
   document.addEventListener('pointerover', (event) => {
     const link = event.target.closest?.(linkSelector);
-    if (eligibleLink(link)) fetchPage(link.href).catch(() => {});
+    if (eligibleLink(link)) prefetchPage(link.href);
   });
 
   document.addEventListener('focusin', (event) => {
     const link = event.target.closest?.(linkSelector);
-    if (eligibleLink(link)) fetchPage(link.href).catch(() => {});
+    if (eligibleLink(link)) prefetchPage(link.href);
   });
 
   document.addEventListener('pointerdown', (event) => {
-    if (event.pointerType !== 'touch') return;
     const link = event.target.closest?.(linkSelector);
-    if (eligibleLink(link)) fetchPage(link.href).catch(() => {});
+    if (eligibleLink(link)) prefetchPage(link.href);
   });
 
   document.addEventListener('click', (event) => {
@@ -127,6 +246,8 @@
     if (!eligibleLink(link) || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     const requestId = ++activeNavigation;
+    markNativeNavigationStart();
+    schedulePagePreloader(requestId);
     const navigation = isQuestionLink(link)
       ? renderQuestionPage(link.href, true, requestId)
       : renderPage(link.href, true, requestId);
@@ -135,25 +256,77 @@
     });
   });
 
+  // Native same-site navigations (for example OAuth returns or verification links)
+  // keep their normal browser behavior and still use the page loader.
+  document.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest?.('a[href]');
+    if (!link || link.target || link.hasAttribute('download') || link.relList.contains('external')) return;
+    if (link.closest('[data-no-instant-navigation]') || link.matches('[data-no-instant-navigation],[data-report-modal],[data-open-answer-discussion],[data-ios-profile-link],[data-android-install]')) return;
+    let destination;
+    try { destination = new URL(link.href, location.href); } catch (_) { return; }
+    if (destination.origin !== location.origin || !['http:', 'https:'].includes(destination.protocol) || destination.href === location.href) return;
+    if (isStaticAssetPath(destination.pathname)) return;
+    if (destination.hash && destination.pathname === location.pathname && destination.search === location.search) return;
+    event.preventDefault();
+    markNativeNavigationStart();
+    schedulePagePreloader();
+    requestAnimationFrame(() => location.assign(destination.href));
+  });
+
   window.addEventListener('popstate', () => {
     const requestId = ++activeNavigation;
+    markNativeNavigationStart();
+    schedulePagePreloader(requestId);
     renderPage(location.href, false, requestId).catch(() => {
       if (requestId === activeNavigation) location.reload();
     });
   });
 
+  document.addEventListener('submit', (event) => {
+    if (event.target instanceof HTMLFormElement && event.target.method.toLowerCase() !== 'get') {
+      cache.clear();
+      prefetchAttempts.clear();
+      prefetchQueue.length = 0;
+    }
+  }, true);
+
+  document.addEventListener('submit', (event) => {
+    const form = event.target;
+    if (event.defaultPrevented || !(form instanceof HTMLFormElement) || !['get', 'post'].includes(form.method.toLowerCase())) return;
+    if (form.target === '_blank' || event.submitter?.formTarget === '_blank') return;
+    let destination;
+    try { destination = new URL(form.action || location.href, location.href); } catch (_) { return; }
+    if (destination.origin === location.origin && !isStaticAssetPath(destination.pathname)) {
+      markNativeNavigationStart();
+      schedulePagePreloader();
+    }
+  });
+
+  let linkObserver = null;
+  const observeLinks = (root = document) => {
+    if (!linkObserver) return;
+    if (root.matches?.('a[href]')) {
+      if (eligibleLink(root)) linkObserver.observe(root);
+    }
+    root.querySelectorAll?.('a[href]').forEach((link) => {
+      if (eligibleLink(link)) linkObserver.observe(link);
+    });
+  };
+  document.addEventListener('dq:content-swapped', () => observeLinks());
+
   if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
+    linkObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        observer.unobserve(entry.target);
-        if (eligibleLink(entry.target)) fetchPage(entry.target.href).catch(() => {});
+        linkObserver.unobserve(entry.target);
+        if (eligibleLink(entry.target)) prefetchPage(entry.target.href);
       });
-    }, { rootMargin: '650px 0px' });
-    document.querySelectorAll(questionLinkSelector).forEach((link) => observer.observe(link));
+    }, { rootMargin: '500px 0px' });
+    observeLinks();
   } else {
-    [...document.querySelectorAll(questionLinkSelector)].slice(0, 8).forEach((link) => {
-      if (eligibleLink(link)) fetchPage(link.href).catch(() => {});
+    [...document.querySelectorAll(linkSelector)].slice(0, maxPrefetchesPerPage).forEach((link) => {
+      if (eligibleLink(link)) prefetchPage(link.href);
     });
   }
   syncRelatedDisclosure();

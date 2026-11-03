@@ -1,0 +1,94 @@
+body.dq-page-loading { overflow: hidden !important; }
+
+body > .dq-page-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, .965);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .16s ease, visibility 0s linear .16s;
+}
+
+body > .dq-page-preloader[hidden] { display: none !important; }
+
+body > .dq-page-preloader.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: all;
+  transition-delay: 0s;
+}
+
+body > .dq-page-preloader .dq-page-preloader__hud {
+  position: relative;
+  display: grid;
+  width: 116px;
+  height: 116px;
+  place-items: center;
+  filter: drop-shadow(0 0 18px rgba(53, 245, 138, .2));
+}
+
+body > .dq-page-preloader .dq-page-preloader__hud::before,
+body > .dq-page-preloader .dq-page-preloader__hud::after,
+body > .dq-page-preloader .dq-page-preloader__arc {
+  position: absolute;
+  inset: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  content: "";
+}
+
+body > .dq-page-preloader .dq-page-preloader__hud::before {
+  border-top-color: #35f58a;
+  border-right-color: rgba(53, 245, 138, .4);
+  animation: dqPreloaderSpin 2.3s linear infinite;
+}
+
+body > .dq-page-preloader .dq-page-preloader__hud::after {
+  inset: 10px;
+  border-bottom-color: #00afff;
+  border-left-color: rgba(0, 175, 255, .34);
+  animation: dqPreloaderSpinReverse 1.65s linear infinite;
+}
+
+body > .dq-page-preloader .dq-page-preloader__arc {
+  inset: 20px;
+  border-top-color: rgba(53, 245, 138, .7);
+  border-bottom-color: rgba(53, 245, 138, .22);
+  animation: dqPreloaderSpin 3.2s linear infinite;
+}
+
+body > .dq-page-preloader .dq-page-preloader__logo {
+  position: relative;
+  z-index: 1;
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 11px rgba(53, 245, 138, .6));
+  animation: dqPreloaderPulse 1.9s ease-in-out infinite;
+}
+
+@keyframes dqPreloaderSpin { to { transform: rotate(360deg); } }
+@keyframes dqPreloaderSpinReverse { to { transform: rotate(-360deg); } }
+@keyframes dqPreloaderPulse {
+  0%, 100% { transform: scale(.96); opacity: .9; }
+  50% { transform: scale(1.04); opacity: 1; }
+}
+
+@media (max-width: 600px) {
+  body > .dq-page-preloader .dq-page-preloader__hud { width: 92px; height: 92px; }
+  body > .dq-page-preloader .dq-page-preloader__logo { width: 46px; height: 46px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body > .dq-page-preloader .dq-page-preloader__hud::before,
+  body > .dq-page-preloader .dq-page-preloader__hud::after,
+  body > .dq-page-preloader .dq-page-preloader__arc,
+  body > .dq-page-preloader .dq-page-preloader__logo {
+    animation-duration: 5s;
+  }
+}
