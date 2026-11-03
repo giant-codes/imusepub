@@ -32,9 +32,12 @@ therefore advertise `http://localhost/darkquora/...` to crawlers. That is the on
 | R4 | Built the route cache | `php artisan route:cache` → `bootstrap/cache/routes-v7.php` 238,475 B; `/` → 200, thread → 200 |
 | R5 | Wrote cron entries to `/var/spool/cron/u709919885` | `crontab -l` (alias) lists `schedule:run`, `seo:sitemaps`, `mysqldump | gzip`, heartbeat; manual `schedule:run` → exit 0 |
 | R6 | Deploy end-to-end (proves S.1.6: the deploy itself now regenerates the sitemaps) | `Deploy-DarkQuora.ps1` → `RESULT: SUCCESS`, `MARKER_UPDATED=true` → `037b6f9b20dd7ae22c415a0a3948d1d77e86f354`, `Live HTTP verification passed: 200` |
+| R7 | Sitemap re-submit (S.2) | Legacy pings are dead — `www.google.com/ping?sitemap=` → `404`, `www.bing.com/ping?sitemap=` → `410`; no `google-site-verification` / `msvalidate.01` meta on `/`. Do it in the UIs: **GSC → URL Inspection → Request Indexing** for `/` plus 5 threads, and **Bing Webmaster → Submit URLs**. Threads to submit: `what-is-carding-and-how-does-it-actually-work`, `what-skills-do-you-need-before-you-start-carding`, `what-is-a-bin-number-on-a-card`, `how-does-a-non-vbv-bin-checker-work`, `how-do-you-find-high-success-bins` |
 
-**Open item — cron execution.** `crond` has not yet been observed running the spool file (a
-per-minute `/usr/bin/date >> …` heartbeat produced no file over ~50 min; `atime` < `mtime`). The
+*Timestamp of this report: 2026-11-03 ~17:55 UTC.*
+
+**Open item — cron execution.** `crond` has not been observed running the spool file (a
+per-minute `/usr/bin/date >> …` heartbeat produced no file over ~60 min). The
 cage has no `crontab` binary — `/etc/profile.d/crontab.sh` defines `crontab` as an alias that
 `cat`s `/var/spool/cron/$USER`, and the CloudLinux wrapper (`crontab-user-wrapper.py`) calls a
 missing `/usr/bin/crontab`. Website isolation is **off** for this site (`cagefs_enter_site` →
