@@ -11,7 +11,7 @@
     <div class="dq-field"><label for="signup-confirm">Confirm password</label><div class="dq-input-wrap"><i class="bi bi-lock" aria-hidden="true"></i><input id="signup-confirm" name="password_confirmation" type="password" minlength="8" autocomplete="new-password" placeholder="Confirm your password" required></div><small class="dq-field-help">Make sure it matches your password.</small></div>
     <button class="auth-btn dq-submit" type="submit"><i class="bi bi-person-plus dq-mobile-create-icon" aria-hidden="true"></i><span>Create account</span></button>
   </form>
-  @include('auth._social-options')
+  @include('auth._social-options', ['googleMode' => 'signup'])
   <p class="q-auth-switch">Already have an account? <a href="{{ app_url('login') }}">Log in</a></p>
 </section>
 @endsection

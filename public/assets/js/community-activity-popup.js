@@ -4,6 +4,7 @@
   const config = window.darkQuoraActivityPopup;
   const popup = document.querySelector('[data-community-activity-popup]');
   if (!config || !popup || !Array.isArray(config.events) || config.events.length === 0) return;
+  if (matchMedia('(max-width: 700px)').matches) return;
 
   const options = config.options || {};
   const seenKey = 'darkQuoraActivityEventKeys';

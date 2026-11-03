@@ -186,6 +186,11 @@ class AuthController extends Controller
 
     public function sendVerification(User $user): bool
     {
+        if (! $user->email) {
+            session()->flash('error', 'Add an email address in Settings before requesting email verification.');
+
+            return false;
+        }
         $token = bin2hex(random_bytes(32));
         DB::transaction(function () use ($user, $token) {
             DB::table('email_verifications')->where('user_id', $user->id)->delete();

@@ -2446,6 +2446,10 @@ body.auth-body .auth-panel h2 { color: var(--dq-green) !important; }
   .fb-notificationx-copy strong { font-size: 13px; }
   .fb-notificationx-copy em { font-size: 12px; }
 }
+@media (max-width: 700px) {
+  /* Keep the rotating activity toast clear of the mobile Safari bottom controls. */
+  .fb-notificationx { display: none !important; }
+}
 @media (max-width: 600px) {
   .fb-notificationx-mobile-top-left,.fb-notificationx-mobile-top-center,.fb-notificationx-mobile-top-right { top: 44px; bottom: auto; }
   .fb-notificationx-mobile-top-left { right: 12px; left: 12px; transform: translateY(-10px); }

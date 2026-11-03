@@ -17,7 +17,11 @@ class EnsureMemberVerified
 
             return redirect(app_url('login'))->withErrors(['email' => 'This account is currently unavailable. Contact Dark Quora support.']);
         }
-        if (!$request->user()?->email_verified_at) {
+        $telegramAuthenticated = DB::table('social_accounts')
+            ->where('user_id', $request->user()->id)
+            ->where('provider', 'telegram')
+            ->exists();
+        if (!$request->user()?->email_verified_at && !$telegramAuthenticated) {
             return app_json_request($request)
                 ? response()->json(['error' => 'Please verify your email address before continuing.', 'login_url' => url('/resend-verification')], 401)
                 : redirect(app_url('resend-verification'));

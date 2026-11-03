@@ -9,7 +9,7 @@
     <div class="auth-row dq-login-row"><label class="auth-checkbox"><input type="checkbox" name="remember" value="1" @checked(old('remember'))> Remember me</label><a href="{{ app_url('forgot') }}">Forgot password?</a></div>
     <button class="auth-btn dq-submit" type="submit"><span>Log in</span></button>
   </form>
-  @include('auth._social-options')
+  @include('auth._social-options', ['googleMode' => 'login'])
   <p class="q-auth-switch">New to Dark Quora? <a href="{{ app_url('signup') }}">Create an account</a></p>
 </section>
 @endsection

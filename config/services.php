@@ -1,11 +1,24 @@
 <?php
 
 return [
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect_uri' => env('GOOGLE_REDIRECT_URI'),
+    ],
+    'github' => [
+        'client_id' => env('GITHUB_CLIENT_ID'),
+        'client_secret' => env('GITHUB_CLIENT_SECRET'),
+        'redirect_uri' => env('GITHUB_REDIRECT_URI'),
+    ],
     'telegram' => [
         'bot_token' => env('TELEGRAM_BOT_TOKEN'),
         'bot_username' => env('TELEGRAM_BOT_USERNAME', 'GiantPipsBot'),
         'webhook_secret' => env('TELEGRAM_WEBHOOK_SECRET'),
         'api_base' => env('TELEGRAM_API_BASE', 'https://api.telegram.org'),
+        'client_id' => env('TELEGRAM_LOGIN_CLIENT_ID'),
+        'client_secret' => env('TELEGRAM_LOGIN_CLIENT_SECRET'),
+        'redirect_uri' => env('TELEGRAM_LOGIN_REDIRECT_URI'),
     ],
 
     /*

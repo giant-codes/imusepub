@@ -1,5 +1,6 @@
 <?php
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\SocialAuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\TelegramController;
 use Illuminate\Support\Facades\Route;
@@ -58,6 +59,12 @@ XML;
 require __DIR__.'/admin.php';
 require __DIR__.'/quesvi.php';
 Route::middleware('guest')->group(function () {
+    Route::get('auth/{provider}/{mode}', [SocialAuthController::class, 'redirect'])
+        ->whereIn('provider', ['google', 'github', 'telegram'])->whereIn('mode', ['login', 'signup'])
+        ->middleware('throttle:20,1')->name('social.redirect');
+    Route::get('auth/{provider}/callback', [SocialAuthController::class, 'callback'])
+        ->whereIn('provider', ['google', 'github', 'telegram'])
+        ->middleware('throttle:20,1')->name('social.callback');
     Route::get('login', [AuthController::class, 'loginForm'])->name('login');
     Route::post('login', [AuthController::class, 'login'])->middleware('throttle:15,1');
     Route::get('signup', [AuthController::class, 'signupForm'])->name('register');
