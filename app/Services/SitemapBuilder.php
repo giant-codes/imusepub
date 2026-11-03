@@ -124,11 +124,23 @@ class SitemapBuilder
                 });
         }
 
-        DB::table('users')->orderBy('id')->chunk(1000, function ($rows) use (&$xml) {
-            foreach ($rows as $person) {
-                $xml .= $this->url($this->access->userUrl($person->username, (int) $person->id), $person->created_at ?? null);
-            }
-        });
+        // Only profiles with real activity are submitted. The 12 zero-activity imported
+        // accounts are reachable but too thin to compete, so they stay out of the sitemap.
+        DB::table('users as u')
+            ->where(function (Builder $query) {
+                $query->whereExists(fn (Builder $sub) => $sub->selectRaw('1')->from('questions as active_question')
+                    ->whereColumn('active_question.user_id', 'u.id')->whereNotNull('active_question.published_at')->whereNull('active_question.hidden_at'))
+                    ->orWhereExists(fn (Builder $sub) => $sub->selectRaw('1')->from('answers as active_answer')
+                        ->whereColumn('active_answer.user_id', 'u.id')->whereNotNull('active_answer.published_at')->whereNull('active_answer.hidden_at'))
+                    ->orWhereExists(fn (Builder $sub) => $sub->selectRaw('1')->from('answer_comments as active_reply')
+                        ->whereColumn('active_reply.user_id', 'u.id')->whereNull('active_reply.hidden_at'));
+            })
+            ->orderBy('u.id')->select('u.id', 'u.username', 'u.created_at')
+            ->chunk(1000, function ($rows) use (&$xml) {
+                foreach ($rows as $person) {
+                    $xml .= $this->url($this->access->userUrl($person->username, (int) $person->id), $person->created_at ?? null);
+                }
+            });
 
         return $xml.'</urlset>';
     }

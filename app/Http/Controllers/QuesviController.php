@@ -448,6 +448,35 @@ class QuesviController extends Controller
             }
         }
 
+        // Indexable hubs carry a CollectionPage whose ItemList mirrors exactly the threads
+        // rendered on this page, so the markup can never list something the page does not show.
+        // Breadcrumbs stay alongside it rather than being replaced.
+        if ($topic && ! $thinHub && $search === '' && ! $member && ! $personal && $viewer === null && $this->indexingAllowed()) {
+            $hubUrl = app_url('topics/'.$topic->slug);
+            $seo['breadcrumbs'] = [
+                ['name' => 'Home', 'url' => app_url('')],
+                ['name' => 'Topics', 'url' => app_url('topics')],
+                ['name' => $topic->name, 'url' => $hubUrl],
+            ];
+            $seo['structured_data'] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'CollectionPage',
+                'name' => $heading,
+                'url' => $hubUrl,
+                'isPartOf' => ['@type' => 'CollectionPage', 'name' => 'Topics', 'url' => app_url('topics')],
+                'mainEntity' => [
+                    '@type' => 'ItemList',
+                    'numberOfItems' => $questions->count(),
+                    'itemListElement' => $questions->values()->map(fn ($row, $index) => [
+                        '@type' => 'ListItem',
+                        'position' => $index + 1,
+                        'name' => $row->title,
+                        'url' => $row->canonical,
+                    ])->all(),
+                ],
+            ];
+        }
+
         $cacheControl = $randomizeLanding ? 'no-store, max-age=0' : $this->cacheControl($viewer);
 
         return response()->view('quesvi.feed', compact('questions', 'topics', 'heading', 'sort', 'notice', 'topic', 'member', 'seo', 'viewer', 'topThreads', 'blockOpen', 'hubGuide', 'feedSeed'))->header('Cache-Control', $cacheControl);
@@ -584,17 +613,37 @@ class QuesviController extends Controller
             ->orderByDesc('engagement_score')->orderByDesc('q.published_at')->orderByDesc('q.id')
             ->limit(8)->get();
         $this->decorate($related, $viewerId);
-        if (! $viewer && $question->audience === 'public' && $indexing && ! $questionSeo?->noindex && $answers->isNotEmpty()) {
-            $seo['structured_data'] = ['@context' => 'https://schema.org', '@type' => 'QAPage', 'mainEntity' => ['@type' => 'Question', 'name' => $question->title, 'text' => $question->title, 'answerCount' => (int) $question->answer_count, 'datePublished' => date(DATE_ATOM, strtotime($question->published_at)), 'author' => $this->personSchema($question->username, $question->user_id), 'suggestedAnswer' => $answers->map(fn ($a) => ['@type' => 'Answer', 'text' => strip_tags($this->media->sanitizeHtml($a->body)), 'url' => $this->access->answerUrl($a), 'upvoteCount' => (int) $a->like_count, 'author' => $this->personSchema($a->username, $a->user_id)])->all()]];
-            // dateModified only when it actually differs from datePublished. `questions` has
-            // no updated_at, so the only mover is a later verification.
+        // Type follows the thread's shape so no page ever carries both: a thread with answers
+        // is a Q&A page; a thread that is still only an opening post is a forum posting.
+        // (A thread cannot reach the second branch once it has answers, so it has no replies.)
+        if (! $viewer && $question->audience === 'public' && $indexing && ! $questionSeo?->noindex) {
             $published = date(DATE_ATOM, strtotime($question->published_at));
-            $modified = ($question->verified_at ?? null) ? date(DATE_ATOM, strtotime($question->verified_at)) : null;
-            if ($modified !== null && $modified !== $published) {
-                $seo['structured_data']['mainEntity']['dateModified'] = $modified;
-            }
-            if ($archived) {
-                $seo['structured_data']['mainEntity']['creativeWorkStatus'] = 'Deleted';
+            if ((int) $question->answer_count > 0) {
+                $seo['structured_data'] = ['@context' => 'https://schema.org', '@type' => 'QAPage', 'mainEntity' => ['@type' => 'Question', 'name' => $question->title, 'text' => $question->title, 'answerCount' => (int) $question->answer_count, 'datePublished' => $published, 'author' => $this->personSchema($question->username, $question->user_id), 'suggestedAnswer' => $answers->map(fn ($a) => ['@type' => 'Answer', 'text' => strip_tags($this->media->sanitizeHtml($a->body)), 'url' => $this->access->answerUrl($a), 'upvoteCount' => (int) $a->like_count, 'author' => $this->personSchema($a->username, $a->user_id)])->all()]];
+                // dateModified only when it actually differs from datePublished. `questions` has
+                // no updated_at, so the only mover is a later verification.
+                $modified = ($question->verified_at ?? null) ? date(DATE_ATOM, strtotime($question->verified_at)) : null;
+                if ($modified !== null && $modified !== $published) {
+                    $seo['structured_data']['mainEntity']['dateModified'] = $modified;
+                }
+                if ($archived) {
+                    $seo['structured_data']['mainEntity']['creativeWorkStatus'] = 'Deleted';
+                }
+            } else {
+                // Opening post as the post; replies (once any exist) ride along as Comment.
+                $seo['structured_data'] = [
+                    '@context' => 'https://schema.org',
+                    '@type' => 'DiscussionForumPosting',
+                    'headline' => $question->title,
+                    'text' => strip_tags($this->media->sanitizeHtml($question->body)),
+                    'url' => $seoCanonical,
+                    'datePublished' => $published,
+                    'author' => $this->personSchema($question->username, $question->user_id),
+                    'isPartOf' => ['@type' => 'CollectionPage', 'name' => 'Discussions', 'url' => app_url('')],
+                ];
+                if ($archived) {
+                    $seo['structured_data']['creativeWorkStatus'] = 'Deleted';
+                }
             }
         }
 
