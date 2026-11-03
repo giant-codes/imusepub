@@ -180,7 +180,7 @@ class SocialAuthController extends Controller
             ];
         }
 
-        $claims = $this->verifyTelegramIdToken((string) ($tokens['id_token'] ?? ''), (string) config('services.telegram_login.client_id'), (string) ($flow['nonce'] ?? ''));
+        $claims = $this->verifyTelegramIdToken((string) ($tokens['id_token'] ?? ''), (string) config('services.telegram.client_id'), (string) ($flow['nonce'] ?? ''));
 
         return [
             'id' => (string) $claims['sub'],
