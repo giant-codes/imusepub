@@ -37,7 +37,7 @@ therefore advertise `http://localhost/darkquora/...` to crawlers. That is the on
 *Timestamp of this report: 2026-11-03 ~17:55 UTC.*
 
 **Open item — cron execution.** `crond` has not been observed running the spool file (a
-per-minute `/usr/bin/date >> …` heartbeat produced no file over ~60 min). The
+per-minute `/usr/bin/date >> …` heartbeat produced no file over ~2 h). The
 cage has no `crontab` binary — `/etc/profile.d/crontab.sh` defines `crontab` as an alias that
 `cat`s `/var/spool/cron/$USER`, and the CloudLinux wrapper (`crontab-user-wrapper.py`) calls a
 missing `/usr/bin/crontab`. Website isolation is **off** for this site (`cagefs_enter_site` →
@@ -293,4 +293,38 @@ Cert (no openssl in PATH): the .NET TLS client in this session, or
 `& 'C:\Program Files\Git\usr\bin\openssl.exe' s_client -connect darkquora.com:443 -servername darkquora.com`.
 
 Server (read-only): `ssh -i $env:USERPROFILE\.ssh\id_ed25519 -p 65002 u709919885@194.36.184.22`.
+
+---
+
+## Gap closure (T.0–T.7) — 2026-11-03, deployed `45c6d80`
+
+| Task | Result | Evidence |
+|---|---|---|
+| **T.0 cron heartbeat** | **FAIL — nothing fired** | `/home/u709919885/domains/darkquora.com/db-backups/cron-heartbeat.log` still holds only its single manual line `2026-11-03T17:09:31Z`; spool `/var/spool/cron/u709919885` mtime unchanged at `17:48` (no hPanel rewrite); per-minute `date` probe wrote nothing over ~2 h. Hostinger's `crontab` is a read-only alias and `/usr/bin/crontab` is absent from the cage. **The four lines must be added in hPanel → Advanced → Cron Jobs.** |
+| **T.0b buffer pool** | **OK** | `free -m` total **514,831 MB**; `@@innodb_buffer_pool_size` = **107,803,049,984 B (≈102.8 GB) ≈ 20 %** of RAM. No correction needed (threshold ~70 %). |
+| **T.1 schema by thread shape** | **OK** | Thread (`what-is-carding-and-how-does-it-actually-work`) emits `QAPage` only; reply page (`/answers/133158/comments`) emits `DiscussionForumPosting` only — **no page emits both**. Code branches on `answer_count` (`QuesviController.php` `show()`); the zero-answer `DiscussionForumPosting` branch is dormant because **every** published thread has ≥2 visible answers (`Q_ZERO_ANY_ANSWER=0`, `MINANSWERS=2`). |
+| **T.2 CollectionPage on hubs** | **OK** | `https://darkquora.com/topics/cardex` → `CollectionPage` + `ItemList` (15 visible threads, `position`/`name`/`url`) **and** `BreadcrumbList` retained (3 items). Thin hub `/topics/3ds` → `robots=noindex,follow`, no `CollectionPage`/`ItemList`. |
+| **T.3 profiles in sitemap** | **OK** | Live `sitemap-main.xml` `/user/` locs **2,225** (was 2,237) and total locs **8,908** (was 8,922) — exactly the 12 zero-activity imported accounts excluded; filter = ≥1 published question **or** answer **or** reply. |
+| **T.4 private surfaces** | **OK, one fixed** | See table below. **Fixed:** all 6 `question_seo.canonical_url` rows were `http://localhost/darkquora/…`, so 6 merged threads 301'd to localhost — rewritten to `https://darkquora.com/…` (prod data update, `before=6 → after=0`) and re-verified live. |
+| **T.5 crawl (depth 3)** | **OK** | 47 pages sampled (branching 5): 0 × 5xx, 0 × 404, 0 orphans (0 inbound), every 3xx a **single hop** to a 200 (`/q/{id}`→slug, `/answers/{id}`→thread#anchor, `/ask`,`/question_view`→`/login`). |
+| **T.6 tests** | **45 failed / 11 skipped / 26 passed** — identical to the stashed baseline | Every failure is `no such table: questions (sqlite :memory:)` env drift; `verify-sitemap-guards` passes; `verify-reply-titles` clean; `verify-reply-schema` 0/12 fails only on its pre-existing 60 KB page-size guard (identical on baseline). **No failure caused by the schema or sitemap work.** |
+| **T.7 sitemap re-verify** | **OK** | All four files: `not_prod_host=0`, `localhost=0`, `stray_segment=0` (3 / 8,908 / 45,000 / 7,865 entries). |
+
+### T.4 detail — status + directive per surface
+
+| Surface | Status | X-Robots-Tag / meta robots |
+|---|---|---|
+| `/login` | 200 | meta `index, follow` (robots.txt disallows it) |
+| `/signup` | 200 | meta `index, follow` (robots.txt disallows it) |
+| `/search` | 200 | meta `noindex,follow` |
+| `/my-feed` | 301 → `/dashboard` | — |
+| `/messages` | 302 → `/login` (auth) | — |
+| `/drafts/{uuid}/preview` | 302 → `/login` (auth) | `X-Robots-Tag: noindex, nofollow` once signed in |
+| `/admin/moderation` | 302 → `/admin/login` | — |
+| `/admin/login` | 200 | meta `noindex,nofollow` |
+| hidden thread `/what-is-ict-strategy` | **410** | meta `index,follow` (tombstone keeps history) |
+| merged thread `…trust-wallet…-2` | **301** → canonical | — (now production host) |
+
+*Remaining minor:* `/login` and `/signup` are `robots.txt`-disallowed yet emit `index,follow`; a `noindex` meta would make the two signals agree.
+
 
