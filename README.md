@@ -27,3 +27,5 @@ Telegram dashboard pages read cached local posts without waiting for external AP
 
 Application code is in app/Http/Controllers, app/Services, app/Models, routes, and resources/views. Responsive styling is public/assets/css/responsive.css. The previous standalone PHP source is preserved in a recovery folder outside the Apache web root.
 After changing .env (including mail or Telegram settings), run php artisan config:clear or php artisan config:cache before testing the new settings. Configuration is cached for the current XAMPP installation.
+
+<!-- Hostinger Git deployment verification: 2026-11-03 -->
