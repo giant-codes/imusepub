@@ -82,6 +82,27 @@ l26-run-like-business|How Do You Run The Scene Like A Small Business?|Keep books
 l26-spread-float-interest|How Do Spread, Float And Interest Change Your Margin?|Float is income right up until the day it is a loss.|money,crypto|a float position|spread,float|float,spread|k
 l26-hedge-card-exposure|How Do You Hedge Card Exposure With Stablecoins?|A stable leg reduces one risk and adds a custody one.|money,crypto|a hedged position|stablecoin,hedge|hedge,stablecoin|k
 l26-real-cost-failed-run|What Is The Real All-In Cost Of A Failed Run?|Time, stock, fees and the profile all get spent on a failure.|ops,money|a failed run|costs,failure|costs,failure|g
+l26-monthly-stack-budget|How Do You Budget Hardware, Proxies And Software Per Month?|Fixed costs decide how much room a bad month leaves.|ops,tools|a monthly stack|budget,stack|budget,tools|g
+l26-inflation-order-sizing|Is Inflation Quietly Changing Your Order Sizing?|The same ticket buys less, so the old thresholds drift.|money,ops|an order size|inflation,sizing|inflation,sizing|g
+l26-value-your-time|How Do You Value Your Own Time Against The Return?|An hourly figure turns a fun fiddly route into an obvious mistake.|ops,career|an hourly rate|time,return|time,opportunity cost|g
+l26-grocery-fuel-small-tickets|Which Grocery And Fuel Chains Still Authorise Small Tickets?|Small tickets are a test bed but the margins are thin.|verticals,sites|a small ticket|grocery,fuel|grocery,fuel|g
+l26-airline-hotel-stacks|How Do Airline And Hotel Stacks Check Twice?|Travel is authorised, then re checked at check in.|verticals,sites|a travel booking|airline,check in|airline,hotel|g
+l26-saas-subscription-sites|Why Are SaaS And Subscription Sites A Different Game?|Recurring billing repeats the risk decision every month.|verticals,sites|a saas plan|subscription,renewal|saas,subscription|g
+l26-digital-goods-instant|How Do Digital Goods And Instant Delivery Change Dispute Odds?|No parcel means no proof and a faster chargeback.|verticals,security|a digital delivery|instant,dispute|digital goods,dispute|g
+l26-b2b-net-terms|Is B2B With Net Terms Worth Targeting?|Terms move the payment risk weeks after delivery.|verticals,business|a net terms invoice|b2b,terms|b2b,net terms|h
+l26-marketplace-seller-trust|How Do Marketplaces Depend On The Seller, Not The Buyer?|The platform protects the buyer by pushing the loss onto the seller.|verticals,sites|a marketplace order|seller,dispute|marketplace,seller|g
+l26-fuel-ev-networks|Why Do Fuel And EV-Charging Networks Behave So Oddly?|Pre auth holds are large and settle slowly.|verticals,sites|a fuel hold|preauth,hold|fuel,ev|g
+l26-crypto-tax-country|How Is Crypto Gains Taxed Differently By Country?|Holding periods, exemptions and reporting all differ.|legal,money|a tax jurisdiction|gains,reporting|crypto tax,jurisdiction|h
+l26-company-versus-personal|When Is A Company Better Than A Personal Account?|Separation, optics and cost decide, not prestige.|legal,business|a company structure|company,liability|company,structure|h
+l26-vat-gst-shipped|How Do VAT And GST Apply To Goods Shipped To You?|The named importer is on the hook for the charge.|legal,drops|a duty charge|vat,gst|vat,gst|g
+l26-residency-banking|Does Residency Change Your Banking Options?|Address, tax number and residency are three different things to a bank.|legal,banks|a residency document|residency,kyc|residency,banking|h
+l26-records-for-audit|What Records Should You Keep To Survive An Audit?|If it is not written down it did not happen.|legal,records|an audit trail|records,audit|records,audit|g
+l26-bank-irregular-income|How Do You Bank Irregular Income Without Tripping Alarms?|Consistency of source matters more than consistency of size.|legal,banks|an income source|aml,source of funds|aml,income|g
+l26-first-2026-run-fail|Why Did My First 2026 Run Fail When 2025 Worked?|The stack moved, not the method.|carding,diagnostics|a failed run|drift,stack|diagnostics,drift|g
+l26-dead-versus-live-methods|Which 2015-Era Methods Are Now Dead And Which Held?|Rules changed around the method far more than the method itself changed.|carding,history|an old method|history,drift|methods,history|g
+l26-reverify-method|How Often Should You Re-Verify A Method That Is Still Working?|A method is a hypothesis until it is tested again.|ops,diagnostics|a re verify|verify,cadence|re verify,cadence|g
+
+
 
 
 
