@@ -33,8 +33,18 @@ class MessagingController extends Controller
     public function startForm(Request $request)
     {
         $users = DB::table('users as u')->leftJoin('user_profile_details as p', 'p.user_id', '=', 'u.id')->where('u.id', '!=', $request->user()->id)->whereNotIn('u.id', function ($query) use ($request) { $query->select('blocked_user_id')->from('user_blocks')->where('user_id', $request->user()->id); })->select('u.id', 'u.username', 'p.country_code')->orderBy('u.username')->limit(1000)->get();
+        $selectedUserId = (int) $request->query('user_id', 0);
+        if ($selectedUserId > 0 && $selectedUserId !== (int) $request->user()->id && ! $users->contains(fn ($user) => (int) $user->id === $selectedUserId)) {
+            $selectedUser = DB::table('users as u')->leftJoin('user_profile_details as p', 'p.user_id', '=', 'u.id')
+                ->where('u.id', $selectedUserId)->where('u.id', '!=', $request->user()->id)
+                ->whereNotIn('u.id', function ($query) use ($request) { $query->select('blocked_user_id')->from('user_blocks')->where('user_id', $request->user()->id); })
+                ->select('u.id', 'u.username', 'p.country_code')->first();
+            if ($selectedUser) {
+                $users->prepend($selectedUser);
+            }
+        }
 
-        return view('messages.start', compact('users'));
+        return view('messages.start', compact('users', 'selectedUserId'));
     }
 
     public function start(Request $request)

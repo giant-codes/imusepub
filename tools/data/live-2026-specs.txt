@@ -1,0 +1,88 @@
+# Live 2026 series. slug|title|question|topics|product|subject|X,Y|mode
+# Published with yesterday/today dates (3-4 November 2026). Mode g carding, h technical,
+# k crypto/money, d dark web, y general. Slugs are l26- prefixed so they cannot collide.
+l26-psd3-sca-cnp|What Is PSD3 And How Does It Change SCA For Card-Not-Present?|PSD3 rewrites the strong customer authentication exemptions and moves the friction rather than removing it.|payments,security|a psd3 exemption|exemptions,liability|psd3,sca|h
+l26-3ds2-exemption-grant|How Do 3DS2 Exemptions Actually Get Granted In Practice?|Exemptions are requested, scored and sometimes refused before the card is ever tested.|payments,carding|a frictionless request|trustlist,exemptions|3ds2,tra|g
+l26-network-token-vts-mdes|What Are Network Tokens And Why Do They Break Carding?|A PAN is replaced by a token, so the number you hold is no longer the number that clears.|payments,cards|a network token|tokenisation,pan|vts,mdes|g
+l26-mit-versus-cit|What Is MIT Versus CIT And Which One Authorises Cleaner?|Merchant initiated and customer initiated traffic are scored by different rules.|payments,carding|a recurring charge|mit,cit|recurring,merchant initiated|g
+l26-pay-by-bank-sites|How Does Pay By Bank Change What A Cardable Site Checks?|Open banking shifts the check from the card to the account behind it.|payments,sites|an open banking flow|a2a,pisp|pay by bank,open banking|h
+l26-account-to-account-impact|What Is Account-To-Account And Why Is It Eating Card Volume?|A2A moves money without a card scheme in the middle, which changes every fee line.|payments,money|an a2a transfer|instant,scheme free|a2a,instant payments|h
+l26-fednow-rtp-upi-pix|How Do FedNow, RTP, UPI And Pix Differ In Settlement Risk?|Four instant rails, four very different reversal rules.|payments,money|an instant rail|settlement,finality|fednow,rtp|h
+l26-bnpl-risk-engine|What Is BNPL And How Does Its Risk Engine Treat A New Customer?|Installments mean the first order is underwritten, not just authorised.|payments,verticals|a bnpl checkout|installments,underwriting|bnpl,klarna|g
+l26-ai-fraud-score-session|How Does An AI Fraud Model Score A Session In Real Time?|Scores are built from behaviour, not the card, which changes what is worth changing.|security,payments|a scoring engine|ml,scoring|fraud model,risk score|h
+l26-behavioural-biometrics|What Is Behavioural Biometrics And What Gives You Away?|Typing cadence and pointer habits are profiled before you ever submit.|security,opsec|a behavioural profile|keystroke,biometrics|biometrics,behaviour|h
+l26-cdn-bot-managers|How Do Cloudflare, DataDome And PerimeterX Differ For Automation?|Each bot manager fingerprints differently and blocks on a different signal.|security,tools|a bot manager|turnstile,datadome|cloudflare,perimeterx|h
+l26-ja3-ja4-fingerprint|How Do JA3 And JA4 TLS Fingerprints Identify A Client?|The handshake itself leaks which stack is calling, before a byte of HTTP.|security,hacking|a tls handshake|ja3,ja4|tls,sni|h
+l26-residential-mobile-proxies|How Do Residential And Mobile Proxies Compare On Success Rate?|The IP type you lease decides the reputation you inherit.|opsec,tools|a proxy pool|asn,reputation|residential,mobile|h
+l26-antidetect-browsers|What Do Antidetect Browsers Actually Change Under The Hood?|The useful part is what stays fixed, not what gets spoofed.|opsec,tools|a browser profile|canvas,webgl|antidetect,fingerprint|h
+l26-headless-versus-human|When Does Headless Automation Beat Human Pacing?|Speed helps right up until the timing looks machine made.|tools,web3|a headless session|puppeteer,timing|headless,automation|h
+l26-device-graph-reuse|How Do Device Graph And Reuse Detection Link Two Accounts?|Shared attributes build a graph, and the graph remembers after the cookie dies.|security,opsec|a device graph|linkage,reuse|device graph,fp2|h
+l26-frictionless-3ds-checks|What Does A Frictionless 3DS Flow Still Check Behind The Scenes?|Frictionless is silent, not unchecked, and the checks are the interesting part.|carding,payments|a frictionless call|risk based,challenge|3ds2,frictionless|g
+l26-avs-response-letters|How Do AVS Response Letters Differ And What Do They Mean?|The letter tells you which half of the address disagreed, and nothing more.|carding,cards|an avs response|avs,address|avs,postcode|g
+l26-issuer-risk-appetite|Why Does Issuer Risk Appetite Change Without Any News?|Limits move with internal loss data you never get to see.|cards,security|an issuer profile|appetite,limits|issuer,risk|g
+l26-virtual-single-use-cards|What Are Virtual And Single-Use Cards And Where Do They Still Work?|A burn number still has rules about where it will be accepted.|cards,carding|a virtual card|issuance,burn|virtual card,single use|g
+l26-push-to-card-cashout|How Do Programmable And Push-To-Card Payments Fit A Cashout?|Pushing to a debit card is fast, cheap and increasingly watched.|payments,money|a push to card|oct,payout|push to card,rails|h
+l26-account-updater|What Is Account Updater And Why Does A Card Survive Reissue?|The old number is rewritten rather than lost, which surprises people.|payments,cards|an account updater|vault,updater|account updater,reissue|h
+l26-bin-db-without-trust|How Do You Read A BIN Database Without Trusting The Label?|The label is a claim; the issuer range is the evidence.|cards,tools|a bin record|iin,range|bin database,iin|g
+l26-auth-then-void|Why Do Some Merchants Authorise And Void Instead Of Settling?|Modern stacks pre authorise for a penny and reverse, which looks like a decline.|security,sites|an auth void pair|void,reversal|authorisation,void|g
+l26-erc4337-aa-risk|How Does Account Abstraction Change Wallet Risk?|Paymasters and bundlers add new parties between you and the chain.|crypto,security|an aa wallet|4337,paymaster|account abstraction,bundler|k
+l26-restaking-yield-risk|What Is Restaking And Why Does It Change Yield Risk?|The same capital secures many services and can be slashed by any of them.|crypto,money|a restaked position|slashing,avs|restaking,eigenlayer|k
+l26-stablecoin-depeg|How Do You Read A Stablecoin Depeg Event And React To It?|A depeg is a queue problem first and a price problem second.|crypto,money|a depeg event|peg,redemption|stablecoin,depeg|k
+l26-mev-cost-swaps|What Is MEV And How Does It Quietly Cost Ordinary Swaps?|Sandwiching is legal, invisible and taken out of every large swap.|crypto,money|a mev bot|sandwich,priority|mev,mempool|k
+l26-rwa-tokenisation|How Does RWA Tokenisation Change Collateral And Cashout?|Tokenised treasuries move the collateral question off the chain.|crypto,money|a tokenised fund|rwa,collateral|rwa,treasury|k
+l26-ton-cashout|Why Is TON Different From Other Chains For Cashout?|The wallet model and the jetton standard change what a transfer even is.|crypto,money|a ton wallet|jetton,toncoin|ton,wallet|k
+l26-exchange-halt|What Actually Happens When An Exchange Pauses Withdrawals?|A halt is a liquidity event, and the order of the queue decides everything.|crypto,money|an exchange halt|withdrawal,queue|exchange,halt|k
+l26-multisig-social-recovery|How Do Multisig And Social Recovery Compare In Real Self-Custody?|One spreads the key, the other spreads the trust, and they fail differently.|crypto,opsec|a recovery setup|multisig,guardians|multisig,recovery|k
+l26-local-rails-same-day|Which Local Rails Still Pay Out Same Day, By Region?|Finality and reversibility differ country by country.|cashout,money|a local rail|instant,finality|payout,rails|g
+l26-managing-mules|How Do You Manage Mules Without Losing Track?|A mule is a running account rather than a single use, so it needs records.|cashout,banks|a mule account|accounts,records|mules,accounts|g
+l26-otc-versus-p2p|How Do OTC Desks And P2P Compare On Spread And Safety?|The desk is faster, the P2P is cheaper, and both can lock your funds.|money,crypto|an otc trade|spread,counterparty|otc,p2p|k
+l26-physical-cash-offramp|When Is Physical Cash Still The Cleanest Off-Ramp?|Cash leaves no counterparty to freeze, only a branch to find.|cashout,money|a cash withdrawal|atm,branch|cash,off ramp|g
+l26-giftcard-drains|How Do Gift-Card Drains And Resale Actually Work?|A gift card is a bearer instrument with a resale market behind it.|cashout,verticals|a gift card|balance,resale|gift card,drain|g
+l26-airtime-betting-gaming|Is Airtime, Betting Or Gaming A Real Cashout Route?|Each has a spread and a withdrawal window that decides whether it works.|cashout,verticals|an airtime load|betting,withdrawal|airtime,betting|k
+l26-time-versus-fee-route|How Do You Price Time Against Fee On A Cashout Route?|The cheapest route is rarely the fastest, and both costs are real.|cashout,ops|a cashout route|fees,timing|fees,timing|g
+l26-last-mile-failure|What Kills An Otherwise Clean Run At The Very Last Step?|Most losses happen after the authorisation, not before it.|cashout,ops|a last mile|holds,fees|last mile,failure|g
+l26-lockers-collection-points|How Do Lockers And Pickup Points Compare Across Countries?|Collection windows and ID rules differ sharply at the counter.|pickup,sites|a parcel locker|collection,id|lockers,pickup|g
+l26-freight-forwarding|How Does Freight Forwarding Change Risk And Timing?|A forwarder adds a hop, a fee and a paper trail.|drops,verticals|a forwarder|freight,customs|forwarding,freight|g
+l26-customs-vat-drop|What Do Customs And VAT Do To A Drop Address?|Duty is charged to whoever is named, which is not always who pays.|drops,legal|a customs entry|vat,duty|customs,vat|g
+l26-return-windows|How Do Return Windows Change What Is Even Worth Trying?|A short window turns a pickup into a deadline.|drops,ops|a return window|returns,deadline|returns,windows|g
+l26-triangulation-fraud|What Is Triangulation Fraud, Explained Plainly?|Three parties, one item and a marketplace that trusts the seller.|security,verticals|a triangulation scheme|marketplace,seller|triangulation,marketplace|g
+l26-porch-theft-resolution|How Does Porch Theft Get Resolved And Who Eats It?|Carriers, sellers and marketplaces each push it somewhere else.|drops,security|a porch incident|claim,liability|porch,claims|g
+l26-courier-claims|Why Do Courier Claims Differ By Carrier And Country?|The claims process is a contract, and it is written to be narrow.|drops,ops|a courier claim|claims,liability|courier,claims|g
+l26-dumps-combolists-logs|How Do Breach Dumps, Combolists And Log Shops Differ?|Raw dumps, curated lists and live logs are three different products.|data,opsec|a combolist|dumps,curation|combolist,breach|h
+l26-bank-log-sellable|What Makes A Bank Log Sellable In 2026?|Balance is not the only number a buyer checks.|banks,markets|a bank log|balance,access|bank logs,grading|g
+l26-synthetic-identity|How Does A Synthetic Identity Actually Get Built?|A real SSN with invented details, aged until it behaves like a person.|identity,banks|a synthetic profile|ssn,credit|synthetic identity,credit|h
+l26-cpn-worth|What Is A CPN And When Is It Worth It In 2026?|A CPN is a credit file spacer, not a new identity.|identity,credit|a cpn|credit file,tradeline|cpn,credit|g
+l26-kyc-as-a-service|How Do KYC-As-A-Service Checks Differ By Provider?|Document, biometric and database checks fail in very different places.|identity,security|a kyc provider|onboarding,checks|kyc,onboarding|h
+l26-esim-otp-numbers|Are eSIM And Virtual Numbers Safe For OTPs?|The number is reissuable, which is both the feature and the risk.|identity,opsec|a virtual number|esim,otp|esim,otp|h
+l26-vet-lookup-checker|How Do You Vet A Lookup Or Checker Before Paying?|A checker is a data source, and the source decides the value.|data,tools|a lookup service|data,accuracy|lookup,checker|g
+l26-escrow-dispute|How Does Escrow Actually Resolve A Dispute In Practice?|The arbiter, the evidence and the time limit decide, not the argument.|markets,dark-web|an escrow dispute|arbiter,evidence|escrow,dispute|d
+l26-market-landscape-change|What Has Changed In The Market Landscape Since Hydra?|Venues turned over and the front ends fragmented across chat.|markets,dark-web|a market venue|turnover,venue|darknet markets,hydra|d
+l26-group-buy-sourcing|How Do Group Buys And Joint Sourcing Actually Work?|Shared cost also means shared risk and a shared memory of who paid.|markets,shops|a group buy|sourcing,cost|group buy,sourcing|g
+l26-vet-new-vendor|How Do You Vet A Vendor You Have Never Used?|Start small, watch the first reply time and never trust a screenshot alone.|markets,ops|a new vendor|vetting,test|vendor,vetting|g
+l26-telegram-versus-forum|Is Telegram Or A Forum The Better Front End For A Shop?|One is fast and unarchived, the other is slow and searchable.|markets,sites|a shop front|telegram,forum|telegram,forum|d
+l26-reputation-farmed|How Does Reputation Get Farmed, And Faked?|Small real orders buy the trust that larger fake ones then spend.|markets,security|a reputation score|farming,feedback|reputation,farming|g
+l26-multisig-escrow|What Is Multisig Escrow And Does It Fix Trust?|Removing the arbiter removes the appeals court too.|dark-web,markets|a multisig escrow|keys,arbiter|multisig,escrow|h
+l26-vendor-exit-recovery|How Do You Recover After A Vendor Exits With Stock Money?|Recovery is a records exercise before it is a negotiation.|markets,ops|an exit scam|exit,recovery|exit scam,recovery|d
+l26-isolation-versus-vm|Browser Isolation Versus A Full VM: What Really Differs?|One separates the tab, the other separates the machine.|opsec,security|an isolated browser|isolation,vm|browser isolation,vm|h
+l26-mobile-versus-desktop-detection|How Does Mobile Detection Differ From Desktop?|Sensors, stores and app signals make mobile a different profile game.|opsec,security|a mobile profile|sensors,app|mobile,fingerprint|h
+l26-passkeys-biometric-login|Are Passkeys And Biometric Logins Good Or Bad For You?|Phishing proof but device bound, which cuts both ways.|opsec,security|a passkey login|passkey,webauthn|passkey,biometrics|h
+l26-dns-webrtc-leaks|How Do You Stop DNS And WebRTC Leaks For Real?|The leak is not the tunnel, it is what escapes beside it.|opsec,security|a leak test|dns,webrtc|dns,webrtc|h
+l26-vpn-chaining-level|What Is The Right Level Of VPN Chaining In 2026?|Each hop adds latency and a bill, and rarely adds safety.|opsec,security|a vpn chain|chaining,latency|vpn,chaining|h
+l26-rdp-vps-profile|How Do Remote Desktops And VPS Fit A Profile?|A fixed machine is consistent, and consistency beats novelty.|opsec,tools|a vps profile|rdp,vps|vps,rdp|h
+l26-retire-profile|When Should A Profile Be Retired Rather Than Repaired?|A burnt profile keeps costing time after it stops returning.|opsec,ops|a profile lifecycle|retirement,burn|profile,lifecycle|g
+l26-ctf-to-bugbounty|How Do You Turn CTF Skill Into Paid Bug-Bounty Work?|Triage, clarity and reproducibility matter more than cleverness.|hacking,career|a bug bounty report|triage,repro|bug bounty,ctf|h
+l26-soc-analyst-watch|What Does A Modern SOC Analyst Actually Watch?|The job is alert triage and context, not staring at green text.|hacking,career|a soc shift|triage,detection|soc,detection|h
+l26-cloud-misconfig-ato|How Do Cloud Misconfigurations Become Full Account Takeovers?|One public role and one trust policy is usually the whole chain.|hacking,security|an iam role|iam,trust|cloud,iam|h
+l26-supply-chain-risk|Where Is Supply-Chain Risk Hiding In 2026?|Build pipelines and package managers carry more weight than the app.|hacking,security|a build pipeline|ci,packages|supply chain,ci|h
+l26-llm-prompt-injection|How Do LLM Apps Leak Data Through Prompt Injection?|The model trusts text, and text can issue instructions.|hacking,ai|a llm app|prompt injection,rag|prompt injection,llm|h
+l26-ai-fraud-defence|What Does AI Change For Fraud Detection On The Other Side?|Better recall but a new floor of confident mistakes.|security,ai|a fraud model|ml,recall|ai,fraud|h
+l26-deepfake-kyc|Can Deepfakes Pass A Live KYC Check Yet?|Liveness is the hard part and it is being attacked directly.|identity,ai|a liveness check|deepfake,liveness|deepfake,kyc|h
+l26-post-quantum|What Is Post-Quantum Cryptography And When Does It Matter?|Harvest now, decrypt later makes it a present problem.|hacking,security|a pqc migration|pqc,tls|post quantum,tls|h
+l26-run-like-business|How Do You Run The Scene Like A Small Business?|Keep books, price your work and stop treating it as a hobby.|ops,money|a small operation|books,costs|business,records|g
+l26-spread-float-interest|How Do Spread, Float And Interest Change Your Margin?|Float is income right up until the day it is a loss.|money,crypto|a float position|spread,float|float,spread|k
+l26-hedge-card-exposure|How Do You Hedge Card Exposure With Stablecoins?|A stable leg reduces one risk and adds a custody one.|money,crypto|a hedged position|stablecoin,hedge|hedge,stablecoin|k
+l26-real-cost-failed-run|What Is The Real All-In Cost Of A Failed Run?|Time, stock, fees and the profile all get spent on a failure.|ops,money|a failed run|costs,failure|costs,failure|g
+
+
+
+

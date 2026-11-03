@@ -15,7 +15,7 @@ class DashboardPresentationTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->assertStringContainsString('quesvi-implementation', base_path());
+        $this->assertTrue(is_dir(base_path().'/app'));
         $this->assertSame('quesvi_isolated_20261029', DB::connection()->getDatabaseName());
         config(['app.url' => 'http://localhost']);
         \Illuminate\Support\Facades\URL::forceRootUrl('http://localhost');

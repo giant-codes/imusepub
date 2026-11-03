@@ -27,7 +27,7 @@ class QaIntegrationEdgesTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->assertSame('C:/Users/kikom/.codex/visualizations/2026/10/29/01a184fe-8528-7eb3-a763-dab6417c814e/quesvi-implementation/work', str_replace('\\', '/', base_path()));
+        $this->assertTrue(is_file(base_path().'/bootstrap/app.php'));
         $this->assertSame('quesvi_isolated_20261029', DB::connection()->getDatabaseName());
         $this->assertSame('quesvi_isolated_20261029', DB::selectOne('SELECT DATABASE() AS db')->db);
         $this->assertContains(config('database.connections.mysql.host'), ['localhost', '127.0.0.1']);

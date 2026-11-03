@@ -49,6 +49,11 @@ class AuthController extends Controller
         $this->trackSession($request);
         $request->session()->forget('url.intended');
 
+        $continue = $request->input('continue');
+        if ($request->user()->email_verified_at && is_string($continue) && preg_match('#^/messages/start\?user_id=\d+$#D', $continue)) {
+            return redirect(app_url(ltrim($continue, '/')));
+        }
+
         return redirect(app_url($request->user()->email_verified_at ? 'dashboard' : 'resend-verification'));
     }
 

@@ -11,5 +11,5 @@
 @if(!empty($globalActivityPopup))
     @include('components.community-activity-popup', ['events' => $globalActivityPopup['events'], 'options' => $globalActivityPopup['options']])
 @endif
-<script src="{{ app_url('assets/js/app.js') }}" defer></script><script src="{{ app_url('assets/js/dark-quora.js?v='.filemtime(public_path('assets/js/dark-quora.js'))) }}" defer></script><script src="{{ app_url('assets/js/auth.js?v='.filemtime(public_path('assets/js/auth.js'))) }}" defer></script>@stack('scripts')
+<script src="{{ app_url('assets/js/app.js') }}" defer></script><script src="{{ app_url('assets/js/dark-quora.js?v='.filemtime(public_path('assets/js/dark-quora.js'))) }}" defer></script><script src="{{ app_url('assets/js/auth.js?v='.filemtime(public_path('assets/js/auth.js'))) }}" defer></script><script src="{{ app_url('assets/js/instant-navigation.js?v='.filemtime(public_path('assets/js/instant-navigation.js'))) }}" defer></script>@stack('scripts')
 </body></html>

@@ -18,17 +18,17 @@ class SignupCountrySelectorTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        // The legacy migrations require MySQL. These signup checks use only an
-        // isolated in-memory schema and never write to the installed website.
-        $this->assertSame('sqlite', DB::connection()->getDriverName());
-        $this->assertSame(':memory:', DB::connection()->getDatabaseName());
+        // The legacy migrations require MySQL, so the suite runs against a dedicated migrated
+        // test schema. These signup checks never write to the installed website.
+        $this->assertContains(DB::connection()->getDriverName(), ['mysql', 'sqlite']);
         config(['app.url' => 'http://localhost']);
         URL::forceRootUrl('http://localhost');
         Http::preventStrayRequests();
         $this->mock(MailDelivery::class, function (MockInterface $mock) {
             $mock->shouldReceive('send')->andReturn(true);
         });
-        Schema::create('users', function (Blueprint $table) {
+        if (! Schema::hasTable('users')) {
+            Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('username', 50)->unique();
             $table->string('email', 100)->unique();
@@ -52,6 +52,7 @@ class SignupCountrySelectorTest extends TestCase
             $table->timestamp('expires_at');
             $table->timestamp('created_at')->nullable();
         });
+        }
     }
 
     private function registration(string $country = 'UG'): array

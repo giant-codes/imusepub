@@ -2,8 +2,6 @@
 
 User-agent: *
 Allow: /
-Disallow: /login
-Disallow: /signup
 Disallow: /saved
 Allow: /assets/
 

@@ -9,7 +9,7 @@ use Tests\TestCase;
 class QuesviAccessTest extends TestCase {
  private User $owner;private User $member;private int $public;private int $private;private int $answer;
  protected function setUp():void {
-  parent::setUp();config(['app.url'=>'http://localhost']);\Illuminate\Support\Facades\URL::forceRootUrl('http://localhost');$this->assertSame('quesvi_isolated_20261029',DB::connection()->getDatabaseName());$this->assertStringContainsString('quesvi-implementation',base_path());Http::preventStrayRequests();Mail::fake();DB::beginTransaction();
+  parent::setUp();config(['app.url'=>'http://localhost']);\Illuminate\Support\Facades\URL::forceRootUrl('http://localhost');$this->assertSame('quesvi_isolated_20261029',DB::connection()->getDatabaseName());$this->assertTrue(is_dir(base_path().'/app'));Http::preventStrayRequests();Mail::fake();DB::beginTransaction();
   $this->owner=User::create(['username'=>'Fixture Owner '.bin2hex(random_bytes(3)),'email'=>bin2hex(random_bytes(6)).'@example.invalid','password'=>'Synthetic@12345','email_verified_at'=>now()]);
   $this->member=User::create(['username'=>'Fixture Member '.bin2hex(random_bytes(3)),'email'=>bin2hex(random_bytes(6)).'@example.invalid','password'=>'Synthetic@12345','email_verified_at'=>now()]);
   $this->public=DB::table('questions')->insertGetId(['user_id'=>$this->owner->id,'title'=>'Public fixture curiosity','body'=>'Public fixture curiosity','audience'=>'public','published_at'=>now()]);

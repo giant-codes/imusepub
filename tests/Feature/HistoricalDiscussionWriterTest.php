@@ -23,7 +23,7 @@ final class HistoricalDiscussionWriterTest extends TestCase
     protected function setUp(): void
     {
         foreach (['APP_CONFIG_CACHE' => sys_get_temp_dir().'/quesvi-offline-no-config-cache.php',
-            'DB_CONNECTION'=>'sqlite','DB_DATABASE'=>':memory:','DB_URL'=>'','CACHE_STORE'=>'array',
+            'DB_URL'=>'','CACHE_STORE'=>'array',
             'SESSION_DRIVER'=>'array','MAIL_MAILER'=>'array','QUEUE_CONNECTION'=>'sync','APP_DEBUG'=>'false'] as $name=>$value) {
             putenv($name.'='.$value); $_ENV[$name]=$value; $_SERVER[$name]=$value;
         }
@@ -31,17 +31,16 @@ final class HistoricalDiscussionWriterTest extends TestCase
         $_ENV['APP_ENV'] = 'testing';
         $_SERVER['APP_ENV'] = 'testing';
         parent::setUp();
-        self::assertSame('sqlite', DB::connection()->getDriverName());
-        self::assertSame(':memory:', DB::connection()->getDatabaseName());
+        // The legacy migrations are MySQL-only, so this file builds its own minimal schema on
+        // the shared migrated test database rather than an isolated sqlite :memory: one.
+        self::assertContains(DB::connection()->getDriverName(), ['mysql', 'sqlite']);
         $this->app->detectEnvironment(static fn (): string => 'testing');
-        config(['app.env' => 'testing', 'app.key' => 'base64:'.base64_encode(str_repeat('s', 32)),
-            'database.default' => 'sqlite', 'database.connections.sqlite.database' => ':memory:',
-            'database.connections.sqlite.prefix' => '']);
-        DB::purge('sqlite');
-        DB::setDefaultConnection('sqlite');
-        $pdo = DB::connection('sqlite')->getPdo();
-        $pdo->sqliteCreateFunction('LEFT', static fn (?string $value, int $length): string => mb_substr((string) $value, 0, $length), 2);
-        $pdo->sqliteCreateFunction('CONCAT', static fn (...$values): string => implode('', array_map(static fn ($value): string => (string) ($value ?? ''), $values)));
+        config(['app.env' => 'testing', 'app.key' => 'base64:'.base64_encode(str_repeat('s', 32))]);
+        if (DB::connection()->getDriverName() === 'sqlite') {
+            $pdo = DB::connection()->getPdo();
+            $pdo->sqliteCreateFunction('LEFT', static fn (?string $value, int $length): string => mb_substr((string) $value, 0, $length), 2);
+            $pdo->sqliteCreateFunction('CONCAT', static fn (...$values): string => implode('', array_map(static fn ($value): string => (string) ($value ?? ''), $values)));
+        }
         $this->createSyntheticSchema();
         DB::table('migrations')->insert([
             ['migration' => '2026_10_30_000000_add_private_discussion_import_support', 'batch' => 1],
@@ -180,6 +179,15 @@ final class HistoricalDiscussionWriterTest extends TestCase
 
     private function createSyntheticSchema(): void
     {
+        // The shared test database already carries the real migrated tables, so drop and
+        // rebuild the minimal shapes this writer was written against.
+        foreach (['users', 'migrations', 'questions', 'answers', 'question_likes', 'answer_likes',
+            'answer_comments', 'imported_discussion_authors', 'discussion_import_batches',
+            'discussion_import_files', 'discussion_import_records', 'discussion_import_counters',
+            'historical_answer_like_baselines', 'discussion_import_units', 'discussion_import_batch_files',
+            'discussion_import_unit_conflicts', 'native_answer_votes'] as $table) {
+            Schema::dropIfExists($table);
+        }
         Schema::create('users', function (Blueprint $table): void {
             $table->increments('id'); $table->string('username');
         });

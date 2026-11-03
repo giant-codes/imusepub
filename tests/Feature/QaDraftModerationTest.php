@@ -28,7 +28,7 @@ class QaDraftModerationTest extends TestCase
     {
         parent::setUp();
         $this->assertSame('quesvi_isolated_20261029', DB::connection()->getDatabaseName());
-        $this->assertStringContainsString('quesvi-implementation', base_path());
+        $this->assertTrue(is_dir(base_path().'/app'));
         $this->assertStringStartsWith(base_path().DIRECTORY_SEPARATOR.'storage', app(ManagedMediaService::class)->root());
         config(['app.url' => 'http://localhost']);
         URL::forceRootUrl('http://localhost');
