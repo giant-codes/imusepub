@@ -64,7 +64,7 @@ echo 'Changes since last successful deployment:'
 git -C "$STAGING" diff --no-ext-diff --no-renames --name-status "$DEPLOYED" "$HEAD_COMMIT" || fail 'Could not calculate deployment diff.'
 is_protected() {
     case "$1" in
-        .env|.env.*|*/.env|*/.env.*|.htaccess|*/.htaccess|vendor|vendor/*|*/vendor|*/vendor/*|storage|storage/*|*/storage|*/storage/*|public/storage|public/storage/*|uploads|uploads/*|*/uploads|*/uploads/*|*.sql|*.sql.gz|*.dump|*.sqlite|*.sqlite3|*.bak|*.backup|backups|backups/*|*/backups|*/backups/*|backup|backup/*|*/backup|*/backup/*|database/backups|database/backups/*|.git|.git/*|auth.json|*.pem|*.p12|*.pfx|*.key) return 0 ;;
+        .env|.env.*|*/.env|*/.env.*|.htaccess|*/.htaccess|vendor|vendor/*|*/vendor|*/vendor/*|storage|storage/*|*/storage|*/storage/*|public/storage|public/storage/*|uploads|uploads/*|*/uploads|*/uploads/*|*.sql|*.sql.gz|*.dump|*.sqlite|*.sqlite3|*.bak|*.backup|backups|backups/*|*/backups|*/backups/*|backup|backup/*|*/backup|*/backup/*|database/backups|database/backups/*|deploy|deploy/*|*/deploy|*/deploy/*|.git|.git/*|auth.json|*.pem|*.p12|*.pfx|*.key) return 0 ;;
     esac
     return 1
 }
