@@ -123,6 +123,7 @@ class SocialAuthController extends Controller
         $data = [
             'client_id' => $clientId,
             'code' => $code,
+            'grant_type' => 'authorization_code',
             'redirect_uri' => $redirectUri,
             'code_verifier' => (string) ($flow['verifier'] ?? ''),
         ];
