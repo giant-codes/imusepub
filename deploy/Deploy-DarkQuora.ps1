@@ -24,7 +24,10 @@ function Invoke-Remote([string[]]$Arguments) {
     $scriptText = $scriptText.Replace("`r`n", "`n").Replace("`r", "`n")
     if (-not $scriptText.EndsWith("`n")) { $scriptText += "`n" }
     if ($scriptText.Contains("`r")) { throw 'Could not normalize remote Bash script to Unix LF line endings.' }
-    $sshArguments = @('-o', 'BatchMode=yes', '-o', 'IdentitiesOnly=yes', '-o', 'ConnectTimeout=15', '-i', $IdentityFile, '-p', [string]$Port, "$User@$Server", "tr -d '\015' | bash -s --") + $Arguments
+    # Strip a leading UTF-8 BOM on the server: Windows PowerShell can prepend one when piping
+    # text to a native command's stdin, and Bash would then treat the shebang as a broken
+    # command. The CR drop keeps the remote shell on Unix LF line endings.
+    $sshArguments = @('-o', 'BatchMode=yes', '-o', 'IdentitiesOnly=yes', '-o', 'ConnectTimeout=15', '-i', $IdentityFile, '-p', [string]$Port, "$User@$Server", "tr -d '\015' | sed -E '1s/^(\xEF\xBB\xBF)+//' | bash -s --") + $Arguments
     $output = $scriptText | & ssh.exe @sshArguments 2>&1
     $code = $LASTEXITCODE
     $text = ($output | Out-String).TrimEnd()
