@@ -21,6 +21,10 @@
 /storage/pail
 /bootstrap/cache/*.php
 
+# Generated sitemaps. Rebuilt on the server (cron + deploy step) so the host in the
+# <loc> values always comes from the served .env, never from a local APP_URL.
+/public/sitemap*.xml
+
 # Laravel runtime storage
 /storage/framework/cache/*
 /storage/framework/sessions/*

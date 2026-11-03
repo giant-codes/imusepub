@@ -146,7 +146,11 @@ fi
 cd "$LIVE"
 php artisan optimize:clear || fail 'Laravel optimize:clear failed.'
 php artisan config:cache || fail 'Laravel config:cache failed.'
+php artisan route:cache || fail 'Laravel route:cache failed.'
 php artisan view:cache || fail 'Laravel view:cache failed.'
+# Rebuild the static sitemaps with THIS server's APP_URL, so the host in every
+# <loc> is darkquora.com instead of whatever machine generated the files.
+php artisan seo:sitemaps || fail 'Laravel seo:sitemaps failed.'
 HTTP_CODE="$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' --max-time 30 https://darkquora.com/)" || fail 'HTTPS request failed.'
 case "$HTTP_CODE" in 2??|3??) echo "Live HTTP verification passed: $HTTP_CODE" ;; *) fail "Website returned HTTP $HTTP_CODE." ;; esac
 printf '%s\n' "$HEAD_COMMIT" > "$MARKER.tmp.$$" || fail 'Could not write deployed marker.'

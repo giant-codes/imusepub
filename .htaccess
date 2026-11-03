@@ -17,6 +17,10 @@ DirectoryIndex index.php
 </FilesMatch>
 
 <IfModule mod_headers.c>
+    # Six-month HSTS, no preload yet. Only Apache-served responses carry it: the
+    # http->https 301 is emitted by Hostinger's edge, so it stays header-free.
+    Header always set Strict-Transport-Security "max-age=15552000; includeSubDomains"
+
     # The worker script must never sit in the HTTP cache, or a deploy is not picked up.
     <FilesMatch "(?i)^sw\.js$">
         Header set Cache-Control "no-cache, must-revalidate"
