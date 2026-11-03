@@ -1,0 +1,134 @@
+QUESVI PRIVATE GRAMMAR RECOVERY — AGGREGATE DRY-RUN REPORT
+Date: 30 October 2026
+Parser: provisional-3.3.0
+Scope: content-blind scan only; no database connection or import
+
+Privacy
+-------
+The approved source folder was processed only by deterministic local code. No question,
+answer, reply, username, date, counter value, raw source filename, or source excerpt was
+returned to the model or placed in this report. Source bytes remain read-only and are
+retained only inside encrypted protected staging. No external AI, OCR, embedding, remote
+validator, media fetch, or telemetry was used.
+
+The prior aggregate report was read through a local summary check and left unchanged as
+historical evidence. Its 237 question-boundary candidates and two encoding issue entries
+were treated as candidates/issues, not as additional files. The expanded scan found 239
+question-boundary candidates. The previous provisional path did not keep encoding status
+separate from grammar failure. The corrected strict-signature and round-trip pass confirms
+supported text encoding for every file; the old encoding label did not recur and no files
+were added to the total.
+
+VERIFIED
+--------
+- 86 files discovered; 86 text files processed.
+- Terminal file statuses reconcile exactly: 70 held, 16 quarantined, 0 unsupported file
+  types. Each discovered file has one terminal status.
+- 84 strict UTF-8 and 2 UTF-16LE with BOM and successful lossless round-trip. All 86 files
+  have supported text encoding. No UTF-8 BOM, UTF-16BE, UTF-32, or recognized binary
+  containers occurred. No encoding was guessed or converted in place.
+- 86 encrypted payloads are present in protected staging; 0 are missing. All 86 source
+  entries reused the staged bytes on the final run. The manifest and every staged analysis
+  are parser version provisional-3.3.0. Protected staging contains 783 backup artifacts.
+- Source integrity checks passed: 0 source changes, 0 moves, 0 removals. Two consecutive
+  final scans produced byte-identical safe reports.
+- A standalone synthetic verifier passed 99 checks. It covered output canaries, strict
+  encoding/BOM round trips, fabricated header families, repeated answer numbering,
+  ambiguous header holding, answer-like baseline semantics, conflicts, idempotent reuse,
+  interrupted/resumed scans, unchanged/changed/moved sources, and separation from native
+  likes. A synthetic commit-path check ran against an in-memory SQLite database only; the
+  working database and real source files were not accessed by the verifier.
+- PHP syntax checks passed for 14 changed PHP files; both synthetic JSON profiles parse.
+- A local artifact check found 0 exact source-filename matches in the report or synthetic
+  grammar pack.
+- 0 real discussion imports, 0 fabricated imports into the working site, 0 commits, and
+  0 working-database access. No migration command was run. No native reaction totals were
+  read or changed. The pending migration remains untouched except for a schema comment
+  documenting the historical answer-like baseline semantics.
+
+OWNER DECISION — RESOLVED
+------------------------
+An answer-header triangle counter is a historical like baseline for that answer within
+its containing question. It is not a question like, reply like, or discussion total.
+The import profile, parser, tests, and planned schema now encode
+historical_answer_like_baseline. Native reaction rows remain separate; no voters or
+reaction rows are fabricated.
+
+Synthetic verification covered Q9001/A1=11, Q9001/A2=4, Q9002/A1=7 and Q9002/A2=3.
+A native like changed 11 to 12, removal returned it to 11, and repeating the same
+provenance reused the baseline without adding it again. A conflicting provenance was
+held rather than summed. Question and reply records received no answer baseline.
+
+PROVISIONAL — SOURCE CANDIDATES, NOT IMPORT-READY RECORDS
+--------------------------------------------------------
+- 239 question-header candidates; 162 have locally consistent candidate boundaries;
+  0 question units are commit-validated.
+- 4,788 answer records are candidate parses. 4,806 answer-header candidates were found
+  by the broad structural profiler. Of 4,805 triangle-counter header candidates,
+  4,787 are provisionally associated with candidate answers and 18 remain unassociated.
+  The 18 unassociated candidates have no recognized PRIVATE_USER marker. A total of 4,787
+  counter candidates have that marker; 4,076 also have a recognized date pattern. No
+  counter conflicts were found. These are not validated baselines.
+- 30,633 reply-header candidates remain unresolved for parentage. Candidate parser state
+  keeps replies within their containing answer, but does not infer nested parents.
+- 35,421 displayed-author candidates have unverified identity. All 239 question-author
+  fields remain unresolved. No site accounts are matched by display name.
+- 34,941 calendar dates were recognized at day precision; timezone is unresolved for all
+  34,941. Another 719 dates are missing or unknown. No midnight timestamps were created.
+- Coverage remains incomplete: 675 unassigned regions, 3,957 unknown metadata regions,
+  621 unknown-field candidates, and 12,584 opaque nonblank lines. Unknown fields and bodies
+  are not emitted in reports.
+- Candidate structural families observed locally:
+  QUESTION_NUMBER + EM_DASH + PRIVATE_TEXT: 239
+  Answer + ANSWER_NUMBER + EM_DASH + PRIVATE_HEADER: 3,374
+  Answer + ANSWER_NUMBER + MIDDLE_DOT + PRIVATE_HEADER: 1,432
+  PRIVATE_USER + EM_DASH + PRIVATE_TEXT + EM_DASH + DATE_PATTERN: 30,633
+  ANSWER_HEADER_TRIANGLE_COUNT: 4,805
+  ANSWER_COUNTER_WITH_USER_MARKER: 4,787
+  ANSWER_COUNTER_WITHOUT_USER_MARKER: 18
+  Approved metadata labels: H1, Slug, Meta title, Meta description, Asked
+- Date-pattern identifiers observed: Y-M-D 24,294; Y/M/D 4,159; D-MONTH-Y 2,411.
+  These are pattern counts, not dates. SPACE was the only observed header whitespace class
+  in the profile count (5,045 header lines). Similar-looking separators remain distinct.
+
+ISSUE COUNTS
+------------
+E_ANSWER_DATE_MISSING: 711
+E_ANSWER_HEADER_AMBIGUOUS: 4
+E_BODY_METADATA_UNRESOLVED: 238
+E_BOUNDARY_UNSUPPORTED: 1
+E_DATE_UNSUPPORTED: 8
+E_FILE_COVERAGE_UNRESOLVED: 30
+E_FORMAT_PROVISIONAL: 239
+E_HEADER_ATTRIBUTE_UNKNOWN: 2,520
+E_METADATA_UNKNOWN: 239
+E_PREAMBLE_UNASSIGNED: 7
+E_QUESTION_AUTHOR_UNRESOLVED: 239
+E_QUESTION_ID_REPEATED_IN_SOURCE: 9
+E_QUESTION_LAYOUT_UNSUPPORTED: 9
+E_REPLY_HEADER_UNRESOLVED: 52
+E_REPLY_PARENT_UNRESOLVED: 4,731
+E_UNIT_UNASSIGNED_REGION: 5
+
+PLANNED BASELINE STORAGE
+------------------------
+Keep each verified counter in provenance-backed import staging, linked to its containing
+answer record and source occurrence. A committed baseline must be unique per target answer
+and carry its source-record provenance. Reimporting the same provenance is a no-op;
+conflicting duplicate mappings are held. Display totals may combine one historical answer
+baseline with native answer reactions, but the baseline is never copied into native
+reaction rows or question/reply counters. The working application does not depend on this
+pending schema during this task.
+
+OWNER DECISION REQUIRED BEFORE FURTHER PREPARATION
+-------------------------------------------------
+1. Provide a non-content rule for the 18 answer-counter candidates without a recognized
+   PRIVATE_USER marker. Are these valid answer headers, and what fixed header structure
+   associates each counter with its answer? Use a fabricated skeleton; do not send source
+   text.
+2. Provide a non-content reply-parent rule using a fabricated skeleton: are replies under
+   an answer all direct children of that answer, or is there a structural nesting marker
+   that should be recognized?
+
+The working migration and import are a separate approved step. This report stops before
+that step and does not claim that the full import is ready.

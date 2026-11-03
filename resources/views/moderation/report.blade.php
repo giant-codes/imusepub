@@ -1,0 +1,5 @@
+@extends('layouts.app')
+@section('title','Report content')
+@section('content')
+<section class="q-composer q-glass"><h1>Report content</h1><p>Your report is private. It helps the moderation team review this {{ $data['target_type'] }}; it does not automatically hide anything.</p><form class="q-composer-form" action="{{ app_url('reports') }}" method="post">@csrf<input type="hidden" name="target_type" value="{{ $data['target_type'] }}"><input type="hidden" name="target_id" value="{{ $data['target_id'] }}"><label for="report-reason">Reason</label><select id="report-reason" name="reason" required>@foreach(['spam'=>'Spam','harassment'=>'Harassment','unsafe'=>'Unsafe content','misleading'=>'Misleading','privacy'=>'Privacy concern','other'=>'Other'] as $value=>$label)<option value="{{ $value }}" @selected(old('reason')===$value)>{{ $label }}</option>@endforeach</select><label for="report-note">Additional information (optional)</label><textarea id="report-note" name="note" maxlength="2000" rows="5">{{ old('note') }}</textarea><button class="q-button q-button-primary" type="submit">Send report privately</button></form></section>
+@endsection

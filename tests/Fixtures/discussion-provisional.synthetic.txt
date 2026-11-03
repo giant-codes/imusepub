@@ -1,0 +1,43 @@
+QUESTION 9001 — invented-first-slug
+H1: A fabricated indoor question?
+Meta title: Fabricated title
+Meta description: Fabricated description
+FixtureFieldA: @fake_asker · FixtureFieldB: fabricated · Asked: 2024-02-03 · FixtureFieldC: fabricated
+
+Answer 1 — @fake_one · FIXTURE_ATTRIBUTE · ▲ 11 · 2024-02-04 · FIXTURE_ATTRIBUTE
+First fabricated answer.
+Is this a new question? It remains answer text.
+▲ 800 is ordinary body text.
+
+@fake_reply_one — A fabricated reply — with an internal dash. — 2024-02-05
+@fake_reply_two — @fake_reply_one, a mention without parent metadata. — 2024/02/06
+
+Answer 2 — @fake_two · ▲ 4 · 2024/02/07 · FIXTURE_ATTRIBUTE
+Second fabricated answer.
+@fake_reply_three — Fabricated reply three. — 2024-02-08
+@fake_reply_four — Fabricated reply four. — 2024/02/09
+
+QUESTION 9002 — A second fabricated question?
+Slug: fabricated-second-slug
+Meta title: Second fabricated title
+Meta description: Second fabricated description
+Asked: 12 February 2024
+
+Answer 1 — @fake_three — ▲ 7 — FIXTURE_ATTRIBUTE
+First fabricated answer in the second question.
+
+@fake_reply_five — 13 February 2024
+Multiline fabricated reply.
+It continues on another line.
+
+@fake_reply_six — 14 February 2024
+@fake_reply_five, this is a mention within reply text.
+
+Answer 2 — @fake_four — ▲ 3
+Second fabricated answer in the second question.
+
+@fake_reply_seven — 15 February 2024
+Fabricated reply seven.
+
+@fake_reply_eight — 16 February 2024
+Fabricated reply eight.

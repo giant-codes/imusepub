@@ -1,0 +1,21 @@
+/* Quesvi's live, locally served design foundation. */
+:root {
+  color-scheme: light;
+  --default-font: var(--font-ui, "JetBrains Mono", monospace);
+  --heading-font: var(--font-terminal, "JetBrains Mono", monospace);
+  --nav-font: var(--font-ui, "JetBrains Mono", monospace);
+  --background-color: #f2f6ff;
+  --default-color: #10192d;
+  --heading-color: #10192d;
+  --accent-color: #0967ff;
+  --surface-color: #fff;
+  --contrast-color: #fff;
+}
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --background-color:#031027; --default-color:#f3f6ff; --heading-color:#f3f6ff; --accent-color:#1787ff; --surface-color:#0a1b32; } }
+body { color: var(--default-color); background: var(--background-color); font-family: var(--default-font); }
+a { color: var(--accent-color); text-decoration: none; transition: color .16s ease, background-color .16s ease, border-color .16s ease; }
+a:hover { color: var(--accent-color); }
+h1,h2,h3,h4,h5,h6 { color: var(--heading-color); font-family: var(--heading-font); }
+strong,mark,figcaption { color: inherit; }
+section { color: inherit; background: transparent; padding: 0; scroll-margin-top: 100px; }
+button,input,textarea,select { font: inherit; }

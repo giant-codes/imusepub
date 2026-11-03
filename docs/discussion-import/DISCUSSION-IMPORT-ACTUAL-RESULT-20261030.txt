@@ -1,0 +1,163 @@
+QUESVI ACTUAL LOCAL IMPORT RESULT
+30 October 2026
+Parser: provisional-4.7.0; eligibility rules: 1.1.0
+
+ACTUAL RESULT
+-------------
+The configured local Quesvi database now contains 133 newly imported complete
+discussions: 133 questions, 2,626 answers, 20,203 direct replies and 2,625 historical
+answer-like baseline records. Another 106 candidate discussions remain held.
+This is a partial import of validated discussions, not a claim that every file or
+discussion was imported.
+
+86 text files processed; 6 other files remain unsupported/unassessed. There were
+239 question candidates. Of these, 133 passed source validation, target-engine
+readiness and commit gates and were imported; target-pending among those validated
+units is now 0. The remaining 106 failed source validation and were not imported.
+The offline scanner describes source eligibility; database receipts establish the
+actual completed target state.
+
+Actual recognized attribution records: 22,829.
+Actual absent attribution records: 0.
+Actual recognition-unresolved attribution records: 133, displayed as @unknown.
+These are record counts, not counts of people or registered accounts.
+
+First-pass idempotent skips: 0. Failed or rolled-back real question units: 0.
+An immediate unchanged-source retry imported 0 questions, answers, replies or
+baselines and skipped all 133 existing complete units. It again held the same 106.
+The retry checked stored content, relationships, attribution, historical dates and
+baselines against the protected source mapping.
+
+Original creating batch: 3bfdbd78-8fbe-4abe-843a-85fcd92fb449
+Verification retry batch: 38073b97-7b14-475f-a4bf-0a5326603c94
+The retry batch does not own the imported discussion units.
+
+ACCESS, BACKUP AND MIGRATIONS ACTUALLY PERFORMED
+----------------------------------------------
+- Verified the owner's grant by opening the exact empty rehearsal schema using the
+  already-configured Quesvi account. No alternate account or endpoint was used.
+- Created fresh protected encrypted database/code/media archives and restored the
+  database into quesvi_import_rehearsal_311eb8477d296e33. All 37 source InnoDB table
+  snapshots matched the isolated restore. The working database was unchanged then.
+- Refreshed the verified code/media archive after fixing rehearsal helpers: 8,894
+  project files. The unchanged database archive was authenticated again and its
+  source snapshot rechecked before and after this refresh. Earlier archives and
+  receipts remain retained privately.
+- Applied only these two reviewed migrations to the isolated clone, then the same
+  two migrations to the working local database:
+    2026_10_30_000000_add_private_discussion_import_support
+    2026_10_30_001000_complete_historical_discussion_import
+- No destructive reset, truncation, unrelated migration or restore over the working
+  database was performed. Services, credentials and Davero were not changed.
+
+TARGET-ENGINE EVIDENCE
+----------------------
+MariaDB writer, migration, rollback, unknown/recognized Unicode attribution,
+members-only visibility, dates, direct reply ownership, historical baseline and
+idempotence checks passed. Recovery retained a native dependency and unrelated
+content, removed only the fabricated owned unit when safe, retained its audit and
+passed a repeated recovery. The successful writer rehearsal passed 82 checks.
+
+Two concurrent workers exercised the same fabricated source unit: one imported it
+and one skipped it. The parent retry skipped it; scoped recovery removed its
+fabricated target rows and retained audit. Native activity stayed unchanged.
+
+The actual scanner-to-commit-service pipeline passed 103 checks with an entirely
+fabricated UTF-16LE/BOM/CRLF file containing two questions with repeated exported
+IDs, H1 titles, private metadata/header extras, Unicode authors, @unknown cases,
+direct replies and explicit historical baselines including zero. Both complete
+units imported once, the retry skipped both and the outer transaction rolled back.
+No fabricated target content from these rehearsals remains in the clone. Private
+test audit remains intentionally retained.
+
+Two rehearsal-only problems were corrected before live execution: a fabricated
+username exceeded the actual users-column capacity, and Windows anonymous process
+pipes blocked the concurrent workers' barrier. The fixture was shortened and
+worker output moved to bounded protected regular files. The failed writer fixtures
+rolled back; the interrupted concurrency fixture audit was checked and cleaned up
+after verifying its workers had exited. These failures never accessed the working
+database or real sources.
+
+The existing aggregate-report/redaction canary passed before the final real-source
+scan. Prior fabricated parser, SQLite writer and backup tests remain documented in
+the v4.7 source-validation report; those tests are separate from the MariaDB checks
+and actual import above.
+
+POST-IMPORT PRESERVATION CHECK
+-----------------------------
+Content-blind local assertions independently confirmed the actual imported counts,
+members-only visibility and direct-to-answer replies. All 33 pre-existing tables
+outside the four intentionally changed tables retained their complete original
+snapshot. All 5 pre-existing question/answer/reply rows matched the restored original
+rows, including their content and fields. Native accounts and native reactions were
+unchanged. This verification performed no database writes.
+
+Historical likes remain answer baselines, separate from native reaction rows.
+Recognized historical authors retain source labels; unknown attribution creates no
+native login or ownership. No email, Telegram, mentions, queue delivery, public
+indexing or external publication was triggered by this import. Media imported: 0.
+Source files modified: 0; source changes/moves/removals: 0/0/0. Source integrity passed
+the pre-live scan and both commit scans.
+
+REMAINING SOURCE HOLDS
+----------------------
+Counts overlap; each row counts distinct candidate discussions, not occurrences.
+The same 106 held units remain after import. Author recognition is not a blocker.
+
+Rule                                            Units Files Sole Scope
+E_FILE_BOUNDARY_OR_COVERAGE_UNRESOLVED              30     7   21 file-propagated
+E_UNIT_SOURCE_SPAN_UNASSIGNED                       1     1    0 unit
+E_BOUNDARY_UNSUPPORTED                              1     1    0 unit
+E_DATE_UNSUPPORTED                                 8     4    0 unit
+E_UNIT_UNASSIGNED_REGION                            1     1    0 unit
+E_ANSWER_DATE_RECOGNITION_UNRESOLVED                67    22   32 unit
+E_HEADER_ATTRIBUTE_UNKNOWN                        35    14    0 unit
+E_REPLY_HEADER_UNRESOLVED                          52    17   12 unit
+E_QUESTION_DATE_UNRESOLVED                          8     4    0 unit
+E_METADATA_UNKNOWN                                 0     0    0 unit
+E_BODY_METADATA_UNRESOLVED                          0     0    0 unit
+
+Common combinations:
+32: answer-date recognition only.
+22: answer-date recognition + unknown header attribute + unresolved reply header.
+21: file boundary/coverage only.
+12: unresolved reply header only.
+ 8: answer-date recognition + unsupported question date + unknown header attribute
+    + unresolved question date + unresolved reply header.
+ 5: file boundary/coverage + unresolved reply header.
+ 4: answer-date recognition + file boundary/coverage + unknown header attribute
+    + unresolved reply header.
+ 1: answer-date recognition + unknown header attribute.
+ 1: unsupported boundary + unresolved reply header + unassigned span + region.
+
+No universal blocker remains. File-level uncertainty affects 30 units in 7 files;
+those units were held because safe independent separation was not established.
+Unrecognized dates were not invented or replaced with missing dates, and unassigned
+discussion text was not discarded or hidden as metadata. Further recovery requires
+format clarification or a proven parser correction using fabricated fixtures.
+The complete closed-code matrix remains in blocker-matrix-v4.7.json.
+
+PRIVACY AND RECOVERY
+--------------------
+Only deterministic local programs processed real source bytes and database rows.
+Model-visible output contains fixed diagnostics, opaque IDs and aggregate counts.
+No discussion text, author labels, source dates/counters, raw source filenames,
+private manifests, rows, SQL bindings or raw database exceptions were displayed.
+Subagents reviewed code and fabricated fixtures only. No discussions were rendered
+or sent to external processing. The earlier filename disclosure remains documented
+in prior reports; this report does not repeat the names.
+
+Encrypted backup/staging archives, keys and detailed receipts remain protected in
+C:/Users/kikom/AppData/Local/QuesviImportPrivate. Keep them together.
+
+Recovery instructions are in DISCUSSION-IMPORT-RECOVERY-PROCEDURE.txt. The command
+defaults to a read-only aggregate plan:
+  php artisan discussions:recover --batch=3bfdbd78-8fbe-4abe-843a-85fcd92fb449
+Actual recovery was tested only on fabricated units, not run on real discussions.
+Real recovery requires a fresh backup and the documented quiet-writer condition;
+changed content or later native dependencies hold that complete unit. Retain
+encrypted provenance and batch audit, and never restore an old dump over later work.
+
+The first-run executor must not be blindly rerun now that its migrations are applied.
+Any later import of newly validated held discussions needs a fresh guarded execution
+with current backup, schema/implementation/source evidence and existing receipts.

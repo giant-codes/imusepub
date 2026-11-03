@@ -1,0 +1,100 @@
+# ==========================================
+# DARK QUORA - GIT IGNORE CONFIGURATION
+# ==========================================
+
+# ------------------------------------------
+# Environment files and secrets
+# ------------------------------------------
+.env
+.env.*
+!.env.example
+/auth.json
+.phpactor.json
+
+# ------------------------------------------
+# Dependencies
+# ------------------------------------------
+/vendor/
+/node_modules/
+
+# ------------------------------------------
+# Laravel generated files
+# ------------------------------------------
+/public/build/
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+
+# ------------------------------------------
+# Database exports and local databases
+# ------------------------------------------
+*.sql
+*.sql.gz
+*.dump
+*.bak
+*.backup
+*.sqlite
+*.sqlite3
+
+# ------------------------------------------
+# Database and website backups
+# ------------------------------------------
+/backups/
+/backup/
+/database/backups/
+/storage/backups/
+
+# ------------------------------------------
+# Private keys and certificates
+# ------------------------------------------
+*.pem
+*.p12
+*.pfx
+*.key
+id_rsa
+id_ed25519
+
+# ------------------------------------------
+# Log files
+# ------------------------------------------
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ------------------------------------------
+# PHPUnit and testing cache
+# ------------------------------------------
+.phpunit.result.cache
+/.phpunit.cache/
+
+# ------------------------------------------
+# IDE and editor settings
+# ------------------------------------------
+/.fleet/
+/.idea/
+/.nova/
+/.vscode/
+/.zed/
+
+# ------------------------------------------
+# Operating system files
+# ------------------------------------------
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ------------------------------------------
+# Homestead
+# ------------------------------------------
+Homestead.json
+Homestead.yaml
+
+# ==========================================
+# END OF DARK QUORA GITIGNORE
+# ==========================================

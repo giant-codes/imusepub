@@ -1,0 +1,92 @@
+<p class="q-guide-lede">Every field develops a private language, and this one is worse than most because half its words mean something subtly different from what they mean outside it. This page defines the terms properly, including where a word is used two ways.</p>
+
+<p class="q-meta"><em>Where a term is genuinely contested, the entry says so instead of picking a side. That is more useful than a confident answer that is wrong half the time.</em></p>
+
+<h2>What this is</h2>
+
+<p>A reference, not a tutorial. Each term gets a plain definition and, where it matters, the reason the word is used the way it is. Several entries point at a longer thread in the <a href="/topics/glossary">glossary topic</a> or a fuller explainer in <a href="/topics/definitions">definitions</a>.</p>
+
+<p>Two rules make the rest of this readable:</p>
+
+<ul>
+    <li><strong>A definition describes usage, not truth.</strong> If the scene uses "fullz" to mean a bundle of personal data, that is the definition — whether or not the term is elegant.</li>
+    <li><strong>If a word has two meanings in the wild, both are listed.</strong> Pretending one is correct causes more confusion than it removes.</li>
+</ul>
+
+<h2>The terms</h2>
+
+<h3>BIN</h3>
+<p>The first six to eight digits of a card number. They identify the issuer and the card's broad type, and they are the cheapest thing to reason about before you have any card in hand. A BIN tells you who issued it and roughly what kind of product it is — it does not tell you whether it will authorise.</p>
+
+<h3>Non-VBV</h3>
+<p>A card range that historically does not trigger 3-D Secure at checkout, so the purchase completes without a bank challenge. "Historically" is doing real work in that sentence: ranges drift, and a list from last year is a hypothesis, not a fact.</p>
+
+<h3>AVS</h3>
+<p>Address Verification System. The merchant sends part of the billing address to the issuer, which compares it and returns a match code. It is a comparison, not a filter, and the merchant decides what to do with the result — which is why the same mismatch is fatal at one store and ignored at another.</p>
+
+<h3>CVV / CVC / CVV2</h3>
+<p>The short code on the card. Three names for the same field, depending on who is writing. Its absence fails differently from a wrong number, and some merchants treat the two identically.</p>
+
+<h3>3-D Secure / 3DS</h3>
+<p>The bank-side challenge step, sometimes branded Visa Secure or Mastercard Identity Check. It exists to authenticate the cardholder, and it moves a decline earlier in the flow. Two variants matter here: the version that interrupts the purchase, and the version that authenticates quietly in the background.</p>
+
+<h3>Dumps</h3>
+<p>Track data lifted from a card's magnetic stripe, rather than the printed number. The stripe carries more than the front of the card does, which is why dumps and CVV stock are different markets with different risk. <span class="q-todo">21 January 2022</span></p>
+
+<h3>Fullz</h3>
+<p>A record rather than a card: name, address, and usually date of birth, sometimes with account or identity numbers attached. The extra fields are the point — they let you answer questions that a bare card cannot.</p>
+
+<h3>Bank log</h3>
+<p>Access to a bank account, not just a card. Used for the receiving end of a cashout, so the account has to be able to accept the amount and survive a hold. "Log" is a misnomer; what you get is credentials plus whatever second factor the source included.</p>
+
+<h3>Drop</h3>
+<p>An address where goods land. Its quality is measured in foot traffic, staffing and history — a busy building with a reception and a short memory is worth more than a quiet house.</p>
+
+<h3>Cardable / cardable list</h3>
+<p>A merchant or a list of merchants where this kind of payment is known to work. The list is stale the day it is published, for the honest reason that a merchant people are hammering changes its rules.</p>
+
+<h3>Cashout</h3>
+<p>The whole job of turning an authorisation into money you can hold. It is a step in its own right, with its own failure modes, and treating it as an afterthought is the most common structural mistake. See the dedicated <a href="/guides/crypto-rails-and-cashout">crypto guide</a> if the exit runs through coins.</p>
+
+<h3>OPSEC</h3>
+<p>Operational security: keeping two things from being linked. Mostly about consistency, because most leaks come from changing one detail and leaving the rest — a new connection with an old profile, or a new profile with the old address.</p>
+
+<h3>Antidetect browser</h3>
+<p>A browser that presents a chosen fingerprint — user agent, canvas, fonts, timezone — and keeps separate profiles from contaminating each other. A tool, not a solution: two profiles with the same sloppy details are still the same person.</p>
+
+<h3>Socks / residential</h3>
+<p>A proxy connection that exits through a home connection rather than a datacentre. Datacentre ranges are cheap, fast and noticed; residential is slower and generally gets further.</p>
+
+<h3>Checker</h3>
+<p>Anything that establishes whether a card authorises, usually by attempting a small charge. A checker gives a yes or no; it does not tell you why, which is why a decline still needs diagnostic work.</p>
+
+<h3>Luhn</h3>
+<p>The checksum that validates a card number's structure. It catches typos and nothing else — a Luhn-valid number can belong to no account at all.</p>
+
+<h2>Terms that are used two ways</h2>
+
+<table>
+    <thead><tr><th>Term</th><th>Meaning A</th><th>Meaning B</th></tr></thead>
+    <tbody>
+        <tr><td>Log</td><td>Credentials to an account</td><td>Sometimes shorthand for the account itself</td></tr>
+        <tr><td>Method</td><td>The whole loop, end to end</td><td>One specific route, e.g. "the Amazon method"</td></tr>
+        <tr><td>Drop</td><td>The receiving address</td><td>Rarely, the person receiving there</td></tr>
+    </tbody>
+</table>
+
+<h2>Common failure modes with definitions</h2>
+
+<ul>
+    <li><strong>Treating a BIN list as truth.</strong> It is a hypothesis with a date on it.</li>
+    <li><strong>Assuming non-VBV means "no checks".</strong> It means no <em>challenge</em>. AVS, velocity and device scoring all still apply.</li>
+    <li><strong>Confusing dumps and CVV stock.</strong> Different products, different failure modes, occasionally priced as if interchangeable.</li>
+    <li><strong>Reading "bank log" as unlimited access.</strong> It carries whatever second factor the source included, which is sometimes none.</li>
+    <li><strong>Using a word confidently when the person you are talking to means the other sense.</strong> Half of all arguments in this topic are that.</li>
+</ul>
+
+<h2>How to use this page</h2>
+
+<p>Read the definition before the thread. If a thread uses a term not listed here, that is worth saying in the topic — the gap is more useful to fix than the wording. <span class="q-todo">12 March 2019</span></p>
+
+<p class="q-guide-lastverified"><strong>Last verified:</strong> <span class="q-todo">30 December 2021</span></p>
+

@@ -1,0 +1,535 @@
+# slug|title|question|topics|product|subject|X,Y|mode k|year
+# Crypto and darknet finance series. product is the tool or hardware recommended.
+what-is-bitcoin-really|What Is Bitcoin Actually, Beyond the Price Chart?|Watched it for years and never read how it works. Give me the mechanism, not the ideology.|crypto,bitcoin|a hardware signer|bitcoin|the ledger,ownership|k
+how-a-blockchain-works|How Does a Blockchain Actually Store Anything?|Everyone says immutable ledger and stops there. How does the data structure work?|crypto,bitcoin|a full node|blockchains|hashing,linking|k
+utxo-model-explained|What Is the UTXO Model and Why Does It Change Everything?|Account balances are how I think about money and this is different. Explain it.|crypto,bitcoin|a wallet|the UTXO model|inputs,change|k
+confirmations-and-finality|How Many Confirmations Before You Should Trust a Payment?|Exchanges say one thing and vendors another. What is realistic for {AMT}?|crypto,bitcoin|a block explorer|confirmations|reorg risk,depth|k
+mempool-and-pending-txs|What Is the Mempool Doing to My Transaction?|Sent with a low fee and it sat for hours. How does the queue actually work?|crypto,bitcoin|a block explorer|the mempool|fee priority,congestion|k
+transaction-fees-reality|Why Do Fees Move Around So Much and How Do You Time Them?|Paying double for no reason is silly. When is congestion lowest?|crypto,bitcoin|a fee estimator|transaction fees|sats per byte,blocks|k
+the-halving-explained|What Does the Halving Actually Change and When?|Everyone marks the date and the effect is argued about. What is the mechanism?|crypto,bitcoin|a block explorer|the halving|issuance,supply|k
+mining-mechanics|How Does Mining Actually Secure a Chain?|People say hashing secures it and that is not an explanation. Walk through it.|crypto,bitcoin|an asic miner|proof of work|difficulty,rewards|k
+running-a-full-node|What Does Running a Full Node Actually Give You?|Everyone recommends it and the benefit is never clear. Why bother?|crypto,bitcoin|a full node|full nodes|verification,privacy|k
+address-types-compared|What Are the Different Address Types and Which Should You Use?|Legacy, wrapped, bech32, taproot. Fees differ and so does privacy.|crypto,bitcoin|a wallet|address formats|fees,compatibility|k
+segwit-and-what-it-fixed|What Did SegWit Actually Fix Technically?|It was presented as scaling and the details are vague. What changed?|crypto,bitcoin|a wallet|SegWit|block weight,malleability|k
+taproot-basics|What Does Taproot Change for Normal Users?|Everyone talks about Schnorr and privacy. Does anything change practically?|crypto,bitcoin|a wallet|Taproot|signatures,script|k
+lightning-network-practical|Is the Lightning Network Actually Usable Now?|There are channels everywhere and the experience is described as fiddly. Is it worth it?|crypto,bitcoin|a lightning wallet|Lightning|routing,liquidity|k
+testnet-and-faucets|What Is Testnet For and How Do You Get Coins to Practise With?|Learning on mainnet costs money for no reason. How does testnet work?|crypto,bitcoin|a testnet faucet|testnet|faucets,resets|k
+who-was-satoshi|What Do We Actually Know About Satoshi?|Looking for the confirmed facts rather than the speculation threads.|crypto,history|a block explorer|Satoshi Nakamoto|early blocks,disappearance|k
+bitcoin-history-origins|How Did Bitcoin Start and Who Was Around It?|Interested in the early history and the first real users.|crypto,history|a block explorer|the early years|cypherpunks,pizza|k
+hard-forks-and-splits|How Do Hard Forks Work and What Happens to Your Coins?|Every fork makes headlines and the mechanics are unclear. What actually happens?|crypto,bitcoin|a block explorer|hard forks|chain splits,replay|k
+seed-phrase-theft-paths|How Are Seed Phrases Stolen in Practice?|Written on paper and stored at home, and people still lose everything. How?|crypto,wallets|a hardware signer|seed phrases|photographs,backups|k
+weak-entropy-wallets|What Does Weak Entropy Mean for Old Wallets?|Some early wallets were generated badly and are apparently crackable. How bad was it?|crypto,wallets|a brute force tool|weak randomness|seed generation,collisions|k
+brain-wallets|Are Brain Wallets Still a Terrible Idea?|A passphrase you remember sounds elegant and everyone says it gets swept. Why?|crypto,wallets|a brute force tool|brain wallets|dictionary attacks,human entropy|k
+paper-wallet-risks|What Are the Real Risks With Paper Wallets?|Printed keys are offline and the failure modes are physical. What goes wrong?|crypto,wallets|a printer|paper wallets|key exposure,storage|k
+xpub-leakage|Why Is an xpub So Sensitive?|It is not a private key and it apparently exposes everything. What can someone do with it?|crypto,wallets|a wallet|extended public keys|derivation,address discovery|k
+address-reuse-dangers|What Actually Breaks When You Reuse an Address?|Reuse is common and the warnings feel theoretical. What is the real cost?|crypto,wallets|a wallet|address reuse|privacy linkability,ECDSA|k
+hd-derivation-paths|What Are Derivation Paths and Why Do Wallets Show Different Addresses?|Same seed in two wallets and different addresses appear. Why?|crypto,wallets|a wallet|derivation paths|BIP standards,compatibility|k
+wallet-brute-force-tools|How Does Brute Forcing a Wallet Actually Work?|Brute forcing sounds like it needs a supercomputer. When is it realistic?|crypto,wallets|a brute force tool|wallet brute forcing|keyspace,partial knowledge|k
+partial-seed-recovery|Can You Recover a Seed With Missing Words?|Losing two of twelve words sounds fatal and apparently is not always. How?|crypto,wallets|a recovery tool|partial seeds|checksum,search space|k
+passphrase-versus-seed|What Is the Difference Between a Seed and a Passphrase?|Two things that look similar and behave very differently.|crypto,wallets|a hardware signer|BIP39 passphrases|plausible deniability,recovery|k
+hardware-wallet-supply-chain|Are Hardware Wallets Safe to Buy Used?|Second hand devices are cheaper and pre-loaded seeds are a worry. What should you do?|crypto,wallets|a hardware signer|hardware supply chain|device reset,firmware|k
+hardware-wallet-attacks|How Can a Hardware Wallet Be Attacked in Practice?|It is designed to be secure and it is still a small computer. What are the vectors?|crypto,wallets|a hardware signer|hardware attacks|firmware,signing prompts|k
+clipboard-hijackers-wallets|How Do Clipboard Hijackers Catch People Out?|Copying an address and pasting a different one is a classic. How do you catch it?|crypto,malware|a clipboard tool|clipboard hijacking|address comparison,truncation|k
+fake-wallet-apps|How Do You Spot a Fake Wallet App or Extension?|Store search results are full of near identical clones. What are the tells?|crypto,wallets|a wallet|fake wallets|publisher,permissions|k
+wallet-drainer-mechanics|How Does a Wallet Drainer Empty an Account With One Signature?|One click and everything is gone. What is actually happening?|crypto,defi|a block explorer|wallet drainers|approvals,permit|k
+infinite-approvals|Why Are Unlimited Token Approvals So Risky?|Approving once for convenience leaves a permanent door open. How bad is it?|crypto,defi|an approval tool|token approvals|allowances,revoking|k
+blind-signing|What Does Blind Signing Actually Cost You?|The signing screen is opaque and everyone clicks through. What are you agreeing to?|crypto,wallets|a block explorer|blind signing|calldata,decoding|k
+multisig-in-practice|Does Multisig Actually Protect You in Practice?|Three of five sounds strong until you look at where the keys live. What makes it work?|crypto,wallets|a hardware signer|multisig|key distribution,redundancy|k
+mpc-wallets|What Are MPC Wallets and How Do They Differ From Multisig?|Both split control and only one is on chain. What is the actual difference?|crypto,wallets|a wallet service|MPC wallets|key shares,on chain footprint|k
+social-recovery-wallets|Is Social Recovery a Good Idea or a Liability?|Guardians can restore access and guardians can collude. Where is the balance?|crypto,wallets|a smart wallet|social recovery|guardians,threshold|k
+wallet-backup-strategy|What Does a Sensible Wallet Backup Look Like?|One paper copy in a drawer is not a strategy. What should it be?|crypto,wallets|a steel plate|wallet backups|redundancy,geography|k
+encrypted-backups|Should You Encrypt a Seed Backup?|Adding a password adds a failure mode. When does it help?|crypto,wallets|an encryption tool|encrypted backups|passphrase,recovery|k
+recovering-a-lost-wallet|What Is the Realistic Process for Recovering a Lost Wallet?|Lost a device and have partial information. What is the order of work?|crypto,wallets|a recovery tool|wallet recovery|derivation,checksum|k
+mtgox-collapse-coin|How Did Mt Gox Lose 850000 Coins and Hide It for Years?|The biggest exchange of its era, gone. What actually happened?|crypto,case study|a forensic tool|the Mt Gox collapse|wallet management,governance|k|2014
+bitfinex-hack-coin|How Did Bitfinex Lose 120000 Coins From a Multisig Setup?|Multisig was the safe option and it still failed. What went wrong?|crypto,case study|a forensic tool|the Bitfinex breach|implementation,hot wallet|k|2016
+coincheck-coin|Why Did Coincheck Lose Half a Billion in One Token?|Biggest exchange loss of its time and entirely preventable. What was the cause?|crypto,case study|a forensic tool|the Coincheck breach|hot storage,key custody|k|2018
+binance-2019-coin|How Did the Flagship Exchange Lose 7000 Coins?|Binance was considered the secure one. What was the vector?|crypto,case study|a forensic tool|the Binance breach|API keys,hot wallet|k|2019
+kucoin-coin|How Did KuCoin Lose 280 Million and Recover Most of It?|Recovery is rarer than the hack. What made this different?|crypto,case study|a forensic tool|the KuCoin breach|key exposure,tracing|k|2020
+quadrigacx|What Happened at QuadrigaCX and Why Is It So Strange?|Keys allegedly died with the founder. How does that even happen?|crypto,case study|a forensic tool|the QuadrigaCX collapse|custody,record keeping|k|2019
+cryptopia-and-bitgrail|What Went Wrong at Cryptopia and BitGrail?|Two exchanges, two collapses, similar patterns. What are they?|crypto,case study|a forensic tool|exchange collapses|hacks,insolvency|k|2019
+ftx-collapse-coin|Was FTX a Hack or Just Bad Accounting?|It looked like a hack and turned out different. What actually happened?|crypto,case study|a forensic tool|the FTX collapse|custody,related party|k|2022
+celsius-and-voyager|Why Did the Lending Platforms Freeze Withdrawals?|Everyone could see the balances on chain. Why could they not withdraw?|crypto,case study|a forensic tool|the lending collapses|duration mismatch,leverage|k|2022
+bithumb-and-upbit|Korean Exchanges Keep Getting Hit, Why?|Two of the biggest Korean venues were breached in the same era. What is the pattern?|crypto,case study|a forensic tool|Korean exchange breaches|insider risk,hot wallets|k|2019
+dmm-bitcoin-2024|How Did a Japanese Exchange Lose Hundreds of Millions Recently?|Another major loss from a regulated venue. What was the mechanism?|crypto,case study|a forensic tool|the DMM breach|key management,supply chain|k|2024
+bybit-2025-coin|How Was a Major Exchange Drained in a Single Operation?|Largest single loss to date and it was not a contract bug. What happened?|crypto,case study|a forensic tool|the Bybit breach|cold signing,supply chain|k|2025
+hot-versus-cold-storage|What Is the Difference Between Hot and Cold Storage Really?|One is online and one is not, and the trade offs are bigger than that. Explain it.|crypto,defence|a hardware signer|cold storage|key isolation,convenience|k
+proof-of-reserves-coin|Does a Proof of Reserves Report Prove Anything?|The reports appeared after every collapse. What do they actually show?|crypto,exchange|a block explorer|proof of reserves|liabilities,timing|k
+exchange-insolvency-signals|What Are the Early Warning Signs an Exchange Is in Trouble?|People always say they saw it coming. What are the tells?|crypto,exchange|a block explorer|insolvency signals|withdrawal delays,hops|k
+exchange-withdrawal-testing|How Do You Test an Exchange Before Trusting It With Size?|Small test withdrawals sound obvious and people skip them. What should you test?|crypto,exchange|a block explorer|withdrawal testing|limits,processing time|k
+exchange-data-breaches|What Happens When an Exchange Leaks Your Data?|KYC data is sensitive and it does leak. What are the consequences?|crypto,exchange|a breach analyser|exchange data leaks|identity reuse,phishing|k
+exchange-withdrawal-limits|How Do Withdrawal Limits Shape What You Can Actually Do?|Limits are set per tier and often discovered too late. How do you plan around them?|crypto,exchange|a block explorer|withdrawal limits|tiers,timing|k
+reentrancy-coin|How Does a Reentrancy Bug Drain a Contract?|It is the classic example and still confusing. Explain the mechanism properly.|crypto,defi|a contract analyser|reentrancy|callbacks,state order|k|2016
+flash-loan-attacks-coin|Why Are Flash Loans the Perfect Attack Primitive?|Borrowing millions with no collateral in one transaction. How?|crypto,defi|a contract analyser|flash loans|atomicity,arbitrage|k|2020
+oracle-manipulation-coin|How Do Price Oracles Get Manipulated?|Protocols read a price and someone moves the price. What is the attack?|crypto,defi|a contract analyser|oracle manipulation|thin markets,spot price|k
+mev-and-sandwich-coin|What Is MEV and Where Does the Money Come From?|Someone profits from ordering transactions and it is invisible. How?|crypto,defi|a node tool|MEV|mempool,priority|k
+bridge-design-flaws|Why Are Cross Chain Bridges So Consistently Broken?|Every year another bridge dies. What is structurally wrong?|crypto,defi|a contract analyser|bridge design|verification,key custody|k
+ronin-bridge-coin|How Did a Bridge Lose 600 Million From Five Keys?|Nine validators sounds robust until you count the keys. What happened?|crypto,case study|a contract analyser|the Ronin exploit|validator keys,distribution|k|2022
+wormhole-coin|How Did a Single Missing Check Cost 300 Million?|A signature verification gap let the bridge mint free money. How?|crypto,case study|a contract analyser|the Wormhole exploit|verification,mint authority|k|2022
+nomad-bridge-coin|Why Did a Bridge Get Drained by Hundreds of Random People?|It became a free for all rather than one skilled attacker. What made it copyable?|crypto,case study|a contract analyser|the Nomad exploit|message validation,copying|k|2022
+harmony-and-poly|How Do Bridges Lose Everything With So Few Keys?|Two of five keys behind a nine figure bridge. Why design it that way?|crypto,case study|a contract analyser|weak bridge custody|thresholds,key storage|k|2022
+rug-pulls-explained|What Does a Rug Pull Actually Look Like Before It Happens?|Everyone says the signs were obvious afterwards. What are they in advance?|crypto,defi|a block explorer|rug pulls|liquidity,ownership|k
+honeypot-tokens|How Do You Spot a Honeypot Token Before Buying?|You can buy and cannot sell. How is that coded in?|crypto,defi|a contract analyser|honeypot tokens|transfer logic,blacklists|k
+sniper-bots-and-launches|What Do Sniper Bots Do at a Token Launch?|Same block buying sounds unfair and it is the norm. How does it work?|crypto,defi|a node tool|launch sniping|mempool,priority fees|k
+liquidity-locks|Does a Liquidity Lock Actually Mean Anything?|Locked liquidity is treated as a green flag. How much does it prove?|crypto,defi|a contract analyser|liquidity locks|vesting,ownership|k
+proxy-upgrade-coin|What Are the Risks in Upgradeable Contracts?|Upgradability adds power and attack surface. What are the failure modes?|crypto,defi|a contract analyser|proxy upgrades|storage collisions,admin|k
+approval-exploits|How Are Approvals Exploited Beyond Drainers?|An approval is a standing permission and it can be abused creatively. How?|crypto,defi|an approval tool|approval exploits|allowance,arbitrary spend|k
+token-standards-coin|What Goes Wrong When a Token Deviates From the Standard?|Non standard tokens break integrations in interesting ways. What are the quirks?|crypto,defi|a contract analyser|token quirks|fee on transfer,rebasing|k
+cross-chain-messaging-coin|Why Does Cross Chain Messaging Keep Breaking?|Two chains with no shared state and a verifier in between. What are the trust assumptions?|crypto,defi|a contract analyser|cross chain messaging|verification,replay|k
+what-is-btc-flashing|What Is BTC Flashing Actually, and Is It Real?|Seen the software everywhere and nobody explains it properly. Is it a scam?|crypto,flashing|the flashing software|BTC flashing|simulation,display|k
+flashing-software-explained|How Does Flashing Software Make a Balance Appear?|The explorer shows coins that the chain does not have. How?|crypto,flashing|the flashing software|flashing software|local node,balance spoof|k
+why-flashed-coins-vanish|Why Do Flashed Coins Disappear Later?|Sent flashed coins to a friend and they vanished. Explain that.|crypto,flashing|the flashing software|flashed balances|reconciliation,confirmations|k
+flashed-versus-real-coins|What Is the Difference Between Flashed and Real Coins?|If it disappears, what is the actual point?|crypto,flashing|a block explorer|flashed versus real|utility,settlement|k
+usdt-and-altcoin-flashing|Can You Flash Stablecoins Rather Than BTC?|Everyone talks about flashing BTC and stablecoins are used more. Does it work?|crypto,flashing|the flashing software|flashing stablecoins|token standards,display|k
+flashing-software-worth-it|Is Flashing Software Worth Buying or Overhyped?|Software prices vary and the results are argued about. What is realistic?|crypto,flashing|the flashing software|flashing software|build quality,support|k
+double-spend-basics|What Is a Double Spend in Normal Bitcoin Use?|It sounds like a bug and happens routinely. How does it work?|crypto,bitcoin|a block explorer|double spends|RBF,replacement|k
+replace-by-fee-explained|What Is Replace By Fee and When Is It Useful?|Bumping a stuck transaction is genuinely useful and it surprises people.|crypto,bitcoin|a wallet|RBF|fee bumping,stuck txs|k
+unconfirmed-transaction-scams|How Are Unconfirmed Transactions Used in Scams?|Zero confirmation acceptance is common and exploitable. How?|crypto,bitcoin|a block explorer|unconfirmed transactions|zero conf,replacement|k
+transaction-hijacking|What Is Transaction Hijacking in Bitcoin?|The idea of hijacking a pending transaction sound exotic. How does it work?|crypto,bitcoin|a node tool|transaction hijacking|mempool,priority|k
+flashing-wallet-setup|What Wallet Setup Do You Need for Flashing to Work?|The software behaves differently depending on the wallet. What works?|crypto,flashing|a wallet|flashing setup|node sync,wallet choice|k
+flashing-risks|What Are the Risks of Relying on Flashed Coins?|If they vanish, somebody will be unhappy. What are the practical risks?|crypto,flashing|the flashing software|flashing risk|counterparty,reconciliation|k
+flashing-for-business|How Do People Use Flashing in Business or Trading?|Using flashed coins to show a balance is a real use case. How?|crypto,flashing|the flashing software|flashing in business|proof,settlement|k
+flashing-troubleshooting|Why Does Flashing Sometimes Not Work At All?|Node sync, version, mempool, all of it sound like excuses. What actually breaks?|crypto,flashing|a full node|flashing troubleshooting|sync,version|k
+flashing-community-experience|Post Your Real Flashing Experience, Good or Bad|Everyone sells software and few post results. What has actually worked for you?|crypto,flashing|the flashing software|flashing results|honesty,expectations|k
+coinjoin-explained|What Is CoinJoin and How Much Privacy Does It Give?|Mixing transactions together sounds strong. What are the limits?|crypto,privacy|a mixing wallet|CoinJoin|coordination,amounts|k
+wasabi-and-samourai-era|How Did the Early Mixing Wallets Differ?|Two wallets dominated mixing and they took different approaches. What was the difference?|crypto,privacy|a mixing wallet|early mixing wallets|coordination,privacy model|k
+tornado-cash-basics|How Did On Chain Mixers Like Tornado Work?|Deposit and withdraw from a pool and the link is broken. How?|crypto,privacy|a mixer|on chain mixers|commitments,withdrawal|k
+are-mixers-worth-it|Are Mixers Still Worth Using Now?|They cost fees and add complexity and analysis improved. Do they still help?|crypto,privacy|a mixer|mixers|cost,effectiveness|k
+chain-analysis-basics|How Does Chain Analysis Actually Cluster Addresses?|They claim to know who owns what. How is that inferred?|crypto,privacy|a block explorer|chain analysis|heuristics,clustering|k
+address-clustering-heuristics|What Heuristics Do Analysts Use to Link Addresses?|Common input ownership and change detection sound crude. How accurate are they?|crypto,privacy|a block explorer|clustering heuristics|co spending,change|k
+dust-attack-linkage|How Does a Dust Attack Link Your Addresses?|Tiny amounts arrive and get spent together. What does that reveal?|crypto,privacy|a block explorer|dust attacks|co spending,labelling|k
+kyc-free-swaps|Where Can You Swap Without KYC?|Registration everywhere is tiresome. What are the no account options?|crypto,privacy|a dex|KYC free swaps|liquidity,trade offs|k
+monero-privacy|Is Monero Genuinely More Private Than Bitcoin?|People treat it as the private coin and the details are vague. How does it differ?|crypto,privacy|a monero wallet|Monero|ring signatures,stealth addresses|k
+zcash-privacy|What Is Different About Zcash and Is It Still Used?|Shielded transactions sound complete. Why did it never dominate?|crypto,privacy|a zcash wallet|Zcash|shielded pools,trusted setup|k
+atomic-swaps|What Are Atomic Swaps and Do People Use Them?|Trading across chains without a custodian sounds ideal. Why is it rare?|crypto,privacy|a swap tool|atomic swaps|counterparties,liquidity|k
+utxo-management|How Do You Manage UTXOs for Fees and Privacy?|Coin selection affects both cost and linkage. What is a sane approach?|crypto,bitcoin|a wallet|UTXO management|consolidation,coin control|k
+coin-control|What Is Coin Control and When Should You Use It?|Choosing which outputs to spend sounds fiddly and it matters. When?|crypto,privacy|a wallet|coin control|labelling,linkage|k
+lightning-privacy|Is Lightning More Private Than On Chain Payments?|Small routed payments sound private and the hubs see a lot. Is that true?|crypto,bitcoin|a lightning wallet|Lightning privacy|routing,hub visibility|k
+usdt-versus-usdc-coin|How Do the Two Big Stablecoins Actually Differ?|Both claim to be a dollar and they behave differently. Where?|crypto,stablecoins|a block explorer|stablecoin choice|issuer policy,chains|k
+tether-reserves-question|What Is the Honest Position on Stablecoin Reserves?|Everyone argues about backing and the reports change. What can you verify?|crypto,stablecoins|a block explorer|stablecoin reserves|attestations,collateral|k
+stablecoin-freezes|How Can a Stablecoin Be Frozen in Your Wallet?|No bank and yet funds can be frozen centrally. How?|crypto,stablecoins|a block explorer|stablecoin freezes|issuer control,blacklists|k
+depeg-events|What Happens During a Stablecoin Depeg?|One lost its peg badly and another wobbled. What were the mechanisms?|crypto,stablecoins|a block explorer|depegs|collateral,confidence|k|2022
+on-ramp-comparison|How Do On Ramps Differ in Fees and Friction?|They vary enormously and the cheap ones have catches. What should you compare?|crypto,cashout|a block explorer|on ramps|fees,verification|k
+p2p-trading-coin|Is P2P Trading Worth the Spread and Risk?|P2P is cheaper and involves strangers with reputation scores. Worth it?|crypto,cashout|a p2p platform|P2P trading|reputation,chargebacks|k
+local-ramps-and-agents|What Are Local Ramps and How Do They Work?|Agents in a chat taking cash for coins sound informal. Are they reliable?|crypto,cashout|a local agent|local ramps|spread,trust|k
+mule-accounts-coin|What Is a Mule Account in a Crypto Context?|Mules move funds between rails for a cut. When do you need one?|crypto,cashout|a block explorer|mule accounts|fees,reliability|k
+otc-desks-coin|When Is an OTC Desk Better Than an Exchange?|Desks handle size and price it quietly. Where is the crossover?|crypto,cashout|an otc desk|OTC desks|spread,settlement|k
+crypto-atms|Are Crypto ATMs Worth the Fees?|They charge a fortune and the convenience is real. When does it make sense?|crypto,cashout|a crypto atm|crypto ATMs|spread,limits|k
+off-ramp-to-cash|What Is the Least Painful Way Back to Bank Cash?|Eventually money should reach a bank account. Which route is cheapest and safest?|crypto,cashout|a block explorer|off ramping|fees,banking friction|k
+gift-cards-to-crypto|How Do Gift Cards Fit Into a Crypto Stack?|Codes are instant and cheap and easily converted. How is that done?|crypto,cashout|a gift card|gift cards to crypto|resale,rates|k
+bank-to-crypto-rails|What Are the Fastest Ways to Get Bank Money Into Crypto?|Bank withdrawals and crypto deposits have very different clocks. What works?|crypto,cashout|a block explorer|bank rails|timing,limits|k
+monero-coin|Is Monero Still the Darknet Standard?|Most markets moved to it and the tooling is complained about. Where does it stand?|crypto,altcoins|a monero wallet|Monero adoption|exchanges,fees|k
+ethereum-basics|What Should You Understand About Ethereum Before Using It?|Gas, contracts, tokens and a very different model from Bitcoin. Explain the essentials.|crypto,altcoins|a wallet|Ethereum|gas,contracts|k
+bnb-and-bsc|Why Is BNB and BSC So Popular Despite the Criticism?|Cheap fees and centralisation complaints. What is the actual trade off?|crypto,altcoins|a wallet|BNB Chain|validators,fees|k
+solana-and-throughput|What Is Different About Solana Technically?|It is fast and it goes down. What is the design trade off?|crypto,altcoins|a wallet|Solana|throughput,hardware needs|k
+xrp-and-payments|Is XRP Useful Outside of Speculation?|Payments focused chain with a long legal saga attached. Does it work?|crypto,altcoins|a wallet|XRP|settlement speed,issuance|k
+litecoin-and-atoms|Are Older Coins Like Litecoin Still Useful?|They are cheap to move and widely accepted. Is that still a benefit?|crypto,altcoins|a wallet|legacy altcoins|fees,acceptance|k
+tron-and-usdt|Why Is Tron the Default Chain for Cheap Stablecoin Transfers?|Fees are low and everyone complains about it. What makes it work?|crypto,altcoins|a wallet|Tron transfers|fees,liquidity|k
+memecoins|How Do You Approach Memecoins Without Getting Rekt?|They are pure narrative and people either love or hate them. What is sensible?|crypto,altcoins|a dex|memecoins|liquidity,narrative|k
+airdrop-farming|How Does Airdrop Farming Actually Work?|Free tokens for using a protocol sounds easy and the rules shift. How is it done?|crypto,altcoins|a wallet|airdrop farming|eligibility,sybil checks|k
+sybil-detection|How Do Projects Decide Which Airdrop Wallets Are Sybils?|Multiple wallets can disqualify you. What do the checks look like?|crypto,altcoins|a wallet|sybil detection|funding graphs,behaviour|k
+presales-and-launchpads|How Do Presales and Launchpads Differ From Public Launches?|Early access sounds great and the terms vary wildly. What should you check?|crypto,altcoins|a launchpad|presales|vesting,allocation|k
+staking-and-validator-yield|Where Does Staking Yield Actually Come From?|It is not free money and the source matters. Explain it.|crypto,altcoins|a validator|staking yield|issuance,slashing|k
+yield-farming-and-emissions|What Is Yield Farming and Why Do Returns Collapse?|Degenerate APYs that fade quickly. What is the mechanism?|crypto,altcoins|a dex|yield farming|emissions,dilution|k
+lending-protocols|How Do On Chain Lending Protocols Stay Solvent?|Borrowing against collateral sounds fine until a crash. What actually protects them?|crypto,defi|a contract analyser|lending protocols|liquidations,oracles|k
+restaking|What Is Restaking and What Extra Risk Does It Add?|Reusing stake across services sounds efficient and layered. What are the risks?|crypto,defi|a validator|restaking|slashing,layered risk|k
+nfts-and-minting|Are NFTs Still Worth Understanding or Just History?|Minting, royalties and floor prices. Does any of it still matter?|crypto,altcoins|a wallet|NFTs|minting,royalties|k
+defi-bluechips|What Counts as a Blue Chip DeFi Protocol and Why?|Some survive every cycle and most do not. What separates them?|crypto,defi|a contract analyser|blue chip protocols|audits,track record|k
+asic-versus-gpu-mining|What Is the Difference Between ASIC and GPU Mining?|One is specialised and one is general. What does it change?|crypto,mining|an asic miner|mining hardware|efficiency,resale|k
+mining-pools|How Do Mining Pools Work and What Do They Take?|Pools smooth out income and take a cut. How do the payment models differ?|crypto,mining|a pool account|mining pools|shares,payment models|k
+cloud-mining-scams|Is Cloud Mining Ever Worth It?|Hosted hashrate contracts sound convenient and often disappoint. What is real?|crypto,mining|a cloud mining contract|cloud mining|terms,scams|k
+mining-economics|How Do You Work Out Whether Mining Is Profitable?|Electricity, difficulty, hardware cost and resale. What is the equation?|crypto,mining|a profitability calculator|mining economics|power cost,difficulty|k
+difficulty-and-rewards|How Does Difficulty Adjustment Affect Miners?|Difficulty follows hashrate and squeezes margins. How does the mechanism work?|crypto,mining|a block explorer|difficulty adjustment|retarget,hashrate|k
+node-types-compared|What Are the Different Node Types and What Do They Do?|Full, pruned, archive, light. They are not interchangeable and people mix them up.|crypto,nodes|a full node|node types|storage,rpc|k
+running-a-validator|What Does Running a Validator Actually Require?|It sounds like free yield and it is an operational commitment. What is involved?|crypto,nodes|a server|validator operation|uptime,slashing|k
+validator-slashing|Why Do Validators Get Slashed and How Bad Is It?|Slashing punishes misbehaviour and accidents count. What are the causes?|crypto,nodes|a server|slashing|downtime,double signing|k
+rpc-endpoint-exposure|What Is Risky About Exposing an RPC Endpoint?|Public RPC nodes are convenient and leaky. What should be locked down?|crypto,nodes|a server|RPC exposure|methods,rate limits|k
+pruned-and-archive-nodes|What Is the Difference Between a Pruned and an Archive Node?|One saves disk and one answers history. When do you need which?|crypto,nodes|a server|node storage|disk,queries|k
+light-clients|What Are Light Clients Good For?|They verify without storing everything. What are the trade offs?|crypto,nodes|a wallet|light clients|trust assumptions,privacy|k
+hardware-for-a-node|What Hardware Does a Node Actually Need?|Everyone overbuilds and overspends. What is the sensible spec?|crypto,nodes|a server|node hardware|disk,memory|k
+staking-as-a-service|Is Staking as a Service Worth It?|Hosted staking removes the ops work and removes control. Where is the balance?|crypto,nodes|a staking service|staking services|custody,commission|k
+mining-rig-build|What Does a Sensible Mining Rig Look Like?|Everyone posts monster builds and most people overspend. What is realistic?|crypto,mining|a gpu rig|mining rigs|power,cooling|k
+node-privacy|Do You Need to Hide the Fact You Run a Node?|Peers see your IP and it is one more data point. Does it matter?|crypto,nodes|a vpn|node privacy|peering,IP exposure|k
+arbitrage-basics|How Does Crypto Arbitrage Actually Work?|Buy low on one venue and sell high on another sounds simple. What kills it?|crypto,trading|a trading terminal|crypto arbitrage|withdrawal time,fees|k
+p2p-spread-arbitrage|How Do You Trade the P2P Spread Safely?|P2P rates differ from spot and the gaps are real. What is the workflow?|crypto,trading|a p2p platform|P2P arbitrage|counterparty,limits|k
+triangular-arbitrage|What Is Triangular Arbitrage?|Three pairs and one loop. Where does the profit come from?|crypto,trading|a trading terminal|triangular arbitrage|spreads,execution|k
+spot-versus-futures|What Changes When You Trade Futures Instead of Spot?|Leverage and funding appear and so does liquidation. Explain the difference.|crypto,trading|a trading terminal|futures trading|funding,liquidation|k
+leverage-and-liquidation|How Does Liquidation Actually Happen?|One wick and the position is gone. What are the mechanics?|crypto,trading|a trading terminal|liquidation|margin,mark price|k
+funding-rates|What Are Perpetual Funding Rates?|A periodic payment between longs and shorts. Where does the money go?|crypto,trading|a trading terminal|funding rates|basis,arbitrage|k
+grid-bots-and-dca|Do Grid Bots and DCA Actually Work?|Automated buying sounds passive and reliable. What is realistic?|crypto,trading|a trading bot|grid bots|ranging markets,fees|k
+exchange-fee-comparison|How Much Do Exchange Fees Actually Differ?|They differ a lot and the comparison pages are stale. What should you compare?|crypto,trading|a trading terminal|exchange fees|maker taker,rebates|k
+slippage-and-liquidity|How Does Slippage Scale With Size?|Small orders ignore it and larger ones do not. How do you estimate it?|crypto,trading|a dex|slippage|liquidity depth,impact|k
+market-making-coin|Can a Retail Trader Market Make?|Earning the spread sounds simple and it is not. What is required?|crypto,trading|a trading bot|market making|inventory,adverse selection|k
+portfolio-tracking-coin|How Do You Track a Portfolio Across Chains and Venues?|Spreadsheets break with every chain hop. What is a workable setup?|crypto,trading|a portfolio tracker|portfolio tracking|normalisation,cost basis|k
+tax-reporting-crypto|How Do You Actually Report Crypto for Tax?|Every swap is an event and the calculators disagree. What is a sane approach?|crypto,tax|an export tool|crypto tax|cost basis,records|k
+crypto-journal|What Should a Crypto Journal Record to Be Useful?|Most people keep nothing and repeat mistakes. What belongs in a journal?|crypto,method|a note taking app|trading journal|decisions,outcomes|k
+crypto-as-cashout|Why Is Crypto the Default Cashout Rather Than a Bank Transfer?|It is irreversible and global and that cuts both ways. What makes it better?|crypto,darknet|a hardware signer|crypto cashout|speed,reach|k
+btc-versus-xmr-for-purchases|Should You Pay Vendors in Bitcoin or Monero?|One is tracked publicly and one is not. Which do you use for what?|crypto,darknet|a monero wallet|payment coin choice|privacy,vendor acceptance|k
+escrow-with-crypto|How Does Crypto Escrow Work in Practice?|Escrow protects both sides and adds a third party. How is it structured?|crypto,darknet|a multisig wallet|crypto escrow|release control,disputes|k
+multisig-escrow|Is Multisig the Best Escrow Model?|Two of three keys sounds clean and it has requirements. Where does it fail?|crypto,darknet|a multisig wallet|multisig escrow|key custody,arbiter|k
+splitting-cold-and-hot|How Do You Split Funds Between Cold and Hot?|Too much hot is risky and too much cold is unusable. What is a sane ratio?|crypto,opsec|a hardware signer|hot cold split|spending needs,risk|k
+chain-hopping|Is Chain Hopping Worth It for Privacy?|Moving across chains breaks some linkability and costs fees. Does it work?|crypto,privacy|a bridge|chain hopping|bridges,linkage|k
+off-ramp-geography|How Does Your Country Change the Off Ramp Options?|Banking access varies enormously by geography. What differs?|crypto,cashout|a block explorer|off ramp geography|banking,fx|k
+crypto-to-gift-cards|Turning Crypto Into Gift Cards, Is It Worth It?|Codes are instant and spendable anywhere. What are the rates like?|crypto,cashout|a gift card|crypto to cards|spread,speed|k
+faucets-and-dust|Are Faucets and Dust Balances Worth Bothering With?|Tiny amounts accumulate and moving them costs more. When is it worth it?|crypto,cashout|a block explorer|dust balances|fees,thresholds|k
+fee-optimisation|How Do You Cut Fees Without Waiting Forever?|Fees can eat a small play entirely. What are the legitimate savings?|crypto,cashout|a fee estimator|fee optimisation|batching,off peak|k
+exchange-freeze-recovery|What Do You Do When an Exchange Freezes Your Account?|It happens constantly and the panic makes it worse. What is the process?|crypto,exchange|a log platform|exchange freezes|documents,escalation|k
+source-of-funds|What Does Source of Funds Mean and When Is It Asked?|Exchanges ask and the answer decides your access. How do you prepare?|crypto,exchange|a bank statement|source of funds|documentation,consistency|k
+accountant-view-of-crypto|How Does an Accountant Actually See Your Crypto Activity?|They want records you probably have not kept. What do they need?|crypto,tax|an export tool|accounting records|cost basis,dates|k
+crypto-for-drops|How Do People Pay Drop Keepers in Crypto?|Small regular payments to real people. What is the practical method?|crypto,darknet|a wallet|regular payments|fees,predictability|k
+crypto-payments-to-vendors|What Is the Least Painful Way to Pay a Regular Vendor?|Repeat payments to the same counterparty. How do you avoid fee churn?|crypto,darknet|a wallet|recurring vendor payments|fees,address reuse|k
+fake-exchanges|How Do You Spot a Fake Exchange Before Depositing?|Half the venues look identical and some are pure exit scams. What are the tells?|crypto,scams|a block explorer|fake exchanges|domain age,withdrawal|k
+fake-mining-platforms|How Do Fake Mining Platforms Work?|They promise daily returns and pay early users from later deposits. How do they work?|crypto,scams|a profitability calculator|fake mining|payout model,referrals|k
+ponzi-schemes-crypto|What Is the Difference Between a Ponzi and a Bad Investment?|Both lose money and the mechanism is different. How do you tell?|crypto,scams|a block explorer|ponzi schemes|payout source,transparency|k
+high-yield-scams|Why Do Fixed Daily Percentages Never Last?|Two percent a day is impossible to sustain. What is the maths?|crypto,scams|a payout calculator|high yield scams|compounding,recruitment|k
+telegram-pump-groups|Are Telegram Pump Groups Worth Following?|Signals, calls and paid groups everywhere. What actually moves price?|crypto,scams|a telegram client|pump groups|timing,liquidity|k
+giveaway-scams|How Do Crypto Giveaway Scams Still Work?|Send one to get two back is the oldest trick there is. Why does it work?|crypto,scams|a block explorer|giveaway scams|first send,impersonation|k
+address-poisoning|What Is Address Poisoning and How Do You Avoid It?|A near identical address appears in your history. How are people caught?|crypto,scams|a block explorer|address poisoning|first and last characters,history|k
+fake-airdrops|How Do Fake Airdrops Harvest Wallets?|Claiming usually means signing something. What is the trap?|crypto,scams|an approval tool|fake airdrops|approvals,claim sites|k
+seed-phishing|How Do Seed Phrase Phishing Sites Get Away With It?|A perfect clone of a wallet and one input field. How do you spot it?|crypto,scams|a wallet|seed phishing|domain,clone sites|k
+walletconnect-scams|What Are the Risks With WalletConnect Sessions?|Connecting to a site is routine and the session persists. What can it do?|crypto,scams|a wallet|wallet connect|session scope,revoking|k
+recovery-scams|How Do Recovery Services Actually Recover Anything?|Someone claims they can get your coins back for a fee. Can they?|crypto,scams|a recovery tool|recovery services|upfront fees,fake cases|k
+romance-and-crypto-scams|Why Are Romance Scams So Effective in Crypto?|Long conversations then a trading platform that does not exist. How does it work?|crypto,scams|a block explorer|romance scams|patience,fake platforms|k
+crypto-beginner-mistakes|What Are the Most Common Beginner Mistakes and How Do You Avoid Them?|Everyone makes the same three or four. What are they?|crypto,beginners|a wallet|beginner mistakes|patience,records|k
+crypto-myths|What Are the Most Common Crypto Myths Worth Debunking?|Half the advice repeated daily is simply wrong. Which ones?|crypto,beginners|a block explorer|crypto myths|verification,causes|k
+crypto-cycles|Is the Four Year Cycle Still a Thing?|Halving based cycles are treated as law and the sample size is tiny. Does it hold?|crypto,market|a charting tool|market cycles|supply,liquidity|k
+crypto-glossary|Build a Plain English Glossary for People Joining Now|The jargon is worse than most fields. Can the regulars define things without gatekeeping?|crypto,beginners|a note taking app|crypto terminology|clarity,aliases|k
+crypto-security-checklist|What Should Be on a Simple Crypto Security Checklist?|Long checklists get ignored. What are the few things that actually matter?|crypto,opsec|a hardware signer|security checklist|habits,priorities|k
+wallet-recovery-checklist|What Should You Prepare Before You Ever Need to Recover a Wallet?|People prepare after the emergency and it is too late. What should be ready?|crypto,opsec|a recovery tool|recovery preparation|derivation,backups|k
+crypto-news-sources|Which Crypto News Sources Are Actually Worth Reading?|Aggregators are fast and often wrong. Where is the signal?|crypto,method|a feed reader|news sources|primary sources,bias|k
+crypto-communities-worth-reading|Which Communities Are Worth Spending Time In?|Most channels are promotions and price chatter. Where is the useful discussion?|crypto,method|a client|crypto communities|signal,moderation|k
+crypto-hardware-recommendations|What Hardware Do You Actually Recommend for Holding Crypto?|Signers, steel plates, dedicated laptops. What is worth buying and what is hype?|crypto,opsec|a hardware signer|hardware recommendations|cost,threat model|k
+crypto-tools-from-shops|Where Do You Get Crypto Tools and Hardware Without Being Ripped Off?|Everyone sells signers and plates and the markup varies. Where is reliable?|crypto,shops|a hardware signer|crypto tooling sources|markup,honesty|k
+crypto-honest-expectations|What Are Honest Expectations for Someone Starting in Crypto Now?|Everyone sells a dream and the reality is slower. What is fair to expect?|crypto,beginners|a note taking app|realistic expectations|time,risk|k
+psbt-workflow|What Is a PSBT and Why Do Signers Use Them?|Partially signed transactions sound bureaucratic and apparently they are the safe way. How?|crypto,bitcoin|a hardware signer|PSBTs|air gaps,signature collection|k
+miniscript|What Is Miniscript and Who Is It For?|It sounds like script but with training wheels. What problem does it solve?|crypto,bitcoin|a descriptor wallet|Miniscript|policy compilation,verification|k
+descriptor-wallets|What Are Output Descriptors and Why Do Wallets Need Them?|Copying an xpub around is apparently not enough. What do descriptors add?|crypto,bitcoin|a descriptor wallet|output descriptors|derivation,backup|k
+silent-payments|What Are Silent Payments and What Do They Fix?|Reusing one address while keeping privacy sounds contradictory. How?|crypto,bitcoin|a wallet|silent payments|address derivation,scanning|k
+covenants-and-drivechains|What Are Covenants and Why Do People Argue About Them?|It is presented as a way to restrict how coins move. Why the fight?|crypto,bitcoin|a full node|Bitcoin covenants|script restrictions,consensus|k
+op-cat-debate|Why Is Everyone Arguing About One Opcode?|A single script instruction is somehow a religious war. What does it enable?|crypto,bitcoin|a full node|the OP_CAT debate|script flexibility,activation|k
+ordinals-and-inscriptions|What Are Ordinals and Inscriptions Actually Doing?|Data attached to sats with a numbering scheme. How does that work?|crypto,bitcoin|a block explorer|ordinals|witness data,sat numbering|k
+brc20-and-runes|Are BRC-20 and Runes Just Token Standards on Bitcoin?|Both appear after ordinals and both were controversial. How do they differ?|crypto,bitcoin|a block explorer|Bitcoin token standards|inscriptions,runes protocol|k
+mempool-policy|What Is Mempool Policy and Why Does It Matter?|Policy is not consensus and yet it decides what gets mined. Explain the difference.|crypto,bitcoin|a full node|mempool policy|standardness,relay|k
+package-relay|What Is Package Relay and What Problem Does It Solve?|Relaying transactions in groups sounds like plumbing. Why does it matter?|crypto,bitcoin|a full node|package relay|CPFP,anchors|k
+cpfp-explained|What Is Child Pays For Parent and When Do You Use It?|Bumping a stuck transaction by attaching a child. How does it work?|crypto,bitcoin|a fee estimator|CPFP|ancestors,fee rates|k
+rbf-versus-cpfp|RBF or CPFP, Which Should You Use?|Two ways of fixing a stuck transaction with different mechanics. Which fits when?|crypto,bitcoin|a wallet|fee bumping methods|replacements,spending|k
+bitcoin-script-basics|How Does Bitcoin Script Work Without Loops?|A language with no loops sounds crippled. What can it actually do?|crypto,bitcoin|a script debugger|Bitcoin script|opcodes,verification|k
+timelocks-and-htlc|What Are Timelocks and HTLCs Used For?|Timelocks and hash locks sound abstract and power Lightning and swaps. How?|crypto,bitcoin|a script debugger|timelocks|absolute,relative|k
+tapscript-and-mast|What Is Tapscript and What Does MAST Give You?|Bundling branches so only one is revealed. Why does that matter?|crypto,bitcoin|a wallet|Taproot script trees|merkle branches,privacy|k
+soft-fork-activation|How Do Bitcoin Soft Forks Get Activated?|The mechanism has changed repeatedly and the fights are famous. How does it work now?|crypto,bitcoin|a full node|soft fork activation|signalling,activation|k
+consensus-versus-policy|Where Is the Line Between Consensus and Policy?|One is enforced by everyone and one is enforced by node defaults. Why does it matter?|crypto,bitcoin|a full node|consensus versus policy|relay,mining|k
+schnorr-signatures|What Do Schnorr Signatures Change Technically?|Smaller signatures and key aggregation. What does that enable in practice?|crypto,bitcoin|a wallet|Schnorr signatures|aggregation,mast|k
+sighash-flags|What Are Sighash Flags and When Do They Bite?|Most people never look at them and they decide what a signature covers. What do they do?|crypto,bitcoin|a script debugger|sighash flags|coverage,replay|k
+bip-process|How Does the BIP Process Work?|Numbers, statuses and discussion. How does an idea become a standard?|crypto,bitcoin|a repository|the BIP process|drafting,review|k
+node-software-versions|Why Do Node Software Versions Matter?|Running an old node sounds harmless and it is not. What changes between versions?|crypto,bitcoin|a full node|node versions|policy defaults,fixes|k
+electrum-servers|What Are Electrum Servers and What Do They See?|Light wallets rely on someone else's index. How much does that leak?|crypto,bitcoin|an electrum server|electrum servers|address queries,privacy|k
+atomic-multipath|What Is Atomic Multipath and Why Does It Matter for Wallets?|Splitting one payment across paths sounds exotic. What does it solve?|crypto,bitcoin|a wallet|payment batching|atomicity,routing|k
+lightning-channel-management|How Do You Manage Lightning Channels Without Losing Money?|Channels need watching and closing badly costs fees. What is the routine?|crypto,lightning|a lightning wallet|channel management|balance,closing|k
+inbound-liquidity|Why Is Inbound Liquidity So Hard to Get?|You can have funds and still be unable to receive. What is the constraint?|crypto,lightning|a lightning wallet|inbound liquidity|capacity,peering|k
+lightning-routing-nodes|What Does It Take to Run a Routing Node?|Earning routing fees sounds passive and it is operational. What is required?|crypto,lightning|a routing node|routing nodes|capital,uptime|k
+lightning-service-providers|What Are LSPs and Are They Worth Using?|Someone opens a channel to you for a fee. What is the trade off?|crypto,lightning|a lsp|LSPs|fees,convenience|k
+channel-splicing|What Is Channel Splicing?|Resizing a channel without closing it sounds useful. How does it work?|crypto,lightning|a lightning wallet|splicing|resizing,fees|k
+lightning-watchtowers|What Do Watchtowers Actually Protect Against?|They watch for old channel states while you are offline. How?|crypto,lightning|a watchtower|watchtowers|breach,penalties|k
+force-close-versus-cooperative|Force Close or Cooperative Close, What Is the Difference?|One is cheaper and one is available when the counterparty vanishes. Explain both.|crypto,lightning|a lightning wallet|channel closes|timelocks,fees|k
+submarine-swaps|What Are Submarine Swaps?|Moving between on chain and Lightning without a custodian. How?|crypto,lightning|a swap service|submarine swaps|hash locks,custodians|k
+bolt12-and-offers|What Do BOLT12 Offers Fix Compared to Invoices?|Reusable payment requests sound obviously better. Why the slow rollout?|crypto,lightning|a lightning wallet|BOLT12 offers|reusability,privacy|k
+lnurl-and-paycodes|What Are LNURL and Paycodes For?|They make payment links nicer and add a trusted server. What are the trade offs?|crypto,lightning|a lightning wallet|LNURL paycodes|server trust,UX|k
+trampoline-routing|What Is Trampoline Routing and Who Needs It?|Routing without the full graph sounds useful on phones. How does it work?|crypto,lightning|a lightning wallet|trampoline routing|graph size,privacy|k
+channel-jamming|What Is Channel Jamming on Lightning?|One attacker can fill channels with stuck payments. Why is it hard to fix?|crypto,lightning|a routing node|channel jamming|locking,fees|k
+evm-gas-mechanics|How Does Gas Actually Get Calculated on Ethereum?|Every opcode has a price and storage is the expensive part. Explain the model.|crypto,evm|a gas estimator|EVM gas|opcodes,storage costs|k
+eip1559-explained|What Did EIP-1559 Change About Fees?|Base fee, priority fee and burning. What did it actually change for users?|crypto,evm|a gas estimator|EIP-1559|base fee,burning|k
+blobs-and-danksharding|What Are Blobs and What Do They Change?|Cheap temporary data sounded like a big deal for rollups. How does it work?|crypto,evm|a node|blob data|availability,rollups|k
+account-model-versus-utxo|Why Is the EVM Account Model So Different From Bitcoin?|Balances instead of outputs changes everything downstream. What are the consequences?|crypto,evm|a node|the account model|state,replay|k
+nonces-on-evm|What Are Nonces For and What Happens When One Goes Wrong?|A stuck nonce blocks everything behind it. How do you fix it?|crypto,evm|a wallet|transaction nonces|ordering,replacement|k
+create2-and-addresses|What Is CREATE2 and Why Do Addresses Matter?|Predictable contract addresses enable things and surprise people. How?|crypto,evm|a development tool|CREATE2|deterministic addresses,redeploy|k
+selfdestruct-and-state|Does Selfdestruct Still Delete a Contract?|The opcode lost its main guarantee and people still rely on it. What changed?|crypto,evm|a contract analyser|selfdestruct|state history,redeploy|k
+storage-slots-and-layout|How Does Contract Storage Actually Get Laid Out?|Slots and packing decide upgrade safety. What should you know?|crypto,evm|a contract analyser|storage layout|slots,collisions|k
+calldata-versus-memory|What Is the Difference Between Calldata and Memory in the EVM?|One costs real gas and one is temporary. Why does it matter?|crypto,evm|a contract analyser|calldata|gas,immutability|k
+events-and-logs|Why Are Events and Logs Important for Off Chain Systems?|Contracts cannot push data out, so logs do the work. How is that used?|crypto,evm|an indexer|event logs|indexing,reorgs|k
+revert-reasons|How Do Revert Reasons and Custom Errors Work?|One is a string and one is cheaper. What are the implications for tooling?|crypto,evm|a contract analyser|revert reasons|custom errors,gas|k
+gas-golfing|How Far Is Gas Optimisation Worth Taking?|Saving gas at the cost of readability is a real trade off. Where is the line?|crypto,evm|a development tool|gas optimisation|readability,storage|k
+contract-size-limit|Why Is There a Contract Size Limit?|Deployment fails with a cryptic error and people work around it badly. Why does it exist?|crypto,evm|a development tool|contract size|deployment cost,libraries|k
+factory-patterns|What Are Factory Patterns Used For?|Deploying many contracts from one sounds useful and creates address surprises. How?|crypto,evm|a development tool|contract factories|determinism,deployment|k
+minimal-proxies|What Are Minimal Proxies and Why Are They Everywhere?|Clone factories cut deployment cost dramatically. How do they work?|crypto,evm|a contract analyser|minimal proxies|clone,storage|k
+diamond-standard|What Is the Diamond Standard and When Is It Needed?|One contract with many facets sounds powerful and confusing. When does it help?|crypto,evm|a contract analyser|the diamond pattern|facets,storage|k
+access-control-patterns|What Are the Common Access Control Patterns and Their Mistakes?|Owner only is everywhere and rarely enough. What are the safer patterns?|crypto,evm|a contract analyser|access control|roles,minimal privilege|k
+reentrancy-guards|Can a Reentrancy Guard Be Bypassed?|The modifier is standard advice and it is not universal. Where does it fail?|crypto,evm|a contract analyser|reentrancy guards|cross contract,callbacks|k
+pausable-contracts|Should Contracts Be Pausable?|A pause switch is centralisation you can see. When is it justified?|crypto,evm|a contract analyser|pausable contracts|centralisation,incidents|k
+contract-timelocks|Why Do Contracts Use Timelocks on Admin Actions?|A delay gives users an exit. How is it implemented and where does it fail?|crypto,evm|a contract analyser|contract timelocks|governance,exits|k
+onchain-governance-contracts|Are On Chain Governance Contracts Sound?|Voting on chain is transparent and slow and buyable. What are the flaws?|crypto,evm|a contract analyser|on chain governance|turnout,bribery|k
+upgrade-admin-keys|How Are Upgrade Admin Keys Protected in Practice?|Whoever holds the upgrade key owns the protocol. What does good look like?|crypto,evm|a hardware signer|upgrade admin keys|multisig,timelocks|k
+contract-verification|What Does Contract Verification Actually Prove?|Matching source to bytecode sounds conclusive and it is narrow. What does it not prove?|crypto,evm|a block explorer|contract verification|source matching,dependencies|k
+bytecode-matching|How Do You Match Bytecode to Source Yourself?|Verification sites can be wrong and you want your own answer. How?|crypto,evm|a development tool|bytecode matching|compiler settings,metadata|k
+optimistic-rollups|How Do Optimistic Rollups Work?|They assume transactions are valid and allow challenges. What is the mechanism?|crypto,l2|a bridge|optimistic rollups|fraud proofs,challenge|k
+zk-rollups|How Do ZK Rollups Differ From Optimistic Ones?|Validity proofs instead of challenges changes everything. What is the difference?|crypto,l2|a bridge|zk rollups|proofs,proving cost|k
+fraud-proofs|How Do Fraud Proofs Actually Work?|Someone claims and someone disputes and the chain decides. How?|crypto,l2|a node|fraud proofs|dispute games,bonds|k
+validity-proofs-and-proving|What Does Proving a Validity Proof Involve?|Generating the proof is expensive and verifying is cheap. Why does that matter?|crypto,l2|a proving service|validity proofs|prover cost,recursion|k
+sequencers|What Is a Sequencer and How Centralised Are They?|One node ordering everything is the current reality. What are the risks?|crypto,l2|a node|sequencers|ordering,MEV|k
+forced-inclusion|What Is Forced Inclusion and Why Does It Matter?|It lets you escape a censoring sequencer. How does it work?|crypto,l2|a bridge|forced inclusion|queues,censorship|k
+escape-hatches|What Is an Escape Hatch on a Rollup?|A way out if the operator disappears. How does it work in practice?|crypto,l2|a bridge|escape hatches|proofs,timelines|k
+data-availability|Why Is Data Availability the Core of Scaling?|Nobody can verify what nobody can read. Explain the problem.|crypto,l2|a node|data availability|sampling,commitments|k
+canonical-bridges|What Is the Difference Between a Canonical and a Third Party Bridge?|One is the official exit and one is a separate trust model. Which is safer?|crypto,l2|a bridge|canonical bridges|trust,risk|k
+l2-fee-mechanics|How Do L2 Fees Actually Break Down?|Two components and one dominates. Where does the cost come from?|crypto,l2|a gas estimator|L2 fees|calldata,compression|k
+withdrawal-delays|Why Do L2 Withdrawals Take So Long?|A week for optimistic rollups and minutes for others. Why the difference?|crypto,l2|a bridge|withdrawal delays|challenge periods,proofs|k
+l2-governance|Who Controls an L2 and How Centralised Is It?|Upgrades, keys and councils decide a lot. What should you check?|crypto,l2|a block explorer|L2 governance|admin keys,councils|k
+l3s-and-hyperchains|What Are L3s and Do They Make Sense?|Scaling on top of scaling sounds recursive. What do they actually offer?|crypto,l2|a node|L3s|settlement,cost|k
+appchains|What Are Appchains and When Are They Justified?|Dedicated chains for one app sounds wasteful and sometimes right. When?|crypto,l2|a node|appchains|sovereignty,liquidity|k
+validium-and-volitions|What Are Validium and Volitions?|Data kept off chain for cheapness. What is the trade off?|crypto,l2|a node|validium|availability,trust|k
+plasma-history|Why Did Plasma Fail the First Time?|It was meant to scale Ethereum and it mostly vanished. What went wrong?|crypto,l2|a node|plasma|exits,data|k|2017
+state-channels|What Are State Channels and Why Are They Rare?|Off chain updates with on chain settlement sounds clean. What limits them?|crypto,l2|a node|state channels|liveness,capital|k
+sidechains|What Is a Sidechain Versus a Rollup?|Both are separate chains and the trust model is completely different. Explain it.|crypto,l2|a node|sidechains|consensus,bridges|k
+based-rollups|What Are Based Rollups?|Sequencing handed back to L1 validators. How does that work?|crypto,l2|a node|based rollups|proposer,MEV|k
+sequencer-decentralisation|How Far Along Is Sequencer Decentralisation?|Everyone says it is coming and it is not here. What is actually running?|crypto,l2|a node|decentralised sequencing|committees,MEV|k
+perp-mechanics|How Do Perpetual Futures Actually Work Without Expiry?|Funding payments replace expiry. How does that keep the price anchored?|crypto,derivatives|a trading terminal|perpetuals|funding,basis|k
+basis-trade|What Is the Basis Trade and Where Is the Risk?|Buy spot and short the perp to collect funding. What kills it?|crypto,derivatives|a trading terminal|basis trading|funding flips,liquidation|k
+funding-rate-arbitrage|How Do People Farm Funding Rates?|Positive funding pays shorts and the spread is real. What are the risks?|crypto,derivatives|a trading terminal|funding arbitrage|venue risk,unwind|k
+options-basics-crypto|How Do Crypto Options Actually Work?|Calls, puts and expiry on an underlying that trades all weekend. Explain the basics.|crypto,derivatives|an options platform|crypto options|expiry,settlement|k
+implied-volatility|What Is Implied Volatility and Why Does It Move the Price of an Option?|The option price is basically a guess about vol. How does that work?|crypto,derivatives|an options platform|implied volatility|surface,skew|k
+option-greeks|Can Someone Explain the Greeks Without a Finance Degree?|Delta, gamma, theta, vega. What do they actually tell a trader?|crypto,derivatives|an options platform|option greeks|sensitivity,decay|k
+covered-calls-crypto|Are Covered Calls Worth Writing on Crypto?|Collecting premium on holdings sounds free and it caps upside. Is it?|crypto,derivatives|an options platform|covered calls|premium,upside|k
+cash-secured-puts|What Is a Cash Secured Put and When Do You Use It?|Getting paid to be willing to buy lower. How does the trade work?|crypto,derivatives|an options platform|cash secured puts|assignment,collateral|k
+straddles-and-strangles|When Do Straddles and Strangles Make Sense?|Betting on movement rather than direction sounds clever. What are the costs?|crypto,derivatives|an options platform|straddles|theta,breakeven|k
+calendar-spreads|What Is a Calendar Spread?|Same asset, two expiries. Where does the edge come from?|crypto,derivatives|an options platform|calendar spreads|term structure,time|k
+futures-rollover|How Does Futures Rollover Work and What Does It Cost?|You cannot hold a dated contract forever. How do professionals roll?|crypto,derivatives|a trading terminal|futures rollover|basis,execution|k
+contango-and-backwardation|What Are Contango and Backwardation?|One pays longs and one pays shorts and both are normal. Explain them.|crypto,derivatives|a trading terminal|term structure|basis,carry|k
+liquidation-cascades|How Do Liquidation Cascades Build Up?|One liquidation pushes price and triggers more. How do you spot the levels?|crypto,derivatives|a liquidation map|liquidation cascades|leverage clusters,mark price|k
+insurance-funds|What Are Exchange Insurance Funds For?|They cover bad debt from liquidations. Who pays and who benefits?|crypto,derivatives|a trading terminal|insurance funds|bad debt,socialised loss|k
+auto-deleveraging|What Is Auto Deleveraging and When Does It Hit?|Profitable positions being force closed sounds unfair. How does it work?|crypto,derivatives|a trading terminal|auto deleveraging|ranking,insurance|k
+index-rebalancing|How Does Index Rebalancing Affect Prices?|Inclusion and removal moves flows. How do you trade around it?|crypto,derivatives|an index provider|index rebalancing|inclusion flows,timing|k
+delta-neutral-yield|What Is Delta Neutral Yield and Where Does It Come From?|No direction and a return sounds attractive. What is the actual source?|crypto,derivatives|a trading terminal|delta neutral yield|funding,basis|k
+stablecoin-yield-coin|Where Does Stablecoin Yield Actually Come From?|Everyone offers a percentage and the sources differ hugely. What are they?|crypto,derivatives|a lending platform|stablecoin yield|T-bills,lending|k
+structured-products-crypto|Are Crypto Structured Products Worth It?|Principal protection and autoputs sound friendly. What is inside them?|crypto,derivatives|a structured desk|structured products|payoff,issuer risk|k
+nvt-ratio|What Is the NVT Ratio Actually Measuring?|Network value against transaction value sounds sensible and it has problems. What are they?|crypto,analytics|a data platform|the NVT ratio|transaction value,denominator|k
+mvrv-zscore|What Is MVRV and What Is the Z Score For?|Market value against realised value is a popular metric. How is it used?|crypto,analytics|a data platform|MVRV|realised cap,extremes|k
+sopr-explained|What Is SOPR and What Does It Tell You?|Spent output profit ratio tracks whether sellers are in profit. How do you read it?|crypto,analytics|a data platform|SOPR|capitulation,resets|k
+realized-capitalisation|What Is Realised Capitalisation?|It values coins at their last moved price instead of spot. Why does that help?|crypto,analytics|a data platform|realised cap|cost basis,aggregates|k
+exchange-netflow|How Do Exchange Inflows and Outflows Actually Signal Anything?|Coins moving to exchanges supposedly precede selling. Does it hold?|crypto,analytics|a data platform|exchange flows|custody,labels|k
+miner-position-index|What Does the Miner Position Index Track?|Miners selling into strength is the theory. What is actually measured?|crypto,analytics|a data platform|miner selling|issuance,treasuries|k
+whale-watching|How Useful Is Whale Watching?|Big wallet movements get posted constantly and often mean nothing. When do they matter?|crypto,analytics|a block explorer|whale tracking|labels,custody moves|k
+stablecoin-supply-ratio|What Is the Stablecoin Supply Ratio?|Stablecoin buying power against market cap. What does it signal?|crypto,analytics|a data platform|stablecoin supply|dry powder,flows|k
+funding-heatmaps|How Do You Read a Funding Heatmap?|Colours everywhere and no explanation. What are you actually looking for?|crypto,analytics|a data platform|funding heatmaps|extremes,positioning|k
+open-interest-analysis|What Does Open Interest Tell You That Price Does Not?|Rising interest with flat price means something different. What?|crypto,analytics|a data platform|open interest|positioning,unwind|k
+liquidation-maps|How Do Liquidation Maps Predict Price Moves?|Clusters of leverage get hunted. How accurate is that really?|crypto,analytics|a liquidation map|liquidation maps|clusters,mark price|k
+holder-cohorts|What Are Holder Cohorts and What Do They Show?|Segmenting wallets by age and size is a popular chart. What is it good for?|crypto,analytics|a data platform|holder cohorts|behaviour,distribution|k
+dormancy-and-cdd|What Are Dormancy and Coin Days Destroyed?|Old coins moving is significant and the metrics are obscure. Explain them.|crypto,analytics|a data platform|dormancy metrics|age weighting,distribution|k
+active-addresses|How Reliable Are Active Address Metrics?|Address counts include change and exchanges. How do you read them honestly?|crypto,analytics|a data platform|active addresses|change outputs,filtering|k
+order-book-depth|How Do You Read Order Book Depth Without Fooling Yourself?|Spoofing and hidden orders make it unreliable. What still works?|crypto,analytics|a trading terminal|order book depth|spoofing,liquidity|k
+cex-versus-dex-volume|How Do You Compare CEX and DEX Volume Fairly?|Wash trading is alleged on both sides. Which numbers can you trust?|crypto,analytics|a data platform|volume comparison|wash trading,fees|k
+wallet-labelling|How Do Analytics Firms Label Wallets?|They claim to know which exchange owns what. How is that determined?|crypto,analytics|a block explorer|wallet labelling|heuristics,deposits|k
+entity-adjustment|What Is Entity Adjusted Data and Why Does It Matter?|Raw address counts overstate everything. How do analysts adjust?|crypto,analytics|a data platform|entity adjustment|clustering,deduplication|k
+onchain-metrics-limits|What Are the Limits of On Chain Metrics?|Half the popular charts have obvious flaws. Which ones mislead most?|crypto,analytics|a data platform|metric limitations|manipulation,definition|k
+mica-regulation|What Does MiCA Actually Change for Crypto in Europe?|A full framework arriving at once is unusual. What does it require?|crypto,regulation|a compliance guide|MiCA|licensing,stablecoins|k|2023
+sec-versus-cftc|How Do the Two US Regulators Divide Crypto?|Two agencies fighting over the same assets. Where is the line?|crypto,regulation|a compliance guide|US jurisdiction|securities,commodities|k
+howey-test|What Is the Howey Test and How Is It Applied to Tokens?|A 1940s investment contract case deciding modern tokens. How does it work?|crypto,regulation|a compliance guide|the Howey test|expectation of profit,common enterprise|k
+security-versus-commodity|Why Does Security Versus Commodity Matter So Much?|The label decides which agency and which rules apply. What changes?|crypto,regulation|a compliance guide|asset classification|disclosure,listing|k
+crypto-etfs|How Did Spot Crypto ETFs Change the Market?|New access and new flows and a lot of plumbing. What actually happens?|crypto,markets|a data platform|spot ETFs|creation,authorised participants|k|2024
+custody-rules|What Are Custody Rules and Why Do Institutions Care?|Separating client assets from the firm is the whole point. How is it enforced?|crypto,regulation|a compliance guide|custody rules|segregation,audit|k
+travel-rule|What Is the Travel Rule and How Does It Affect Transfers?|Sender information travelling with a transfer sounds administrative. How does it work?|crypto,regulation|a compliance guide|the travel rule|VASPs,thresholds|k
+fatf-guidance|What Does FATF Guidance Do to Exchanges and Wallets?|An international body setting the tone for national rules. What does it say?|crypto,regulation|a compliance guide|FATF guidance|VASP definition,self custody|k
+reporting-thresholds|What Reporting Thresholds Apply to Crypto Transactions?|Different countries, different numbers. What are the common patterns?|crypto,tax|a compliance guide|reporting thresholds|jurisdiction,banking|k
+capital-gains-by-country|How Do Capital Gains Rules Differ Between Countries?|Rates, holding periods and exemptions vary enormously. What are the models?|crypto,tax|an export tool|capital gains|cgt,exemptions|k
+vat-on-crypto|Is VAT or GST Charged on Crypto Activity?|Some countries charge on services and not on the asset. What is typical?|crypto,tax|an export tool|VAT and GST|supplies,exemptions|k
+mining-taxation|How Is Mining Taxed in Practice?|Income at receipt and possible gains later. How do jurisdictions treat it?|crypto,tax|a mining record sheet|mining taxation|income basis,valuation|k
+staking-taxation|How Is Staking Rewarded and Taxed?|Rewards arrive continuously and the valuation point matters. How is it treated?|crypto,tax|an export tool|staking taxation|receipt date,income|k
+airdrop-taxation|How Are Airdrops Taxed?|Free tokens that later have value create a valuation question. How is it handled?|crypto,tax|an export tool|airdrop taxation|receipt value,income|k
+nft-taxation|How Are NFT Trades Taxed?|Mints, sales, royalties and wash trades all appear. What are the events?|crypto,tax|an export tool|NFT taxation|disposals,royalties|k
+record-keeping-requirements|What Records Do You Actually Need to Keep?|Reconstructing a year later is miserable. What should be captured as you go?|crypto,tax|an export tool|record keeping|dates,valuation|k
+crs-and-carf|What Are CRS and CARF and Why Do They Matter?|Automatic exchange of tax data is arriving for crypto. How does it work?|crypto,tax|a compliance guide|CARF reporting|jurisdictions,exchanges|k|2027
+banking-access-crypto|Why Do Crypto Businesses Struggle to Get Bank Accounts?|Banks treat crypto revenue as risky. How do people deal with it?|crypto,regulation|a bank statement|banking access|risk appetite,documents|k
+exchange-licensing|What Does an Exchange Licence Actually Require?|Licensing regimes differ and vary in meaningfulness. What is in them?|crypto,regulation|a compliance guide|exchange licensing|capital,segregation|k
+delistings-and-migrations|What Happens When an Exchange Delists a Token?|Deadlines, forced conversions and confusion. How does it work?|crypto,markets|an exchange account|delistings|deadlines,conversion|k
+market-makers-crypto|What Do Market Makers Actually Do in Crypto?|They provide liquidity and get paid for it. Where does the risk sit?|crypto,markets|a trading terminal|market makers|inventory,rebates|k
+otc-flow-mechanics|How Does Large OTC Flow Work Off Exchange?|Size trades away from the book so they do not move price. How?|crypto,markets|an otc desk|OTC flow|quote,settlement|k
+prime-brokerage-crypto|What Is Crypto Prime Brokerage?|One counterparty for margin, custody and execution. What are the risks?|crypto,markets|a prime broker|prime brokerage|rehypothecation,counterparty|k
+custody-providers|How Do Institutional Custody Providers Differ From Exchanges?|Separated custody is the whole selling point. What do they actually do?|crypto,markets|a custody provider|institutional custody|segregation,insurance|k
+etf-creation-redemption|How Does ETF Creation and Redemption Work?|Flows enter and leave through authorised participants. Explain the machine.|crypto,markets|a data platform|ETF mechanics|creation units,cash|k
+gbtc-discount-history|Why Did a Trust Trade at a Discount for Years?|Closed end structures create premiums and discounts. What caused it?|crypto,markets|a data platform|trust discounts|redemptions,liquidity|k|2022
+cme-versus-perp|Why Do Institutions Use CME Futures Instead of Perps?|Regulated venue and cash settlement change the risk profile. What differs?|crypto,markets|a trading terminal|regulated futures|settlement,custody|k
+clearing-and-settlement|How Does Clearing Work in Crypto Markets?|Traditional clearing does not exist and something replaces it. What?|crypto,markets|a trading terminal|clearing|margin,default|k
+rehypothecation-crypto|What Is Rehypothecation and Why Does It Break Exchanges?|Customer assets being reused sounds fine until a run. How does it work?|crypto,markets|a custody provider|rehypothecation|claims,yield|k
+exchange-tokens|What Are Exchange Tokens For?|Fee discounts, buybacks and pseudo equity. What are they worth?|crypto,markets|a trading terminal|exchange tokens|utility,buybacks|k
+buyback-and-burn|Do Buyback and Burn Programs Create Value?|Reducing supply sounds bullish and it depends on the funding source. Does it?|crypto,markets|a block explorer|token burns|revenue,supply|k
+corporate-treasury-bitcoin|Why Do Companies Put Bitcoin on the Balance Sheet?|Treasury strategy with a volatile asset is a real decision. What is the rationale?|crypto,markets|a data platform|treasury strategy|dilution,volatility|k|2020
+authorised-participants|Who Are Authorised Participants and What Do They Do?|They arbitrage the ETF price against the underlying. How does that keep it tight?|crypto,markets|a data platform|authorised participants|arbitrage,creation|k
+best-execution-crypto|Does Best Execution Exist in Crypto?|Routing and fills differ wildly across venues. How do you measure it?|crypto,markets|a trading terminal|best execution|slippage,routing|k
+market-impact|How Do You Estimate Market Impact Before a Big Order?|Impact scales with size and depth in a non obvious way. How do you model it?|crypto,markets|a trading terminal|market impact|depth,execution|k
+monero-ringct|How Does RingCT Hide Amounts and Senders?|Ring signatures plus confidential amounts. Walk through the mechanism.|crypto,privacy|a monero wallet|RingCT|rings,commitments|k
+monero-view-keys|What Are View Keys and When Do You Share Them?|A key that sees everything and spends nothing. What is it for?|crypto,privacy|a monero wallet|view keys|auditing,disclosure|k
+monero-subaddresses|How Do Subaddresses Differ From Normal Addresses?|One address and many receive points. How does that protect privacy?|crypto,privacy|a monero wallet|subaddresses|derivation,unlinkability|k
+monero-mining|How Does Monero Mining Differ From Bitcoin Mining?|It resists ASICs and stays CPU friendly by design. How?|crypto,mining|a cpu|RandomX|memory hardness,pools|k
+zcash-orchard|What Is the Orchard Shielded Pool?|The latest shielded design in a coin that keeps changing. What is different?|crypto,privacy|a zcash wallet|Zcash shielded pools|recursion,trusted setup|k
+aztec-and-railgun|What Are Aztec and Railgun Doing for EVM Privacy?|Privacy on a public ledger via proofs or relays. How does each approach work?|crypto,privacy|a zk wallet|EVM privacy tools|proofs,relayers|k
+secret-network|What Is Secret Network and How Does It Hide State?|Encrypted state on a chain sounds contradictory. How is it done?|crypto,privacy|a wallet|confidential compute|trusted execution,state|k
+mimblewimble-and-grin|What Is Mimblewimble and Why Did Grin Fade?|Compact chains and no addresses sounded elegant. What happened?|crypto,privacy|a wallet|Mimblewimble|interactivity,adoption|k
+cashfusion|What Is CashFusion and How Does It Differ From CoinJoin?|Fusion without coordination rounds sounds better. How does it work?|crypto,privacy|a wallet|CashFusion|fuzzing,decoupling|k
+payjoin|What Is PayJoin and What Leak Does It Close?|A receiver also sending an input breaks a heuristic. How does it work?|crypto,privacy|a wallet|PayJoin|co spending,heuristics|k
+dandelion-plus|What Is Dandelion and Why Does Broadcasting Matter?|How a transaction reaches the mempool affects who sees it first. How?|crypto,privacy|a full node|transaction broadcast|stem,fluff|k
+coinjoin-implementations|How Do the CoinJoin Implementations Differ?|Coordination models, anonymity sets and fee handling vary. What are the differences?|crypto,privacy|a mixing wallet|CoinJoin implementations|coordination,privacy|k
+monero-atomic-swaps|Can You Swap Monero for Bitcoin Without a Custodian?|Atomic swaps exist in theory for XMR and rarely in practice. Why?|crypto,privacy|a swap tool|XMR atomic swaps|counterparties,script support|k
+privacy-pool-comparison|Which Privacy Approach Suits Which Situation?|Mixers, private coins and shielded pools all trade differently. What fits?|crypto,privacy|a wallet|privacy tooling choice|threat model,fees|k
+erc721-versus-1155|Why Are There Two NFT Standards and Which Is Right?|One is unique items and one is batches. What are the trade offs?|crypto,nft|a development tool|ERC standards|uniqueness,batching|k
+nft-royalties|How Do On Chain Royalties Actually Get Enforced?|Marketplaces started ignoring them and enforcement is patchy. How does it work?|crypto,nft|a contract analyser|NFT royalties|operator filter,enumeration|k
+lazy-minting|Is Lazy Minting Good for Creators or Just for Platforms?|Nothing is minted until sale and the platform owns the flow. What are the risks?|crypto,nft|a marketplace|gas free minting|vouchers,platform dependence|k
+marketplace-escrow|How Do NFT Marketplaces Handle Escrow?|They hold approvals rather than assets, which surprises people. How?|crypto,nft|a marketplace|marketplace escrow|approvals,listing|k
+nft-wash-trading|How Do You Spot NFT Wash Trading?|Self sales for volume and rewards are common. What are the patterns?|crypto,nft|a data platform|wash trading|fees,reward farming|k
+nft-floor-manipulation|How Is a Floor Price Manipulated?|One purchase moves the number everyone watches. How does it work?|crypto,nft|a marketplace|floor manipulation|sweeps,thin books|k
+rarity-and-traits|How Reliable Is Rarity Data?|Trait rarity lists drive prices and the data is often wrong. Why?|crypto,nft|a data platform|trait rarity|metadata,off chain data|k
+nft-mint-mechanics|What Happens During a Public Mint?|Gas wars, allowlists and reveals. Walk through the actual mechanics.|crypto,nft|a wallet|mint mechanics|allowlists,gas|k
+nft-reveal-mechanics|What Is a Reveal and Is It Fair?|Metadata appears after minting, which invites manipulation. How does it work?|crypto,nft|a contract analyser|reveal mechanics|provenance,commitments|k
+nft-lending|How Does NFT Collateralised Lending Work?|Illiquid collateral in a fast market is dangerous. What models exist?|crypto,nft|a contract analyser|NFT lending|valuation,liquidations|k
+nft-fractionalisation|What Is NFT Fractionalisation?|Splitting one illiquid asset into tokens sounds useful. What breaks?|crypto,nft|a contract analyser|fractionalisation|governance,buyouts|k
+bonding-curves|How Do Bonding Curves Work?|Price rising with supply sounds elegant and it invites gaming. How does it work?|crypto,nft|a contract analyser|bonding curves|reserves,front running|k
+btcpay-server|What Is BTCPay Server and Who Uses It?|Self hosted payments with no processor sounds like a lot of work. Is it?|crypto,payments|a payment server|BTCPay Server|self hosting,invoicing|k
+lightning-for-merchants|Is Lightning Actually Practical for a Merchant?|Cheap instant payments and channel management on the merchant side. What is involved?|crypto,payments|a lightning node|merchant lightning|liquidity,reconciliation|k
+crypto-point-of-sale|How Do Crypto Point of Sale Setups Work?|Conversion at the till and accounting behind it. What are the options?|crypto,payments|a payment terminal|crypto POS|conversion,receipts|k
+merchant-settlement|How Should a Merchant Handle Settlement Volatility?|Holding is a position and converting costs fees. What is sensible?|crypto,payments|a payment processor|merchant settlement|conversion policy,risk|k
+crypto-payroll|How Do You Run Payroll in Crypto?|Valuation, timing and compliance all change. How do employers handle it?|crypto,payments|a payroll tool|crypto payroll|valuation,records|k
+contractor-payments-crypto|What Is the Least Painful Way to Pay Contractors in Crypto?|Repeat payments across borders with receipts. What works?|crypto,payments|a payment rail|contractor payments|fees,records|k
+crypto-invoicing|How Do Crypto Invoices Work?|Amount, address and expiry and a reconciliation problem. What should an invoice contain?|crypto,payments|an invoicing tool|crypto invoicing|reference,expiry|k
+crypto-debit-cards|How Do Crypto Debit Cards Actually Work?|A card that spends your coins usually converts at the till. Where are the catches?|crypto,payments|a crypto card|crypto debit cards|fees,custody|k
+cashback-and-rewards-cards|Are Crypto Cashback Cards Worth It?|Rewards in coins sound appealing and the rates change. What is the catch?|crypto,payments|a crypto card|cashback cards|tiers,restrictions|k
+remittances-crypto|Is Crypto Actually Cheaper for Remittances?|The fee comparison looks strong until the last mile. What is the reality?|crypto,payments|a remittance corridor|remittances|last mile,fx|k
+gift-card-arbitrage|How Does Gift Card Arbitrage Work?|Discounted codes and crypto as the bridge. Where does the margin come from?|crypto,payments|a gift card marketplace|card arbitrage|discounts,liquidity|k
+merchant-tax-on-crypto|How Does a Merchant Account for Crypto Sales?|Revenue valuation and gains on holdings. What has to be recorded?|crypto,payments|an accounting tool|merchant accounting|valuation,fx|k
+onchain-payment-ux|What Makes On Chain Payments Bad UX and How Do You Fix It?|Addresses, confirmations and fees all confuse users. What are the fixes?|crypto,payments|a wallet|payment UX|addresses,confirmations|k
+payment-processors-crypto|What Do Crypto Payment Processors Actually Do?|They convert instantly and carry the risk. What should a merchant check?|crypto,payments|a payment processor|payment processors|fees,custody|k
+cold-storage-procedures|What Does a Proper Cold Storage Procedure Look Like?|Offline is not enough if the process is sloppy. What does a good procedure contain?|crypto,custody|a hardware signer|cold storage procedure|documentation,redundancy|k
+geographic-key-distribution|Why Spread Key Material Across Locations?|One fire should not destroy access. How do you split geographically?|crypto,custody|a steel plate|key geography|redundancy,travel|k
+shamir-secret-sharing|What Is Shamir Secret Sharing and When Should You Use It?|Splitting a seed into shares sounds better than copies. What are the trade offs?|crypto,custody|a split tool|Shamir shares|thresholds,complexity|k
+hardware-quorum|What Does a Hardware Quorum Look Like in Practice?|Multiple devices and multiple people before funds move. How is it structured?|crypto,custody|a hardware signer|signing quorums|policy,people|k
+key-ceremonies|What Happens at a Key Generation Ceremony?|Witnesses, entropy and documentation. Why so formal?|crypto,custody|a hardware signer|key ceremonies|entropy,witnesses|k
+signer-firewall|How Do You Isolate a Signing Device?|A device that only signs still talks over USB. What is the safest pattern?|crypto,custody|a hardware signer|signer isolation|air gaps,PSBT|k
+air-gap-workflow|What Does an Air Gapped Signing Workflow Look Like?|No network at all and a lot of QR codes. Walk through it.|crypto,custody|a hardware signer|air gapped signing|QR,PSBT|k
+multi-party-approval|How Do You Set Up Multi Party Approval Without Slowing Everything Down?|Every spend needs two people and that is friction. How do teams balance it?|crypto,custody|a multisig wallet|approval policy|thresholds,SLA|k
+custody-audit-trails|What Should a Custody Audit Trail Record?|Who signed what and when, in a form that survives review. What belongs in it?|crypto,custody|a log platform|custody audit|timestamps,approvals|k
+crypto-insurance|Is Crypto Insurance Real or Mostly Marketing?|Policies exist and the wording is narrow. What do they actually cover?|crypto,custody|a policy document|crypto insurance|exclusions,custody|k
+self-versus-custodial|How Do You Decide Between Self Custody and a Custodian?|Responsibility against convenience and both have failure modes. What is the decision?|crypto,custody|a hardware signer|custody choice|skill,counterparty|k
+recovery-drills|How Often Should You Test Wallet Recovery?|Untested backups are hope. What does a drill look like?|crypto,custody|a recovery tool|recovery drills|frequency,documentation|k
+inheritance-planning|How Do You Make Sure Your Coins Outlive You?|Nominees, lawyers and seeds nobody understands. How do you plan it?|crypto,custody|a steel plate|inheritance|instructions,thresholds|k
+estate-handling-crypto|What Should an Estate Handler Know About Crypto?|Executors routinely lose coins through ignorance. What needs to be written down?|crypto,custody|a written instruction sheet|estate handling|access,valuations|k
+watch-only-wallets|What Are Watch Only Wallets and Who Uses Them?|See balance without keys sounds ideal for accountants. How?|crypto,wallets|a watch only wallet|watch only wallets|xpub,monitoring|k
+business-wallet-architecture|How Should a Business Structure Its Wallets?|Hot, warm, cold and approvals per role. What is a sane architecture?|crypto,wallets|a multisig wallet|business wallets|tiers,approvals|k
+hot-wallet-architecture|How Do You Design a Safe Hot Wallet?|It has to spend so it has to be online. What keeps it safe?|crypto,wallets|a hot wallet|hot wallet design|limits,sweeping|k
+wallet-standards|What Wallet Standards Should You Care About?|BIP39, BIP32, BIP44 and the rest. Which ones affect you practically?|crypto,wallets|a wallet|wallet standards|compatibility,recovery|k
+seedless-wallets|Are Seedless Wallets a Good Idea?|No seed to write down and more trust in a service. What are the trade offs?|crypto,wallets|a smart wallet|seedless wallets|recovery,provider risk|k
+hardware-firmware-updates|Should You Update Hardware Wallet Firmware?|Updates fix things and carry a small risk of bricking. What is the procedure?|crypto,wallets|a hardware signer|firmware updates|verification,backups|k
+mobile-wallet-choice|How Do You Choose a Mobile Wallet?|Convenience and privacy trade offs and store clone risk. What matters?|crypto,wallets|a mobile wallet|mobile wallets|clone risk,features|k
+desktop-wallet-choice|What Should You Look For in a Desktop Wallet?|Full node or light, and how it handles keys. What are the criteria?|crypto,wallets|a desktop wallet|desktop wallets|node support,key handling|k
+browser-wallet-risks|What Are the Risks of a Browser Extension Wallet?|It lives inside the least trusted application you own. What are the risks?|crypto,wallets|a browser wallet|extension wallets|permissions,phishing|k
+multisig-ux-problems|Why Is Multisig UX So Bad?|Coordination between signers is clunky and error prone. What improvements exist?|crypto,wallets|a multisig wallet|multisig UX|coordination,PSBT|k
+transaction-simulation|How Does Transaction Simulation Help You Sign Safely?|Previewing effects is the best defence we have. How does it work and where does it fail?|crypto,wallets|a simulation tool|transaction simulation|state changes,spoofing|k
+address-book-management|How Do You Manage Address Books Without Errors?|Labels beat memory and copy paste beats typing. What is the routine?|crypto,wallets|a wallet|address books|labels,verification|k
+ens-and-name-services|Are Name Services Like ENS Safe to Use?|Human readable names hide an address behind a contract. What are the risks?|crypto,wallets|a name service|name services|expiry,resolution|k
+wallet-recovery-ux|Why Is Wallet Recovery Still So Awkward?|Restoring a wallet should be straightforward and rarely is. What goes wrong?|crypto,wallets|a recovery tool|recovery UX|derivation,gap limit|k
+wallet-backup-verification|How Do You Verify a Backup Is Actually Correct?|A seed you never restored is a guess. What is a proper verification?|crypto,wallets|a recovery tool|backup verification|restore test,derivation|k
+immersion-cooling|Is Immersion Cooling Worth It for Mining?|Liquid cooling extends hardware life and costs a lot. Where does it pay?|crypto,mining|an immersion tank|immersion cooling|retrofit,capex|k
+heat-reuse-mining|Can You Actually Reuse Mining Heat?|Heating a space from hashrate sounds free and it is seasonal. Does it work?|crypto,mining|a heat exchanger|heat reuse|seasonality,plumbing|k
+stranded-energy-mining|What Is Stranded Energy Mining?|Gas flares and remote hydro powering ASICs. How does that work?|crypto,mining|an asic miner|stranded energy|logistics,uptime|k
+mining-hosting|How Does Mining Hosting Work and Where Does It Go Wrong?|You ship hardware to someone else's site. What should the contract cover?|crypto,mining|a hosting contract|mining hosting|fees,insurance|k
+asic-firmware|What Does Third Party ASIC Firmware Do?|Unlocked firmware changes power and hashrate and voids warranties. Worth it?|crypto,mining|an asic miner|asic firmware|efficiency,risk|k
+overclock-and-undervolt|How Do You Tune an ASIC for Efficiency?|More hashrate costs power and the sweet spot differs. How do you find it?|crypto,mining|an asic miner|miner tuning|joules per hash,heat|k
+asic-generations|How Do ASIC Generations Age?|Each generation gets more efficient and older kit becomes scrap. How fast?|crypto,mining|an asic miner|asic generations|efficiency,resale|k
+asic-repair|Is ASIC Repair Worth Learning?|Hashboards fail and replacements are expensive. What is realistically fixable?|crypto,mining|a rework station|asic repair|hashboards,PSU|k
+hashprice|What Is Hashprice and Why Does It Matter?|Revenue per unit of hashrate set by fees and price. How is it used?|crypto,mining|a profitability calculator|hashprice|fees,revenue|k
+pool-payment-models|How Do Pool Payment Models Differ?|PPS, PPLNS and FPPS shift who carries variance. What is the difference?|crypto,mining|a pool account|pool payment models|variance,fees|k
+solo-mining-reality|Is Solo Mining Still Realistic?|Lottery style block finds with a tiny hashrate. When does it make sense?|crypto,mining|an asic miner|solo mining|variance,pool fees|k
+hashrate-derivatives|What Are Hashrate Derivatives?|Hedging future mining revenue sounds advanced. How do they work?|crypto,mining|a data platform|hashrate derivatives|contracts,settlement|k
+renewable-mining-debate|Does Mining Actually Use Renewable Energy?|The claim is made constantly and the data is messy. What is the honest position?|crypto,mining|a data platform|mining energy|mix,offtake|k
+retail-mining-reality|Is Home Mining Worth It for a Retail Person?|Noise, heat and electricity against a small hashrate. What is the honest answer?|crypto,mining|an asic miner|home mining|power,noise|k
+miner-capitulation|What Does Miner Capitulation Look Like?|Miners selling reserves and switching off is a known phase. How is it measured?|crypto,mining|a data platform|miner capitulation|hashrate,treasuries|k
+algorithmic-stablecoins|How Do Algorithmic Stablecoins Keep a Peg?|Seigniorage and reflexivity with no collateral. Where does it break?|crypto,stablecoins|a data platform|algorithmic stables|reflexivity,death spiral|k
+tbill-backed-stables|How Do T-Bill Backed Stablecoins Work?|Treasury collateral and the yield question. Who earns the interest?|crypto,stablecoins|a block explorer|T-bill backing|yield,custody|k
+money-market-funds-crypto|Why Do Stablecoin Issuers Use Money Market Funds?|Liquidity and safety with a yield attached. What are the risks?|crypto,stablecoins|a prospectus|money market funds|duration,liquidity|k
+stablecoin-bank-partners|What Do Stablecoin Issuers' Bank Partners Do?|Minting and redemption run through banks. What could go wrong?|crypto,stablecoins|a prospectus|issuer banking|rails,bank risk|k
+attestation-types|What Is the Difference Between an Audit and an Attestation?|One is far weaker than people assume. Explain the difference.|crypto,stablecoins|a prospectus|attestations|scope,timing|k
+onchain-reserves|Can Reserves Be Proven On Chain?|Transparency sounds like the answer and it is partial. What does it not show?|crypto,stablecoins|a block explorer|on chain reserves|liabilities,timing|k
+redemption-mechanics|What Does Redemption Actually Involve?|Issuer gate, minimums and timing. What does a real redemption look like?|crypto,stablecoins|a prospectus|redemption process|gate,minimums|k
+peg-stability-modules|What Is a Peg Stability Module?|Swapping collateral for the stable at a fixed rate. How does it hold a peg?|crypto,stablecoins|a contract analyser|stability modules|arbitrage,collateral|k
+cdp-stablecoins|How Do Collateralised Debt Position Stablecoins Work?|You lock collateral and mint a stable against it. Where is the risk?|crypto,stablecoins|a contract analyser|CDP stablecoins|liquidations,oracles|k
+dai-history-lessons|What Can You Learn From the History of Decentralised Stablecoins?|It survived black swans and nearly died more than once. What are the lessons?|crypto,stablecoins|a block explorer|decentralised stables|collateral,governance|k|2020
+synthetic-dollar-mechanics|How Do Synthetic Dollars Stay Near a Dollar?|Delta neutral positions and funding, not reserves. Where is the risk?|crypto,stablecoins|a contract analyser|synthetic dollars|funding,custody|k
+yield-bearing-stables|Are Yield Bearing Stablecoins Worth Using?|A stable that grows sounds convenient and the yield has a source. What is it?|crypto,stablecoins|a block explorer|yield bearing stables|source,risk|k
+regulated-stablecoins|What Changes When a Stablecoin Is Regulated?|Reserve rules and redemption rights and more reporting. What does it change?|crypto,stablecoins|a prospectus|regulated stables|reserves,rights|k
+cross-chain-stablecoins|How Do Stablecoins Move Across Chains Safely?|Native issuance or bridges, and the risk is different. Which is safer?|crypto,stablecoins|a bridge|cross chain stables|issuance,bridges|k
+stablecoin-interchange|Is There Interchange on Stablecoin Payments?|Card fees have equivalents and they are much smaller. What exists?|crypto,stablecoins|a payment processor|stablecoin payments|fees,merchant cost|k
+message-passing-standards|What Are Cross Chain Message Passing Standards?|Generic messages instead of token bridges. What are the trade offs?|crypto,interop|a contract analyser|message passing|generality,risk|k
+light-client-bridges|What Is a Light Client Bridge?|Verifying the source chain in the destination contract. Why is that stronger?|crypto,interop|a node|light client bridges|verification,cost|k
+optimistic-bridge-verification|How Do Optimistic Bridges Verify State?|Assume valid with a challenge window. What is the mechanism?|crypto,interop|a contract analyser|optimistic verification|challenges,bonds|k
+zk-light-clients|What Is a ZK Light Client?|Proving consensus without running a node. How does it work?|crypto,interop|a proving service|zk light clients|proofs,consensus|k
+relayers|What Do Relayers Actually Do in Cross Chain Systems?|Someone has to carry messages and they get paid. What are the trust issues?|crypto,interop|a node|relayers|incentives,liveness|k
+intent-based-bridges|What Are Intent Based Bridges?|You state an outcome and solvers compete to fill it. What changes?|crypto,interop|a solver network|intent bridges|solvers,filling|k
+solver-networks|How Do Solver Networks Work?|Competing to fill user orders across venues. Where does the profit come from?|crypto,interop|a solver network|solver networks|inventory,rebates|k
+cross-chain-liquidity|How Does Liquidity Move Between Chains?|Route inventory is the real cost of interoperability. Who pays?|crypto,interop|a market maker|cross chain liquidity|inventory,bridge cost|k
+wrapped-asset-risks|What Are the Risks of Wrapped Assets?|A wrapped token is a claim on a custodian or bridge. What are the failure modes?|crypto,interop|a bridge|wrapped assets|custody,depeg|k
+pegged-asset-depeg|What Happens When a Pegged Asset Loses Its Peg?|Arbitrage usually holds it and sometimes does not. Walk through a depeg.|crypto,interop|a block explorer|pegged assets|arbitrage,confidence|k
+bridge-risk-scoring|How Do You Score Bridge Risk?|Verifier count, contract exposure and upgrade keys. What are the criteria?|crypto,interop|a contract analyser|bridge risk|verifiers,keys|k
+lock-and-mint|How Does the Lock and Mint Bridge Model Work?|Assets locked on one side and minted on the other. Where is the risk?|crypto,interop|a contract analyser|lock and mint|custody,mint authority|k
+native-mint-and-burn|What Is a Native Mint and Burn Bridge?|No locked pool because the issuer controls both sides. Is that safer?|crypto,interop|a contract analyser|mint and burn|issuer control,trust|k
+cypherpunks-origins|Who Were the Cypherpunks and What Did They Build?|The mailing list and the ideas behind digital cash. What did they actually make?|crypto,history|a mailing list archive|the cypherpunks|digital cash,privacy|k
+hashcash-and-digicash|What Were Hashcash and DigiCash?|Two pre Bitcoin attempts at digital money. Why did they fail?|crypto,history|a paper archive|early digital cash|proof of work,centralisation|k|1990
+b-money-and-bitgold|What Were B-money and Bit Gold?|Two proposals that read like Bitcoin drafts. What did they get right?|crypto,history|a paper archive|pre Bitcoin proposals|consensus,issuance|k|1998
+e-gold-and-liberty-reserve|What Happened to E-gold and Liberty Reserve?|Gold backed digital currencies that predate crypto. Why did they die?|crypto,history|a paper archive|early digital currencies|regulation,reserves|k|2009
+silk-road-bitcoin|How Did Silk Road Use Bitcoin?|The first big consumer of the chain and the first big seizure. What happened?|crypto,history|a block explorer|Silk Road|escrow,seizure|k|2013
+blocksize-war|What Was the Blocksize War About?|A scaling argument that split the community and the chain. What were the positions?|crypto,history|a paper archive|the blocksize war|scaling,fork|k|2017
+ico-boom-and-bust|What Happened During the ICO Boom?|Unregistered token sales raising billions and mostly failing. What are the lessons?|crypto,history|a data platform|the ICO era|securities,exit scams|k|2017
+defi-summer|What Was DeFi Summer and What Did It Leave Behind?|Yield farming mania and the primitives that survived. What actually lasted?|crypto,history|a contract analyser|DeFi summer|composability,emissions|k|2020
+nft-mania|What Actually Happened During the NFT Mania?|Prices in the millions and then quiet. What was real and what was noise?|crypto,history|a data platform|the NFT boom|royalties,speculation|k|2021
+position-sizing-crypto|How Do You Size Positions in a Market That Moves Thirty Percent?|Normal position sizing rules assume calmer markets. What changes here?|crypto,psychology|a trading terminal|position sizing|volatility,drawdown|k
+risk-of-ruin|What Is Risk of Ruin and How Do You Calculate It?|It answers the real question of survival. How is it worked out?|crypto,psychology|a spreadsheet|risk of ruin|win rate,position size|k
+expectancy-trading|What Is Expectancy and Why Does It Beat Win Rate?|Winning often means nothing if losers are large. How is expectancy used?|crypto,psychology|a trading journal|expectancy|averages,sample size|k
+drawdown-recovery|Why Is Recovering From a Drawdown So Hard?|Losing twenty percent needs twenty five back. What does that do to decisions?|crypto,psychology|a trading journal|drawdowns|maths,psychology|k
+overtrading|Why Do People Overtrade in Crypto?|The market never closes, which is its own trap. What fixes it?|crypto,psychology|a trading journal|overtrading|session limits,boredom|k
+backtesting-bias|What Biases Ruin Backtests?|Survivorship, look ahead and curve fitting all flatter results. What are they?|crypto,psychology|a backtesting tool|backtest bias|overfitting,data|k
+market-regimes|How Do You Know Which Market Regime You Are In?|Trend, range and chop need different approaches. How do you tell?|crypto,psychology|a charting tool|market regimes|volatility,structure|k
+narrative-cycles|How Do Narratives Move Crypto Markets?|Rotation between themes drives more than fundamentals. How do you track it?|crypto,psychology|a data platform|narrative cycles|attention,liquidity|k
+leverage-discipline|How Much Leverage Is Actually Sensible?|Ten times sounds modest until a five percent wick. What is realistic?|crypto,psychology|a trading terminal|leverage discipline|liquidation distance,vol|k
+stop-placement|Where Should Stops Actually Go?|Arbitrary percentages get hunted. What is a structural approach?|crypto,psychology|a charting tool|stop placement|structure,noise|k
+timeframe-selection|How Do You Pick a Timeframe?|Everything changes with the chart interval. What is a sane choice?|crypto,psychology|a charting tool|timeframes|noise,holding period|k
+trading-routine|What Does a Useful Daily Crypto Routine Look Like?|The market is always on and attention is finite. What is a routine?|crypto,psychology|a trading journal|trading routine|checklists,time box|k
+algo-versus-manual|Is Algo Trading Better Than Manual?|Automation removes emotion and adds a different blindness. Which wins?|crypto,psychology|a trading bot|algo trading|regimes,maintenance|k
+copy-trading-crypto|Is Copy Trading in Crypto Worth It?|Following traders removes decisions and imports their risk. Does it work?|crypto,psychology|a copy trading platform|copy trading|manager quality,fees|k
+flashed-btc-for-vendor-payments|Could You Use Flashed Coins to Pay a Vendor?|Tempting and the reconciliation problem is real. Should you?|crypto,darknet|the flashing software|flashed payments|settlement,counterparty|k
+chain-analysis-defence|How Do You Defend Against Chain Analysis in Practice?|Clustering and timing analysis are the tools used against you. What defends?|crypto,darknet|a block explorer|chain analysis defence|utxos,mixing|k
+source-of-funds-letters|What Do You Do When an Exchange Asks for Source of Funds?|A wall of documentation requests and a deadline. How do you answer well?|crypto,darknet|a bank statement|source of funds requests|paper trail,consistency|k
+crypto-escrow-etiquette|What Is Good Etiquette in a Crypto Escrow Deal?|Release timing, communication and patience. What keeps deals smooth?|crypto,darknet|a multisig wallet|escrow etiquette|communication,evidence|k
+off-ramp-privacy|Which Off Ramp Leaks the Least About You?|Exchanges want documents and P2P wants trust. Which leaks less?|crypto,darknet|a block explorer|off ramp privacy|kyc,exposure|k
+accountant-crypto-explanation|How Do You Explain Your Crypto Activity to an Accountant?|They will ask questions you find obvious. What should you hand over?|crypto,darknet|an export tool|accountant briefing|summaries,records|k
+steel-backup-plates|Are Steel Seed Plates Worth the Money?|Paper burns and metal does not. Is that threat model realistic for most people?|crypto,opsec|a steel plate|steel backups|fire risk,engraving|k
+seed-phrase-word-lists|How Does the BIP39 Word List Actually Work?|Eleven bit chunks and a checksum make a valid phrase. How does it work?|crypto,wallets|a wallet|BIP39 wordlist|checksum,entropy|k
+block-explorer-limits|What Can a Block Explorer Not Tell You?|They look authoritative and hide a lot. What are the blind spots?|crypto,bitcoin|a block explorer|explorer limits|labels,internal moves|k
+mempool-explorer-reading|How Do You Read a Mempool Explorer Properly?|Fee bands and projected blocks are useful and misread constantly. How?|crypto,bitcoin|a mempool explorer|mempool data|fee bands,you|k
+crypto-tools-from-our-shops|Where Do People Here Buy Crypto Gear From?|Signers, plates, nodes and software all come from somewhere. What is reliable?|crypto,shops|a hardware signer|crypto gear sources|markup,honesty|k
+crypto-questions-how-to-ask|How Do You Ask a Crypto Question So It Gets Answered?|Most questions get ignored for a reason. What makes one answerable?|crypto,beginners|a note taking app|asking well|specificity,context|k
+crypto-community-etiquette|What Unwritten Rules Should a Newcomer Follow Here?|Communities punish bad manners more than bad questions. What are the norms?|crypto,beginners|a note taking app|crypto community norms|credit,patience|k
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

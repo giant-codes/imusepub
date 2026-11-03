@@ -1,0 +1,150 @@
+QUESVI PRIVATE GRAMMAR RECOVERY — TARGETED VALIDATION REPORT
+Date: 30 October 2026
+Parser: provisional-4.3.0
+Import profile: 3.0.0
+Scope: deterministic local content-blind scan; no database access or import
+
+VERIFIED
+--------
+
+Privacy and source handling
+- Synthetic canary verification ran before the source scan. The 120-check verifier
+  confirmed that fabricated filename/content canaries do not reach scanner output,
+  serializer output, sanitized failures or staged artifacts.
+- The earlier initial inventory exposed raw source filenames in tool output. This report
+  records that incident without repeating the filenames. Later sanitized reports do not
+  undo that exposure.
+- The source tree remained read-only. No external AI, upload, OCR, embedding, remote
+  validator, media fetch or telemetry was used. The scanner did not access the working
+  database or invoke application logging, jobs, mail, Telegram or indexing.
+- The parser-version change reanalyzed protected encrypted payloads using stable opaque
+  file identities. The first v4.3 scan processed all 86 staged text payloads; the repeat
+  reused all 86. Aggregate analytical counts and issue codes were identical.
+- Source integrity verified: 0 changes, 0 moves, 0 removals. No real records or fabricated
+  fixtures were imported; 0 commits occurred. Native reactions were not read or changed.
+
+File and encoding reconciliation
+- 86 files discovered and processed. Exactly one terminal file status per file:
+  70 held, 16 quarantined, 0 unsupported.
+- 84 strict UTF-8 and 2 UTF-16LE with BOM; all 86 encodings supported with successful
+  lossless round-trip. No source encoding was guessed or rewritten.
+- Supported observed structural families use QUESTION + number + em dash; Answer +
+  number + em dash or middle dot; and author + em dash + text + terminal date reply
+  candidates. The synthetic grammar pack contains only fixed tokens and aggregate counts.
+
+Pipeline states
+- Detected: 239 question candidates, 4,806 answer candidates, 30,701 reply candidates,
+  and 4,805 answer-counter candidates.
+- Boundary-consistent question candidates: 166. Boundary-inconsistent candidates: 73.
+- Fully source-validated question units: 0. Question author extraction, whole-unit
+  relationship/date/coverage validation and issue resolution are required for this state.
+- Awaiting target-engine verification: 0 source-validated units. Target-engine rehearsal
+  status is UNVERIFIED; no approved isolated target-engine environment was available.
+- Commit-ready units: 0. The working migration remains pending.
+
+Author and relationship validation
+- Owner decisions settled: every genuine question has its own asker; answer authors are
+  on answer headers; display labels receive a single leading @ as presentation; replies
+  are direct children of their containing answer; counters are historical likes on
+  their containing answer.
+- Question-asker source presence is owner-confirmed. Extraction remains
+  RECOGNITION_UNRESOLVED: none of the six predeclared label tokens (ASKED_BY,
+  QUESTION_AUTHOR, POSTED_BY, AUTHOR, USER, USERNAME) was recognized in question metadata.
+  All 239 question candidate author fields remain unresolved. The six labels are
+  candidate recognizers only; even a single matching field is not promoted to an asker
+  until the source family’s exact field rule is confirmed. No author was inferred.
+- The 4,805 answer-counter headers now have a bounded display-label candidate association;
+  0 remain unassociated by the current parser. The 18 headers previously unassociated
+  under the narrower identifier grammar are now recognized as bounded display-label
+  candidates. They remain candidate-only until their containing unit passes boundary,
+  date and coverage validation. Their labels are not exposed here.
+- 4,806 answer candidates and 30,701 reply candidates have display-label handling.
+  Historical identities remain unverified and are not linked to native accounts.
+- 30,701 recognized reply candidates map to their current answer with a null reply parent.
+  52 reply-like lines remain unresolved as headers and are not counted as replies.
+  Existing native threaded comments were not changed.
+- 9 repeated question source-ID occurrences remain flagged. Each source occurrence stays
+  separate; no question, answer, reply or counter was merged by exported number alone.
+
+Historical counters and dates
+- 4,805 answer-like baseline candidates; 0 unassociated; 0 conflicting. Counters are
+  scoped to the candidate answer inside its containing question. There are no fabricated
+  voter or reaction rows and no committed baselines.
+- Recognized calendar dates reconcile by parsed record scope: 231 question + 4,077 answer
+  + 30,701 reply = 35,009. Pattern totals are Y-M-D 27,592, Y/M/D 4,938 and D-MONTH-Y
+  2,479; total 35,009. Per-pattern scope subdivisions are omitted because the prior
+  profiler's scope buckets overlapped; the scanner now reports record-scope totals from
+  parsed records and aggregate date-format totals separately.
+- 729 answer dates remain recognition-unresolved; this includes the previous 711 and 18
+  newly recognized answer candidates. The scan cannot yet distinguish true absence from
+  an unrecognized date field, so none is converted to null. Eight question dates remain
+  unsupported and are not treated as absent. 737 total dates are missing or unknown.
+- Calendar-only dates remain day-precision values. Timezone remains unknown for all
+  35,009 recognized dates; no midnight timestamp or replacement date was created.
+
+Coverage and unresolved classes
+- 657 unassigned regions, 3,957 unknown metadata regions, 621 unknown-field candidates,
+  and 12,516 opaque nonblank lines remain. These categories may overlap. Opaque content
+  is preserved in protected staging but is not proof of verified source assignment.
+  Complete meaningful-span reconciliation is not established.
+- 238 body-metadata issues; 2,520 unknown header-attribute issues; 239 unknown metadata
+  issues; 30 file-coverage issues; 1 boundary-unsupported issue; 9 question-layout
+  issues; and 1 unit-unassigned issue remain. Issue classes can overlap.
+- Formatting variants and attachment references remain unassessed. The 0 unsupported
+  file-type count does not mean embedded attachment references were validated.
+- Question boundary handling improved from 162 to 166 consistent candidates. The previous
+  four ambiguous answer headers no longer trigger the ambiguity issue after the bounded
+  display-label grammar change. This increase in recognized candidates does not establish
+  whole-unit correctness.
+- Reply candidate coverage increased from 30,633 to 30,701; the 52 unresolved header
+  issues remain. They are not repaired by the settled direct-parent rule.
+
+Sanitized issue-code counts (categories overlap)
+- E_ANSWER_DATE_RECOGNITION_UNRESOLVED: 729
+- E_BODY_METADATA_UNRESOLVED: 238
+- E_BOUNDARY_UNSUPPORTED: 1
+- E_DATE_UNSUPPORTED: 8
+- E_FILE_COVERAGE_UNRESOLVED: 30
+- E_FORMAT_PROVISIONAL: 239
+- E_HEADER_ATTRIBUTE_UNKNOWN: 2,520
+- E_METADATA_UNKNOWN: 239
+- E_PREAMBLE_UNASSIGNED: 7
+- E_QUESTION_AUTHOR_RECOGNITION_UNRESOLVED: 239
+- E_QUESTION_ID_REPEATED_IN_SOURCE: 9
+- E_QUESTION_LAYOUT_UNSUPPORTED: 9
+- E_REPLY_HEADER_UNRESOLVED: 52
+- E_UNIT_UNASSIGNED_REGION: 1
+
+Synthetic and target-database checks
+- Standalone synthetic verifier: 120 checks passed. It covers multiple questions,
+  repeated answer numbering, separate and shared author roles, misleading body mentions,
+  bare and prefixed display labels including Unicode/space/punctuation, direct reply
+  parents, counter provenance/idempotence/conflicts, native reaction/thread preservation,
+  ambiguous/missing asker fields, canary output protection, scan interruption/resume and
+  source-change detection.
+- PHP syntax checks and synthetic JSON profile parsing passed for the changed scan,
+  parser, profile, serializer and verifier code.
+- An in-memory SQLite synthetic commit-path rehearsal is not target-engine verification.
+  The exact remaining gate is an already-approved isolated environment using the
+  application's actual database engine, pending schema and importer, with connection
+  isolation and jobs/notifications disabled. No such environment was available; no new
+  infrastructure was created.
+
+PROVISIONAL
+-----------
+Recognized answer, reply and historical-counter records are structural candidates, not
+source-validated or commit-ready records. Original bytes and candidate analyses remain
+in protected encrypted staging. The new versioned synthetic grammar pack is
+tests/Fixtures/discussion-import-grammar-profile.synthetic.json.
+
+OWNER DECISION REQUIRED
+----------------------
+The sole content-free clarification requested now is the exact question-asker field
+label and its position within question metadata for the source family not matched by the
+six tested labels. A fabricated structural skeleton is sufficient. The owner’s
+confirmation that every genuine question contains an asker is settled and is not being
+reopened. Until the field rule is supplied and verified, no question candidate can pass
+source validation.
+
+No migration was applied, no import was run, and no content was published. Actual import
+remains a separate approval step.

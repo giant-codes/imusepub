@@ -1,0 +1,190 @@
+QUESVI SOURCE VALIDATION AND SCOPED ACCESS REPORT
+Date: 30 October 2026
+Parser: provisional-4.7.0; eligibility rules: 1.1.0
+
+RESULT
+------
+Source-validated complete question units increased from 0 to 133. Another 106 remain
+held. Target-pending: 133. Target-ready: 0. Commit-ready: 0. Imported: 0.
+
+The 133 validated units contain 2,626 answers, 20,203 direct replies and 2,625 historical
+answer-like baseline records. These are eligible source counts, not completed imports.
+Their attribution records are 22,829 recognized, 0 absent and 133 recognition-unresolved;
+the latter display @unknown. These are record counts, not numbers of people.
+
+DATABASE PERMISSION AND ACTUAL OPERATIONS
+-----------------------------------------
+- The supported scoped runtime approval succeeded. A read-only connection verified the
+  already-configured local Quesvi destination. Drivers, host, credentials and service
+  settings were not changed.
+- Metadata inspection found MariaDB, 37 InnoDB base tables, no views/routines/triggers/
+  events, and both import migrations unapplied. No application rows were displayed.
+- A protected encrypted database/code/media backup verified successfully: 37 database
+  tables and 8,885 project files. Source database snapshots before/after matched. Its
+  original archives and receipts are retained privately. Subsequent code changes require
+  a fresh code/media refresh before live execution; the resume tool performs that refresh.
+- The first backup preflight stopped at ACL verification; its native UTF-16 ACL decoding
+  was corrected and retested. A Windows stdout-pipe stall in a later attempt was stopped
+  by terminating only this task's PHP backup helper. Its temporary credentials were
+  removed and its partial encrypted artifact retained. No shared service was touched.
+- The verified backup uses a brief temporary SQL file only inside the exact restricted
+  backup directory. Final archives are authenticated/encrypted; temporary SQL, client
+  options and ZIP files are deleted by exact-path cleanup.
+- Isolated schema creation failed. Read-only grant inspection showed the configured
+  account had no CREATE permission for the requested rehearsal namespace.
+- After the owner's confirmation, the exact-target resume preflight still failed. One
+  read-only diagnostic classified it as requested_clone_access_denied. Database operations
+  then stopped. No alternative account, host, port, namespace, endpoint or tunnel was tried.
+- Restores verified: 0. Target-engine writer/migration/concurrency/recovery/pipeline
+  rehearsals executed: 0. Working migrations applied: 0. Working discussion imports: 0.
+  The isolated scripts are implemented, guarded and syntax-checked, but are not proof
+  that MariaDB rehearsal passed.
+
+REQUIRED OPERATOR ACTION
+-------------------------
+A local database administrator must make the existing configured connection's server-
+selected account (CURRENT_USER()) able to open and operate only within:
+    quesvi_import_rehearsal_311eb8477d296e33
+It needs scoped table creation/alteration/index/reference/read/write/delete privileges
+there. Confirm that the grant applies to the account actually selected by the existing
+connection. Do not share credentials or grant global privileges. Do not change the
+source database, credentials, service configuration or Davero.
+
+The runtime approval cannot grant server-side database privileges. The latest check
+still returned access denied, so restore and live writes remain blocked despite the
+owner's confirmation. The guarded resume tool rechecks an EMPTY exact target twice,
+uses versioned fresh encrypted backups, and omits DROP TABLE statements. It never
+creates, drops, truncates or resets a database.
+
+WHY ALL V4.6 UNITS WERE HELD
+-----------------------------
+Two source rules affected every candidate: E_METADATA_UNKNOWN and
+E_HEADER_ATTRIBUTE_UNKNOWN (239 distinct units in 77 files each). The punctuation-
+based E_BODY_METADATA_UNRESOLVED affected 238 units. They overlapped, so none was
+reported as a sole blocker. The most common combination was those three rules in
+133 units. These counts explain the zero result; region/occurrence totals alone did not.
+
+No source eligibility dependency on database permission, applied migrations, assigned
+target IDs, native accounts, the word provisional, or the approved @unknown fallback
+was found. Source validity and target readiness remain separate states.
+
+RULE CORRECTIONS AND OWNER-CONFIRMED MAPPING
+-------------------------------------------
+- Replaced byte-set whitespace trimming with exact Unicode whitespace matching. The
+  old trim could remove a continuation byte from a valid terminal Unicode character
+  and make a fabricated header disappear. UTF-8, UTF-16LE BOM, CRLF, adjacent questions
+  and exact byte spans are covered by positive/negative fabricated regressions.
+- An answer header with both a bounded calendar date and triangle count can have an
+  absent author. The first field is no longer incorrectly consumed as an author when
+  it is actually the counter/date. Ambiguous prose-only numbered headers remain held.
+- Colon punctuation inside an established answer/reply body remains visible text.
+  The question metadata prelude closes when an ordinary body paragraph begins; later
+  colon lines remain question context.
+- Per the owner's explicit rule, H1 supplies the visible title where present. The
+  boundary label is retained privately. Bounded key/value fields in an anchored metadata
+  prelude retain original labels/values/lines privately; unanchored or unclassified text
+  is not silently relabeled. Bare extras in a recognized answer header are preserved as
+  private ancillary metadata. Unreadable counters and date-like failures still hold.
+- Added a missing reply-body check: an empty reply could previously pass the source
+  gate and fail only in the writer. Unicode attribution capacity now uses characters.
+- Fixed unchanged retry of an explicit zero historical baseline: zero is distinct from
+  no source counter. Native reaction rows remain separate.
+- Bound manifests and readiness evidence to current parser, validator, policy, source
+  identity, locator/fingerprint and migration-code fingerprint. Dry run and commit use
+  the same confirmed structural profile.
+- Added exact original batch ownership to unit receipts for recovery. The pending
+  additive completion migration also widens the mapped counter-status field from 24
+  to 40 characters; the mapped value exceeds 24. Live unapplied status was verified
+  before this pending migration was revised. No working migration history was changed.
+- Imported discussions default to source answer order, and answer links use matching
+  pagination. Native discussion defaults remain as before.
+
+DISTINCT-UNIT BLOCKER MATRIX
+-----------------------------
+Counts overlap. Each row counts distinct question units, not spans or occurrences.
+All zero-count rules are included in blocker-matrix-v4.7.json, which also contains the
+closed validation-rule names and complete aggregate combination data.
+
+Code | v4.6 units | v4.7 units | files now | sole blocker now | scope
+E_FILE_BOUNDARY_OR_COVERAGE_UNRESOLVED | 30 | 30 | 7 | 21 | file_propagated
+E_UNIT_SOURCE_SPAN_UNASSIGNED | 1 | 1 | 1 | 0 | unit
+E_BOUNDARY_UNSUPPORTED | 1 | 1 | 1 | 0 | unit
+E_DATE_UNSUPPORTED | 8 | 8 | 4 | 0 | unit
+E_METADATA_UNKNOWN | 239 | 0 | 0 | 0 | unit
+E_UNIT_UNASSIGNED_REGION | 1 | 1 | 1 | 0 | unit
+E_ANSWER_DATE_RECOGNITION_UNRESOLVED | 67 | 67 | 22 | 32 | unit
+E_HEADER_ATTRIBUTE_UNKNOWN | 239 | 35 | 14 | 0 | unit
+E_REPLY_HEADER_UNRESOLVED | 52 | 52 | 17 | 12 | unit
+E_BODY_METADATA_UNRESOLVED | 238 | 0 | 0 | 0 | unit
+E_QUESTION_DATE_UNRESOLVED | 8 | 8 | 4 | 0 | unit
+
+
+COMMON REMAINING COMBINATIONS
+------------------------------
+32 units: E_ANSWER_DATE_RECOGNITION_UNRESOLVED
+22 units: E_ANSWER_DATE_RECOGNITION_UNRESOLVED + E_HEADER_ATTRIBUTE_UNKNOWN + E_REPLY_HEADER_UNRESOLVED
+21 units: E_FILE_BOUNDARY_OR_COVERAGE_UNRESOLVED
+12 units: E_REPLY_HEADER_UNRESOLVED
+8 units: E_ANSWER_DATE_RECOGNITION_UNRESOLVED + E_DATE_UNSUPPORTED + E_HEADER_ATTRIBUTE_UNKNOWN + E_QUESTION_DATE_UNRESOLVED + E_REPLY_HEADER_UNRESOLVED
+5 units: E_FILE_BOUNDARY_OR_COVERAGE_UNRESOLVED + E_REPLY_HEADER_UNRESOLVED
+4 units: E_ANSWER_DATE_RECOGNITION_UNRESOLVED + E_FILE_BOUNDARY_OR_COVERAGE_UNRESOLVED + E_HEADER_ATTRIBUTE_UNKNOWN + E_REPLY_HEADER_UNRESOLVED
+1 units: E_ANSWER_DATE_RECOGNITION_UNRESOLVED + E_HEADER_ATTRIBUTE_UNKNOWN
+1 units: E_BOUNDARY_UNSUPPORTED + E_REPLY_HEADER_UNRESOLVED + E_UNIT_SOURCE_SPAN_UNASSIGNED + E_UNIT_UNASSIGNED_REGION
+
+
+There is no remaining universal blocker. File-level coverage holds affect 30 units in
+7 files; 21 have that as their sole blocker. An unclassified prefix could contain a
+discussion fragment or unsupported boundary, so those files were not released merely
+because a later question heading parsed. Repeated exported question IDs remain scoped
+by source provenance, occurrence and locator; they are not a merge instruction.
+
+All safely assessable source predicates continue to be collected rather than returning
+at the first failure. No source prerequisite check was marked not-evaluated in the final
+candidate manifest. Target readiness, recovery and concurrency remain unverified; the
+source validator does not treat their absence as a source failure.
+
+TEST EVIDENCE AND LIMITS
+-------------------------
+- Existing standalone synthetic suite: 143 checks passed, no real source or working DB.
+- Focused fabricated format/negative regressions: 70 checks passed.
+- Aggregate-matrix and output-redaction canaries: 4 checks passed before final source scan.
+- SQLite writer feature suite: 4 tests / 45 assertions passed. It covers rollback,
+  attribution, historical likes, explicit zero, retry/edit conflicts and query fallback.
+  Its environment now forces an in-memory configuration before framework bootstrap.
+- Parser/scanner PHPUnit suites: 10 tests / 142 assertions passed.
+- Fabricated authenticated backup/archive tests: 5 checks passed under scoped file
+  approval; exact private ACL verification passed. Relevant new PHP files passed syntax.
+- MySQL/MariaDB rehearsal results: none yet. SQLite and syntax checks are not target-
+  engine compatibility. Prepared isolated scripts cover actual writer, recovery holds,
+  concurrent workers and the actual parser-to-writer path; they remain unexecuted.
+
+ACTUAL IMPORT RESULTS
+----------------------
+Questions 0; answers 0; replies 0; historical baselines 0.
+Recognized/absent/unresolved attribution records imported: 0 / 0 / 0.
+Idempotent skips 0; attempted/rolled-back real units 0; media imported 0.
+Source files modified 0. Final source integrity passed with 0 changes, moves or removals.
+No registered unknown user, fake voter, delivery, mention, indexing or public publication
+was created by this work. No actual discussions were rendered for AI inspection.
+
+RECOVERY AND NEXT EXECUTION
+----------------------------
+The recovery command defaults to an aggregate plan. Explicit recovery holds complete
+units with changed content, later native activity or dependencies; it retains encrypted
+provenance and batch audit. Logical links without foreign keys require an owner-established
+quiet writer window. It was not executed on real content. See the recovery procedure.
+
+After exact schema access is genuinely verified, the existing authorization permits:
+fresh backup refresh; isolated restore verification; targeted migration/writer/recovery/
+concurrency/pipeline rehearsals; reviewed import migrations only; and complete source-
+validated units through the existing guarded writer. The executor rejects missing or
+stale evidence and rechecks source fingerprints immediately before writing. No further
+blanket import confirmation is needed.
+
+PRIVACY
+---------
+Only deterministic local programs processed source bytes or private backup data. The
+displayed output and this report contain fixed diagnostics and aggregate counts. Agents
+received code and fabricated fixtures only. No private manifest, filename, source text,
+author, date, source counter, SQL binding, row or screenshot was exposed in this turn.
+The earlier filename-exposure disclosure remains preserved without repeating names.

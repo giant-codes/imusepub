@@ -1,0 +1,82 @@
+<p class="q-guide-lede">This is the whole loop, in order, with the parts that actually decide the outcome marked as such. It is deliberately unglamorous: most of what follows is about sequencing and hygiene, not about finding a magic BIN.</p>
+
+<p class="q-meta"><em>Written for someone who has read a few threads and wants the whole shape before touching anything.</em></p>
+
+<h2>What this actually is</h2>
+
+<p>"The carding method" is not one technique. It is a chain of five separate jobs, and each one has its own failure mode. Run them in the wrong order and you will spend money learning things the threads already know.</p>
+
+<ol>
+    <li><strong>Source a card.</strong> A card number, an expiry, a CVV and a name. Where it came from determines how much checking it needs.</li>
+    <li><strong>Check it.</strong> Establish whether it will authorise at all, and at what kind of merchant, before committing to a plan.</li>
+    <li><strong>Match the environment.</strong> The browser, the connection and the billing details all have to agree with each other and look unremarkable.</li>
+    <li><strong>Spend it somewhere sensible.</strong> A merchant whose checkout does not fight you and whose goods you can move on.</li>
+    <li><strong>Cash out.</strong> Turn goods or authorisations into money you can hold.</li>
+</ol>
+
+<p>Steps 1–3 cost almost nothing and decide everything. Steps 4–5 are where the money is and where most people start, which is the wrong way round.</p>
+
+<h2>Requirements</h2>
+
+<p>You need less than you think, and the minimum is genuinely minimal:</p>
+
+<ul>
+    <li><strong>A working browser profile per identity.</strong> Not a whole second machine. An anti-detect browser or a clean profile with consistent timezone, language and screen size. <em>Consistency matters more than the tool</em> — half the failures people blame on their "setup" are one setting changed and four left alone.</li>
+    <li><strong>A connection that does not leak.</strong> Residential is the default answer; mobile is often better for banks. Datacentre ranges get noticed quickly at both. <span class="q-todo">25 December 2017</span></li>
+    <li><strong>A card source.</strong> Even a handful is enough to learn on. <span class="q-todo">23 September 2017</span></li>
+    <li><strong>A bank log, eventually.</strong> Not for your first run. It matters once you want the cashout side, not before.</li>
+    <li><strong>A place for goods to land.</strong> If you plan to resell rather than use the goods, sort this before the first order, not after.</li>
+    <li><strong>A spreadsheet.</strong> One row per attempt: date, merchant, card origin, amount, result, and what you changed. Without it you will repeat the same mistake in a new month and call it bad luck.</li>
+</ul>
+
+<h2>Current state of the method</h2>
+
+<p>Three things have moved since the older threads in this topic were written, and all three make the loop harder than it used to be:</p>
+
+<ul>
+    <li><strong>Challenge rates are up.</strong> The stock described as non-VBV in 2015 threads is not the stock you are buying now. Treat any "non-VBV" list as a starting point and re-check it yourself.</li>
+    <li><strong>Device and behavioural scoring is the main gate, not the card.</strong> Merchants increasingly decide on the browser fingerprint and session behaviour before the authorisation is even attempted. A perfect card in a bad profile declines.</li>
+    <li><strong>Instant-goods merchants are contested.</strong> Gift cards and similar are the fastest way to see whether a card works, and also the most hammered, so expect tighter limits.</li>
+</ul>
+
+<p>The counter-move is the same as it has always been: smaller amounts, slower pace, one variable changed at a time.</p>
+
+<h2>The loop, step by step</h2>
+
+<h3>1. Prepare the identity before you touch a card</h3>
+<p>Pick a country, then an identity inside it: name, address, a phone number that matches the country, and an email that is not brand new. Build the browser profile around that identity first — timezone, language, resolution. Only then start.</p>
+<p>Doing this in the other order is the single most common beginner mistake. If the profile is built after the first attempt, the profile has a history that does not match the story.</p>
+
+<h3>2. Verify the card cheaply</h3>
+<p>Use a small authorisation at a merchant you do not care about, at an amount small enough that losing it means nothing. You are not testing the card, you are testing the <em>combination</em> of card, profile and connection. Note the result.</p>
+<p>Do not repeat on the same card within minutes. Some issuers score velocity on the account and a burst of small attempts looks automated.</p>
+
+<h3>3. Match billing details to the card, not to convenience</h3>
+<p>The address on the card is the address you give the merchant. Where the card source included an address, use it exactly as given, including the format the issuer uses (postcode before city, for example). Reformatted addresses fail AVS for no reason anyone can explain at the time.</p>
+
+<h3>4. Choose the merchant on the checkout, not the brand</h3>
+<p>Two merchants selling the same thing behave completely differently. What matters is the cart platform, the payment processor and whether the site runs its own risk scoring. Instant-delivery goods for a test, a physical goods merchant for the real run.</p>
+<p>Read one of the site-specific threads before committing. Ten minutes there beats a failed order.</p>
+
+<h3>5. Cash out as a separate exercise</h3>
+<p>Decide on the exit before the spend. If you are reselling, price in the fee, the waiting time and the risk that the item does not sell. If you are using a bank log for the receiving end, the log's account has to be able to accept the amount without a hold.</p>
+
+<h2>Common failure modes</h2>
+
+<ul>
+    <li><strong>Card reported dead when the profile was the problem.</strong> Change one thing — the connection — and retry before writing the card off.</li>
+    <li><strong>AVS mismatch from reformatting.</strong> Copy the address, do not tidy it.</li>
+    <li><strong>Amount too round.</strong> A basket of exactly 100.00 looks less human than 97.43. Not decisive, but free.</li>
+    <li><strong>Testing on the merchant you want to succeed at.</strong> Wasting a good merchant's tolerance on a card you have not verified.</li>
+    <li><strong>Reusing one address for everything.</strong> Fine early, a liability once you have volume. <span class="q-todo">22 February 2023</span></li>
+    <li><strong>No records.</strong> The most expensive failure, because it makes every future decision a guess.</li>
+</ul>
+
+<h2>If it does not work</h2>
+
+<p>Stop after three attempts on the same card and same merchant. Change <em>one</em> variable: the connection, then the profile, then the merchant. If it fails after that, the card is the problem and you should move on rather than spending an evening on a card worth a few pounds.</p>
+
+<p>Check the <a href="/topics/method">method topic</a> for the current view — this guide is the shape, the threads are the detail, and they are newer than the parts of this page that are not dated.</p>
+
+<p class="q-guide-lastverified"><strong>Last verified:</strong> <span class="q-todo">11 October 2024</span></p>
+

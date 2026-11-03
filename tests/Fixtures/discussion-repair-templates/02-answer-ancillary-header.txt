@@ -1,0 +1,9 @@
+QUESTION 9002 — Fabricated ancillary boundary
+H1: Where does fabricated ancillary metadata belong?
+Asked: 2025-02-03
+Asked by: Fabricated_Asker
+FixtureField: Fabricated private metadata value
+This is fabricated visible question context.
+Answer 1 — @Fabricated_Author — ▲ 11 — 2025-02-03 — fabricated-ancillary-tag
+This fabricated answer body remains visible.
+@Fabricated_Reply — This fabricated reply remains visible. — 2025-02-04

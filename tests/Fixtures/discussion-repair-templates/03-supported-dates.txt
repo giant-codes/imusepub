@@ -1,0 +1,20 @@
+QUESTION 9003 — Fabricated date representations
+H1: Which date representations does this fabricated example verify?
+Asked: 2025-02-03
+Asked by: Fabricated_Asker
+All dates in this example are fabricated and represent the same calendar day.
+Answer 1 — @Fabricated_Author_One — ▲ 1 — 2025-02-03
+This fabricated answer demonstrates a year-month-day date with hyphens.
+@Fabricated_Reply_One — Fabricated reply using the same date representation. — 2025-02-03
+Answer 2 — @Fabricated_Author_Two — ▲ 2 — 2025/02/03
+This fabricated answer demonstrates a year/month/day date with slashes.
+@Fabricated_Reply_Two — Fabricated reply using the same date representation. — 2025/02/03
+Answer 3 — @Fabricated_Author_Three — ▲ 3 — 3 February 2025
+This fabricated answer demonstrates day, full English month name and year.
+@Fabricated_Reply_Three — Fabricated reply using the same date representation. — 3 February 2025
+Answer 4 — @Fabricated_Author_Four — ▲ 4 — February 3 2025
+This fabricated answer demonstrates full English month name, day and year without a comma.
+@Fabricated_Reply_Four — Fabricated reply using the same date representation. — February 3 2025
+Answer 5 — @Fabricated_Author_Five — ▲ 5 — February 3, 2025
+This fabricated answer demonstrates full English month name, day and year with a comma.
+@Fabricated_Reply_Five — Fabricated reply using the same date representation. — February 3, 2025

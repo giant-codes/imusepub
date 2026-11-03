@@ -1,0 +1,117 @@
+/* Related-discussion linking block: thread and hub cross links. */
+.q-related-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.q-related-list li { display: grid; gap: .15rem; }
+.q-related-list a { color: inherit; text-decoration: none; font-size: .93rem; line-height: 1.35; }
+.q-related-list a:hover { text-decoration: underline; }
+.q-related-more { display: inline-block; margin-top: .6rem; opacity: .8; }
+.q-hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .6rem; }
+.q-hub-link { display: block; padding: .7rem .8rem; border-radius: .6rem; background: rgba(255,255,255,.04); text-decoration: none; color: inherit; }
+.q-hub-link:hover { background: rgba(255,255,255,.09); }
+/* Visible breadcrumb trail on reply pages (mirrors the BreadcrumbList JSON-LD). */
+.q-breadcrumb { margin: 0 0 .7rem; font-size: .8rem; opacity: .85; }
+.q-breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; gap: .35rem; margin: 0; padding: 0; }
+.q-breadcrumb li + li::before { content: '›'; margin-right: .35rem; opacity: .6; }
+.q-breadcrumb a { color: inherit; text-decoration: none; }
+.q-breadcrumb a:hover { text-decoration: underline; }
+.q-breadcrumb [aria-current="page"] { opacity: .75; }
+
+/* <picture> wrappers around the hero art must not alter the hero boxes. */
+body:has(.q-landing) .q-hero-art picture,
+body.member-dashboard-page .member-welcome-art picture { display: block; width: 100%; height: 100%; }
+
+/* Hub index block: top threads by weighted score, above the paginated grid. */
+.q-hub-top { padding: .8rem 1rem; }
+.q-hub-top summary { cursor: pointer; font-weight: 650; }
+.q-hub-top-list { list-style: none; margin: .7rem 0 0; padding: 0; display: grid; gap: .45rem; counter-reset: hubtop; }
+.q-hub-top-list li { display: grid; grid-template-columns: 1.6rem 1fr auto; gap: .5rem; align-items: baseline; }
+.q-hub-top-list li::before { counter-increment: hubtop; content: counter(hubtop); opacity: .55; font-variant-numeric: tabular-nums; }
+.q-hub-top-list a { color: inherit; text-decoration: none; }
+.q-hub-top-list a:hover { text-decoration: underline; }
+
+/* "Still working?" verification line and button. */
+.q-verified { margin: .35rem 0 0; color: #39e59a; }
+.q-verified-stale { color: inherit; opacity: .62; }
+.q-verify-form { margin: .5rem 0 0; }
+.q-verify-action[disabled] { opacity: .6; cursor: default; }
+.q-verify-action .q-meta { opacity: .7; }
+
+/* Sanitized reply markup: tables and code need a little help in a dark theme. */
+.q-thread-comment table, .q-thread-comment .rich-content table { border-collapse: collapse; margin: .5rem 0; }
+.q-thread-comment td, .q-thread-comment th { border: 1px solid rgba(57,229,154,.28); padding: .25rem .5rem; }
+.q-thread-comment pre { overflow-x: auto; padding: .5rem .6rem; border-radius: .4rem; background: rgba(255,255,255,.05); }
+.q-thread-comment code { font-size: .92em; }
+
+/* Archived (hidden) thread tombstone. */
+.q-archived-note { display: flex; gap: .6rem; align-items: flex-start; font-size: .9rem; opacity: .85; border-left: 3px solid rgba(57,229,154,.45); }
+.q-archived-note i { margin-top: .15rem; }
+
+/* Allowlisted embeds inside sanitized content stay responsive and never overflow. */
+.rich-content iframe, .q-thread-comment iframe { max-width: 100%; border: 0; border-radius: .4rem; margin: .5rem 0; }
+
+/* Publisher / static pages (about, policy, corrections, contact, verification). */
+.q-static { max-width: 760px; margin: 0 auto; padding: 1rem 1rem 3rem; }
+.q-static-body { padding: 1.6rem 1.8rem 2rem; }
+.q-static-body h1 { margin: .3rem 0 1rem; font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.q-static-body h2 { margin: 1.9rem 0 .6rem; font-size: 1.12rem; }
+.q-static-body h3 { margin: 1.2rem 0 .4rem; font-size: .98rem; }
+.q-static-lede { font-size: 1.02rem; opacity: .92; margin-bottom: 1.2rem; }
+.q-static-body p { line-height: 1.62; }
+.q-static-body ul, .q-static-body ol { padding-left: 1.15rem; display: grid; gap: .4rem; line-height: 1.58; }
+.q-static-body li { line-height: 1.58; }
+.q-static-body code { background: rgba(255,255,255,.07); padding: .1rem .35rem; border-radius: .25rem; font-size: .9em; }
+.q-static-note { border-left: 3px solid rgba(57,229,154,.5); background: rgba(57,229,154,.05); padding: .9rem 1.1rem; border-radius: 0 .4rem .4rem 0; margin: 1rem 0; }
+.q-static-note p:first-child { margin-top: 0; }
+.q-static-note p:last-child { margin-bottom: 0; }
+.q-static-split { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+@media (max-width: 640px) { .q-static-split { grid-template-columns: 1fr; } }
+.q-static-links, .q-static-steps { display: grid; gap: .55rem; }
+.q-static-contact { margin: 1.1rem 0 1.4rem; }
+.q-static-email { font-size: 1.12rem; margin: 0 0 .3rem; }
+.q-static-foot { margin-top: 2rem; opacity: .75; }
+/* Tag hub editorial intro (hand-drafted, above the listing). */
+.q-hub-intro { margin: .2rem 0 1rem; max-width: 70ch; line-height: 1.6; opacity: .9; }
+
+/* Guides. */
+.q-guide-item { padding: .9rem 0; border-bottom: 1px solid rgba(255,255,255,.07); }
+.q-guide-item h2 { margin: 0 0 .35rem; font-size: 1.15rem; color: var(--dq-green, #35f58a); }
+.q-guide-item h2 a { color: inherit; }
+.q-guides > .q-static-body > h1,
+.q-guides > .q-static-body > h2 { color: var(--dq-green, #35f58a); }
+.q-guides > .q-static-body > p { color: var(--q-secondary, #c0cac4); }
+.q-guides > .q-static-body > .q-static-lede { color: var(--dq-muted, #9ba8a1); }
+.q-guide-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 1.2rem; align-items: start; }
+@media (max-width: 900px) { .q-guide-layout { grid-template-columns: 1fr; } }
+.q-guide-body { padding: 1.6rem 1.8rem 2rem; }
+.q-guide-body > h1 { color: var(--dq-green, #35f58a); line-height: 1.2; }
+.q-guide-meta { margin: .2rem 0 1.2rem; }
+.q-guide-content { color: var(--q-secondary, #c0cac4); }
+.q-guide-content h2 { margin: 1.8rem 0 .5rem; font-size: 1.12rem; color: var(--dq-green-bright, #48ffa0); }
+.q-guide-content h3 { margin: 1.3rem 0 .4rem; font-size: 1rem; color: var(--dq-blue, #00afff); }
+.q-guide-content p, .q-guide-content li { color: var(--q-secondary, #c0cac4); line-height: 1.65; }
+.q-guide-content strong, .q-guide-content b { color: var(--dq-white, #f4f7f5); }
+.q-guide-content li::marker { color: var(--dq-green, #35f58a); }
+.q-guide-content ol, .q-guide-content ul { padding-left: 1.2rem; display: grid; gap: .4rem; }
+.q-guide-credit { margin-top: 2rem; opacity: .72; }
+/* Draft markers and the dated last-verified line inside guide bodies. */
+.q-todo { opacity: .8; font-style: italic; }
+.q-guide-content .q-guide-lastverified { border-left: 3px solid rgba(57,229,154,.5); padding-left: .8rem; margin-top: 2rem; }
+.q-guide-content .q-guide-lede { font-size: 1.04rem; }
+.q-guide-aside { display: grid; gap: 1rem; }
+/* Hub -> guide promotional block, sits above the index block. */
+.q-hub-leading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: start; margin-bottom: 1rem; }
+@media (max-width: 820px) { .q-hub-leading { grid-template-columns: 1fr; } }
+.q-hub-leading .q-hub-guide { margin-bottom: 0; height: 100%; }
+.q-hub-leading .q-hub-top { margin: 0; }
+.q-hub-guide { display: flex; gap: .8rem; align-items: center; justify-content: space-between; text-decoration: none; color: inherit; padding: 1rem 1.1rem; margin-bottom: 1rem; border-left: 3px solid rgba(57,229,154,.55); }
+.q-hub-guide strong { display: block; }
+.q-hub-guide span.q-meta { display: block; margin-top: .2rem; }
+.q-hub-guide .q-button-secondary { flex: 0 0 auto; }
+/* Guide link in a thread sidebar. */
+.q-thread-guide-link { display: block; margin-top: .5rem; }
+
+/* Footer publisher links. */
+.q-footer nav a { white-space: nowrap; }
+
+
+
+

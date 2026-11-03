@@ -1,0 +1,38 @@
+QUESVI HISTORICAL IMPORT RECOVERY
+
+Recovery is an explicit later operation. The importer never invokes it automatically.
+Keep the private encrypted backup, its key, receipts, and staging intact. Do not restore
+an old database dump over later activity or roll back migration history to remove a batch.
+
+1. Identify the exact original batch from its protected import receipt. A retry batch
+   does not own units that it merely skipped. Recovery uses units.batch_id, not the
+   reusable file association.
+2. Obtain a fresh protected backup before any recovery. Verify that the intended local
+   Quesvi destination and the expected import schema are selected.
+3. Run discussions:recover --batch=<opaque original batch ID> for an aggregate plan.
+   It checks encrypted provenance, current content, attribution, dates, baselines, media,
+   incoming foreign keys, native answers/comments/reactions, and logical references.
+4. Any later native activity or changed content holds that complete unit. Review held
+   units separately; do not delete their dependents or waive the hold. Unrelated batches
+   and native content are outside the recovery scope.
+5. Before explicit execution, the owner must establish a window without content or
+   logical-reference writers. Parent locks protect foreign-key insertion races, while
+   logical links without foreign keys also require this quiet window. No service is
+   automatically stopped by the command. If such a window cannot be established,
+   leave recovery unexecuted.
+6. After the owner explicitly requests recovery in that window, use --execute with
+   --writers-quiescent. The latter is an acknowledgement of an established condition,
+   not a way to create it. Each safe complete unit has its own transaction.
+7. Recovery removes only that unit's imported baseline, replies, answers and question.
+   It retains encrypted provenance, authors, counters, receipts, file and batch audit.
+   Recovered receipts prevent a later source rerun from silently recreating the content.
+8. Re-plan afterward and report recovered, held and already-recovered counts. Keep all
+   failed/interrupted batch receipts. An interrupted in-progress batch requires an
+   explicit no-active-writer audit before its status may be marked failed for recovery.
+
+The current writer imports no media and fetches no remote attachments. If a later writer
+adds media, it must first provide a batch-owned media manifest and a separately tested
+filesystem recovery procedure; database transactions do not undo filesystem changes.
+
+Target-engine rehearsal must prove native-dependency holds, unrelated-content survival,
+safe owned-target removal, retained audit, and repeated recovery before live import.

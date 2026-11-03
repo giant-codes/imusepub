@@ -1,0 +1,17 @@
+## QUESTION 9001 — fabricated title?
+Asked: 3 February 2025
+Asked by: Synthetic Asker One
+Slug: fabricated-one
+**Answer 1 · BareAuthor · ▲ 11 · 2025-02-03**
+Fabricated body? A literal ▲ 800 is body text.
+Answer 77 — a heading-like line without author/date/counter evidence.
+> Answer 78 — a quoted structural-looking line.
+bare_reply — fabricated reply mentioning @MarkedAuthor with an internal — dash. — 2025-02-04
+Answer 2 — @fake_two — ▲ 4 — 2025/02/05
+Second fabricated body.
+QUESTION 9002 — second fabricated title
+Asked: 6 February 2025
+Asked by: @Synthetic Asker Two
+Answer 1 · @fake_three · ▲ 7 · 2025-02-06
+Second question, repeated answer number.
+Answer 2 · @fake_four · ▲ 3 · 2025-02-07

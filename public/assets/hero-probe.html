@@ -1,0 +1,44 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>hero probe</title>
+<style>body{margin:0;font:12px monospace}iframe{border:0;display:block}</style></head>
+<body>
+<pre id="out">running…</pre>
+<iframe id="f"></iframe>
+<script>
+const w = parseInt(new URLSearchParams(location.search).get('w') || '1440', 10);
+const h = w <= 760 ? 900 : 1400;
+const f = document.getElementById('f');
+f.style.width = w + 'px';
+f.style.height = h + 'px';
+f.src = new URLSearchParams(location.search).get('p') || '/darkquora/login';
+
+f.onload = () => {
+  const lines = [];
+  try {
+    const d = f.contentWindow.document;
+    const els = [
+      ['media', d.querySelector('.dq-auth-story-media')],
+      ['img', d.querySelector('.dq-auth-story-media img')],
+      ['before(::before)', d.querySelector('.dq-auth-story')],
+    ];
+    lines.push('viewport=' + w + 'x' + h);
+    for (const [label, el] of els) {
+      if (!el) { lines.push(label + ': MISSING'); continue; }
+      const cs = f.contentWindow.getComputedStyle(el, label.startsWith('before') ? '::before' : undefined);
+      const keys = label.startsWith('before')
+        ? ['backgroundImage', 'backgroundSize', 'backgroundPosition', 'opacity', 'inset', 'maskImage']
+        : ['position', 'inset', 'opacity', 'objectFit', 'objectPosition', 'width', 'height', 'maskImage', 'display'];
+      lines.push(label + ':');
+      for (const k of keys) lines.push('   ' + k + ' = ' + cs[k]);
+    }
+    const res = f.contentWindow.performance.getEntriesByType('resource').map(r => r.name);
+    lines.push('requests matching dark-quora-hero: ' + res.filter(n => n.includes('dark-quora-hero')).length);
+    res.filter(n => n.includes('dark-quora-hero')).forEach(n => lines.push('   ' + n.split('/').pop()));
+    lines.push('requests matching community-globe: ' + res.filter(n => n.includes('community-globe')).map(n => n.split('/').pop()).join(', '));
+    lines.push('requests matching community-wide: ' + res.filter(n => n.includes('community-wide')).map(n => n.split('/').pop()).join(', '));
+  } catch (e) { lines.push('ERROR ' + e); }
+  document.getElementById('out').textContent = lines.join('\n');
+  document.title = 'done';
+};
+</script>
+</body></html>

@@ -1,0 +1,96 @@
+# Dark Quora smoke manifest — one URL per line.
+# Optional second field is the expected status; default is "200 301".
+# Anything else fails the run. Lines starting with # are comments.
+
+/
+/topics
+
+# hubs — large, mid, 3-thread, 1-thread, empty, hidden
+/topics/method
+/topics/troubleshooting
+/topics/orders
+/topics/reply-page-fixtures
+/topics/arts
+/topics/lifestyle 404
+
+# threads spanning the date range
+/about-you-carding-fashion-in-europe
+/what-is-carding-and-how-does-it-actually-work
+/how-do-carders-actually-use-bins-to-pick-cards
+/how-do-online-retailers-detect-card-not-present-fraud
+/how-does-a-non-vbv-bin-checker-work
+/can-you-use-your-own-address-as-a-drop-and-when-does-that-stop-working
+/does-a-bank-log-need-otp-included
+/how-do-you-check-a-retailers-fraud-stack-before-ordering
+/reply-page-fixtures-question
+/what-skills-do-you-need-before-you-start-carding
+
+# reply pages
+/answers/137399/comments
+/answers/137395/comments
+/answers/137394/comments
+/answers/137393/comments
+/answers/137392/comments
+/answers/137391/comments
+/answers/137390/comments
+/answers/137389/comments
+/answers/137388/comments
+/answers/137387/comments
+
+# profiles
+/user/ronald_torres
+/user/HlomaniM
+/user/davidy692
+/user/ronald1994
+/user/pioneer
+
+# tag pages
+/topics/carding
+/topics/crypto
+/topics/hacking
+
+# pagination
+/topics/method?page=2
+/topics/troubleshooting?page=2
+/what-is-carding-and-how-does-it-actually-work?page=2
+/what-skills-do-you-need-before-you-start-carding?page=2
+
+# sitemap index and every chunk
+/sitemap.xml
+/sitemap-main.xml
+/sitemap-replies-1.xml
+/sitemap-replies-2.xml
+
+# auth, listings, search
+/login
+/signup
+/search
+/discover
+/people
+
+# publisher pages (E-E-A-T)
+/about
+/editorial-policy
+/corrections
+/contact
+/how-verification-works
+
+# guides
+/guides
+/guides/the-carding-method-end-to-end
+/guides/crypto-rails-and-cashout
+/guides/the-jargon-defined-properly
+
+# a real 404
+/definitely-not-a-page-xyz 404
+
+# more threads for breadth
+/how-does-the-paypal-carding-method-work
+/how-much-money-can-you-realistically-make-carding
+/what-is-a-high-success-bin-and-how-do-you-find-one
+/do-european-cards-work-for-carding-without-an-otp
+/how-does-the-cc-to-btc-method-work
+/how-do-you-check-a-card-before-using-it
+/how-do-you-avoid-a-paper-trail-when-shipping
+/can-you-card-with-apple-pay
+/do-you-need-a-drop-to-cash-out-a-bank-log

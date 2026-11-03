@@ -1,0 +1,7 @@
+@extends('admin.layout')
+@section('title','Global search')
+@section('content')
+<header class="q-admin-heading"><p>ADMIN TOOLS</p><h1>Search Dark Quora</h1></header>
+<form class="q-admin-panel" method="get" action="{{ app_url('admin/search') }}"><label>Search usernames, emails, IDs, discussions, and topics<input name="q" value="{{ $term }}" required minlength="2" maxlength="120"></label><button class="q-admin-button">Search</button></form>
+@foreach(['users'=>'Users','questions'=>'Questions','answers'=>'Answers','replies'=>'Replies','topics'=>'Topics'] as $key=>$label)<section class="q-admin-panel q-admin-search-result"><h2>{{ $label }} ({{ ${$key}->count() }})</h2>@forelse(${$key} as $item)<div class="q-admin-event">@if($key==='users')<a href="{{ app_url('admin/users/'.$item->id) }}"><x-user-identity :username="$item->username" :user-id="$item->id" /> · {{ $item->email }} (#{{ $item->id }})</a>@elseif($key==='questions')<a href="{{ app_url('admin/content/question/'.$item->id) }}">#{{ $item->id }} · {{ $item->title }}</a>@elseif($key==='answers')<a href="{{ app_url('admin/content/answer/'.$item->id) }}">Answer #{{ $item->id }} · {{ \Illuminate\Support\Str::limit(strip_tags($item->body),180) }}</a>@elseif($key==='replies')<a href="{{ app_url('admin/content/comment/'.$item->id) }}">Reply #{{ $item->id }} · {{ \Illuminate\Support\Str::limit(strip_tags($item->body),180) }}</a>@else<a href="{{ app_url('topics/'.$item->slug) }}">{{ $item->name }}</a>@endif</div>@empty<p>No matching {{ strtolower($label) }}.</p>@endforelse</section>@endforeach
+@endsection

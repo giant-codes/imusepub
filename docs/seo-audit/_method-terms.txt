@@ -1,0 +1,425 @@
+TOP UNIGRAMS (top 300)
+  223  carding
+  104  work
+   89  change
+   56  worth
+   52  differ
+   48  matter
+   46  without
+   43  data
+   42  keep
+   40  behaviour
+   36  handle
+   34  first
+   33  where
+   33  account
+   33  vertical
+   32  help
+   31  run
+   31  pickup
+   29  before
+   27  properly
+   26  card
+   26  order
+   26  plan
+   25  useful
+   24  track
+   23  time
+   23  across
+   23  sheet
+   22  method
+   22  belongs
+   22  store
+   22  new
+   22  local
+   21  risk
+   21  build
+   21  long
+   21  log
+   21  accounts
+   21  shop
+   20  between
+   20  good
+   20  look
+   20  makes
+   20  set
+   20  check
+   20  behave
+   20  vendor
+   20  limits
+   20  dispute
+   19  test
+   19  like
+   18  read
+   18  review
+   18  happens
+   18  need
+   18  affect
+   18  rails
+   18  banking
+   17  delivery
+   17  address
+   17  site
+   17  cards
+   17  atm
+   16  stop
+   16  price
+   16  much
+   16  source
+   16  often
+   16  credit
+   15  tell
+   15  money
+   15  quality
+   15  email
+   15  own
+   15  orders
+   15  kills
+   14  write
+   14  choose
+   14  better
+   14  avoid
+   14  cover
+   14  safely
+   14  batch
+   14  scale
+   14  mobile
+   14  goods
+   14  drop
+   14  terminal
+   13  list
+   13  wallets
+   13  flow
+   13  windows
+   13  resale
+   13  bank
+   13  gear
+   12  works
+   12  notes
+   12  access
+   12  decide
+   12  manage
+   12  records
+   12  online
+   12  refund
+   12  claims
+   12  sites
+   12  ranges
+   11  break
+   11  have
+   11  name
+   11  fairly
+   11  terms
+   11  day
+   11  stock
+   11  value
+   11  merchant
+   11  systems
+   11  old
+   11  returns
+   11  fashion
+   10  checkout
+   10  tools
+   10  prepare
+   10  crypto
+   10  record
+   10  practice
+   10  after
+   10  bad
+   10  audit
+   10  number
+   10  evidence
+   10  vendors
+   10  tax
+   10  small
+   10  market
+   10  over
+   10  checkouts
+   10  buy
+   10  document
+   10  give
+   10  unit
+   10  business
+    9  fail
+    9  people
+    9  cash
+    9  rate
+    9  best
+    9  logs
+    9  services
+    9  post
+    9  timing
+    9  beginner
+    9  non
+    9  retail
+    9  grocery
+    9  subscriptions
+    9  fitting
+    9  banks
+    8  goes
+    8  security
+    8  fit
+    8  detect
+    8  contain
+    8  reputation
+    8  usefully
+    8  cost
+    8  archive
+    8  mean
+    8  identity
+    8  age
+    8  live
+    8  testing
+    8  pick
+    8  split
+    8  scams
+    8  support
+    8  trust
+    8  process
+    8  currency
+    8  more
+    8  service
+    8  outcomes
+    8  device
+    8  retire
+    8  return
+    8  fees
+    8  drops
+    8  failure
+    8  skim
+    8  vbv
+    7  take
+    7  know
+    7  results
+    7  tool
+    7  paying
+    7  community
+    7  many
+    7  code
+    7  make
+    7  stay
+    7  monthly
+    7  codes
+    7  recover
+    7  spot
+    7  verify
+    7  sample
+    7  show
+    7  multi
+    7  per
+    7  buying
+    7  expect
+    7  several
+    7  simple
+    7  sensibly
+    7  subscription
+    7  margin
+    7  rules
+    7  ask
+    7  platforms
+    7  regional
+    7  sensible
+    7  enough
+    7  addresses
+    7  costs
+    7  cleanly
+    7  courier
+    7  collection
+    7  volume
+    7  skimmer
+    7  week
+    7  stored
+    6  learning
+    6  difference
+    6  single
+    6  working
+    6  chain
+    6  realistic
+    6  early
+    6  someone
+    6  writing
+    6  machine
+    6  sessions
+    6  rather
+    6  reduce
+    6  weekly
+    6  losing
+    6  daily
+    6  require
+    6  every
+    6  history
+    6  personal
+    6  bulk
+    6  patterns
+    6  involve
+    6  full
+    6  feedback
+    6  common
+    6  abuse
+    6  insurance
+    6  high
+    6  honestly
+    6  methods
+    6  emv
+    6  advice
+    6  stores
+    6  usually
+    6  checks
+    6  marketplaces
+    6  hours
+    6  differently
+    6  teach
+    6  trade
+    6  channels
+    6  apps
+    6  phone
+    6  transaction
+    6  reveal
+    6  mistakes
+    6  supplier
+    6  types
+    6  signals
+    6  compute
+    6  gift
+    6  repeat
+    6  skimming
+    6  partner
+    6  rhythm
+    6  reference
+    6  numbers
+    6  fastest
+    6  merchants
+    5  job
+    5  include
+    5  start
+    5  backup
+    5  find
+    5  problem
+    5  report
+    5  summary
+    5  yourself
+    5  beat
+
+TOP BIGRAMS (top 60)
+   16  look like
+    9  sheet track
+    8  non vbv
+    7  carding grocery
+    6  change behaviour
+    6  rails behaviour
+    6  mobile money
+    5  post mortem
+    5  account age
+    5  claims work
+    5  matter more
+    5  gift card
+    5  onboard new
+    5  local rails
+    4  method work
+    4  difference between
+    4  work best
+    4  before buying
+    4  scams work
+    4  without losing
+    4  over time
+    4  timing matter
+    4  behave differently
+    4  change outcomes
+    4  new method
+    4  subscriptions vertical
+    4  local banking
+    4  local behaviour
+    3  method where
+    3  carding method
+    3  chain custody
+    3  without drowning
+    3  monthly audit
+    3  audit cover
+    3  recover after
+    3  age matter
+    3  email domains
+    3  small shop
+    3  worth building
+    3  change risk
+    3  source funds
+    3  change results
+    3  windows affect
+    3  rate limits
+    3  long term
+    3  return windows
+    3  channels worth
+    3  phone number
+    3  courier claims
+    3  site list
+    3  differ between
+    3  change pickup
+    3  differ region
+    3  apps differ
+    3  between runs
+    3  store pickup
+    3  returns work
+    3  change plan
+    3  time day
+    3  limits change
+
+CO-ASSIGNED TOPICS (threads also filed here)
+  118  ops
+  117  stores
+   82  verticals
+   78  countries
+   57  legal
+   51  crypto
+   49  core
+   47  comms
+   46  sites
+   44  shops
+   44  skimming
+   42  career
+   42  pickup
+   42  sourcing
+   41  money
+   38  drops
+   36  misc
+   34  standards
+   33  sheets
+   33  diary
+   32  practice
+   32  trading
+   31  deep
+   31  atm
+   30  scale
+   30  quality
+   30  trends
+   29  risk
+   29  refunds
+   29  web
+   28  osint
+   27  paperwork
+   27  context
+   27  nonvbv
+   26  opsec
+   25  data
+   25  terminals
+   25  accounts
+   24  checklist
+   24  logs
+   23  History
+   23  emv
+   22  troubleshooting
+   20  markets
+   20  dev
+   19  defence
+   19  credit
+   19  glossary
+   18  lists
+   17  vendors
+   17  gear
+   17  storage
+   16  Finance
+   16  culture
+   15  apt
+   14  email
+   14  cards
+   14  scams
+   14  observability
+   14  basics

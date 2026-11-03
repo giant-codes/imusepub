@@ -1,0 +1,94 @@
+<?php
+
+use Illuminate\Support\Facades\URL;
+
+function app_url(string $path = ''): string
+{
+    $site = parse_url(config('app.url', 'http://localhost/darkquora'));
+    $base = rtrim((string) ($site['path'] ?? ''), '/');
+    $origin = ($site['scheme'] ?? 'http').'://'.($site['host'] ?? 'localhost').(isset($site['port']) ? ':'.$site['port'] : '');
+    if (! app()->runningInConsole()) {
+        $origin = request()->getSchemeAndHttpHost();
+    }
+    $parts = parse_url($path);
+    $route = (string) ($parts['path'] ?? '');
+    foreach (array_unique([$base, '/giantpips']) as $prefix) {
+        if ($prefix !== '' && ($route === $prefix || str_starts_with($route, $prefix.'/'))) {
+            $route = substr($route, strlen($prefix));
+            break;
+        }
+    }
+    $segments = [];
+    foreach (explode('/', trim($route, '/')) as $segment) {
+        if ($segment === '' || $segment === '.') { continue; }
+        if ($segment === '..') { array_pop($segments); continue; }
+        $segments[] = $segment;
+    }
+    if (($segments[0] ?? '') === 'dashboard' && count($segments) > 1) { array_shift($segments); }
+    $route = preg_replace('/\.php$/i', '', implode('/', $segments));
+    $route = match ($route) { 'auth/logout' => 'logout', 'index' => '', 'communities/index' => 'communities', default => $route };
+    return $origin.$base.'/'.$route.(isset($parts['query']) ? '?'.$parts['query'] : '').(isset($parts['fragment']) ? '#'.$parts['fragment'] : '');
+}
+
+/** Canonical member profile URL: /user/{username}. */
+function user_url(?string $username, ?int $id = null): string
+{
+    $name = ltrim(trim((string) $username), '@');
+
+    return app_url('user/'.rawurlencode($name !== '' ? $name : (string) $id));
+}
+
+function app_media_url(?string $url): string
+{
+    if (!$url || preg_match('/[\x00-\x20\x7f\\\\]/', $url)) { return ''; }
+    $parts = parse_url($url);
+    if ($parts === false || isset($parts['user']) || isset($parts['pass'])) { return ''; }
+    if (isset($parts['scheme']) && !in_array(strtolower($parts['scheme']), ['http', 'https'], true)) { return ''; }
+    $siteHost = strtolower((string) parse_url(config('app.url'), PHP_URL_HOST));
+    $currentHost = app()->runningInConsole() ? '' : strtolower(request()->getHost());
+    $host = strtolower($parts['host'] ?? $siteHost);
+    if (!in_array($host, array_filter([$siteHost, $currentHost, 'localhost', '127.0.0.1', '::1', '[::1]', 'giantpips.com', 'www.giantpips.com']), true)) { return $url; }
+    $path = '/'.ltrim($parts['path'] ?? '', '/');
+    foreach (explode('/', $path) as $segment) {
+        $decoded = rawurldecode($segment);
+        if ($decoded === '.' || $decoded === '..' || preg_match('/[\x00-\x1f\x7f\\\\\/]/', $decoded)) { return ''; }
+    }
+    $base = rtrim((string) parse_url(config('app.url'), PHP_URL_PATH), '/');
+    foreach (array_unique([$base, '/giantpips', '']) as $prefix) {
+        if ($prefix !== '' && !str_starts_with($path, $prefix.'/')) { continue; }
+        $relative = substr($path, strlen($prefix));
+        if (preg_match('#^/(?:assets/uploads|uploads|dashboard)(?:/|$)#', $relative)) {
+            return app_url($relative.(isset($parts['query']) ? '?'.$parts['query'] : '').(isset($parts['fragment']) ? '#'.$parts['fragment'] : ''));
+        }
+    }
+    return $url;
+}
+
+function format_compact_count(int $count): string
+{
+    foreach ([1000000000 => 'B', 1000000 => 'M', 1000 => 'K'] as $divisor => $suffix) {
+        if ($count >= max($divisor, 5100)) { return rtrim(rtrim(number_format(floor($count/$divisor*10)/10, 1, '.', ''), '0'), '.').$suffix; }
+    }
+    return (string) $count;
+}
+
+function user_avatar_initials(?string $username): string
+{
+    $name = ltrim(trim((string) $username), '@');
+    if ($name === '') { return 'U'; }
+
+    $parts = preg_split('/[\s._-]+|(?<=\p{Ll})(?=\p{Lu})|(?<=\d)(?=\p{L})/u', $name, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+    $initials = implode('', array_map(
+        static fn (string $part): string => mb_substr($part, 0, 1),
+        array_slice($parts, 0, 2),
+    ));
+
+    return mb_strtoupper($initials !== '' ? $initials : mb_substr($name, 0, 1));
+}
+
+function app_json_request(?\Illuminate\Http\Request $request = null): bool
+{
+    $request ??= request();
+    return $request->expectsJson() || $request->ajax()
+        || preg_match('#(?:_poll|_feed|_more|_comments|_like|_media_upload|/posts_poll)$#', $request->path()) === 1;
+}

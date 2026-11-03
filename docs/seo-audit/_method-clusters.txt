@@ -1,0 +1,257 @@
+cluster counts
+Records, audits & routines     178
+Checkouts & merchants          173
+Shops & sourcing               146
+Bank logs & accounts           115
+Cashout, drops & resale        112
+Disputes, refunds & risk        93
+Cards & BINs                    80
+Engineering & security practice    78
+Hardware & skimming             67
+Money movement & rails          66
+People, comms & career          50
+Regions & geography             35
+
+unassigned titles (first 120)
+    85  How does the CC to BTC method work?
+  1168  Does the Imposter Feeling Ever Go Away, or Is That Just the Job?
+  1173  Why Is Broken Access Control Always Top of the List?
+  1203  What Is the Cleanest Way to Pivot Through a Compromised Host?
+  1222  What Does a Proper Recon Phase Actually Include?
+  1324  How Do You Stop Collecting Tools and Start Learning Them?
+  1500  How Do You Run Vulnerability Management That Nobody Ignores?
+  1501  What Is Purple Teaming and How Does It Differ From Red and Blue?
+  1504  What Separates a Good Security Report From a List of Findings?
+  1505  How Do You Write an Executive Summary That Gets Read?
+  1506  How Do You Tell a Client They Have a Serious Problem?
+  1507  How Do You Scope a Test So It Does Not Blow Up?
+  1510  Consultancy or In House, Which Should Someone Choose?
+  1511  How Much Security Work Is Genuinely Remote Now?
+  1512  How Do You Prepare for a Security Interview Without Memorising Trivia?
+  1514  Is Writing a Blog Still Worth It in a Crowded Space?
+  1515  What Does Learning in Public Actually Look Like?
+  1519  How Do You Start Contributing to Security Tooling?
+  1521  How Do You Get to Speak at a Conference?
+  1940  Which Communities Are Worth Spending Time In?
+  2472  Why Does Writing Force Better Understanding?
+  2476  How Do You Prepare for a Technical Interview?
+  2479  What Do Reviewers Look For in a Take Home?
+  2481  How Do You Negotiate Without Friction?
+  2482  How Do You Decide Between Freelance and Employed?
+  2485  How Do You Scope a Consulting Engagement?
+  2489  How Do You Manage Client Expectations?
+  2490  How Do You Set Boundaries With Clients?
+  2492  Should You Specialise or Stay Broad?
+  2495  Do Certifications Actually Help?
+  2499  How Do You Contribute to Open Source Usefully?
+  2500  How Do You Get Started Speaking at Conferences?
+  2505  How Do You Stop Skills Decaying?
+  2514  When Should You Stop Caffeine?
+  2518  How Do You Avoid Tilting After a Bad Run?
+  2521  Why Journal Decisions Before Acting?
+  2526  How Often Should You Actually Test Restores?
+  2529  How Do You Migrate to a Password Manager Safely?
+  2532  How Do You Recover After Losing Everything?
+  2547  What Happens When You Port a Number?
+  2552  How Do You Cut Notification Noise?
+  2555  How Do You Structure Deep Work?
+  2556  What Does Context Switching Cost You?
+  2559  What Do Forensic Image Formats Preserve?
+  2562  How Does Hash Verification Prove Integrity?
+  2565  How Do You Build a Timeline?
+  2607  How Do You Write a Forensic Report That Holds Up?
+  2612  How Does Timestomping Get Detected?
+  2630  How Do You Recover a Deleted Page?
+  2648  How Do You Spot a Confusable Name?
+  2650  What Does a Domain History Tell You?
+  2668  How Do You Estimate Entropy in a Wordlist?
+  2671  Why Does Wordlist Provenance Matter?
+  2672  How Do You Benchmark Fairly?
+  2674  How Big Should a Sample Be to Mean Anything?
+  2677  How Does Survivorship Bias Show Up Here?
+  2679  How Do You Debug a Minimal Container?
+  2684  What Do Nominee Directors Actually Provide?
+  2686  When Do You Need Multi Architecture Images?
+  2692  How Do You Prove Ownership of a Number?
+  2697  How Do You See Cluster Cost Per Team?
+  2704  How Do You Calculate a Realistic Hit Rate?
+  2707  How Fast Can You Check Before Getting Banned?
+  2708  What Are Idempotency Keys For?
+  2709  How Do You Clean a Combo Properly?
+  2710  How Do You Prevent Retry Storms?
+  2711  How Do Circuit Breakers Behave in Practice?
+  2713  How Should Combined Lists Be Normalised?
+  2714  What Is Distributed Tracing Actually For?
+  2717  How Do Error Budgets Change Behaviour?
+  2718  What Does an SMTP Probe Actually Prove?
+  2720  Why Is Metric Cardinality a Problem?
+  2724  How Do Feature Flags Interact With Deploys?
+  2725  Where Should Config Live?
+  2735  How Long Does Data Stay Useful?
+  2739  What Hit Rate Should You Realistically Expect?
+  2771  What Patterns Make a Schema Migration Safe?
+  2773  How Do You Change a Schema Without Downtime?
+  2775  How Do You Design a Backfill Job?
+  2778  How Do You Handle Database Connection Errors?
+  2779  How Do You Investigate a Deadlock?
+  2791  How Do You Handle Hard and Soft Bounces?
+  2796  What Does List Hygiene Actually Involve?
+  2797  Is Double Opt In Still Worth It?
+  2801  What Is a Catch All and What Does It Hide?
+  2802  How Stable Is a Fingerprint Across Weeks?
+  2804  How Do You Calculate Fingerprint Entropy?
+  2809  What Is One Click Unsubscribe?
+  2823  Why Include a Plain Text Part?
+  2825  What Are Practical Attachment Limits?
+  2828  How Long Should a Verification Link Live?
+  2829  How Do Analysts Attribute an Intrusion to a Group?
+  2831  Why Does Every Group Have Several Names?
+  2835  What Does Living Off the Land Mean?
+  2837  How Long Do Intrusions Go Undetected?
+  2845  Which Persistence Techniques Survive Cleanup?
+  2847  What Are the Common Lateral Movement Paths?
+  2849  How Do Intrusions Exfiltrate Data Quietly?
+  2851  What Does Long Haul Operation Require?
+  2853  How Do APT Tactics Overlap With Ransomware?
+  2857  What Are the Common Initial Access Vectors Today?
+  2863  How Are MFA Prompts Really Bypassed?
+  2881  How Do You Read an APT Report Critically?
+  2884  How Do Frameworks Help Structure Analysis?
+  2886  Sole Trader, LLP or Company, What Should You Pick?
+  2887  What Does Registering a Company Actually Involve?
+  2895  What Must an Invoice Contain?
+  2897  What Makes a Simple Contract Enforceable?
+  2903  What Consumer Rights Apply to Online Purchases?
+  2909  What Does Data Protection Law Require of a Small Operator?
+  2911  How Do You Handle a Subject Access Request?
+  2915  What Changes When Data Crosses Borders?
+  2918  How Does Residency Affect Remote Work?
+  2922  How Do You Split Income Sensibly Across Entities?
+  2923  What Insurance Is Worth Carrying?
+  2926  How Does Copyright Affect Reselling?
+  2927  How Do Takedown Notices Work?
+  2952  How Are Lab Instruments Integrated?
+  2966  What Do SMS and Voice Phishing Look Like Here?
+  2980  What Is the Difference Between a Ponzi and a Pyramid?
+
+samples per cluster (first 8)
+
+## Hardware & skimming
+   How Did EMV Change Card Work?
+   What Actually Happens During a Card Skimming Operation?
+   How Do You Update Skimmer Firmware Safely?
+   How Do You Test a Skimmer Before It Goes Anywhere Near an ATM?
+   What Interference Do Skimmers Suffer From and How Do You Spot It?
+   How Do Skimmers Cope With Weather and Heat?
+   What Logging Format Should a Skimmer Use?
+   Why Do Skimmer Timestamps Drift?
+
+## Cards & BINs
+   What is the lifecycle of stolen card data?
+   What Is a Refund Scam in Card Not Present Work?
+   How Did 3D Secure Change Success Rates?
+   How Do You Build Supplier Credit?
+   How Do Recurring Card Payments Work?
+   What Are Card Updater Services?
+   How Do Preauths Work on Cards?
+   What Is a Standalone Credit?
+
+## Bank logs & accounts
+   How do you warm an Amazon account step by step without tripping a cancel?
+   What Belongs in Container Logs?
+   How Do You Spot Log Wiping?
+   How Are Family and Friend Accounts Used in Identity Work?
+   When Is a Corporate Identity Better Than a Personal One?
+   How Do You Correlate Logs Across Services?
+   Why Does Domain Age Matter in Data Work?
+   When Should You Sample Traces and Logs?
+
+## Checkouts & merchants
+   What is the Bitmachina method and why does the Simplex checkout matter?
+   What is the Moonpay method and where exactly does it break?
+   What is the Bitmachina method and why does the Simplex checkout matter?
+   What is the Moonpay method and where exactly does it break?
+   What is the Walmart method and where does it differ from Amazon?
+   Why does the Nike method fail for most people, and what actually works?
+   How does the PayPal carding method work?
+   Does the MoonPay carding method still work?
+
+## Cashout, drops & resale
+   How does the Cash App carding method work in 2026?
+   Where Do Security Reviews Fit in a Delivery Pipeline?
+   How Do You Make Webhook Delivery Reliable?
+   How Do You Verify an Address Properly?
+   What Is Distinctive About Digital Goods Delivery?
+   How Do Variants Change Resale Outcomes?
+   Posted Goods or Instant Delivery, Which First?
+   How Do Return Windows Affect Planning?
+
+## Shops & sourcing
+   How Do You Price Security Work Without Underselling Yourself?
+   How Do You Price Consulting Work?
+   How Do You Build a Reputation Quietly?
+   How Does Sleep Change Decision Quality?
+   Why Does Scan Quality Decide So Many Verifications?
+   Batch or Stream, How Do You Choose?
+   Build a Framework for Grading a Data Vendor
+   How Do You Sample Before Buying Bulk?
+
+## Money movement & rails
+   What Should a Crypto Journal Record to Be Useful?
+   Which Crypto News Sources Are Actually Worth Reading?
+   How Should a Buyer Budget Risk Rather Than Money?
+   When Do You Need a Licence to Move Money?
+   How Do Advance Fee Scams Work?
+   Why Do Recovery Services Rarely Get Money Back?
+   How Do Points Transfers Between Programs Work?
+   How Did Mobile Wallets Change Carding?
+
+## Disputes, refunds & risk
+   How Do You Triangulate a Claim?
+   Why Should Every Claim Carry a Date?
+   How Do Attackers Abuse Helpdesks?
+   When Do You Have to Register for VAT or Sales Tax?
+   How Do You Write Terms People Understand?
+   What Should a Dispute Clause Cover?
+   How Do You Prepare for a Tax Audit?
+   What Are the Common Nomad Tax Traps?
+
+## Records, audits & routines
+   What is a burn rate and how do you track it?
+   How Do You Take Notes So They Are Usable Months Later?
+   What Should Someone Actually Record About Their Activity?
+   How Do You Take Notes That Actually Help?
+   What Should You Extract From Release Notes?
+   Which Advisories Are Worth Tracking?
+   What Goes Into a Weekly Review?
+   What Does a Monthly Audit Cover?
+
+## Regions & geography
+   How Do Region Locks Actually Work?
+   How Does Local Currency Pricing Change an Order?
+   Why Do Streaming Libraries Differ by Region?
+   Why Do Music Catalogues Vary by Country?
+   Does Open Banking Change Data Access?
+   Are Passkeys Coming To Banking?
+   How Does Cross Border Data Flow Change?
+   Does Local Language Help With Support?
+
+## People, comms & career
+   Is Freelancing Realistic Early in a Security Career?
+   How Do You Find a Mentor Without Paying for Coaching?
+   Why Is This Community So Prone to Drama?
+   What Makes Teaching Beginners Effective?
+   How Do You Forensically Examine Email?
+   How Do You Check an Email Without Sending?
+   How Do You Detect Disposable Email Domains?
+   How Do You Read Full Email Headers?
+
+## Engineering & security practice
+   What Is the Difference Between a Pentest and Red Teaming?
+   What Is the Correct Order of Operations in an Incident?
+   Why Is Patching Still the Biggest Single Control?
+   How Do You Know a Backup Actually Works?
+   How Do You Actually Get Useful Results Out of a Fuzzer?
+   Is Symbolic Execution Practical or Just Academic?
+   How Do You Find a Working Exploit From a Patch Alone?
+   Why Does Chain of Custody Matter If Nobody Goes to Court?

@@ -1,0 +1,12 @@
+QUESTION 9004 — Fabricated direct reply formats
+H1: How are fabricated direct reply headers written?
+Asked: 2025-02-03
+Asked by: Fabricated_Asker
+This fabricated example has one answer and three direct replies.
+Answer 1 — @Fabricated_Author — ▲ 11 — 2025-02-03
+This is a fabricated answer body.
+@Fabricated_Reply_One — This inline reply mentions @Fabricated_Author without creating a nested parent. — 2025-02-04
+@Fabricated_Reply_Two — 4 February 2025
+This is the first line of a fabricated reply body following a date-only reply header.
+This is a continuation of that same fabricated direct reply.
+@Fabricated_Reply_Three — This fabricated reply contains — an internal em dash. — February 4, 2025

@@ -1,0 +1,30 @@
+{
+  "profile_version": 4,
+  "counter_semantics": "historical_answer_like_baseline",
+  "date_precision_policy": "preserve_source_precision",
+  "timezone_basis": "explicit_export_metadata",
+  "reply_parent_policy": "direct_answer",
+  "author_display_policy": "prefix_at_for_display_only",
+  "question_author_field_labels": ["Asked by", "Question author", "Posted by", "Author", "User", "Username"],
+  "unknown_author_policy": "nullable_with_display_fallback",
+  "unknown_author_display": "@unknown",
+  "encoding": "UTF-8",
+  "timezone": "UTC",
+  "date_formats": ["Y-m-d\\TH:i:sP"],
+  "patterns": {
+    "question_start": "~^@@QUESTION (?<id>[A-Za-z0-9-]+)$~u",
+    "question_end": "~^@@END_QUESTION$~u",
+    "answer_start": "~^@@ANSWER (?<id>[A-Za-z0-9-]+)$~u",
+    "answer_end": "~^@@END_ANSWER$~u",
+    "reply_start": "~^@@REPLY (?<id>[A-Za-z0-9-]+) PARENT (?<parent>[A-Za-z0-9-]+)$~u",
+    "reply_end": "~^@@END_REPLY$~u",
+    "author_name": "~^@@AUTHOR (?<value>.+)$~u",
+    "author_id": "~^@@AUTHOR_ID (?<value>[A-Za-z0-9-]+)$~u",
+    "date": "~^@@DATE (?<value>.+)$~u",
+    "triangle_counter": "~^@@LIKES ▲ (?<value>[0-9]+)$~u",
+    "title_start": "~^@@TITLE$~u",
+    "title_end": "~^@@END_TITLE$~u",
+    "body_start": "~^@@BODY$~u",
+    "body_end": "~^@@END_BODY$~u"
+  }
+}

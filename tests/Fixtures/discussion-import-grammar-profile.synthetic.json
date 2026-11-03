@@ -1,0 +1,120 @@
+{
+  "pack_version": 6,
+  "parser_version": "provisional-4.6.0",
+  "import_profile_version": "4.0.0",
+  "profile_status": "content_blind_reprofiled_candidates",
+  "unit_eligibility_version": "1.0.0",
+  "writer_status": "implemented_fail_closed_target_engine_and_gate_checks_required",
+  "counter_semantics": "historical_answer_like_baseline",
+  "author_display_policy": "prefix_at_for_display_only",
+  "reply_parent_policy": "direct_answer",
+  "question_author_presence": "single_closed_label_and_bounded_value_recognized",
+  "question_author_label_tokens": ["ASKED_BY", "QUESTION_AUTHOR", "POSTED_BY", "AUTHOR", "USER", "USERNAME"],
+  "question_author_label_token_counts": {
+    "ASKED_BY": 0,
+    "QUESTION_AUTHOR": 0,
+    "POSTED_BY": 0,
+    "AUTHOR": 0,
+    "USER": 0,
+    "USERNAME": 0
+  },
+  "question_header": {
+    "tokens": ["QUESTION", "QUESTION_NUMBER", "EM_DASH", "PRIVATE_TEXT"],
+    "observed_candidates": 239
+  },
+  "answer_header_families": [
+    {"tokens": ["Answer", "ANSWER_NUMBER", "EM_DASH", "PRIVATE_HEADER"], "observed_candidates": 3374},
+    {"tokens": ["Answer", "ANSWER_NUMBER", "MIDDLE_DOT", "PRIVATE_HEADER"], "observed_candidates": 1432}
+  ],
+  "reply_header": {
+    "tokens": ["PRIVATE_USER", "EM_DASH", "PRIVATE_TEXT", "EM_DASH", "DATE_PATTERN"],
+    "observed_candidates": 30701,
+    "parent_mapping": "direct_answer"
+  },
+  "supported_encoding_identifiers": ["UTF-8", "UTF-16LE_BOM"],
+  "source_unit_states": {
+    "question_candidates": 239,
+    "question_boundary_consistent_candidates": 166,
+    "question_boundary_inconsistent_candidates": 73,
+    "question_source_validated": 0,
+    "question_units_held_by_validation": 239,
+    "target_engine_rehearsed": 0,
+    "commit_ready": 0
+  },
+  "counter_candidates": 4805,
+  "counter_candidates_with_bounded_display_author": 4805,
+  "counter_candidates_without_bounded_display_author": 0,
+  "formerly_unassociated_18_status": "now associated by bounded display_label grammar; still candidate-only and subject to unit boundary, date and coverage validation",
+  "counter_author_shape_counts": {
+    "at_prefixed_display_label": 4805,
+    "bare_display_label": 0,
+    "malformed_prefix": 0,
+    "non_identifier": 0
+  },
+  "counter_candidates_with_date_pattern": 4076,
+  "counter_candidates_without_date_pattern": 729,
+  "answer_records_candidate": 4806,
+  "answer_like_baseline_candidates": 4805,
+  "answer_counter_candidates_unassociated": 0,
+  "reply_header_candidates": 30701,
+  "reply_direct_answer_associations": 30701,
+  "reply_like_headers_unresolved": 52,
+  "question_boundary_candidates": 239,
+  "question_boundary_consistent_candidates": 166,
+  "question_boundary_inconsistent_candidates": 73,
+  "question_authors_recognized": 0,
+  "question_authors_recognition_unresolved": 239,
+  "question_attribution_counts": {"recognized": 0, "absent": 0, "recognition_unresolved": 239},
+  "answer_attribution_counts": {"recognized": 4806, "absent": 0, "recognition_unresolved": 0},
+  "reply_attribution_counts": {"recognized": 30701, "absent": 0, "recognition_unresolved": 0},
+  "question_units_commit_validated": 0,
+  "terminal_file_status_counts": {"held": 70, "quarantined": 16, "unsupported": 0},
+  "meaningful_source_coverage": {
+    "unassigned_regions": 657,
+    "unknown_metadata_regions": 3957,
+    "unknown_field_candidates": 621,
+    "opaque_nonblank_lines": 12516,
+    "complete_span_reconciliation": false
+  },
+  "scan_integrity": {
+    "first_scan_processed": 86,
+    "repeat_scan_reused": 86,
+    "analysis_counts_deterministic": true,
+    "source_changes": 0,
+    "source_moves": 0,
+    "source_removed": 0,
+    "source_integrity_verified": true
+  },
+  "sanitized_issue_code_counts": {
+    "E_ANSWER_DATE_RECOGNITION_UNRESOLVED": 729,
+    "E_BODY_METADATA_UNRESOLVED": 238,
+    "E_BOUNDARY_UNSUPPORTED": 1,
+    "E_DATE_UNSUPPORTED": 8,
+    "E_FILE_COVERAGE_UNRESOLVED": 30,
+    "E_FORMAT_PROVISIONAL": 239,
+    "E_HEADER_ATTRIBUTE_UNKNOWN": 2520,
+    "E_METADATA_UNKNOWN": 239,
+    "E_PREAMBLE_UNASSIGNED": 7,
+    "E_QUESTION_ID_REPEATED_IN_SOURCE": 9,
+    "E_QUESTION_LAYOUT_UNSUPPORTED": 9,
+    "E_REPLY_HEADER_UNRESOLVED": 52,
+    "E_UNIT_UNASSIGNED_REGION": 1
+  },
+  "approved_metadata_labels": ["H1", "Slug", "Meta title", "Meta description", "Asked"],
+  "date_pattern_counts": {"Y-M-D": 27592, "Y/M/D": 4938, "D-MONTH-Y": 2479},
+  "date_pattern_counts_by_scope": {
+    "question": {"calendar_recognized": 231},
+    "answer": {"calendar_recognized": 4077, "recognition_unresolved": 729},
+    "reply": {"calendar_recognized": 30701, "parent_mapping": "direct_answer"}
+  },
+  "date_pattern_scope_breakdown": "not emitted; aggregate pattern counts and parsed-record scope totals are reported separately",
+  "observed_whitespace_classes": {"SPACE": 5045},
+  "encoding_counts": {"UTF-8": 84, "UTF-16LE": 2},
+  "encoding_status_counts": {"supported": 86, "unsupported": 0, "non_text": 0},
+  "synthetic_fixture": "discussion-import-grammar-recovery.synthetic.txt",
+  "limitations": [
+    "Candidate counts are not validated discussion counts.",
+    "The synthetic fixture validates token handling, not every source boundary.",
+    "Question author attribution displays as @unknown with recognition_unresolved status; source extraction rule remains unverified."
+  ]
+}

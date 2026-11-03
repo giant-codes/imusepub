@@ -1,0 +1,5 @@
+Twemoji flag artwork by the Twemoji contributors. Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Source: https://github.com/jdecked/twemoji
+Additional country selector flags sourced from Twemoji v17.0.3:
+https://github.com/jdecked/twemoji/tree/v17.0.3/assets/svg
+Transparent vertical canvas margins cropped to match the existing local flag SVGs.

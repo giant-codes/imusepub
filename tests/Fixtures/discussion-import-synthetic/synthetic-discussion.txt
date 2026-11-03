@@ -1,0 +1,28 @@
+@@QUESTION synthetic-q-1
+@@AUTHOR Fabricated Author One
+@@AUTHOR_ID fabricated-author-1
+@@DATE 2025-04-03T10:15:00+00:00
+@@TITLE
+Can a fabricated question be imported?
+@@END_TITLE
+@@BODY
+This content is entirely synthetic.
+@@END_BODY
+@@ANSWER synthetic-a-1
+@@AUTHOR Fabricated Author Two
+@@AUTHOR_ID fabricated-author-2
+@@DATE 2025-04-03T11:00:00+00:00
+@@LIKES ▲ 11
+@@BODY
+Yes, this is a fabricated answer.
+@@END_BODY
+@@END_ANSWER
+@@REPLY synthetic-r-1 PARENT synthetic-a-1
+@@AUTHOR Fabricated Author Three
+@@AUTHOR_ID fabricated-author-3
+@@DATE 2025-04-03T11:05:00+00:00
+@@BODY
+This is a fabricated reply.
+@@END_BODY
+@@END_REPLY
+@@END_QUESTION

@@ -1,0 +1,109 @@
+QUESVI PRIVATE GRAMMAR RECOVERY — OWNER-CONFIRMED AGGREGATE DRY RUN
+Date: 30 October 2026
+Parser: provisional-3.5.0
+Import profile: 2.0.0
+Scope: content-blind structure and coverage analysis; no database connection or import
+
+PRIVACY AND PROCESSING
+----------------------
+The owner authorized deterministic local processing of the 86 approved text files.
+Actual discussion content, authors, dates, counters, excerpts, source filenames and
+source paths are not included in this report. The first directory inventory in the
+earlier work did expose raw source filenames in tool output. That exposure is recorded
+here without repeating those names; later sanitized artifacts do not undo it.
+
+Before this scan, the synthetic verifier exercised filename and body canaries through
+the private scanner, serializer, command-line output and sanitized error path. The
+canaries were absent from returned output and staged artifacts. No external AI, OCR,
+embedding, upload, remote validator, media fetch or telemetry was used. Source files
+were read-only. Protected encrypted payloads were reused by stable opaque identities;
+the parser-version change rebuilt staged analyses from the encrypted originals without
+adding duplicate records. Source integrity checks found no changes, moves or removals.
+
+SCAN AND STAGING RECONCILIATION
+------------------------------
+- 86 files discovered and processed; 86 text files. Terminal statuses reconcile:
+  70 held, 16 quarantined, 0 unsupported.
+- Encoding: 84 strict UTF-8 and 2 UTF-16LE with BOM; all 86 supported and round-trip
+  verified. No encoding was guessed or rewritten.
+- First v3.5 scan processed 86 staged payloads. The consecutive scan reused all 86.
+  Analytical counts, issue counts, structural profiles and terminal statuses matched.
+- Source changes: 0; moves: 0; removals: 0. The source-integrity check passed.
+- No real or synthetic discussions were imported. No migration was applied, no working
+  database was accessed, and native reaction totals were not read or changed.
+
+STRUCTURAL RESULTS — CANDIDATES, NOT IMPORT-VALIDATED RECORDS
+------------------------------------------------------------
+- 239 question candidates; 162 have boundary-consistent candidate structure; 0 are
+  commit-validated. All 239 question authors remain unknown. No author was inferred.
+- 4,788 answer candidates. The profiler found 4,806 broad answer-header candidates.
+  Of 4,805 answer-counter candidates, 4,787 have a parsed, structurally bounded author
+  and are provisionally associated with an answer; 18 fail the bounded identifier
+  check and remain unassociated. No automatic prefix repair or identity merge was made.
+- Parsed answer and reply labels receive one leading @ for display when needed. Original
+  spelling and header bytes remain in protected provenance. Display labels do not
+  verify identity or link to native accounts.
+- 30,633 reply candidates are mapped to their containing answer with a null reply
+  parent. This is a direct-answer candidate association; it does not infer nesting.
+  Another 52 reply-like headers remain unresolved. Existing native threaded comments
+  were not changed.
+- Historical answer-like baseline candidates: 4,787; unassociated counter headers: 18;
+  conflicting counters: 0. A counter remains attached only to its answer within its
+  containing question, with no fabricated voters or native reaction rows. These remain
+  candidates, not committed baselines; there were 0 commits.
+- Nine repeated question source IDs remain separately flagged. No records were merged.
+
+DATE COUNT RECONCILIATION
+------------------------
+The prior date-pattern total was 30,864 because the profiler counted dates in question
+metadata and reply headers but missed dates embedded in answer headers. The v3.5 profiler
+now counts date fields across every answer header, including headers without a triangle
+counter. The scoped counts reconcile exactly:
+
+  Question dates: 231
+  Answer dates:   4,077
+  Reply dates:    30,633
+  Total:          34,941
+
+The aggregate pattern counts are Y-M-D 27,592, Y/M/D 4,938 and D-MONTH-Y 2,411, also
+totaling 34,941. A further 719 dates are missing or unknown (711 answer dates and 8
+unsupported question dates). Recognized dates retain calendar-day precision; timezone
+remains unknown for all 34,941. No midnight timestamps or replacement dates were created.
+
+COVERAGE AND UNRESOLVED STRUCTURE
+--------------------------------
+- 675 regions remain unassigned; 3,957 metadata regions and 621 unknown-field candidates
+  remain unexplained. These are distinct aggregates and may overlap.
+- 12,584 nonblank lines were classified as opaque by the structural profiler. The parser
+  retains text within recognized answer/reply body state, but this opaque-line aggregate
+  does not prove every line is assigned. Do not treat it as complete coverage.
+- Remaining issue counts include 77 question candidates without consistent boundaries,
+  4 ambiguous answer headers, 52 unresolved reply-like headers, 9 repeated question IDs,
+  30 file-coverage issues, and the unassigned/unknown regions above. Counts describe
+  overlapping issue categories, not unique records.
+- Formatting variations and attachment references remain unassessed. No linked media
+  was downloaded.
+
+VERIFICATION AND DATABASE LIMIT
+-------------------------------
+- Standalone synthetic verifier: 110 checks passed. Coverage includes bare/prefixed
+  display labels, bounded headers, direct reply parents despite body @mentions, repeated
+  answer numbers across questions, historical counter idempotence/conflict handling,
+  filename/error-output canaries, source-change/resume behavior, encoding round-trips,
+  date-scope reconciliation, and preservation of synthetic native reactions and
+  threaded-comment relationships.
+- The isolated commit-path rehearsal used in-memory SQLite synthetic data only. The
+  actual application database engine and pending schema were not rehearsed; compatibility
+  is UNVERIFIED because no approved isolated target-engine environment was available.
+- PHP syntax checks passed for changed parser, profiler, scan, serializer, profile and
+  verifier files. Synthetic JSON profiles parse successfully.
+
+READINESS
+---------
+The import is not ready for approval. The remaining blockers are: zero commit-validated
+question units; unresolved question authors; 77 boundary-inconsistent question
+candidates; 18 unassociated answer-counter headers; 52 unresolved reply-like headers;
+675 unassigned regions; unexplained metadata and field candidates; repeated source IDs;
+missing/unsupported historical dates; unassessed formatting and attachment references;
+and unverified compatibility with the target database engine. No migration or import was
+performed. The pending working migration remains pending.

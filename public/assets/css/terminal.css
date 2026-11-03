@@ -1,0 +1,123 @@
+/* ==========================================================================
+   Terminal layer — the "you are on the darkweb now" atmosphere.
+
+   Additive to the existing dark skin: CRT scanlines, a boot line, a live
+   activity ticker, a block cursor for the typewriter, a reading progress hair
+   line. Nothing here is required for the page to work; motion is opt-out.
+   ========================================================================== */
+
+/* Scanlines + vignette. z-index 0 so it paints above the fixed matrix canvas
+   (also 0, but earlier in the DOM) and below page content (which is z-index 1). */
+.dq-crt {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .45;
+  background-image: repeating-linear-gradient(0deg, rgba(0,0,0,.6) 0, rgba(0,0,0,.6) 1px, rgba(255,255,255,0) 1px, rgba(255,255,255,0) 3px);
+}
+.dq-crt::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(125% 95% at 50% 0%, rgba(0,0,0,0) 42%, rgba(0,0,0,.6) 100%);
+}
+body:has(.q-landing) .dq-crt { opacity: .72; }
+
+/* Block cursor for the typewriter. */
+.dq-caret {
+  display: inline-block;
+  width: .34em;
+  height: .78em;
+  margin-left: .12em;
+  vertical-align: -.04em;
+  background: currentColor;
+  animation: dq-blink 1.05s steps(1, end) infinite;
+}
+@keyframes dq-blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
+
+/* The rotating hero strapline must not shove the search box and chips down. */
+.q-hero-copy h1 em[data-typing] { display: inline-block; min-height: 1.38em; }
+@media (max-width: 700px) { .q-hero-copy h1 em[data-typing] { min-height: 2.7em; } }
+
+/* Boot line under the hero strapline. */
+.dq-terminal { display: flex; align-items: center; gap: 9px; margin: 2px 0 14px; color: #74dfae; font-size: 11px; letter-spacing: .015em; }
+.dq-terminal-prompt { flex: 0 0 auto; color: var(--dq-green, #35f58a); }
+.dq-terminal-body { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 700px) {
+  .dq-terminal { font-size: 10px; }
+  .dq-terminal-body { white-space: normal; overflow: visible; }
+}
+
+/* Prompt glyph on the landing eyebrow. */
+body:has(.q-landing) .q-landing-eyebrow::before { content: '\258C'; margin-right: .5em; color: var(--dq-green, #35f58a); }
+
+/* Live activity ticker. Pure CSS marquee — the track is rendered twice so a
+   -50% translate loops seamlessly. */
+.dq-ticker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 6px 12px;
+  border: 1px solid rgba(53,245,138,.18);
+  border-radius: 11px;
+  background: rgba(0,12,7,.7);
+  font-size: 11px;
+  animation: dq-ticker-frame 2.1s steps(1, end) infinite;
+}
+.dq-ticker-label { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; color: var(--dq-green, #35f58a); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; animation: dq-signal 2.1s steps(1, end) infinite; }
+.dq-ticker-label i { font-size: 11px; line-height: 1; }
+/* Cycle the label, icon, and frame through synchronized live-signal colors. */
+@keyframes dq-signal { 0%, 33.2% { color: var(--dq-green, #35f58a); } 33.3%, 66.5% { color: #ff4d4d; } 66.6%, 100% { color: #00C5D4; } }
+@keyframes dq-ticker-frame { 0%, 33.2% { border-color: rgba(53,245,138,.18); } 33.3%, 66.5% { border-color: rgba(255,77,77,.55); } 66.6%, 100% { border-color: rgba(0,197,212,.55); } }
+.dq-ticker-viewport { flex: 1 1 auto; min-width: 0; overflow: hidden; mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%); }
+.dq-ticker-track { display: flex; white-space: nowrap; will-change: transform; animation: dq-ticker-scroll var(--dq-ticker-duration, 34s) linear infinite; }
+/* Two identical sets; padding-right equals the inter-item gap so a -50% translate
+   lands exactly on the second set. */
+.dq-ticker-set { display: flex; gap: 30px; padding-right: 30px; }
+.dq-ticker:hover .dq-ticker-track, .dq-ticker:focus-within .dq-ticker-track { animation-play-state: paused; }
+.dq-ticker-track a { color: #b9c9c0; }
+.dq-ticker-track a::before { content: '\203A  '; color: #4f7d68; }
+.dq-ticker-track a:hover { color: var(--dq-green, #35f58a); }
+/* What moved, and when — so the strip informs instead of just decorating. */
+.dq-ticker-track a { display: inline-flex; align-items: center; gap: 7px; }
+.dq-ticker-track a .dq-ticker-topic { padding: 0 5px; border: 1px solid rgba(53,245,138,.22); border-radius: 5px; color: #7ecfa4; font-size: 9px; letter-spacing: .06em; text-transform: uppercase; }
+.dq-ticker-track a time { color: #6d7c74; font-size: 9.5px; }
+.dq-ticker-track a:focus-visible { border-radius: 4px; outline: 2px solid var(--dq-green, #35f58a); outline-offset: 2px; color: var(--dq-green, #35f58a); }
+/* The marquee moves the track's transform, not the viewport's scroll, so a focused link can sit
+   off-screen. While focus is inside, freeze and shift the track instead. */
+.dq-ticker.is-focusing .dq-ticker-track { transform: translateX(var(--dq-ticker-focus, 0px)); transition: transform .26s ease; animation: none; }
+@keyframes dq-ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* Reading progress hair line for long threads. */
+.dq-progress { position: fixed; top: 0; left: 0; z-index: 120; width: 100%; height: 2px; transform: scaleX(0); transform-origin: 0 50%; background: linear-gradient(90deg, #35f58a, #48e9ff); transition: transform .08s linear; }
+
+/* Dead-end rescue: topic chips under a zero-result heading, and the
+   "needs an answer" rail card. */
+.q-empty-chips { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin: 12px 0 4px; }
+.q-rail-unanswered a { display: flex; align-items: center; gap: 9px; }
+.q-rail-unanswered .q-meta { margin-left: auto; }
+
+/* Read-next block after the answers — the main session-depth lever. Reuses
+   .q-related-list so instant-navigation already prefetches these links. */
+.q-read-next { padding: 14px 16px; }
+.q-read-next h2 { margin: 0 0 9px; font-size: 15px; }
+.q-read-next .q-related-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.q-read-next .q-related-list li { display: flex; align-items: baseline; gap: 10px; }
+.q-read-next .q-related-list a { flex: 1 1 auto; min-width: 0; }
+.q-open-questions { display: grid; gap: 9px; }
+.q-open-questions .q-button-secondary { justify-self: start; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dq-caret, .dq-ticker-track, .dq-ticker-label, .dq-ticker { animation: none; }
+  .dq-ticker-track { transform: none; }
+  .dq-progress { transition: none; }
+  /* With the marquee off, anything past the first screenful would be clipped with no way to
+     reach it — so scroll it, and drop the duplicate set that only exists for a seamless loop. */
+  .dq-ticker-viewport { overflow-x: auto; scrollbar-width: none; }
+  .dq-ticker-viewport::-webkit-scrollbar { display: none; }
+  .dq-ticker-viewport .dq-ticker-set[aria-hidden="true"] { display: none; }
+  .dq-ticker.is-focusing .dq-ticker-track { transition: none; }
+}

@@ -1,0 +1,86 @@
+<p class="q-guide-lede">Crypto shows up in this work in two places: as the rail that gets value from a card into something spendable, and as the thing itself. This guide covers the first, because that is what the topic is mostly about.</p>
+
+<p class="q-meta"><em>The short version: the on-ramp is the weak point, not the chain. Everything below is about reducing what the on-ramp can see.</em></p>
+
+<h2>What this actually is</h2>
+
+<p>"CC to BTC" describes a route, not a product. The pieces are always the same:</p>
+
+<ol>
+    <li><strong>An on-ramp</strong> — a provider that accepts a card and sends coins to an address you control.</li>
+    <li><strong>A receiving wallet</strong> — ideally one you hold the keys to, not an exchange balance.</li>
+    <li><strong>An exit</strong> — converting to whatever you actually want to hold, withdraw or spend.</li>
+</ol>
+
+<p>Each step has independent risk. The on-ramp decides whether the purchase authorises. The wallet decides whether you keep the coins. The exit decides what the fees are and whether anything gets frozen on the way out.</p>
+
+<h2>Requirements</h2>
+
+<ul>
+    <li><strong>A wallet you hold the keys to.</strong> A fresh address per run, and the seed written down offline. A cloud backup of a seed is a Google or Apple account standing between you and your coins.</li>
+    <li><strong>A list of on-ramps, not one on-ramp.</strong> Providers vanish, change fees and quietly add checks. <span class="q-todo">11 September 2020</span></li>
+    <li><strong>An idea of the exit before you start.</strong> Where the coins go next, and at what cost.</li>
+    <li><strong>A note of which provider behaves how.</strong> Their behaviour changes without notice and without a changelog; your own record is the only reliable source.</li>
+    <li><strong>Patience.</strong> The failed attempts cost fees. Doing five in an hour is more expensive than doing two properly.</li>
+</ul>
+
+<h2>Current state</h2>
+
+<p>The practical position, as of the threads currently in this topic:</p>
+
+<ul>
+    <li><strong>Checks have tightened generally.</strong> Providers that asked for nothing now ask for an email, and some ask for a light verification above a threshold. The thresholds move.</li>
+    <li><strong>The provider behind the button rotates.</strong> A wallet's "buy" flow is usually several providers behind one interface, and which one you get is not always shown. Two people buying at the same time can be dealing with different companies.</li>
+    <li><strong>Region is the dominant variable.</strong> More than the wallet, more than the amount. An on-ramp that works cleanly from one country can be useless from another, for the same card.</li>
+    <li><strong>Gift cards remain the cheap rehearsal.</strong> Faster feedback than a full on-ramp, and cheaper to fail at.</li>
+</ul>
+
+<p>The counter-move: small first purchase, always. A provider that has never seen a wallet will score the first transaction hardest.</p>
+
+<h2>Step by step</h2>
+
+<h3>1. Build the wallet before the run</h3>
+<p>Generate a fresh wallet, write the seed down on paper, and note the address somewhere you will find it later. Do not reuse an address that has a history attached to a different identity.</p>
+
+<h3>2. Choose the on-ramp from your record, not from the button</h3>
+<p>If you have a provider that has worked from your country, use it. If you do not, pick the one with the fewest steps before the card is charged — fewer steps means fewer places to fail.</p>
+
+<h3>3. Buy a small amount first</h3>
+<p>Small enough that losing it teaches you something without costing much. Note whether it asked for an email, whether it showed a fee breakdown before confirming, and how long the coins took to arrive.</p>
+
+<h3>4. Move the coins off the on-ramp immediately</h3>
+<p>A balance sitting in a provider's custody is a balance that provider can freeze. Send to your own address as soon as the purchase settles.</p>
+
+<h3>5. Exit deliberately</h3>
+<p>If you need fiat, the exit is a separate exercise with its own checks. If you need another coin, remember that a conversion is a taxable event in a lot of places and a fee event everywhere. <span class="q-todo">26 March 2016</span></p>
+
+<h3>6. Record it</h3>
+<p>Provider, date, amount, fee, time to arrive, and whether anything extra was asked for. That record is the only asset that compounds in this topic.</p>
+
+<h2>Common failure modes</h2>
+
+<ul>
+    <li><strong>Treating a wallet like an exchange.</strong> They are different products with different risk. A wallet holds keys; an exchange holds your balance.</li>
+    <li><strong>Cloud-backing the seed.</strong> Convenient, and it puts a third party in the recovery path.</li>
+    <li><strong>Reusing one address across runs.</strong> The fee is tiny and the leak is permanent.</li>
+    <li><strong>Large first purchase.</strong> The first transaction to a new wallet is the most scrutinised.</li>
+    <li><strong>No fee check before confirming.</strong> A provider that shows the breakdown before you commit is usually the more honest one.</li>
+    <li><strong>Assuming a dead run leaves nothing behind.</strong> A failed purchase can still leave a trace on the provider's side, and on the card.</li>
+</ul>
+
+<h2>On-ramp or bank log: which road you are on</h2>
+
+<p>These are two different routes with the same destination, and mixing them up wastes money. The on-ramp route starts with a card and ends with coins: fast, self-contained, and each step is cheap enough to rehearse. The bank-log route starts with account access and ends with a transfer: slower, higher value, and much less tolerant of a sloppy setup.</p>
+
+<p>If you are learning, take the on-ramp route. It gives you a decision every few minutes, which is the fastest way to build the record the rest of this guide depends on. Move to the bank-log route once your on-ramp success rate has settled and you can say why the failures failed.</p>
+
+<p>Do not run both at once while you are learning. Two half-understood routes produce failures you cannot attribute, and attribution is the only thing that makes either route improve.</p>
+
+<h2>What this guide is not</h2>
+
+<p>It is not a price guide. Rates move weekly and the on-ramp market changes faster than the underlying assets. <span class="q-todo">20 December 2018</span></p>
+
+<p>Read <a href="/topics/crypto">the crypto topic</a> alongside it: this page is the shape of the route, the threads are today's version of it.</p>
+
+<p class="q-guide-lastverified"><strong>Last verified:</strong> <span class="q-todo">31 March 2022</span></p>
+

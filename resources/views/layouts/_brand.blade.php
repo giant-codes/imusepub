@@ -1,0 +1,1 @@
+<span class="q-brand"><img class="q-brand-logo" src="{{ app_url('assets/img/dark-quora-logo.png?v='.filemtime(public_path('assets/img/dark-quora-logo.png'))) }}" alt="Dark Quora" width="479" height="96" decoding="async"></span>

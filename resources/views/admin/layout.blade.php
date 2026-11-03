@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <title>@yield('title','Admin') · Dark Quora Admin</title>
+    @include('layouts._fonts')
+    <link rel="stylesheet" href="{{ app_url('assets/vendor/bootstrap-icons/bootstrap-icons.css') }}">
+    <link rel="stylesheet" href="{{ app_url('assets/css/dark-quora.css?v='.filemtime(public_path('assets/css/dark-quora.css'))) }}">
+    <link rel="stylesheet" href="{{ app_url('assets/css/admin.css?v='.filemtime(public_path('assets/css/admin.css'))) }}">
+    @stack('head')
+</head>
+<body class="q-admin-body">
+@include('components.matrix-background')
+<header class="q-admin-top dashboard-topbar member-dashboard-topbar">
+    <a href="{{ app_url('admin') }}" class="q-admin-brand member-topbar-brand q-brand-link" aria-label="Dark Quora admin home">@include('layouts._brand')<span class="q-admin-brand-badge">ADMIN</span></a>
+</header>
+<div class="q-admin-shell">
+    <aside class="q-admin-sidebar dashboard-sidebar member-dashboard-sidebar" aria-label="Dark Quora admin navigation">
+        <p class="q-nav-label member-nav-label">ADMINISTRATION</p>
+        <nav class="sidebar-nav member-primary-nav" aria-label="Admin tools">
+            <a href="{{ app_url('admin') }}" @if(request()->routeIs('admin.dashboard')) class="active" aria-current="page" @endif><i class="bi bi-speedometer2" aria-hidden="true"></i>Dashboard</a>
+            <a href="{{ app_url('admin/users') }}" @if(request()->routeIs('admin.users.*')) class="active" aria-current="page" @endif><i class="bi bi-people" aria-hidden="true"></i>Users</a>
+            <a href="{{ app_url('admin/moderation') }}" @if(request()->routeIs('admin.moderation.*')) class="active" aria-current="page" @endif><i class="bi bi-check2-square" aria-hidden="true"></i>Pending review</a>
+            <a href="{{ app_url('admin/reports') }}" @if(request()->routeIs('admin.reports.*')) class="active" aria-current="page" @endif><i class="bi bi-flag" aria-hidden="true"></i>Content reports</a>
+            <a href="{{ app_url('admin/content') }}" @if(request()->routeIs('admin.content.*')) class="active" aria-current="page" @endif><i class="bi bi-chat-square-text" aria-hidden="true"></i>Discussions</a>
+            <a href="{{ app_url('admin/topics') }}" @if(request()->routeIs('admin.topics.*')) class="active" aria-current="page" @endif><i class="bi bi-grid" aria-hidden="true"></i>Topics</a>
+            <a href="{{ app_url('admin/messages') }}" @if(request()->routeIs('admin.messages.*')) class="active" aria-current="page" @endif><i class="bi bi-envelope" aria-hidden="true"></i>Messages</a>
+        </nav>
+        <p class="q-nav-label member-nav-label">SETTINGS</p>
+        <nav class="sidebar-nav member-topic-nav" aria-label="Admin settings">
+            <a href="{{ app_url('admin/seo') }}" @if(request()->routeIs('admin.seo.*')) class="active" aria-current="page" @endif><i class="bi bi-search" aria-hidden="true"></i>SEO</a>
+            <a href="{{ app_url('admin/settings/email') }}" @if(request()->routeIs('admin.email.*')) class="active" aria-current="page" @endif><i class="bi bi-gear" aria-hidden="true"></i>Email settings</a>
+            <a href="{{ app_url('admin/settings/activity') }}" @if(request()->routeIs('admin.activity.*')) class="active" aria-current="page" @endif><i class="bi bi-bell" aria-hidden="true"></i>Activity popup</a>
+            <a href="{{ app_url('admin/audit') }}" @if(request()->routeIs('admin.audit')) class="active" aria-current="page" @endif><i class="bi bi-clipboard-data" aria-hidden="true"></i>Audit log</a>
+        </nav>
+    </aside>
+    <main class="q-admin-main">
+        @if(session('status'))<div class="q-admin-alert">{{ session('status') }}</div>@endif
+        @if($errors->any())<div class="q-admin-alert q-admin-error">{{ $errors->first() }}</div>@endif
+        @yield('content')
+    </main>
+</div>
+<script src="{{ app_url('assets/js/dark-quora.js?v='.filemtime(public_path('assets/js/dark-quora.js'))) }}" defer></script>
+<script src="{{ app_url('assets/js/instant-navigation.js?v='.filemtime(public_path('assets/js/instant-navigation.js'))) }}" defer></script>
+</body>
+</html>

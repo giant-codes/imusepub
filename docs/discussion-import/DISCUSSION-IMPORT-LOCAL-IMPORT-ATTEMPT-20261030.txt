@@ -1,0 +1,93 @@
+QUESVI CONTROLLED LOCAL IMPORT — GATE REPORT
+Date: 30 October 2026
+Source grammar scan: provisional-4.4.0
+Import profile: 4.0.0
+Scope: authorized import preparation; no working-database mutation
+
+VERIFIED
+--------
+- The effective cached database configuration matches the project's .env configuration:
+  MySQL on a loopback host with a project-scoped database name. No host, database name,
+  username, password or row data is included in this report.
+- A read-only metadata connection attempt could not reach the configured local MySQL
+  service. The loopback endpoint was unavailable from the CLI. Service Control Manager
+  inspection was denied by the execution environment, so no service was started or
+  reconfigured.
+- A synthetic structured-parser check verifies the new author policy: an absent author
+  has a null source name, explicit `absent` attribution status and display `@unknown`;
+  recognized labels retain their source spelling and one-@ display. No account or author
+  identity is created for the fallback.
+- The standalone synthetic verifier passed 125 checks. It reports no real file or working
+  database access. PHP syntax checks passed for the changed parser/test files.
+- The last full source scan processed 86 files, with terminal statuses 70 held, 16
+  quarantined and 0 unsupported. Its repeat reused all 86 staged payloads with matching
+  aggregate results; source integrity found 0 changes, moves or removals. It counted 4,806
+  recognized answer-attribution records, 30,701 recognized reply-attribution records and
+  239 question candidates with recognition-unresolved attribution. Their display fallback
+  is `@unknown` in private candidate analysis.
+- No source file, database row, user, native reaction, working migration or shared service
+  was changed. No email, Telegram action, mention, job or public indexing request was
+  triggered.
+
+IMPORT RESULTS
+--------------
+- Files processed in the last content-blind source scan: 86.
+- Complete units imported: 0. Questions imported: 0. Answers imported: 0. Replies
+  imported: 0. Historical answer-like baselines imported: 0.
+- Recognized-author records imported: 0. `@unknown` records imported: 0.
+- Candidate attribution counts (record counts, not unique people): questions 0 recognized,
+  239 recognition-unresolved; answers 4,806 recognized, 0 absent, 0 recognition-unresolved;
+  replies 30,701 recognized, 0 absent, 0 recognition-unresolved.
+- Idempotent record skips: 0. Failed/rolled-back units: 0. No batch or eligible-unit
+  manifest was committed.
+- No backup or restore was attempted because the configured database could not be
+  reached; no working-database modification was attempted. The earlier isolated SQLite
+  simulation is not a database backup, restore or target-engine rehearsal.
+- No import migration was applied. The pending additive migration remains pending.
+
+BLOCKERS — AUTHOR FALLBACK IS NOT A BLOCKER
+------------------------------------------
+1. Target environment unavailable: the effective target is local loopback MySQL, but the
+   configured endpoint did not accept a CLI connection. Without an available target
+   engine, a fresh database backup, isolated restore, disposable target-engine schema,
+   migration rehearsal and importer transaction tests cannot be performed. I did not
+   start or alter shared services.
+2. No enabled real importer exists in the application: `discussions:import --commit`
+   returns `E_COMMIT_NOT_ENABLED`. The repository contains content-blind parsing and a
+   pending support migration, but no commit implementation that persists source records,
+   records per-record attribution status, enforces batch idempotence, writes baselines,
+   or creates a recovery manifest.
+3. The pending migration has not been rehearsed against the target engine. It does not
+   currently provide a complete tested display/attribution path for nullable source
+   authors, `@unknown` presentation, historical likes, members-only access and recovery.
+4. Source grammar blockers remain independent of attribution: the last scan had 73
+   boundary-inconsistent question candidates, 52 unresolved reply-like headers, 657
+   unassigned regions, 3,957 unknown metadata regions, 621 unknown-field candidates,
+   729 answer dates whose absence-versus-recognition status is unresolved, 8 unsupported
+   question dates, 30 file-coverage issues and 9 repeated question IDs. Complete source
+   span reconciliation was not established. The source scanner does not calculate a
+   per-unit eligible manifest under the new author policy; its commit-eligible flag remains
+   disabled for every candidate. The prior question-asker-label request is withdrawn.
+
+PIPELINE STATUS
+---------------
+- Candidate source records remain as reported in the v4.4 content-blind scan.
+- Source-validated under the revised import policy: 0 verified units. The existing source
+  parser still marks every unit provisional, and no per-unit eligible manifest or
+  record-to-target validation/commit path exists. This is not a claim that unknown authors
+  are invalid.
+- Target-engine-rehearsed units: 0.
+- Commit-ready units: 0.
+
+NEXT REQUIRED ENVIRONMENT CONDITION
+-----------------------------------
+Make the already-configured local MySQL service reachable to this execution environment
+without changing shared database settings. Once available, safe work must create a fresh
+protected database/code/media backup, verify restore into an isolated target-engine
+database, implement and test the actual importer/migration in isolation, establish
+source-span eligibility, and verify notifications/jobs/indexing are suppressed before
+any working-database change. Actual import remains authorized under the owner's stated
+conditions; no additional blanket import approval is being requested.
+
+The earlier inventory's raw-filename exposure remains disclosed in the preserved v4.3
+report. This report repeats no filenames or discussion content.

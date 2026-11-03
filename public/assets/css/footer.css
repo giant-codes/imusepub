@@ -1,0 +1,109 @@
+/* ==========================================================================
+   Site footer: publisher identity, navigation, policies and disclaimers.
+
+   Loaded after system.css / dark-quora.css, which still carry their own
+   high-specificity .q-footer colour rules, so a few colours are pinned with
+   !important rather than out-specifying every legacy selector.
+   ========================================================================== */
+.q-footer {
+  display: block;
+  width: min(1360px, calc(100% - 64px));
+  margin: 16px auto 0;
+  padding: 38px 0 30px;
+  border-top: 1px solid rgba(53, 245, 138, .18);
+  color: #8d9a93;
+  font-size: 12.5px;
+  line-height: 1.62;
+}
+
+.q-footer .q-footer-inner { display: grid; gap: 26px; }
+.q-footer .q-footer-grid { display: grid; grid-template-columns: 1.7fr repeat(4, minmax(0, 1fr)); gap: 28px 26px; }
+
+.q-footer .q-brand { font-size: 20px; }
+.q-footer .q-brand img.q-brand-logo { width: auto; height: 32px; max-width: 220px; flex: 0 1 auto; }
+
+.q-footer .q-footer-brand { display: grid; gap: 9px; align-content: start; max-width: 46ch; }
+.q-footer .q-footer-brand a.q-brand-link { text-decoration: none; justify-self: start; }
+
+.q-footer .q-footer-tagline { margin: 0; color: #e8f5ee !important; font-size: 13px; font-weight: 600; }
+.q-footer .q-footer-about { margin: 0; color: #93a29a !important; }
+.q-footer .q-footer-note { margin: 0; color: #6f7d76 !important; font-size: 11px; font-style: italic; }
+
+.q-footer .q-footer-stats { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 2px 0 0; padding: 0; color: #7f8d86 !important; font-size: 11.5px; }
+.q-footer .q-footer-stats strong { color: #cfe9da; font-variant-numeric: tabular-nums; }
+
+.q-footer .q-footer-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
+.q-footer .q-footer-badges span {
+  padding: 2px 9px;
+  border: 1px solid rgba(53, 245, 138, .24);
+  border-radius: 999px;
+  color: #7fdcae;
+  font-size: 10px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+/* Columns */
+.q-footer .q-footer-col { display: block; min-width: 0; margin-left: 0; }
+.q-footer .q-footer-col h2 {
+  margin: 0 0 9px;
+  color: #39e59a !important;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.q-footer .q-footer-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.q-footer .q-footer-col a { color: #9fb0a7 !important; text-decoration: none; white-space: normal; }
+.q-footer .q-footer-col a:hover,
+.q-footer .q-footer-col a:focus-visible { color: #39e59a !important; text-decoration: underline; }
+
+/* Disclaimers */
+.q-footer .q-footer-disclaimers {
+  display: grid;
+  gap: 8px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(53, 245, 138, .12);
+}
+.q-footer .q-footer-disclaimers p { margin: 0; max-width: 112ch; color: #7f8d86 !important; font-size: 11.5px; }
+.q-footer .q-footer-disclaimers strong { color: #39e59a; }
+.q-footer .q-footer-disclaimers a { color: #8fd8b6 !important; text-decoration: none; }
+.q-footer .q-footer-disclaimers a:hover { color: #39e59a !important; text-decoration: underline; }
+
+/* Bottom bar */
+.q-footer .q-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(53, 245, 138, .12);
+  color: #6f7d76 !important;
+  font-size: 11px;
+}
+.q-footer .q-footer-bottom p { margin: 0; }
+.q-footer .q-footer-copy { color: #93a29a !important; }
+.q-footer .q-footer-contact a { color: #8fd8b6 !important; text-decoration: none; }
+.q-footer .q-footer-contact a:hover { color: #39e59a !important; text-decoration: underline; }
+.q-footer .q-footer-bottom-links { display: flex; flex-wrap: wrap; gap: 6px 16px; list-style: none; margin: 0 0 0 auto; padding: 0; }
+.q-footer .q-footer-bottom-links a { color: #8d9a93 !important; text-decoration: none; }
+.q-footer .q-footer-bottom-links a:hover { color: #39e59a !important; text-decoration: underline; }
+
+@media (max-width: 1080px) {
+  .q-footer .q-footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .q-footer .q-footer-brand { grid-column: 1 / -1; max-width: none; }
+}
+
+@media (max-width: 720px) {
+  .q-footer { width: calc(100% - 32px); padding: 28px 0 104px; }
+  .q-footer .q-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 18px; }
+  .q-footer .q-footer-bottom-links { margin-left: 0; }
+}
+
+@media (max-width: 430px) {
+  .q-footer .q-footer-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Discovery rail: "More topics" affordance after the curated list. */
+.q-left-rail nav .q-rail-more { color: var(--dq-green, #39e59a); }
+.q-left-rail nav .q-rail-more i { color: inherit; opacity: .85; }

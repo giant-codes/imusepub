@@ -1,0 +1,19 @@
+{
+  "profile_version": 4,
+  "profile_kind": "structural_question_units",
+  "structural_parser_version": "provisional-4.7.0",
+  "counter_semantics": "historical_answer_like_baseline",
+  "date_precision_policy": "preserve_source_precision",
+  "timezone_basis": "explicit_export_metadata",
+  "reply_parent_policy": "direct_answer",
+  "author_display_policy": "prefix_at_for_display_only",
+  "unknown_author_policy": "nullable_with_display_fallback",
+  "unknown_author_display": "@unknown",
+  "question_author_field_labels": ["Asked by", "Question author", "Posted by", "Author", "User", "Username"],
+  "title_policy": "h1_when_present_else_boundary_text",
+  "boundary_label_policy": "private_provenance",
+  "question_metadata_policy": "bounded_fields_in_anchored_prelude_private",
+  "answer_header_extra_policy": "proven_header_ancillary_private",
+  "body_policy": "preserve_visible_body_text",
+  "encoding_policy": "lossless_supported_unicode"
+}

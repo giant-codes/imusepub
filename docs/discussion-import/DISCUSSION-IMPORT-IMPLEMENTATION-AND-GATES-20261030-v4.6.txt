@@ -1,0 +1,124 @@
+QUESVI LOCAL DISCUSSION IMPORT — IMPLEMENTATION AND GATES
+Date: 30 October 2026
+Parser: provisional-4.6.0
+Import profile: 4.0.0
+Scope: privacy-preserving local preparation; no working-database writes
+
+STATUS
+------
+The importer and its guarded per-question writer are implemented. The authorized
+local import did not run: the latest content-blind scan source-validated 0 of 239
+question candidates, and the configured local database endpoint was denied by this
+CLI runtime. No additional blanket import approval or asker-label decision is needed.
+
+PRIVACY AND SOURCE INTEGRITY
+----------------------------
+- The source scan ran locally through the standalone scanner, without Laravel or a
+  database connection. It emitted only allowlisted aggregate counts and issue codes.
+- Output-redaction and encrypted-staging canaries passed in the fabricated test suite
+  before the latest source scan. The source files remained read-only.
+- The scan processed 86 text files. It verified source integrity: 0 changes, 0 moves,
+  and 0 removals during the scan.
+- Original bytes and lossless decoding checks remain in protected local staging. New
+  per-question results include private exact byte spans and bind source identity,
+  source hash, unit locator/fingerprint, parser/profile versions, and expected schema.
+- The earlier raw-filename exposure remains disclosed in the prior report. This report
+  repeats no filenames, discussion text, usernames, dates, counter values, database
+  rows, or excerpts.
+
+LATEST STRUCTURAL RESULTS
+-------------------------
+- Files: 70 held, 16 quarantined, 0 unsupported.
+- Question candidates: 239; boundary-consistent candidates: 166; boundary-inconsistent
+  candidates: 73.
+- Per-question source-validated: 0; target-engine pending: 0; commit-ready: 0; held by
+  validation: 239. Boundary consistency alone does not authorize a write.
+- Answer candidates: 4,806; reply candidates: 30,701; historical answer-like baseline
+  candidates: 4,805.
+- Question attribution records: 0 recognized, 0 absent, 239 recognition-unresolved.
+  Answer attribution records: 4,806 recognized, 0 absent, 0 recognition-unresolved.
+  Reply attribution records: 30,701 recognized, 0 absent, 0 recognition-unresolved.
+  These are source-record counts, not counts of people. Any absent or unresolved author
+  will display as `@unknown` without an account or ownership link.
+- Calendar dates recognized: 35,009. Question dates recognized: 231, with 8 unsupported;
+  answer dates recognized: 4,077, with 729 recognition-unresolved; reply dates recognized:
+  30,701. Source date precision is stored separately from import time.
+- Remaining aggregate blockers include unknown metadata regions (3,957), unassigned
+  regions (657), unknown-field candidates (621), 30 file-coverage issues, 52 unresolved
+  reply-like headers, 9 repeated question IDs, 8 unsupported question dates, and answer
+  date recognition failures. Issue-code counts overlap because parser and per-unit
+  validation can report the same underlying span.
+
+IMPLEMENTED
+-----------
+- Deterministic parsing now maps a question boundary's private text to the site title,
+  retains distinct unstructured question-body lines, preserves source metadata privately,
+  and maps decoded source lines back to exact byte spans. UTF-8, UTF-8 BOM, UTF-16, and
+  UTF-32 span mapping is covered with fabricated fixtures.
+- A single bounded value under an approved asker-field label is recognized. Missing or
+  ambiguous attribution remains distinct and is not a structural blocker by itself.
+- The encrypted per-question eligibility manifest separates SOURCE_VALIDATED from
+  target-engine and commit gates. Changed, moved, or removed source versions block
+  commit. Repeated source IDs remain scoped by file provenance, occurrence, and locator.
+- `discussions:import --commit` is wired to the local writer; dry run remains the default.
+  The writer uses a transaction per complete question unit, query-builder writes, durable
+  idempotency receipts, target-state conflict checks, direct-answer replies, and separate
+  historical answer-like baselines. It creates no voters or registered `@unknown` users.
+- Imported questions, answers, and replies are members-only. The normal access scopes still
+  gate pages and comment paths. Existing queries fall back cleanly before import migrations
+  exist; after migration, attribution labels receive one display `@`, historical dates are
+  shown as stored, and imported answer text is rendered as escaped plain text.
+- The reviewed additive migration adds imported attribution/date fields, baseline storage,
+  per-unit receipts, batch/file association, and conflict records. The writer requires the
+  expected migrations to be recorded and the configured target to be local MySQL/MariaDB
+  with a Quesvi-scoped database name.
+- The database provenance records and batch/file mapping form the recovery manifest.
+  There is no automated batch-deletion/rollback command; no import has occurred, and
+  recovery of a future batch must first account for later native activity and any media.
+  This scan imported no media.
+
+TESTS AND VERIFICATION
+----------------------
+- Fabricated privacy/parser/eligibility/baseline suite: 143 checks passed. It did not read
+  real files or access the working database.
+- Parser unit tests: 6 tests, 105 assertions passed.
+- Writer feature tests: 3 tests, 34 assertions passed against an isolated in-memory SQLite
+  schema. They cover a complete synthetic unit, attribution, direct replies, baseline,
+  unchanged retry, later target edit conflict, rollback after a mid-unit failure, and the
+  site query fallback before import schema exists.
+- Structural-scan tests: 4 tests, 37 assertions passed, including synthetic output
+  redaction and source-change/move checks.
+- PHP syntax checks: 12 files passed. Four modified Blade templates compiled.
+- The SQLite checks are synthetic only. Target MySQL/MariaDB transaction, foreign-key,
+  migration, concurrency, and rollback rehearsals passed: 0.
+
+IMPORT AND DATABASE RESULTS
+---------------------------
+- Questions imported: 0. Answers imported: 0. Replies imported: 0. Historical baseline
+  records imported: 0.
+- Recognized attribution records imported: 0. Absent attribution records imported: 0.
+  Recognition-unresolved attribution records imported: 0.
+- Idempotent skips: 0. Failed or rolled-back units: 0. No working-database rows were read
+  or written. No migration was run, and no backup or restore was attempted.
+- The CLI confirmed Windows/PHP CLI, the expected project root, and the required MySQL
+  drivers. A targeted probe to the already-configured loopback endpoint returned
+  `permission_denied`. This indicates a runtime permission boundary; it does not establish
+  whether MySQL is stopped.
+- No service was started, restarted, reconfigured, or bypassed. Davero was not accessed.
+
+REMAINING GATES
+---------------
+1. Make the already-configured local Quesvi database reachable from the approved desktop
+   runtime. If it is stopped, its owner may start the existing XAMPP MySQL service; if it is
+   already running, do not restart it as a guess.
+2. Review the live migration state without changing migration history; create a fresh
+   protected database/code/media backup and verify restore into an isolated database on the
+   target engine.
+3. Rehearse the import migrations and writer on that target engine, including concurrency,
+   retry, transaction failure, and checks that synchronous side effects remain suppressed.
+4. Re-scan and resolve remaining source structure/date/metadata holds. Then only source-
+   validated complete units can proceed through the database gates. The existing local
+   import authorization remains in effect.
+
+No destructive reset, broad migration run, service change, or external content processing
+was performed.

@@ -1,0 +1,79 @@
+# ==========================================
+# DARK QUORA - GIT IGNORE
+# ==========================================
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+/auth.json
+.phpactor.json
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# Laravel generated files
+/public/build/
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/bootstrap/cache/*.php
+
+# Laravel runtime storage
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+
+# Database exports and backups
+*.sql
+*.sql.gz
+*.dump
+*.bak
+*.backup
+*.sqlite
+*.sqlite3
+
+# Backup directories
+/backups/
+/backup/
+/database/backups/
+/storage/backups/
+
+# Private keys and certificates
+*.pem
+*.p12
+*.pfx
+*.key
+id_rsa
+id_ed25519
+
+# Log files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Testing cache
+.phpunit.result.cache
+/.phpunit.cache/
+
+# IDE configuration
+/.fleet/
+/.idea/
+/.nova/
+/.vscode/
+/.zed/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Homestead
+Homestead.json
+Homestead.yaml
+
+/docs/darknet-discussions/
