@@ -22,7 +22,7 @@
   inset: 0;
   background: radial-gradient(125% 95% at 50% 0%, rgba(0,0,0,0) 42%, rgba(0,0,0,.6) 100%);
 }
-body:has(.q-landing) .dq-crt { opacity: .72; }
+body:has(.q-landing) .dq-crt { opacity: .45; }
 
 /* Block cursor for the typewriter. */
 .dq-caret {
