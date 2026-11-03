@@ -29,7 +29,7 @@ DirectoryIndex index.php
     RewriteBase /darkquora/
 
     # Keep Laravel application code, exports and private storage off the web.
-    RewriteRule ^(?:app|auth|bootstrap|config|database|includes|resources|routes|storage|tests|tools|vendor|node_modules)(?:/|$) - [R=404,L]
+    RewriteRule ^(?:app|bootstrap|config|database|includes|resources|routes|storage|tests|tools|vendor|node_modules)(?:/|$) - [R=404,L]
     RewriteRule ^(?:artisan|composer\.(?:json|lock)|package(?:-lock)?\.json|phpunit\.xml|vite\.config\.js)$ - [R=404,L]
     RewriteRule (^|/)\. - [R=404,L]
     RewriteRule ^dashboard/logs(?:/|$) - [R=404,L]
