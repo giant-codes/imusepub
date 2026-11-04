@@ -177,7 +177,8 @@
     hidePagePreloader();
   };
 
-  const renderQuestionPage = async (url, pushHistory, requestId) => {
+  const renderQuestionPage = async (url, pushHistory, requestId, preserveScroll = false) => {
+    const scrollY = window.scrollY;
     const page = await fetchPage(url);
     if (requestId !== activeNavigation) return;
     const parsed = new DOMParser().parseFromString(page.html, 'text/html');
@@ -213,7 +214,7 @@
     const description = parsed.querySelector('meta[name="description"]');
     const currentDescription = document.querySelector('meta[name="description"]');
     if (description && currentDescription) currentDescription.content = description.content;
-    window.scrollTo(0, 0);
+    window.scrollTo(0, preserveScroll ? scrollY : 0);
 
     const loadedScripts = new Set([...document.scripts].map((script) => script.src).filter(Boolean));
     for (const source of parsed.querySelectorAll('script[src]')) {
@@ -246,6 +247,20 @@
   document.addEventListener('pointerdown', (event) => {
     const link = event.target.closest?.(linkSelector);
     if (eligibleLink(link)) prefetchPage(link.href);
+  });
+
+  document.addEventListener('change', (event) => {
+    const select = event.target;
+    if (!(select instanceof HTMLSelectElement) || !select.matches('form[data-instant-answer-sort] select[name="answer_sort"]')) return;
+    const destination = new URL(location.href);
+    destination.searchParams.set('answer_sort', select.value);
+    destination.searchParams.delete('page');
+    destination.hash = '';
+    if (destination.href === location.href) return;
+    const requestId = ++activeNavigation;
+    renderQuestionPage(destination.href, true, requestId, true).catch(() => {
+      if (requestId === activeNavigation) location.assign(destination.href);
+    });
   });
 
   document.addEventListener('click', (event) => {
