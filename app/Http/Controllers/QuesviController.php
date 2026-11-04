@@ -694,8 +694,10 @@ class QuesviController extends Controller
             $person['description'] = trim((string) $author->bio);
         }
         $person['interactionStatistic'] = [
-            ['@type' => 'InteractionCounter', 'interactionType' => ['@type' => 'FollowAction'], 'userInteractionCount' => (int) $stats['followers']],
-            ['@type' => 'InteractionCounter', 'interactionType' => ['@type' => 'AnswerAction'], 'userInteractionCount' => (int) $stats['answers']],
+            ['@type' => 'InteractionCounter', 'interactionType' => 'https://schema.org/FollowAction', 'userInteractionCount' => (int) $stats['followers']],
+        ];
+        $person['agentInteractionStatistic'] = [
+            ['@type' => 'InteractionCounter', 'interactionType' => 'https://schema.org/WriteAction', 'userInteractionCount' => (int) $stats['answers']],
         ];
         $seo['structured_data'] = [
             '@context' => 'https://schema.org',
