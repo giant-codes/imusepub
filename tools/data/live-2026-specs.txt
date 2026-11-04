@@ -101,6 +101,28 @@ l26-bank-irregular-income|How Do You Bank Irregular Income Without Tripping Alar
 l26-first-2026-run-fail|Why Did My First 2026 Run Fail When 2025 Worked?|The stack moved, not the method.|carding,diagnostics|a failed run|drift,stack|diagnostics,drift|g
 l26-dead-versus-live-methods|Which 2015-Era Methods Are Now Dead And Which Held?|Rules changed around the method far more than the method itself changed.|carding,history|an old method|history,drift|methods,history|g
 l26-reverify-method|How Often Should You Re-Verify A Method That Is Still Working?|A method is a hypothesis until it is tested again.|ops,diagnostics|a re verify|verify,cadence|re verify,cadence|g
+l26-cloned-card-made|What Is A Cloned Card And How Is It Actually Made?|A clone is a copy written to blank stock, and the blank decides as much as the data.|cards,hardware|a cloned card|cloning,blank stock|cloned card,emv|g
+l26-dump-versus-clone|What Is The Difference Between A Dump And A Cloned Card?|A dump is data, a clone is that data on plastic, and the two fail in different places.|cards,definitions|a dump|data,plastic|dump,clone|g
+l26-write-magstripe-clone|How Do You Write A Magstripe Clone Correctly?|Track order, coercivity and a clean write are the whole job.|hardware,cards|a magstripe writer|track2,coercivity|magstripe,writer|g
+l26-service-code-clone|What Does The Service Code On A Clone Actually Do?|The service code quietly decides where a clone is even accepted.|cards,core|a service code|service code,interchange|service code,clone|g
+l26-clone-fail-at-till|Why Do Cloned Cards Fail At The Counter?|Most clone failures are the write or the terminal, not the data.|cards,hardware|a failed clone|terminal,write|clone,decline|g
+l26-emv-cloning-worth|Is EMV Cloning Worth It Compared To Magstripe?|Chip clones are harder to make and fall back to the stripe on most terminals.|hardware,cards|an emv clone|fallback,chip|emv,cloning|g
+l26-clone-hardware|What Hardware Do You Need To Clone A Card?|A reader, a writer, blank stock and patience are the whole bench.|hardware,tools|a cloning bench|reader,writer|cloning,hardware|g
+l26-non-vbv-card|What Is A Non-VBV Card And Why Do People Prefer Them?|No bank challenge means fewer steps between the order and the charge.|carding,cards|a non-vbv card|vbv,challenge|non vbv,vbv|g
+l26-check-non-vbv|How Do You Check A Card Is Non-VBV Before Ordering?|The check is a tiny authorisation, and its result decides the card.|carding,ops|a vbv check|check,auth|non vbv,checker|g
+l26-pass-vbv-check|What Is A VBV Check And How Do You Get Through It?|A VBV check is a bank challenge, and the OTP is the whole game.|carding,security|a vbv challenge|otp,3ds|vbv,otp|g
+l26-non-vbv-challenged|Why Do Non-VBV Cards Still Get Challenged Sometimes?|Bins drift, and a merchant can force a challenge regardless of the bin.|carding,security|a challenged card|drift,force|non vbv,challenge|g
+l26-test-non-vbv-bin|How Do You Test A Non-VBV Bin Without Burning It?|Small authorisations teach without spending the whole card.|carding,ops|a bin test|small auth,bin|bin,test|g
+l26-non-vbv-bin-list|What Is A Non-VBV BIN List And How Do You Read It?|A bin list is a claim with a date, and the date is the useful part.|cards,tools|a bin list|bin,date|non vbv,bin list|g
+l26-how-to-card-beginner|How To Card A Simple Site As A Complete Beginner?|Pick one small site, one non-VBV card and one address, then repeat it.|carding,ops|a beginner site|beginner,first order|how to card,beginner|g
+l26-how-to-card-non-vbv|How To Card With A Non-VBV Card Step By Step?|From bin check to delivery the steps never change, only the outcome does.|carding,ops|a step by step run|steps,non vbv|how to card,non vbv|g
+l26-first-order-without-burning|How To Card Your First Order Without Burning The Card?|Test small, match the profile, and never re-hit a soft decline blindly.|carding,ops|a first order|decline,profile|first order,burn|g
+l26-simplest-order-to-try|What Is The Simplest Order To Try When You First Start?|Low value, instant delivery and a forgiving stack.|carding,verticals|a starter order|low value,instant|beginner,order|g
+l26-card-small-tickets|How To Card Small Tickets To Learn The Stack?|Small tickets cost little and teach the whole pipeline.|carding,ops|a small ticket|small ticket,practice|small ticket,practice|g
+l26-cash-out-first-order|How To Cash Out Your First Successful Carding Order?|The last mile decides whether the first win is actually a win.|cashout,ops|a first cashout|resale,off ramp|cashout,first|g
+l26-how-to-card-grocery|How To Card A Grocery Site For A First Win?|Grocery is forgiving, low value and quick to settle.|carding,verticals|a grocery order|grocery,low value|grocery,beginner|g
+
+
 
 
 
