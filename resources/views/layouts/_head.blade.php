@@ -96,5 +96,20 @@
 @if($analyticsReady)
 <script defer src="{{ $analytics['script'] }}"{!! ($analytics['provider'] ?? '') === 'plausible' ? ' data-domain="'.e($analytics['domain']).'"' : ' data-website-id="'.e($analytics['website_id']).'"' !!}></script>
 @endif
+<script>
+window.Tawk_API = window.Tawk_API || {};
+window.Tawk_API.autoStart = false;
+window.Tawk_API.onLoad = function () { window.Tawk_API.hideWidget(); };
+var Tawk_LoadStart = new Date();
+(function () {
+    var s1 = document.createElement('script');
+    var s0 = document.getElementsByTagName('script')[0];
+    s1.async = true;
+    s1.src = 'https://embed.tawk.to/6aeb0c8794023e3c3368051d/1k6j2ht9i';
+    s1.charset = 'UTF-8';
+    s1.setAttribute('crossorigin', '*');
+    s0.parentNode.insertBefore(s1, s0);
+})();
+</script>
 @stack('head')
 @stack('styles')
