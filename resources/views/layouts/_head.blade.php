@@ -98,11 +98,9 @@
 @endif
 <script>
 window.Tawk_API = window.Tawk_API || {};
-window.Tawk_API.autoStart = false;
-window.Tawk_API.onLoad = function () {
-    window.Tawk_API.start({ showWidget: false });
-    window.Tawk_API.hideWidget();
-};
+window.Tawk_API.autoStart = true;
+window.Tawk_API.onBeforeLoad = function () { window.Tawk_API.hideWidget(); };
+window.Tawk_API.onLoad = function () { window.Tawk_API.hideWidget(); };
 var Tawk_LoadStart = new Date();
 (function () {
     var s1 = document.createElement('script');
