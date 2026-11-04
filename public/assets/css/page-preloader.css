@@ -1,5 +1,3 @@
-body.dq-page-loading { overflow: hidden !important; }
-
 body > .dq-page-preloader {
   position: fixed;
   inset: 0;

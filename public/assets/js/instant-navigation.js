@@ -39,6 +39,7 @@
   document.body.append(pagePreloader);
 
   const pendingNativeLoadKey = 'dq-page-preloader-started-at';
+  const preloaderFailsafeDuration = 12000;
   const preloaderDelay = () => {
     const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
     const connectionType = connection?.effectiveType || '';
@@ -48,23 +49,12 @@
   };
   let preloaderHideTimer = 0;
   let preloaderShowTimer = 0;
+  let preloaderFailsafeTimer = 0;
   const markNativeNavigationStart = () => {
     try { sessionStorage.setItem(pendingNativeLoadKey, String(Date.now())); } catch (_) { /* Private mode can block session storage. */ }
   };
   const clearNativeNavigationStart = () => {
     try { sessionStorage.removeItem(pendingNativeLoadKey); } catch (_) { /* Private mode can block session storage. */ }
-  };
-  const carrySlowRequestToNextDocument = () => {
-    try {
-      const startedAt = Number(sessionStorage.getItem(pendingNativeLoadKey));
-      if (startedAt && Date.now() - startedAt >= preloaderDelay()) {
-        // Carry only the time spent waiting for the response, not the new page's
-        // script and asset startup time, into the document that is about to replace us.
-        sessionStorage.setItem(pendingNativeLoadKey, String(Date.now() - preloaderDelay()));
-      } else {
-        sessionStorage.removeItem(pendingNativeLoadKey);
-      }
-    } catch (_) { /* Private mode can block session storage. */ }
   };
   const schedulePagePreloader = (requestId = null) => {
     window.clearTimeout(preloaderShowTimer);
@@ -75,13 +65,16 @@
   };
   const showPagePreloader = () => {
     window.clearTimeout(preloaderHideTimer);
+    window.clearTimeout(preloaderFailsafeTimer);
     pagePreloader.hidden = false;
     pagePreloader.setAttribute('aria-hidden', 'false');
     document.body.classList.add('dq-page-loading');
     requestAnimationFrame(() => pagePreloader.classList.add('is-visible'));
+    preloaderFailsafeTimer = window.setTimeout(hidePagePreloader, preloaderFailsafeDuration);
   };
   const hidePagePreloader = () => {
     window.clearTimeout(preloaderShowTimer);
+    window.clearTimeout(preloaderFailsafeTimer);
     pagePreloader.classList.remove('is-visible');
     pagePreloader.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('dq-page-loading');
@@ -161,15 +154,17 @@
   const renderPage = async (url, pushHistory, requestId) => {
     const page = await fetchPage(url);
     if (requestId !== activeNavigation) return;
-    carrySlowRequestToNextDocument();
     if (pushHistory) {
       history.replaceState({ ...(history.state || {}), sidebarNavigation: true }, '', location.href);
       history.pushState({ sidebarNavigation: true }, '', page.url);
     }
+    // This navigation already fetched the destination in place. Clear the native
+    // navigation marker before its scripts run, or the new document can recreate
+    // a loading overlay after pageshow and leave mobile scrolling locked.
+    clearNativeNavigationStart();
     document.open();
     document.write(page.html);
     document.close();
-    clearNativeNavigationStart();
     hidePagePreloader();
   };
 
@@ -184,6 +179,7 @@
         history.replaceState({ ...(history.state || {}), questionNavigation: true }, '', location.href);
         history.pushState({ questionNavigation: true }, '', page.url);
       }
+      clearNativeNavigationStart();
       document.open();
       document.write(page.html);
       document.close();
