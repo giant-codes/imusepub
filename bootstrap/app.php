@@ -20,6 +20,9 @@ $app = Application::configure(basePath: dirname(__DIR__))
             'admin.auth' => \App\Http\Middleware\EnsureAdminAccess::class,
         ]);
         $middleware->validateCsrfTokens(except: ['webhooks/telegram']);
+        // compact-feed.js writes this one from the browser, so it must not be encrypted
+        // (Laravel nulls raw cookies it cannot decrypt).
+        $middleware->encryptCookies(except: ['dq_compact']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->render(function (\Illuminate\Auth\AuthenticationException $error, \Illuminate\Http\Request $request) {

@@ -93,6 +93,7 @@
 <script src="{{ app_url('assets/js/pwa-install.js?v='.filemtime(public_path('assets/js/pwa-install.js'))) }}" defer></script>
 <script src="{{ app_url('assets/js/instant-navigation.js?v='.filemtime(public_path('assets/js/instant-navigation.js'))) }}" defer></script>
 <script src="{{ app_url('assets/js/feed-infinite.js?v='.filemtime(public_path('assets/js/feed-infinite.js'))) }}" defer></script>
+<script src="{{ app_url('assets/js/compact-feed.js?v='.filemtime(public_path('assets/js/compact-feed.js'))) }}" defer></script>
 @stack('scripts')
 </body>
 </html>

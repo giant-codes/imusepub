@@ -307,8 +307,14 @@ class QuesviController extends Controller
 
         // Landing is batched at 100 with infinite scroll. Topic hubs do the same on phones,
         // where paging is awkward; desktop hubs keep their 15-per-page paging.
-        $isMobileFeed = preg_match('/Android|iPhone|iPod|Mobile|Windows Phone|Opera Mini/i', (string) $request->userAgent()) === 1;
-        $infinite = $randomizeLanding || ($topic !== null && $isMobileFeed && $search === '' && ! $member && ! $personal);
+        // Compact devices (phones and tablets) get the 100-per-page infinite feed on hubs.
+        // The UA covers Android tablets and older iPads; the dq_compact cookie, written by
+        // compact-feed.js from the real pointer type, covers iPadOS 13+ (which sends a Mac UA)
+        // and corrects any mis-detection. Laptops keep their 15-per-page paging.
+        $uaCompact = preg_match('/Android|iPhone|iPod|iPad|Tablet|Kindle|Silk|PlayBook|Windows Phone|Opera Mini|Mobile/i', (string) $request->userAgent()) === 1;
+        $compactCookie = (string) $request->cookie('dq_compact', '');
+        $compactDevice = $compactCookie === '1' ? true : ($compactCookie === '0' ? false : $uaCompact);
+        $infinite = $randomizeLanding || ($topic !== null && $compactDevice && $search === '' && ! $member && ! $personal);
         $pageSize = ($request->routeIs('root') || ($topic !== null && $infinite)) ? self::LANDING_PAGE_SIZE : 15;
         $feedSeed = $infinite ? (int) ($data['feed_seed'] ?? random_int(1, 2147483647)) : null;
         $feedUrl = $topic ? app_url('topics/'.$topic->slug) : app_url();
@@ -487,7 +493,7 @@ class QuesviController extends Controller
 
         $cacheControl = $randomizeLanding ? 'no-store, max-age=0' : $this->cacheControl($viewer);
 
-        return response()->view('quesvi.feed', compact('questions', 'topics', 'heading', 'sort', 'notice', 'topic', 'member', 'seo', 'viewer', 'topThreads', 'blockOpen', 'hubGuide', 'feedSeed', 'infinite', 'feedUrl'))->header('Cache-Control', $cacheControl);
+        return response()->view('quesvi.feed', compact('questions', 'topics', 'heading', 'sort', 'notice', 'topic', 'member', 'seo', 'viewer', 'topThreads', 'blockOpen', 'hubGuide', 'feedSeed', 'infinite', 'feedUrl', 'compactDevice'))->header('Cache-Control', $cacheControl);
     }
 
     public function topics(Request $request)
