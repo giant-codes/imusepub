@@ -33,7 +33,7 @@ body.member-dashboard-page .member-welcome-art picture { display: block; width: 
 .q-verified-stale { color: inherit; opacity: .62; }
 .q-verify-form { margin: .5rem 0 0; }
 .q-verify-action[disabled] { opacity: .6; cursor: default; }
-.q-verify-action .q-meta { opacity: .7; }
+.q-verify-action .q-meta { color: #00C5D4 !important; opacity: 1; }
 
 /* Sanitized reply markup: tables and code need a little help in a dark theme. */
 .q-thread-comment table, .q-thread-comment .rich-content table { border-collapse: collapse; margin: .5rem 0; }
