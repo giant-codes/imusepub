@@ -23,16 +23,18 @@ $kv = require __DIR__.'/data/crypto-voice.php';
 $dv = require __DIR__.'/data/darknet-voice.php';
 $cc = require __DIR__.'/data/carding-voice.php';
 $voice = $gv;
-$specFile = __DIR__.'/data/cardingsecrets-specs.txt';
+$specFiles = [__DIR__.'/data/cardingsecrets-specs.txt', __DIR__.'/data/cardingsecrets-remaining-specs.txt'];
 $limit = isset($argv[1]) ? (int) $argv[1] : 0;
 
 $lines = [];
-foreach (file($specFile) ?: [] as $rawLine) {
-    $rawLine = trim($rawLine);
-    if ($rawLine === '' || $rawLine[0] === '#') {
-        continue;
+foreach ($specFiles as $specPath) {
+    foreach (file($specPath) ?: [] as $rawLine) {
+        $rawLine = trim($rawLine);
+        if ($rawLine === '' || $rawLine[0] === '#') {
+            continue;
+        }
+        $lines[] = $rawLine;
     }
-    $lines[] = $rawLine;
 }
 if ($limit > 0) {
     $lines = array_slice($lines, 0, $limit);
