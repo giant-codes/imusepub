@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Services\AdminSettings;
 use App\Services\ContentAccess;
+use App\Support\LikeCount;
 use App\Support\RankScore;
 use App\Services\SeoDescription;
 use Illuminate\Http\Request;
@@ -57,11 +58,7 @@ class QaInteractionController extends Controller
         }
         RankScore::recompute($id);
 
-        $count = DB::table('question_likes')->where('question_id', $id)->count()
-            + (Schema::hasTable('historical_question_like_baselines')
-                ? (int) DB::table('historical_question_like_baselines')->where('question_id', $id)->value('like_count')
-                : 0)
-            + (Schema::hasTable('content_like_adjustments') ? (int) DB::table('content_like_adjustments')->where(['content_type' => 'question', 'content_id' => $id])->sum('adjustment') : 0);
+        $count = LikeCount::question($id);
 
         return $this->result($request, ['active' => DB::table('question_likes')->where($where)->exists(), 'count' => $count, 'message' => $state ? 'Question liked.' : 'Like removed.'], $this->access->questionUrl($q));
     }
@@ -109,9 +106,7 @@ class QaInteractionController extends Controller
             DB::table('answer_likes')->where($where)->delete();
         }
 
-        $count = DB::table('answer_likes')->where('answer_id', $id)->count()
-            + (Schema::hasTable('historical_answer_like_baselines') ? (int) DB::table('historical_answer_like_baselines')->where('answer_id', $id)->sum('like_count') : 0)
-            + (Schema::hasTable('content_like_adjustments') ? (int) DB::table('content_like_adjustments')->where(['content_type' => 'answer', 'content_id' => $id])->sum('adjustment') : 0);
+        $count = LikeCount::answer($id);
 
         return $this->result($request, ['active' => DB::table('answer_likes')->where($where)->exists(), 'count' => max(0, $count), 'message' => $state ? 'Answer liked.' : 'Like removed.'], $this->access->answerUrl($a));
     }
@@ -230,9 +225,7 @@ class QaInteractionController extends Controller
             DB::table('comment_likes')->where($where)->delete();
         }
 
-        $count = DB::table('comment_likes')->where('comment_id', $id)->count()
-            + (Schema::hasTable('historical_comment_like_baselines') ? (int) DB::table('historical_comment_like_baselines')->where('comment_id', $id)->sum('like_count') : 0)
-            + (Schema::hasTable('content_like_adjustments') ? (int) DB::table('content_like_adjustments')->where(['content_type' => 'comment', 'content_id' => $id])->sum('adjustment') : 0);
+        $count = LikeCount::comment($id);
 
         return $this->result($request, ['active' => DB::table('comment_likes')->where($where)->exists(), 'count' => max(0, $count), 'message' => 'Comment like saved.'], app_url('comments/'.$id));
     }
@@ -255,9 +248,7 @@ class QaInteractionController extends Controller
         } else {
             $commentQuery->selectRaw('u.username AS username');
         }
-        $commentLikeCount = Schema::hasTable('historical_comment_like_baselines')
-            ? '(SELECT COUNT(*) FROM comment_likes AS native_comment_likes WHERE native_comment_likes.comment_id = c.id) + COALESCE((SELECT cb.like_count FROM historical_comment_like_baselines AS cb WHERE cb.comment_id = c.id), 0) + COALESCE((SELECT SUM(adj.adjustment) FROM content_like_adjustments AS adj WHERE adj.content_type = \'comment\' AND adj.content_id = c.id),0)'
-            : '(SELECT COUNT(*) FROM comment_likes AS native_comment_likes WHERE native_comment_likes.comment_id = c.id)';
+        $commentLikeCount = LikeCount::commentExpr('c');
         $query = $this->access->scopeComments($commentQuery, $viewer?->id)
             ->where('c.answer_id', $id)
             ->selectRaw($commentLikeCount.' AS like_count')

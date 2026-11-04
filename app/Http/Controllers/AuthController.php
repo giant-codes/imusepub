@@ -18,12 +18,12 @@ class AuthController extends Controller
 {
     public function loginForm()
     {
-        return view('auth.login');
+        return view('auth.login', ['seo' => ['robots' => 'noindex,follow']]);
     }
 
     public function signupForm()
     {
-        return view('auth.signup', ['countries' => CountryCatalog::all()]);
+        return view('auth.signup', ['countries' => CountryCatalog::all(), 'seo' => ['robots' => 'noindex,follow']]);
     }
 
     public function forgotForm()

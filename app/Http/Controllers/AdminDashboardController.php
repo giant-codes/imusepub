@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\LikeCount;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -28,11 +29,7 @@ class AdminDashboardController extends Controller
             'messages' => Schema::hasTable('private_messages') ? DB::table('private_messages')->count() : 0,
             'conversations' => Schema::hasTable('conversations') ? DB::table('conversations')->count() : 0,
             'followers' => DB::table('question_followers')->count() + DB::table('user_followers')->count() + DB::table('topic_follows')->count(),
-            'likes' => DB::table('question_likes')->count() + DB::table('answer_likes')->count() + DB::table('comment_likes')->count()
-                + (Schema::hasTable('historical_question_like_baselines') ? (int) DB::table('historical_question_like_baselines')->sum('like_count') : 0)
-                + (Schema::hasTable('historical_answer_like_baselines') ? (int) DB::table('historical_answer_like_baselines')->sum('like_count') : 0)
-                + (Schema::hasTable('historical_comment_like_baselines') ? (int) DB::table('historical_comment_like_baselines')->sum('like_count') : 0)
-                + (int) DB::table('content_like_adjustments')->sum('adjustment'),
+            'likes' => LikeCount::sumAll(),
             'mail_failures' => DB::table('mail_delivery_logs')->where('status', 'failed')->count(),
             'hidden' => DB::table('questions')->whereNotNull('hidden_at')->count() + DB::table('answers')->whereNotNull('hidden_at')->count() + DB::table('answer_comments')->whereNotNull('hidden_at')->count(),
             'rejected' => DB::table('moderation_submissions')->where('status', 'rejected')->count(),

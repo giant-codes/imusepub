@@ -7,6 +7,7 @@ use App\Services\AdminSettings;
 use App\Services\MediaService;
 use App\Services\SeoDescription;
 use App\Services\SitemapBuilder;
+use App\Support\LikeCount;
 use App\Support\TopicIcons;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Http\Request;
@@ -85,9 +86,7 @@ class QuesviController extends Controller
 
     private function questionLikeExpr(): string
     {
-        return Schema::hasTable('historical_question_like_baselines')
-            ? '(SELECT COUNT(*) FROM question_likes AS native_question_likes WHERE native_question_likes.question_id = q.id) + COALESCE((SELECT qb.like_count FROM historical_question_like_baselines AS qb WHERE qb.question_id = q.id), 0) + COALESCE((SELECT SUM(adj.adjustment) FROM content_like_adjustments AS adj WHERE adj.content_type = \'question\' AND adj.content_id = q.id),0)'
-            : '(SELECT COUNT(*) FROM question_likes AS native_question_likes WHERE native_question_likes.question_id = q.id)';
+        return LikeCount::questionExpr('q');
     }
 
     /**
@@ -556,9 +555,7 @@ class QuesviController extends Controller
         } else {
             $answerQuery->selectRaw('u.username AS username');
         }
-        $likeCount = Schema::hasTable('historical_answer_like_baselines')
-            ? '(SELECT COUNT(*) FROM answer_likes AS native_likes WHERE native_likes.answer_id = a.id) + COALESCE((SELECT SUM(hb.like_count) FROM historical_answer_like_baselines AS hb WHERE hb.answer_id = a.id), 0) + COALESCE((SELECT SUM(adj.adjustment) FROM content_like_adjustments AS adj WHERE adj.content_type = \'answer\' AND adj.content_id = a.id),0)'
-            : '(SELECT COUNT(*) FROM answer_likes AS native_likes WHERE native_likes.answer_id = a.id)';
+        $likeCount = LikeCount::answerExpr('a');
         $query = ($archived
                 // scopeAnswers requires a live parent, so an archived question would show
                 // no answers at all. Relax it to the answer's own visibility.
@@ -751,6 +748,12 @@ class QuesviController extends Controller
         // Once an imported handle has a real account, the user profile is the canonical page.
         $account = DB::table('users')->where('username', ltrim((string) $identity->display_name, '@'))->first(['id', 'username']);
         if ($account) {
+            if (Schema::hasColumn('users', 'merged_into_user_id') && $account->merged_into_user_id) {
+                $merged = DB::table('users')->where('id', $account->merged_into_user_id)->first(['id', 'username']);
+                if ($merged) {
+                    $account = $merged;
+                }
+            }
             return redirect($this->access->userUrl($account->username, (int) $account->id), 301)->header('Cache-Control', 'public, max-age=3600');
         }
 

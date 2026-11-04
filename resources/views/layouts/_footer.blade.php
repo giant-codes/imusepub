@@ -2,7 +2,7 @@
     // Facts are counted, not asserted, and cached because the reply archive is large.
     $footerStats = \Illuminate\Support\Facades\Cache::remember('pages.footer.stats', now()->addHours(6), fn () => [
         'threads' => (int) \Illuminate\Support\Facades\DB::table('questions')->whereNotNull('published_at')->whereNull('hidden_at')->count(),
-        'imported' => (int) \Illuminate\Support\Facades\DB::table('questions')->whereNotNull('published_at')->whereNull('hidden_at')->whereNotNull('historical_source_date')->count(),
+        'historical' => (int) \Illuminate\Support\Facades\DB::table('questions')->whereNotNull('published_at')->whereNull('hidden_at')->whereNotNull('historical_source_date')->count(),
         'answers' => (int) \Illuminate\Support\Facades\DB::table('answers')->whereNotNull('published_at')->whereNull('hidden_at')->count(),
         'topics' => (int) \Illuminate\Support\Facades\DB::table('topics')->count(),
         'members' => (int) \Illuminate\Support\Facades\DB::table('users')->count(),
@@ -18,7 +18,7 @@
                 <a class="q-brand-link" href="{{ app_url() }}" aria-label="Dark Quora home">@include('layouts._brand')</a>
                 <p class="q-footer-tagline">Dark-web literacy, privacy, and digital security.</p>
                 <p class="q-footer-about">Dark Quora is a public archive covering online privacy, cybersecurity, cryptocurrency security, and dark-web topics. Posts are user-generated; some may discuss unlawful activity and may be outdated or inaccurate. Check sources, dates, and context before relying on claims.</p>
-                <p class="q-footer-stats"><span><strong>{{ number_format($footerStats['threads']) }}</strong> discussions</span><span><strong>{{ number_format($footerStats['answers']) }}</strong> answers</span><span><strong>{{ number_format($footerStats['topics']) }}</strong> topics</span><span><strong>{{ number_format($footerStats['members']) }}</strong> members</span></p>
+                <p class="q-footer-stats"><span><strong>{{ number_format($footerStats['threads']) }}</strong> discussions</span><span><strong>{{ number_format($footerStats['answers']) }}</strong> answers</span><span><strong>{{ number_format($footerStats['topics']) }}</strong> topics</span><span><strong>{{ number_format($footerStats['members']) }}</strong> members</span><span><strong>{{ number_format($footerStats['historical']) }}</strong> historical</span></p>
                 <p class="q-footer-badges"><span>Open to read</span><span>No ads</span><span>Unsponsored</span></p>
                 <p class="q-footer-note">Statistics are calculated from current database records.</p>
             </div>

@@ -23,15 +23,7 @@ final class RankScore
         $replies = '(SELECT COUNT(*) FROM answer_comments AS c JOIN answers AS a ON a.id = c.answer_id WHERE a.question_id = q.id AND a.hidden_at IS NULL AND c.hidden_at IS NULL)';
         $answers = '(SELECT COUNT(*) FROM answers AS a2 WHERE a2.question_id = q.id AND a2.published_at IS NOT NULL AND a2.hidden_at IS NULL)';
 
-        $likes = '(SELECT COUNT(*) FROM question_likes AS ql WHERE ql.question_id = q.id)';
-        if (Schema::hasTable('historical_question_like_baselines')) {
-            $likes .= ' + COALESCE((SELECT qb.like_count FROM historical_question_like_baselines AS qb WHERE qb.question_id = q.id), 0)';
-        }
-        if (Schema::hasTable('content_like_adjustments')) {
-            $likes .= " + COALESCE((SELECT SUM(adj.adjustment) FROM content_like_adjustments AS adj WHERE adj.content_type = 'question' AND adj.content_id = q.id), 0)";
-        }
-
-        return $replies.' * 3 + '.$answers.' * 2 + ('.$likes.')';
+        return $replies.' * 3 + '.$answers.' * 2 + ('.LikeCount::questionExpr('q').')';
     }
 
     /** Recompute one question. Cheap enough to run inline on a write. */

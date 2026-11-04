@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\AdminAudit;
+use App\Support\LikeCount;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -183,6 +184,10 @@ class AdminContentController extends Controller
         $historical = DB::table($config[2])->where($config[1], $id)->sum('like_count');
         $adjustment = DB::table('content_like_adjustments')->where(['content_type' => $type, 'content_id' => $id])->sum('adjustment');
 
-        return ['native' => (int) $native, 'historical' => (int) $historical, 'adjustment' => (int) $adjustment, 'displayed' => max(0, (int) $native + (int) $historical + (int) $adjustment)];
+        return ['native' => (int) $native, 'historical' => (int) $historical, 'adjustment' => (int) $adjustment, 'displayed' => match ($type) {
+            'question' => LikeCount::question($id),
+            'answer' => LikeCount::answer($id),
+            'comment' => LikeCount::comment($id),
+        }];
     }
 }

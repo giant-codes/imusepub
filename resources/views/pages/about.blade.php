@@ -42,6 +42,8 @@
             <li><a href="{{ app_url('corrections') }}">Corrections</a> — how to report an outdated or inaccurate claim.</li>
             <li><a href="{{ app_url('contact') }}">Contact</a> — how to reach a human.</li>
         </ul>
+        <h2>The archive, short version</h2>
+        <p>We keep the threads worth keeping and tidy them as we go. Titles get made consistent, dates get corrected, near-duplicates get merged into whichever thread actually answers the question, and duplicate handles get folded into one profile. Old threads don't get deleted for being old — they sit where they are, with their own date and their own author.</p>
     </article>
 </div>
 @endsection
