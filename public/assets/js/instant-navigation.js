@@ -14,8 +14,7 @@
   const linkSelector = 'a[href]';
   const isQuestionLink = (link) => Boolean(link?.matches(questionLinkSelector));
   const syncRelatedDisclosure = () => {
-    const isPhone = matchMedia('(max-width: 767px)').matches;
-    document.querySelectorAll('[data-mobile-collapsed]').forEach((details) => { details.open = !isPhone; });
+    document.querySelectorAll('[data-mobile-collapsed]').forEach((details) => { details.open = true; });
   };
 
   const pagePreloader = document.createElement('div');
