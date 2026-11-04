@@ -3,7 +3,7 @@
 Rendered above the tag listing for tags with 5+ threads. Edit the copy here and in the tool,
 then re-run `php tools/write-tag-intros.php --apply`.
 
-## method — 2247 threads
+## method — 2311 threads
 
 This is the working end of the site: step-by-step methods people actually run, from the first attempt to the money leaving the other side. Threads here tend to open with a route and then argue about where it breaks. If you are new, start with the highest-engagement threads above rather than the newest.
 
@@ -69,7 +69,7 @@ Moving value after the fact: rails, currencies, conversion, fees, and the timing
 
 > Rails, currencies, fees and timing for moving value, and why the cheap route is rarely cheap.
 
-## tools — 181 threads
+## tools — 238 threads
 
 The software and hardware the work leans on: checkers, writers, shells, panels, automation and the tooling around them. Recommendations come with the standing caveat that a tool is only as good as its operator. Where something is bought rather than built, the thread usually names where.
 
