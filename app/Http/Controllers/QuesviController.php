@@ -240,7 +240,8 @@ class QuesviController extends Controller
         // Band first (a NULL rank means off-brand), then followed content within that band,
         // then a rarity-weighted random order and finally id.
         $query->selectRaw($rank.' AS lead_rank', $bindings)
-            ->orderByRaw('lead_rank IS NULL ASC');
+            ->orderByRaw('lead_rank IS NULL ASC')
+            ->orderByDesc('q.hub_priority');
 
         if ($viewerId !== null) {
             $query->orderByRaw('CASE WHEN EXISTS (SELECT 1 FROM question_topics AS pqt JOIN topic_follows AS ptf ON ptf.topic_id = pqt.topic_id WHERE pqt.question_id = q.id AND ptf.user_id = ?) OR EXISTS (SELECT 1 FROM user_followers AS puf WHERE puf.user_id = q.user_id AND puf.follower_user_id = ?) THEN 0 ELSE 1 END ASC', [$viewerId, $viewerId]);
@@ -297,6 +298,9 @@ class QuesviController extends Controller
             } else {
                 // Keep older public questions in the feed too. The previous 30-day
                 // cutoff made the homepage appear to have only a handful of pages.
+                if ($topic) {
+                    $query->orderByDesc('q.hub_priority');
+                }
                 $query->orderByDesc('q.rank_score')->orderByDesc('q.created_at')->orderByDesc('q.id');
             }
         }
@@ -340,14 +344,14 @@ class QuesviController extends Controller
             // Below the threshold the plain plan is far better — question_topics drives and
             // questions is a single eq_ref. So branch on the cached size.
             $from = $hubTotal > self::HUB_HINT_MIN
-                ? DB::raw('questions as q force index (questions_rank_hub_index)')
+                ? DB::raw('questions as q force index (questions_hub_rank_index)')
                 : 'questions as q';
 
             $hub = fn () => $this->questions($viewer?->id, false, true)
                 ->from($from)
                 ->join('question_topics as qt', 'qt.question_id', '=', 'q.id')
                 ->where('qt.topic_id', $topic->id)
-                ->orderByDesc('q.rank_score')->orderByDesc('q.created_at')->orderByDesc('q.id');
+                ->orderByDesc('q.hub_priority')->orderByDesc('q.rank_score')->orderByDesc('q.created_at')->orderByDesc('q.id');
 
             // The block only makes sense when there is something left for the grid beneath it.
             // On a hub that also has a guide, the index block starts collapsed and is halved:
@@ -368,7 +372,7 @@ class QuesviController extends Controller
                     ->where(fn ($q) => $q->whereNull('q.verified_at')->orWhere('q.verified_at', '>=', now()->subDays(self::STALE_DAYS)))
                     ->select('q.id', 'q.title', 'q.slug')
                     ->selectSub($this->access->scopeAnswers(DB::table('answers as a'), $viewer?->id)->whereColumn('a.question_id', 'q.id')->selectRaw('COUNT(*)'), 'answer_count')
-                    ->orderByDesc('q.rank_score')->orderByDesc('q.created_at')->orderByDesc('q.id')
+                    ->orderByDesc('q.hub_priority')->orderByDesc('q.rank_score')->orderByDesc('q.created_at')->orderByDesc('q.id')
                     ->limit($blockSize)->get();
                 $topThreads->each(fn ($t) => $t->canonical = $this->access->questionUrl($t));
             }
