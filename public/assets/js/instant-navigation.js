@@ -50,6 +50,7 @@
   let preloaderHideTimer = 0;
   let preloaderShowTimer = 0;
   let preloaderFailsafeTimer = 0;
+  let preloaderGeneration = 0;
   const markNativeNavigationStart = () => {
     try { sessionStorage.setItem(pendingNativeLoadKey, String(Date.now())); } catch (_) { /* Private mode can block session storage. */ }
   };
@@ -66,13 +67,17 @@
   const showPagePreloader = () => {
     window.clearTimeout(preloaderHideTimer);
     window.clearTimeout(preloaderFailsafeTimer);
+    const generation = ++preloaderGeneration;
     pagePreloader.hidden = false;
     pagePreloader.setAttribute('aria-hidden', 'false');
     document.body.classList.add('dq-page-loading');
-    requestAnimationFrame(() => pagePreloader.classList.add('is-visible'));
+    requestAnimationFrame(() => {
+      if (generation === preloaderGeneration && !pagePreloader.hidden) pagePreloader.classList.add('is-visible');
+    });
     preloaderFailsafeTimer = window.setTimeout(hidePagePreloader, preloaderFailsafeDuration);
   };
   const hidePagePreloader = () => {
+    preloaderGeneration++;
     window.clearTimeout(preloaderShowTimer);
     window.clearTimeout(preloaderFailsafeTimer);
     pagePreloader.classList.remove('is-visible');
@@ -82,6 +87,11 @@
     preloaderHideTimer = window.setTimeout(() => { pagePreloader.hidden = true; }, 180);
   };
   window.addEventListener('pageshow', hidePagePreloader);
+  window.addEventListener('load', hidePagePreloader, { once: true });
+  document.addEventListener('DOMContentLoaded', hidePagePreloader, { once: true });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) hidePagePreloader();
+  });
   try {
     const startedAt = Number(sessionStorage.getItem(pendingNativeLoadKey));
     sessionStorage.removeItem(pendingNativeLoadKey);
