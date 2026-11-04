@@ -1401,7 +1401,7 @@ body:has(.q-landing) .q-hero-matrix {
 
 /* Question detail page */
 body.dashboard-page:has(.q-detail-page) .q-detail-page { width:min(1450px,100%); padding:18px 28px 54px; }
-body.dashboard-page:has(.q-detail-page) .q-detail-breadcrumb { display:flex; align-items:center; gap:22px; min-height:30px; margin:0 0 14px; color:var(--q-secondary); font-size:13px; }
+body.dashboard-page:has(.q-detail-page) .q-detail-breadcrumb { display:flex; align-items:center; gap:22px; min-height:30px; margin:0; color:var(--q-secondary); font-size:13px; }
 body.dashboard-page:has(.q-detail-page) .q-detail-breadcrumb a { color:inherit; text-decoration:none; }
 body.dashboard-page:has(.q-detail-page) .q-detail-breadcrumb a:hover { color:var(--q-accent); }
 body.dashboard-page:has(.q-detail-page) .q-detail-back { display:inline-flex; align-items:center; gap:8px; color:var(--q-accent) !important; white-space:nowrap; }
@@ -1488,7 +1488,7 @@ body.dashboard-page:has(.q-detail-page) .q-detail-aside .q-button-secondary { ju
 }
 @media(max-width:767px) {
  body.dashboard-page:has(.q-detail-page) .q-detail-page { padding:8px 14px 85px; }
- body.dashboard-page:has(.q-detail-page) .q-detail-breadcrumb { gap:12px; margin-bottom:10px; font-size:12px; }
+ body.dashboard-page:has(.q-detail-page) .q-detail-breadcrumb { gap:12px; font-size:12px; }
  body.dashboard-page:has(.q-detail-page) .q-detail-crumbs { gap:6px; overflow:hidden; white-space:nowrap; }
  body.dashboard-page:has(.q-detail-page) .q-detail-crumbs a:first-child { display:none; }
  body.dashboard-page:has(.q-detail-page) .q-feed-layout { display:flex; flex-direction:column; gap:12px; }
