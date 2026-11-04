@@ -152,17 +152,25 @@ class QaInteractionController extends Controller
         DB::table('question_verifications')->insertOrIgnore(['question_id' => $id, 'user_id' => $userId, 'created_at' => now()]);
 
         $count = $this->verifyCount($id);
+        $score = min(10.0, (float) ($question->verify_score ?? 0) + 0.5);
         $verified = $question->verified_at !== null;
 
-        if (! $verified && ($isMod || $count >= 3)) {
-            DB::table('questions')->where('id', $id)->update(['verified_at' => now()]);
+        if (! $verified && ($isMod || $score >= 10.0)) {
             $verified = true;
+            $score = 10.0;
         }
+
+        $update = ['verify_score' => $score];
+        if ($verified && $question->verified_at === null) {
+            $update['verified_at'] = now();
+        }
+        DB::table('questions')->where('id', $id)->update($update);
 
         return $this->result($request, [
             'verified' => $verified,
             'count' => $count,
-            'message' => $verified ? 'Marked as recently corroborated.' : 'Thanks — '.$count.' of 3 confirmations.',
+            'score' => $score,
+            'message' => $verified ? 'Marked as recently corroborated.' : 'Thanks — '.verify_score_label($score).' of 10 confirmations.',
         ], $url);
     }
 

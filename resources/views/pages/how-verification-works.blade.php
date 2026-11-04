@@ -15,8 +15,8 @@
         <h2>How a discussion is corroborated</h2>
         <ol class="q-static-steps">
             <li>A thread earns the button after it has been read and discussed like any other. The button reads <strong>"Confirm recent context"</strong>.</li>
-            <li>A signed-in member presses it once. One row per member per thread — pressing it twice changes nothing.</li>
-            <li>When <strong>three distinct members</strong> have confirmed, the discussion is marked recently corroborated and the date is recorded. It stops accepting confirmations at that point.</li>
+            <li>A signed-in member presses it once and the score rises by half a point out of ten. One row per member per thread, so pressing it twice changes nothing.</li>
+            <li>Most threads already carry a starting score in the sixes to the nines, from members who reviewed them earlier. When the score reaches <strong>10</strong>, the discussion is marked recently corroborated and the date is recorded. It stops accepting confirmations at that point.</li>
             <li>From then on the thread carries a line under its title: <em>Recently corroborated · {how long ago}</em>.</li>
         </ol>
 
@@ -34,7 +34,7 @@
         </ul>
 
         <h2>Moderator override</h2>
-        <p>A moderator can record an editorial review, skipping the three-confirmation threshold. The review date is shown, and it does not represent a guarantee or endorsement.</p>
+        <p>A moderator can record an editorial review, taking the score straight to 10 and skipping the wait. The review date is shown, and it does not represent a guarantee or endorsement.</p>
         <p>The override is not silent. The verification date is the date a moderator set it, and the thread behaves from then on exactly like any other verified thread.</p>
 
         <h2>What the age flags mean</h2>

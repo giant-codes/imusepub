@@ -14,7 +14,7 @@
           <p class="q-verified"><i class="bi bi-patch-check" aria-hidden="true"></i> Recently corroborated · {{ \Illuminate\Support\Carbon::parse($question->verified_at)->diffForHumans() }}</p>
       @endif
   @elseif(($detail ?? false) && $verifyTopic)
-      <form class="q-verify-form" method="post" action="{{ app_url('q/'.$question->id.'/verify') }}">@csrf<button class="q-action q-verify-action"><i class="bi bi-patch-question" aria-hidden="true"></i><span>Confirm recent context</span><span class="q-meta">{{ (int) ($question->verify_count ?? 0) }}/3 confirmed</span></button></form>
+      <form class="q-verify-form" method="post" action="{{ app_url('q/'.$question->id.'/verify') }}">@csrf<button class="q-action q-verify-action"><i class="bi bi-patch-question" aria-hidden="true"></i><span>Confirm recent context</span><span class="q-meta">{{ verify_score_label($question->verify_score ?? 0) }}/10 confirmed</span></button></form>
   @endif
   @if(!$question->featured || $question->featured['type']!=='image')<div class="q-topics">@forelse($question->topics as $t)<a href="{{ app_url('topics/'.$t->slug) }}" class="q-topic-chip">{{ $t->name }}</a>@empty @unless($dashboardCard ?? false)<span class="q-meta">Unassigned topic</span>@endunless @endforelse</div>@endif
   <div class="q-actions">

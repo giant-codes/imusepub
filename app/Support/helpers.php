@@ -114,3 +114,14 @@ function app_json_request(?\Illuminate\Http\Request $request = null): bool
     return $request->expectsJson() || $request->ajax()
         || preg_match('#(?:_poll|_feed|_more|_comments|_like|_media_upload|/posts_poll)$#', $request->path()) === 1;
 }
+
+/** Formats a verification score out of 10: 7.0 -> "7", 6.5 -> "6.5", 10.0 -> "10". */
+function verify_score_label(mixed $score): string
+{
+    $value = (float) ($score ?? 0);
+    if ($value <= 0) {
+        return '0';
+    }
+
+    return rtrim(rtrim(number_format(min(10.0, $value), 1, '.', ''), '0'), '.');
+}

@@ -45,7 +45,7 @@ class QuesviController extends Controller
     private const CARD_COLUMNS = [
         'q.id', 'q.title', 'q.body', 'q.slug', 'q.audience', 'q.user_id',
         'q.imported_author_id', 'q.imported_author_status', 'q.published_at',
-        'q.historical_source_date', 'q.media_json', 'q.featured_index', 'q.verified_at',
+        'q.historical_source_date', 'q.media_json', 'q.featured_index', 'q.verified_at', 'q.verify_score',
     ];
 
     public function questions(?int $viewerId, bool $withEngagement = true, bool $cardColumns = false, bool $includeHidden = false): Builder
