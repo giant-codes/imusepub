@@ -305,9 +305,13 @@ class QuesviController extends Controller
             }
         }
 
-        // Render the public landing archive in 100-question batches. Other feeds
-        // retain their existing page size.
-        $pageSize = $request->routeIs('root') ? self::LANDING_PAGE_SIZE : 15;
+        // Landing is batched at 100 with infinite scroll. Topic hubs do the same on phones,
+        // where paging is awkward; desktop hubs keep their 15-per-page paging.
+        $isMobileFeed = preg_match('/Android|iPhone|iPod|Mobile|Windows Phone|Opera Mini/i', (string) $request->userAgent()) === 1;
+        $infinite = $randomizeLanding || ($topic !== null && $isMobileFeed && $search === '' && ! $member && ! $personal);
+        $pageSize = ($request->routeIs('root') || ($topic !== null && $infinite)) ? self::LANDING_PAGE_SIZE : 15;
+        $feedSeed = $infinite ? (int) ($data['feed_seed'] ?? random_int(1, 2147483647)) : null;
+        $feedUrl = $topic ? app_url('topics/'.$topic->slug) : app_url();
 
         $viewer = $this->access->viewer($request);
         // A guide, if this topic has one, gets a block above everything else.
@@ -381,9 +385,9 @@ class QuesviController extends Controller
             $excluded = $blockEligible ? $topThreads->pluck('id')->all() : [];
             $page = max(1, (int) ($data['page'] ?? 1));
             $questions = new LengthAwarePaginator(
-                $hub()->whereNotIn('q.id', $excluded)->forPage($page, 15)->get(),
+                $hub()->whereNotIn('q.id', $excluded)->forPage($page, $pageSize)->get(),
                 max(0, $hubTotal - count($excluded)),
-                15,
+                $pageSize,
                 $page,
                 ['path' => Paginator::resolveCurrentPath()],
             );
@@ -392,7 +396,7 @@ class QuesviController extends Controller
             $questions = $query->orderByDesc('q.published_at')->orderByDesc('q.id')->paginate($pageSize)->withQueryString();
         }
         $this->decorate($questions->getCollection(), $viewer?->id);
-        if ($randomizeLanding && $request->boolean('feed_fragment')) {
+        if ($infinite && $request->boolean('feed_fragment')) {
             return response()->view('quesvi._feed-cards', compact('questions', 'viewer'))
                 ->header('Cache-Control', 'no-store, max-age=0')
                 ->header('X-Feed-Has-More', $questions->hasMorePages() ? '1' : '0');
@@ -483,7 +487,7 @@ class QuesviController extends Controller
 
         $cacheControl = $randomizeLanding ? 'no-store, max-age=0' : $this->cacheControl($viewer);
 
-        return response()->view('quesvi.feed', compact('questions', 'topics', 'heading', 'sort', 'notice', 'topic', 'member', 'seo', 'viewer', 'topThreads', 'blockOpen', 'hubGuide', 'feedSeed'))->header('Cache-Control', $cacheControl);
+        return response()->view('quesvi.feed', compact('questions', 'topics', 'heading', 'sort', 'notice', 'topic', 'member', 'seo', 'viewer', 'topThreads', 'blockOpen', 'hubGuide', 'feedSeed', 'infinite', 'feedUrl'))->header('Cache-Control', $cacheControl);
     }
 
     public function topics(Request $request)
