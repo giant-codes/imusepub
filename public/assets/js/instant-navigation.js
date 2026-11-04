@@ -169,6 +169,8 @@
     document.open();
     document.write(page.html);
     document.close();
+    clearNativeNavigationStart();
+    hidePagePreloader();
   };
 
   const renderQuestionPage = async (url, pushHistory, requestId) => {
