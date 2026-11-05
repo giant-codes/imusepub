@@ -42,6 +42,9 @@ class QuesviController extends Controller
     /** Tags below this thread count are noindex and excluded from the sitemap. */
     private const TAG_MIN = SitemapBuilder::TAG_MIN;
 
+    /** A zero-answer thread with a body shorter than this is noindex and out of the sitemap. */
+    private const THIN_BODY = 120;
+
     /** Columns the question card template actually renders (drops 5 unused ones). */
     private const CARD_COLUMNS = [
         'q.id', 'q.title', 'q.body', 'q.slug', 'q.audience', 'q.user_id',
@@ -436,7 +439,10 @@ class QuesviController extends Controller
         $topicDescription = null;
         $thinHub = false;
         if ($topic) {
-            $topicCount = (int) $questions->total();
+            // The index block's threads are excluded from the paginator, so `$questions->total()`
+            // understates the hub. Use the real hub size for the thin-hub decision, or a 25-thread
+            // hub with a 20-thread block would look like a 5-thread hub and be needlessly noindexed.
+            $topicCount = (int) ($hubTotal ?? $questions->total());
             $thinHub = $topicCount < self::TAG_MIN;
             $topicDescription = $topic->meta_description ?: ($topic->description ?: $this->descriptions->topic(
                 (string) $topic->name,
@@ -595,6 +601,11 @@ class QuesviController extends Controller
             ->get()->all();
         $seo = $this->seo($questionSeo?->seo_title ?: $question->title, $questionSeo?->meta_description ?: $this->descriptions->thread($question, $topAnswers, $question->topics->pluck('name')->all()));
         if ($viewer || $question->audience !== 'public' || $questionSeo?->noindex) {
+            $seo['robots'] = 'noindex,follow';
+        }
+        // A thread with no visible answer AND a very short body has too little text to rank.
+        // Deliberately a conjunction: a short question with answers is still worth indexing.
+        if ((int) $answers->total() === 0 && mb_strlen(trim((string) $question->body)) < self::THIN_BODY) {
             $seo['robots'] = 'noindex,follow';
         }
         $indexing = $this->indexingAllowed();

@@ -55,6 +55,15 @@ class GenerateSitemaps extends Command
             file_put_contents($dir.DIRECTORY_SEPARATOR.$name, $contents);
         }
 
+        // A shrinking reply set leaves earlier sitemap-replies-N.xml files behind, and those
+        // stale URLs point at answers that may since have been hidden (404s). Drop the leftovers.
+        foreach (glob($dir.DIRECTORY_SEPARATOR.'sitemap-replies-*.xml') ?: [] as $existing) {
+            if (! isset($files[basename($existing)])) {
+                @unlink($existing);
+                $this->line('  removed stale '.basename($existing));
+            }
+        }
+
         $this->info(sprintf('%d files written to public/ in %.1fs', count($files), microtime(true) - $totalStart));
 
         return self::SUCCESS;

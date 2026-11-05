@@ -7,7 +7,7 @@
     // from internal navigation cannot create duplicates. Paginated list pages keep their
     // own page parameter so page two is not canonicalised into page one.
     $page = (int) request()->query('page', 0);
-    $canonical = $pageSeo['canonical'] ?? ($page > 1 ? url()->full() : url()->current());
+    $canonical = $pageSeo['canonical'] ?? apex_url($page > 1 ? url()->full() : url()->current());
     $ogImage = $pageSeo['image'] ?? app_url('assets/img/og-default.jpg');
     $breadcrumbs = $pageSeo['breadcrumbs'] ?? [];
     $siteName = 'Dark Quora';
@@ -18,6 +18,13 @@
 <meta name="account-login-url" content="{{ app_url('login') }}">
 <meta name="application-base-url" content="{{ rtrim(app_url(), '/') }}/">
 <meta name="robots" content="{{ $pageSeo['robots'] ?? 'index, follow' }}">
+@php
+    $seoFlags = app(\App\Services\AdminSettings::class);
+    $gscToken = trim((string) $seoFlags->get('gsc_verification'));
+    $bingToken = trim((string) $seoFlags->get('bing_verification'));
+@endphp
+@if($gscToken !== '')<meta name="google-site-verification" content="{{ $gscToken }}">@endif
+@if($bingToken !== '')<meta name="msvalidate.01" content="{{ $bingToken }}">@endif
 <meta name="description" content="{{ $description }}">
 <meta name="color-scheme" content="dark">
 <style>html{background:#000;color-scheme:dark}</style>

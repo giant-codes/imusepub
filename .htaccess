@@ -32,6 +32,10 @@ DirectoryIndex index.php
     RewriteEngine On
     RewriteBase /darkquora/
 
+    # Canonical host: www -> apex, single hop, path and query preserved.
+    RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+    RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L,NE]
+
     # Keep Laravel application code, exports and private storage off the web.
     RewriteRule ^(?:app|bootstrap|config|database|includes|resources|routes|storage|tests|tools|vendor|node_modules)(?:/|$) - [R=404,L]
     RewriteRule ^(?:artisan|composer\.(?:json|lock)|package(?:-lock)?\.json|phpunit\.xml|vite\.config\.js)$ - [R=404,L]

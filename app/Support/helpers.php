@@ -2,13 +2,23 @@
 
 use Illuminate\Support\Facades\URL;
 
+/**
+ * Strips a leading `www.` so every generated absolute URL uses the apex host.
+ * The .htaccess 301 is the primary enforcement; this keeps output apex-correct even
+ * on a request that reaches PHP before/without the redirect.
+ */
+function apex_url(string $url): string
+{
+    return (string) preg_replace('#^(https?://)www\.#i', '$1', $url);
+}
+
 function app_url(string $path = ''): string
 {
     $site = parse_url(config('app.url', 'http://localhost/darkquora'));
     $base = rtrim((string) ($site['path'] ?? ''), '/');
     $origin = ($site['scheme'] ?? 'http').'://'.($site['host'] ?? 'localhost').(isset($site['port']) ? ':'.$site['port'] : '');
     if (! app()->runningInConsole()) {
-        $origin = request()->getSchemeAndHttpHost();
+        $origin = apex_url(request()->getSchemeAndHttpHost());
     }
     $parts = parse_url($path);
     $route = (string) ($parts['path'] ?? '');

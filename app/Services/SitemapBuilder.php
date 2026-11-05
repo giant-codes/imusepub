@@ -94,7 +94,7 @@ class SitemapBuilder
         // below the indexable threshold (they are noindex, so submitting them is a mixed signal).
         DB::table('topics as t')->leftJoin('topic_admin_metadata as m', 'm.topic_id', '=', 't.id')
             ->where(fn (Builder $q) => $q->whereNull('m.hidden')->orWhere('m.hidden', false))
-            ->whereRaw('(SELECT COUNT(*) FROM question_topics qt JOIN questions q2 ON q2.id = qt.question_id WHERE qt.topic_id = t.id AND q2.hidden_at IS NULL AND q2.published_at IS NOT NULL) >= '.self::TAG_MIN)
+            ->whereRaw('(SELECT COUNT(*) FROM question_topics qt JOIN questions q2 ON q2.id = qt.question_id WHERE qt.topic_id = t.id AND q2.hidden_at IS NULL AND q2.published_at IS NOT NULL AND q2.audience = \'public\') >= '.self::TAG_MIN)
             ->orderBy('t.id')->select('t.id', 't.slug', 'm.updated_at')
             ->chunk(500, function ($rows) use (&$xml) {
                 foreach ($rows as $topic) {
@@ -103,6 +103,11 @@ class SitemapBuilder
             });
 
         $this->access->scopeQuestions(DB::table('questions as q'), null)
+            ->where('q.audience', 'public')
+            // Mirror the controller's thin-thread noindex exactly: zero visible answers AND a
+            // body under 120 chars. Submitting a noindexed URL is a mixed signal.
+            ->whereRaw('NOT ((SELECT COUNT(*) FROM answers thin_a WHERE thin_a.question_id = q.id AND thin_a.hidden_at IS NULL AND thin_a.published_at IS NOT NULL) = 0 AND CHAR_LENGTH(TRIM(COALESCE(q.body, \'\'))) < 120)')
+            ->whereNotExists(fn (Builder $sub) => $sub->selectRaw('1')->from('question_seo as qs')->whereColumn('qs.question_id', 'q.id')->where('qs.noindex', true))
             ->orderBy('q.id')->select('q.id', 'q.slug', 'q.published_at')
             ->chunk(500, function ($rows) use (&$xml) {
                 foreach ($rows as $q) {
@@ -183,6 +188,7 @@ class SitemapBuilder
         return $this->access->scopeAnswers(DB::table('answers as a'), null)
             ->join('questions as q', 'q.id', '=', 'a.question_id')
             ->where('q.audience', 'public')
+            ->whereNotExists(fn (Builder $sub) => $sub->selectRaw('1')->from('question_seo as qs')->whereColumn('qs.question_id', 'q.id')->where('qs.noindex', true))
             ->whereRaw('(SELECT COUNT(*) FROM answer_comments c WHERE c.answer_id = a.id AND c.hidden_at IS NULL) >= '.self::REPLY_MIN);
     }
 }
