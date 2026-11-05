@@ -28,7 +28,7 @@ class QuesviController extends Controller
     private const BLOCK_SIZE = 20;
 
     /** Landing and member feeds use the same batch size. */
-    private const LANDING_PAGE_SIZE = 40;
+    private const LANDING_PAGE_SIZE = 42;
 
     /** Halved on hubs that carry a guide, which already links the topic's best ten. */
     private const BLOCK_SIZE_GUIDE = 10;
@@ -307,7 +307,7 @@ class QuesviController extends Controller
             }
         }
 
-        // Landing is batched at 100 with infinite scroll. Topic hubs do the same on phones,
+        // Landing batches use a multiple of the desktop three-column grid. Topic hubs do the same on phones,
         // where paging is awkward; desktop hubs keep their 15-per-page paging.
         // Compact devices (phones and tablets) get the 100-per-page infinite feed on hubs.
         // The UA covers Android tablets and older iPads; the dq_compact cookie, written by
@@ -410,7 +410,7 @@ class QuesviController extends Controller
             if ($viewer === null && ! $member && ! $personal) {
                 if ($randomizeLanding) {
                     $adPlacement = 'homepage_feed';
-                } elseif ($topic && $adService->isRelevantTopic($topic)) {
+                } elseif ($topic) {
                     $adPlacement = 'topic_feed';
                 } elseif ($search !== '' && $adService->isRelevantSearch($search)) {
                     $adPlacement = 'search_feed';
@@ -510,10 +510,11 @@ class QuesviController extends Controller
             ];
         }
 
-        // The landing feed is randomised per request, but a short public TTL lets the edge
-        // serve it instead of rebuilding it every hit. Signed-in responses stay per-user.
+        // The landing feed is randomised per request. `max-age=0` keeps the browser honest so a
+        // normal refresh reshuffles, while `s-maxage` gives a shared/edge cache the short TTL it
+        // needs. Signed-in responses stay per-user.
         $cacheControl = $randomizeLanding
-            ? ($viewer ? 'private, no-store' : 'public, max-age=300, stale-while-revalidate=600')
+            ? ($viewer ? 'private, no-store' : 'public, max-age=0, s-maxage=300, stale-while-revalidate=600')
             : $this->cacheControl($viewer);
 
         return response()->view('quesvi.feed', compact('questions', 'topics', 'heading', 'sort', 'notice', 'topic', 'member', 'seo', 'viewer', 'topThreads', 'blockOpen', 'hubGuide', 'feedSeed', 'infinite', 'feedUrl', 'compactDevice'))->header('Cache-Control', $cacheControl);
@@ -522,7 +523,7 @@ class QuesviController extends Controller
     public function topics(Request $request)
     {
         $viewer = $this->access->viewer($request);
-        $topics = DB::table('topics as t')->leftJoin('topic_admin_metadata as m', 'm.topic_id', '=', 't.id')->where(function ($query) { $query->whereNull('m.hidden')->orWhere('m.hidden', false); })->select('t.*', 'm.description', 'm.icon', 'm.featured')->selectSub($this->access->scopeQuestions(DB::table('questions as q'), null)->join('question_topics as qt', 'qt.question_id', '=', 'q.id')->whereColumn('qt.topic_id', 't.id')->selectRaw('COUNT(*)'), 'question_count')->orderByDesc('m.featured')->orderBy('name')->get();
+        $topics = DB::table('topics as t')->leftJoin('topic_admin_metadata as m', 'm.topic_id', '=', 't.id')->where(function ($query) { $query->whereNull('m.hidden')->orWhere('m.hidden', false); })->select('t.*', 'm.description', 'm.icon', 'm.featured')->selectSub($this->access->scopeQuestions(DB::table('questions as q'), null)->join('question_topics as qt', 'qt.question_id', '=', 'q.id')->whereColumn('qt.topic_id', 't.id')->selectRaw('COUNT(*)'), 'question_count')->orderByDesc('question_count')->orderBy('name')->get();
         $following = $viewer ? DB::table('topic_follows')->where('user_id', $viewer->id)->pluck('topic_id')->all() : [];
 
         return response()->view('quesvi.topics', compact('topics', 'viewer', 'following') + ['seo' => $this->seo('Explore topics', 'Find your next question.')])->header('Cache-Control', 'private, no-store');

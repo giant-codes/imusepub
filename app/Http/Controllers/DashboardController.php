@@ -115,7 +115,7 @@ class DashboardController extends Controller
             'trendingTopics' => $trendingTopics,
             'recentMessages' => $recentMessages,
             'unreadMessages' => $unreadMessages,
-        ]);
+        ])->header('Cache-Control', 'private, no-cache, must-revalidate');
     }
 
     public function poll(Request $request): JsonResponse
