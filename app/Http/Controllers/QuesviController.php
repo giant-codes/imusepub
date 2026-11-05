@@ -252,7 +252,7 @@ class QuesviController extends Controller
 
     private function feed(Request $request, ?int $viewerId, string $heading, bool $member = false, ?object $topic = null, bool $personal = false)
     {
-        $data = $request->validate(['q' => ['nullable', 'string', 'max:100'], 'sort' => ['nullable', 'in:popular,new,unanswered'], 'page' => ['nullable', 'integer', 'min:1', 'max:10000'], 'topic' => ['nullable', 'string', 'max:90'], 'feed_seed' => ['nullable', 'integer', 'min:1', 'max:2147483647']]);
+        $data = $request->validate(['q' => ['nullable', 'string', 'max:100'], 'sort' => ['nullable', 'in:popular,new,unanswered'], 'page' => ['nullable', 'integer', 'min:1', 'max:10000'], 'topic' => ['nullable', 'string', 'max:90'], 'feed_seed' => ['nullable', 'integer', 'min:1', 'max:2147483647'], 'feed_offset' => ['nullable', 'integer', 'min:0', 'max:1000000']]);
         $sort = $data['sort'] ?? 'new';
         $randomizeLanding = $request->routeIs('root')
             && ! isset($data['sort'])
@@ -402,7 +402,21 @@ class QuesviController extends Controller
         }
         $this->decorate($questions->getCollection(), $viewer?->id);
         if ($infinite && $request->boolean('feed_fragment')) {
-            return response()->view('quesvi._feed-cards', compact('questions', 'viewer'))
+            $adService = app(\App\Services\MarketplaceAdService::class);
+            $adPlacement = null;
+            if ($viewer === null && ! $member && ! $personal) {
+                if ($randomizeLanding) {
+                    $adPlacement = 'homepage_feed';
+                } elseif ($topic && $adService->isRelevantTopic($topic)) {
+                    $adPlacement = 'topic_feed';
+                } elseif ($search !== '' && $adService->isRelevantSearch($search)) {
+                    $adPlacement = 'search_feed';
+                }
+            }
+            $adOffset = (int) ($data['feed_offset'] ?? (($questions->currentPage() - 1) * $questions->perPage()));
+            $adInsertions = $adPlacement ? $adService->feedInsertions($adPlacement, $adOffset, $questions->count()) : [];
+
+            return response()->view('quesvi._feed-cards', compact('questions', 'viewer', 'adPlacement', 'adOffset', 'adInsertions'))
                 ->header('Cache-Control', 'no-store, max-age=0')
                 ->header('X-Feed-Has-More', $questions->hasMorePages() ? '1' : '0');
         }
@@ -665,6 +679,11 @@ class QuesviController extends Controller
     public function showBySlug(Request $request, string $slug)
     {
         $id = (int) DB::table('questions')->where('slug', $slug)->value('id');
+        if ($id < 1 && Schema::hasTable('question_slug_redirects')) {
+            // A retired slug: 301 to wherever the thread lives now rather than 404.
+            $id = (int) DB::table('question_slug_redirects')->where('slug', $slug)->value('question_id');
+        }
+
         abort_unless($id > 0, 404);
 
         return $this->show($request, $id);
