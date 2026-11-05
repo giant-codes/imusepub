@@ -108,6 +108,48 @@ function user_avatar_initials(?string $username): string
     return mb_strtoupper($initials !== '' ? $initials : mb_substr($name, 0, 1));
 }
 
+/** Normalises a question title the way the duplicate check compares them: case, whitespace, punctuation. */
+function normalize_question_title(?string $title): string
+{
+    $lower = mb_strtolower(trim((string) $title));
+    $spaced = preg_replace('/[^a-z0-9]+/u', ' ', $lower) ?? '';
+
+    return trim(preg_replace('/\s+/', ' ', $spaced) ?? '');
+}
+
+/**
+ * Keeps question titles unique on their normalised form so a save can never
+ * create a duplicate. Only live (non-hidden) threads are considered, because a
+ * merged loser keeps its twin's title on purpose and is 301'd and out of the sitemap.
+ */
+function unique_question_title(?string $title, ?int $ignoreId = null): string
+{
+    $base = trim((string) $title);
+    if ($base === '') {
+        return $base;
+    }
+
+    $taken = static function (string $candidate) use ($ignoreId): bool {
+        return \Illuminate\Support\Facades\DB::table('questions')
+            ->whereNull('hidden_at')
+            ->when($ignoreId !== null, static fn ($q) => $q->where('id', '<>', $ignoreId))
+            ->whereRaw("LOWER(REGEXP_REPLACE(title, '[^A-Za-z0-9]+', ' ')) = ?", [normalize_question_title($candidate)])
+            ->exists();
+    };
+
+    if (! $taken($base)) {
+        return $base;
+    }
+    for ($n = 2; $n <= 50; $n++) {
+        $candidate = $base.' ('.$n.')';
+        if (! $taken($candidate)) {
+            return $candidate;
+        }
+    }
+
+    return $base.' ('.uniqid().')';
+}
+
 function app_json_request(?\Illuminate\Http\Request $request = null): bool
 {
     $request ??= request();

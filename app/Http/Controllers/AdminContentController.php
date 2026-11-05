@@ -70,7 +70,7 @@ class AdminContentController extends Controller
         $row = ['user_id'=>$data['user_id'] ?? null,'imported_author_id'=>$identityId,'imported_author_status'=>$identityStatus,'body'=>$body,'created_at'=>now(),'hidden_at'=>null];
         if ($type === 'question') {
             abort_if(trim((string)($data['title'] ?? '')) === '', 422, 'Question title is required.');
-            $id = DB::table('questions')->insertGetId($row + ['title'=>trim($data['title']),'media_json'=>null,'edited_once'=>0,'audience'=>'public','published_at'=>now(),'featured_index'=>null]);
+            $id = DB::table('questions')->insertGetId($row + ['title'=>unique_question_title(trim($data['title'])),'media_json'=>null,'edited_once'=>0,'audience'=>'public','published_at'=>now(),'featured_index'=>null]);
             foreach (array_unique($data['topic_ids'] ?? []) as $topicId) DB::table('question_topics')->insertOrIgnore(['question_id'=>$id,'topic_id'=>$topicId]);
         } elseif ($type === 'answer') {
             $parent = DB::table('questions')->where('id',$data['question_id'])->whereNotNull('published_at')->whereNull('hidden_at')->first();
@@ -134,7 +134,7 @@ class AdminContentController extends Controller
         }
         $updates = ['hidden_at' => $request->boolean('hidden') ? ($current->hidden_at ?: now()) : null];
         if ($type === 'question') {
-            $updates += ['title' => trim($data['title']), 'body' => $data['body'] ?? $current->body];
+            $updates += ['title' => unique_question_title(trim($data['title']), $id), 'body' => $data['body'] ?? $current->body];
         } else {
             $updates['body'] = trim($data['body']);
         }

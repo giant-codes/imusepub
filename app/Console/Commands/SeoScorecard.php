@@ -65,16 +65,23 @@ class SeoScorecard extends Command
         $zeroPct = $questions ? round(100 * $zero / $questions, 1) : 0;
         $add('zero-answer threads', $zeroPct.'%', '5-10%', $zeroPct >= 5 && $zeroPct <= 10);
 
-        $norm = DB::table('questions')->selectRaw("LOWER(REGEXP_REPLACE(title, '[^A-Za-z0-9]+', ' ')) n, COUNT(*) c")->groupBy('n')->havingRaw('COUNT(*) > 1')->get();
+        // Only live threads count: a merged loser deliberately keeps its twin's title
+        // while being hidden, 301'd and excluded from the sitemap.
+        $norm = DB::table('questions')->whereNull('hidden_at')->selectRaw("LOWER(REGEXP_REPLACE(title, '[^A-Za-z0-9]+', ' ')) n, COUNT(*) c")->groupBy('n')->havingRaw('COUNT(*) > 1')->get();
         $add('duplicate normalised titles', (string) $norm->count(), '0', $norm->count() === 0);
 
         $future = (int) DB::selectOne('SELECT (SELECT COUNT(*) FROM questions WHERE created_at > NOW()) + (SELECT COUNT(*) FROM answers WHERE created_at > NOW()) + (SELECT COUNT(*) FROM answer_comments WHERE created_at > NOW()) + (SELECT COUNT(*) FROM questions WHERE verified_at > NOW()) f')->f;
         $add('future dates', (string) $future, '0', $future === 0);
 
-        $tpl = 0;
-        foreach (['%Explained Without Any Jargon%', '%Complete Guide%', '%Everything You Need to Know%', '%Ultimate%', '%Top %', '%in 20%'] as $like) {
-            $tpl += (int) DB::table('questions')->where('title', 'like', $like)->count();
-        }
+        // Patterns are matched on word boundaries so "Stop", "Desktop", "GameStop" and
+        // "Ultimately" are not counted as template matches. Distinct ids, not a sum.
+        $tplSql = "SELECT COUNT(DISTINCT id) c FROM questions WHERE "
+            ."title LIKE '%Explained Without Any Jargon%' OR title LIKE '%Complete Guide%' "
+            ."OR title LIKE '%Everything You Need to Know%' "
+            ."OR title REGEXP '[[:<:]]Ultimate[[:>:]]' "
+            ."OR title REGEXP '^Top ' "
+            ."OR title REGEXP '(?i)[[:<:]]in 20[0-9][0-9][[:>:]]'";
+        $tpl = (int) DB::selectOne($tplSql)->c;
         $add('template-title matches', (string) $tpl, '0', $tpl === 0);
 
         $add('median answers per user', (string) $pct(50), '>=2', $pct(50) >= 2);
