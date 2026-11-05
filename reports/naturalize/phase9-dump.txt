@@ -1,0 +1,125 @@
+# Phase 9 dump — 20 URLs, all rendered as a guest with a Googlebot UA
+
+## /
+- status: 200 · content-type: text/html; charset=utf-8
+- canonical: http://localhost/darkquora
+- robots: index,follow
+- json-ld types: WebSite, Organization
+
+## /what-is-carding-and-how-does-it-actually-work
+- status: 200 · content-type: text/html; charset=utf-8
+- canonical: http://localhost/darkquora/what-is-carding-and-how-does-it-actually-work
+- robots: index,follow
+- json-ld types: WebSite, BreadcrumbList, QAPage, Organization
+- Question.text: text != title (ok)
+
+## /how-does-a-non-vbv-bin-checker-work
+- status: 200 · content-type: text/html; charset=utf-8
+- canonical: http://localhost/darkquora/how-does-a-non-vbv-bin-checker-work
+- robots: index,follow
+- json-ld types: WebSite, BreadcrumbList, QAPage, Organization
+- Question.text: text != title (ok)
+
+## /how-do-you-find-high-success-bins
+- status: 200 · content-type: text/html; charset=utf-8
+- canonical: http://localhost/darkquora/how-do-you-find-high-success-bins
+- robots: index,follow
+- json-ld types: WebSite, BreadcrumbList, QAPage, Organization
+- Question.text: text != title (ok)
+
+## /what-does-msc-mean-on-a-card
+- status: 200 · content-type: text/html; charset=utf-8
+- canonical: http://localhost/darkquora/what-does-msc-mean-on-a-card
+- robots: index,follow
+- json-ld types: WebSite, BreadcrumbList, QAPage, Organization
+- Question.text: text != title (ok)
+
+## /why-do-bin-lists-go-stale-so-fast
+- status: 200 · content-type: text/html; charset=utf-8
+- canonical: http://localhost/darkquora/why-do-bin-lists-go-stale-so-fast
+- robots: index,follow
+- json-ld types: WebSite, BreadcrumbList, QAPage, Organization
+- Question.text: text != title (ok)
+
+## /what-skills-do-you-need-before-you-start-carding
+- status: 200 · content-type: text/html; charset=utf-8
+- canonical: http://localhost/darkquora/what-skills-do-you-need-before-you-start-carding
+- robots: index,follow
+- json-ld types: WebSite, BreadcrumbList, DiscussionForumPosting, Organization
+- Question.text: text != title (ok)
+
+## /how-do-you-look-up-a-bin-for-free
+- status: 200 · content-type: text/html; charset=utf-8
+- canonical: http://localhost/darkquora/how-do-you-look-up-a-bin-for-free
+- robots: index,follow
+- json-ld types: WebSite, BreadcrumbList, DiscussionForumPosting, Organization
+- Question.text: text != title (ok)
+
+## /why-did-my-non-vbv-card-still-trigger-an-otp-prompt
+- status: 200 · content-type: text/html; charset=utf-8
+- canonical: http://localhost/darkquora/why-did-my-non-vbv-card-still-trigger-an-otp-prompt
+- robots: index,follow
+- json-ld types: WebSite, BreadcrumbList, DiscussionForumPosting, Organization
+- Question.text: text != title (ok)
+
+## /topics/business
+- status: 200 · content-type: text/html; charset=utf-8
+- canonical: http://localhost/darkquora/topics/business
+- robots: index,follow
+- json-ld types: WebSite, BreadcrumbList, CollectionPage, Organization
+
+## /topics/history
+- status: 200 · content-type: text/html; charset=utf-8
+- canonical: http://localhost/darkquora/topics/history
+- robots: index,follow
+- json-ld types: WebSite, BreadcrumbList, CollectionPage, Organization
+
+## /topics/carding
+- status: 200 · content-type: text/html; charset=utf-8
+- canonical: http://localhost/darkquora/topics/carding
+- robots: index,follow
+- json-ld types: WebSite, BreadcrumbList, CollectionPage, Organization
+
+## /user/ronaldtorres
+- status: 200 · content-type: text/html; charset=utf-8
+- canonical: http://localhost/darkquora/user/ronaldtorres
+- robots: index,follow
+- json-ld types: WebSite, ProfilePage, Organization
+
+## /user/HlomaniM
+- status: 200 · content-type: text/html; charset=utf-8
+- canonical: http://localhost/darkquora/user/HlomaniM
+- robots: index,follow
+- json-ld types: WebSite, ProfilePage, Organization
+
+## /user/davidy
+- status: 200 · content-type: text/html; charset=utf-8
+- canonical: http://localhost/darkquora/user/davidy
+- robots: index,follow
+- json-ld types: WebSite, ProfilePage, Organization
+
+## /?page=2
+- status: 200 · content-type: text/html; charset=utf-8
+- canonical: http://localhost/darkquora?page=2
+- robots: index,follow
+- json-ld types: WebSite, Organization
+
+## /topics/business?page=2
+- status: 200 · content-type: text/html; charset=utf-8
+- canonical: http://localhost/darkquora/topics/business?page=2
+- robots: index,follow
+- json-ld types: WebSite, BreadcrumbList, CollectionPage, Organization
+
+## /sitemap.xml
+- status: 200 · content-type: application/xml
+- locs: 2
+
+## /robots.txt
+- status: 200 · content-type: text/plain
+- robots.txt present, Sitemap line: https://darkquora.com/sitemap.xml
+
+## /search?q=bin
+- status: 200 · content-type: text/html; charset=utf-8
+- canonical: http://localhost/darkquora/search
+- robots: noindex,follow
+- json-ld types: WebSite, Organization

@@ -1,0 +1,32 @@
+## /what-is-carding-and-how-does-it-actually-work  (expect QAPage, status 200)
+   [REQUIRED] mainEntity => present
+   [REQUIRED] mainEntity.@type=Question => present
+   [REQUIRED] mainEntity.name => present
+   [REQUIRED] mainEntity.suggestedAnswer|acceptedAnswer => present
+   [REQUIRED] mainEntity.answerCount => present
+   [recommended] mainEntity.author => present
+   [recommended] mainEntity.datePublished => present
+   [recommended] mainEntity.suggestedAnswer.0.upvoteCount => present
+   [recommended] mainEntity.suggestedAnswer.0.author => present
+   every JSON-LD block parsed: yes
+   => QAPage PASS
+
+## /what-skills-do-you-need-before-you-start-carding  (expect DiscussionForumPosting, status 200)
+   [REQUIRED] headline => present
+   [REQUIRED] text|articleBody => present
+   [REQUIRED] author => present
+   [REQUIRED] datePublished => present
+   [recommended] commentCount => present
+   [recommended] isPartOf => present
+   every JSON-LD block parsed: yes
+   => DiscussionForumPosting PASS
+
+## /user/ronaldtorres  (expect ProfilePage, status 200)
+   [REQUIRED] mainEntity => present
+   [REQUIRED] mainEntity.@type=Person => present
+   [REQUIRED] mainEntity.name => present
+   [recommended] mainEntity.url => present
+   every JSON-LD block parsed: yes
+   => ProfilePage PASS
+
+ALL REQUIRED PROPERTIES PRESENT ON ALL THREE TEMPLATES

@@ -1,0 +1,5 @@
+# Phase 9 thin set — 879 thin threads + 164 thin hubs
+all three conditions met: 1043 / 1043
+not 200: 0
+robots not noindex: 0
+present in sitemap: 0

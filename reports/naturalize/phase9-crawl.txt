@@ -1,0 +1,8 @@
+# Phase 9 crawl — 6619 threads + 141 hubs + 799 other pages
+
+checked: 6760 · ok(200): 6760
+non-200: 0
+missing canonical: 0
+canonical not self: 0
+canonical has www: 0
+robots noindex: 0

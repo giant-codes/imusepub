@@ -28,7 +28,7 @@ class QuesviController extends Controller
     private const BLOCK_SIZE = 20;
 
     /** Landing and member feeds use the same batch size. */
-    private const LANDING_PAGE_SIZE = 100;
+    private const LANDING_PAGE_SIZE = 40;
 
     /** Halved on hubs that carry a guide, which already links the topic's best ten. */
     private const BLOCK_SIZE_GUIDE = 10;
@@ -510,7 +510,11 @@ class QuesviController extends Controller
             ];
         }
 
-        $cacheControl = $randomizeLanding ? 'no-store, max-age=0' : $this->cacheControl($viewer);
+        // The landing feed is randomised per request, but a short public TTL lets the edge
+        // serve it instead of rebuilding it every hit. Signed-in responses stay per-user.
+        $cacheControl = $randomizeLanding
+            ? ($viewer ? 'private, no-store' : 'public, max-age=300, stale-while-revalidate=600')
+            : $this->cacheControl($viewer);
 
         return response()->view('quesvi.feed', compact('questions', 'topics', 'heading', 'sort', 'notice', 'topic', 'member', 'seo', 'viewer', 'topThreads', 'blockOpen', 'hubGuide', 'feedSeed', 'infinite', 'feedUrl', 'compactDevice'))->header('Cache-Control', $cacheControl);
     }
