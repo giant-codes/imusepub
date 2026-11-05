@@ -45,8 +45,8 @@ class QuesviController extends Controller
     /** Columns the question card template actually renders (drops 5 unused ones). */
     private const CARD_COLUMNS = [
         'q.id', 'q.title', 'q.body', 'q.slug', 'q.audience', 'q.user_id',
-        'q.imported_author_id', 'q.imported_author_status', 'q.published_at',
-        'q.historical_source_date', 'q.media_json', 'q.featured_index', 'q.verified_at', 'q.verify_score',
+        'q.imported_author_id', 'q.imported_author_status', 'q.published_at', 'q.created_at', 'q.updated_at',
+        'q.historical_source_date', 'q.media_json', 'q.featured_index', 'q.verified_at', 'q.verify_score', 'q.authored_by_ai',
     ];
 
     public function questions(?int $viewerId, bool $withEngagement = true, bool $cardColumns = false, bool $includeHidden = false): Builder
@@ -643,11 +643,35 @@ class QuesviController extends Controller
         // (A thread cannot reach the second branch once it has answers, so it has no replies.)
         if (! $viewer && $question->audience === 'public' && $indexing && ! $questionSeo?->noindex) {
             $published = date(DATE_ATOM, strtotime($question->published_at));
-            if ((int) $question->answer_count > 0) {
-                $seo['structured_data'] = ['@context' => 'https://schema.org', '@type' => 'QAPage', 'mainEntity' => ['@type' => 'Question', 'name' => $question->title, 'text' => $question->title, 'answerCount' => (int) $question->answer_count, 'datePublished' => $published, 'author' => $this->personSchema($question->username, $question->user_id), 'suggestedAnswer' => $answers->map(fn ($a) => ['@type' => 'Answer', 'text' => strip_tags($this->media->sanitizeHtml($a->body)), 'url' => $this->access->answerUrl($a), 'upvoteCount' => (int) $a->like_count, 'author' => $this->personSchema($a->username, $a->user_id)])->all()]];
-                // dateModified only when it actually differs from datePublished. `questions` has
-                // no updated_at, so the only mover is a later verification.
-                $modified = ($question->verified_at ?? null) ? date(DATE_ATOM, strtotime($question->verified_at)) : null;
+            $questionText = trim(strip_tags($this->media->sanitizeHtml((string) $question->body)));
+            if ($questionText === '') { $questionText = (string) $question->title; }
+            $answerCount = (int) $answers->total();
+            $commentCount = (int) DB::table('answer_comments as c')->join('answers as a', 'a.id', '=', 'c.answer_id')
+                ->where('a.question_id', $question->id)->whereNull('c.hidden_at')->whereNull('a.hidden_at')->count();
+            $commentsByAnswer = DB::table('answer_comments as c')
+                ->leftJoin('users as cu', 'cu.id', '=', 'c.user_id')
+                ->leftJoin('imported_discussion_authors as cia', 'cia.id', '=', 'c.imported_author_id')
+                ->whereIn('c.answer_id', $answers->pluck('id')->all())
+                ->whereNull('c.hidden_at')->orderBy('c.id')
+                ->select('c.id', 'c.answer_id', 'c.body', 'c.created_at', 'c.user_id')
+                ->selectRaw("COALESCE(CASE WHEN cia.display_name IS NOT NULL THEN CASE WHEN cia.display_name LIKE '@%' THEN cia.display_name ELSE CONCAT('@',cia.display_name) END END, cu.username, CASE WHEN c.imported_author_status IN ('absent','recognition_unresolved') THEN '@unknown' END) AS username")
+                ->get()->groupBy('answer_id');
+            // A thread with a visible answer is a Q&A page; only a zero-answer thread is a
+            // forum posting. Never both on one template.
+            if ($answerCount > 0) {
+                $seo['structured_data'] = ['@context' => 'https://schema.org', '@type' => 'QAPage', 'mainEntity' => [
+                    '@type' => 'Question', 'name' => $question->title, 'text' => $questionText,
+                    'answerCount' => $answerCount, 'commentCount' => $commentCount, 'datePublished' => $published,
+                    'author' => $this->personSchema($question->username, $question->user_id, (bool) ($question->authored_by_ai ?? false)),
+                    // Replies under an answer are Comment, never Answer.
+                    'suggestedAnswer' => $answers->map(function ($a) use ($commentsByAnswer) {
+                        $nodes = $commentsByAnswer->get($a->id, collect())->map(fn ($c) => ['@type' => 'Comment', 'text' => strip_tags($this->media->sanitizeHtml((string) $c->body)), 'dateCreated' => date(DATE_ATOM, strtotime($c->created_at)), 'author' => $this->personSchema($c->username, $c->user_id)])->all();
+                        $answer = ['@type' => 'Answer', 'text' => strip_tags($this->media->sanitizeHtml((string) $a->body)), 'url' => $this->access->answerUrl($a), 'upvoteCount' => (int) $a->like_count, 'dateCreated' => date(DATE_ATOM, strtotime($a->published_at)), 'author' => $this->personSchema($a->username, $a->user_id, (bool) ($a->authored_by_ai ?? false))];
+                        if ($nodes !== []) { $answer['comment'] = $nodes; $answer['commentCount'] = count($nodes); }
+                        return $answer;
+                    })->all()]];
+                // dateModified comes from the real column, never from verified_at.
+                $modified = ($question->updated_at ?? null) ? date(DATE_ATOM, strtotime($question->updated_at)) : null;
                 if ($modified !== null && $modified !== $published) {
                     $seo['structured_data']['mainEntity']['dateModified'] = $modified;
                 }
@@ -655,17 +679,22 @@ class QuesviController extends Controller
                     $seo['structured_data']['mainEntity']['creativeWorkStatus'] = 'Deleted';
                 }
             } else {
-                // Opening post as the post; replies (once any exist) ride along as Comment.
+                // Opening post as the post; replies (if any) ride along as Comment.
                 $seo['structured_data'] = [
                     '@context' => 'https://schema.org',
                     '@type' => 'DiscussionForumPosting',
                     'headline' => $question->title,
-                    'text' => strip_tags($this->media->sanitizeHtml($question->body)),
+                    'text' => $questionText,
                     'url' => $seoCanonical,
                     'datePublished' => $published,
-                    'author' => $this->personSchema($question->username, $question->user_id),
+                    'commentCount' => $commentCount,
+                    'author' => $this->personSchema($question->username, $question->user_id, (bool) ($question->authored_by_ai ?? false)),
                     'isPartOf' => ['@type' => 'CollectionPage', 'name' => 'Discussions', 'url' => app_url('')],
                 ];
+                $postModified = ($question->updated_at ?? null) ? date(DATE_ATOM, strtotime($question->updated_at)) : null;
+                if ($postModified !== null && $postModified !== $published) {
+                    $seo['structured_data']['dateModified'] = $postModified;
+                }
                 if ($archived) {
                     $seo['structured_data']['creativeWorkStatus'] = 'Deleted';
                 }
@@ -839,12 +868,12 @@ class QuesviController extends Controller
     }
 
     /** Person node for structured data, with a profile URL when the author has a username. */
-    private function personSchema(?string $username, ?int $userId): array
+    private function personSchema(?string $username, ?int $userId, bool $aiAuthored = false): array
     {
         $raw = trim((string) $username);
-        $person = ['@type' => 'Person', 'name' => $raw];
-        if (ltrim($raw, '@') !== '') {
-            $person['url'] = user_url($raw, $userId ?: null);
+        $person = ['@type' => 'Person', 'name' => $raw !== '' ? $raw : '@unknown', 'url' => user_url($raw !== '' ? $raw : 'unknown', $userId ?: null)];
+        if ($aiAuthored) {
+            $person['digitalSourceType'] = 'https://schema.org/TrainedAlgorithmicMediaDigitalSource';
         }
 
         return $person;

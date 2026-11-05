@@ -150,6 +150,32 @@ function unique_question_title(?string $title, ?int $ignoreId = null): string
     return $base.' ('.uniqid().')';
 }
 
+/** A plain day-month-year label, e.g. 14 Mar 2023. Never reads historical_source_date. */
+function short_date(mixed $value): ?string
+{
+    if ($value === null || $value === '') {
+        return null;
+    }
+    try {
+        return \Illuminate\Support\Carbon::parse($value)->format('d M Y');
+    } catch (\Throwable) {
+        return null;
+    }
+}
+
+/** A day-month-year label with the time, e.g. 14 Mar 2023 · 09:07. */
+function datetime_label(mixed $value): ?string
+{
+    if ($value === null || $value === '') {
+        return null;
+    }
+    try {
+        return \Illuminate\Support\Carbon::parse($value)->format('d M Y · H:i');
+    } catch (\Throwable) {
+        return null;
+    }
+}
+
 function app_json_request(?\Illuminate\Http\Request $request = null): bool
 {
     $request ??= request();
