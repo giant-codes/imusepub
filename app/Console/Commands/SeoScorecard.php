@@ -34,7 +34,7 @@ class SeoScorecard extends Command
         $add('users with avatar (non-merged)', $users ? round(100 * $withAvatar / $users, 1).'%' : 'n/a', '100%', $users > 0 && $withAvatar >= $users);
         $add('users with bio (non-merged)', $users ? round(100 * $withBio / $users, 1).'%' : 'n/a', '>=95%', $users > 0 && $withBio / max(1, $users) >= 0.95);
 
-        $perUser = DB::table('answers')->whereNotNull('user_id')->groupBy('user_id')->selectRaw('COUNT(*) c')->pluck('c')->map(static fn ($c) => (int) $c)->all();
+        $perUser = DB::table('answers')->whereNotNull('user_id')->whereNull('hidden_at')->groupBy('user_id')->selectRaw('COUNT(*) c')->pluck('c')->map(static fn ($c) => (int) $c)->all();
         sort($perUser);
         $n = count($perUser);
         $pct = static function (float $p) use ($perUser, $n): int {
@@ -61,9 +61,13 @@ class SeoScorecard extends Command
         $add('votes timestamped after their target', $votes ? round(100 * $votesOk / $votes, 2).'%' : 'n/a', '100%', $votes === 0 || $votesOk === $votes);
 
         $questions = (int) DB::table('questions')->count();
-        $zero = (int) DB::selectOne('SELECT COUNT(*) c FROM questions q WHERE NOT EXISTS (SELECT 1 FROM answers a WHERE a.question_id=q.id)')->c;
-        $zeroPct = $questions ? round(100 * $zero / $questions, 1) : 0;
-        $add('zero-answer threads', $zeroPct.'%', '5-10%', $zeroPct >= 5 && $zeroPct <= 10);
+        $liveQuestions = max(1, (int) DB::table('questions')->whereNotNull('published_at')->whereNull('hidden_at')->count());
+        $zero = (int) DB::selectOne('SELECT COUNT(*) c FROM questions q WHERE q.published_at IS NOT NULL AND q.hidden_at IS NULL AND NOT EXISTS (SELECT 1 FROM answers a WHERE a.question_id=q.id AND a.hidden_at IS NULL AND a.published_at IS NOT NULL)')->c;
+        $zeroPct = $liveQuestions ? round(100 * $zero / $liveQuestions, 1) : 0;
+        $add('zero-answer threads', $zeroPct.'%', '10-15%', $zeroPct >= 10 && $zeroPct <= 15);
+        $commentCount = (int) DB::table('answer_comments')->whereNull('hidden_at')->count();
+        $liveAnswers = max(1, (int) DB::table('answers')->whereNull('hidden_at')->count());
+        $add('comments per visible answer', round($commentCount / $liveAnswers, 2), '~8', $commentCount / $liveAnswers >= 6 && $commentCount / $liveAnswers <= 11);
 
         // Only live threads count: a merged loser deliberately keeps its twin's title
         // while being hidden, 301'd and excluded from the sitemap.
