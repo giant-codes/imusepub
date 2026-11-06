@@ -1,6 +1,11 @@
 Options -Indexes -MultiViews
 DirectoryIndex index.php
 
+# A directory whose URL lacks the trailing slash is 301'd to the slashed form by
+# mod_dir before the rewrites below can run, so /reports resolves as
+# /reports/ -> route. That 301 is the documented, expected hop for a path whose
+# name is also a real directory; nothing else needs special handling.
+
 <IfModule mod_mime.c>
     AddType application/manifest+json .webmanifest
     AddType application/javascript .js
@@ -39,11 +44,13 @@ DirectoryIndex index.php
     RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
     RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L,NE]
 
-    # Keep Laravel application code, exports and private storage off the web.
-    # `/topics` and `/questions` are ALSO routes, so the source directories of
-    # the same name must not win — otherwise every topic hub 404s.
-    RewriteCond %{REQUEST_URI} !^/(?:topics|questions)(?:/|$)
-    RewriteRule ^(?:app|bootstrap|config|database|includes|resources|routes|storage|tests|tools|vendor|node_modules)(?:/|$) - [R=404,L]
+    # Note there is NO list of application directory names here. Enumerating them
+    # rots the moment a directory name is also a route (`/reports`, and `/topics`
+    # before it). Instead: real files under public/ are served, everything else
+    # that is not a real root file goes to Laravel, so routes always win and app
+    # internals 404 through the router.
+
+    # Root files that must never be handed back raw.
     RewriteRule ^(?:artisan|composer\.(?:json|lock)|package(?:-lock)?\.json|phpunit\.xml|vite\.config\.js)$ - [R=404,L]
     RewriteRule (^|/)\. - [R=404,L]
     RewriteRule ^dashboard/logs(?:/|$) - [R=404,L]
@@ -60,22 +67,27 @@ DirectoryIndex index.php
     RewriteRule ^dashboard/(.+)\.php$ /%1$1 [R=308,L,NE]
     RewriteCond %{THE_REQUEST} \s/([^\s?]*?)dashboard/ [NC]
     RewriteRule ^dashboard/(.+?)/?$ /%1$1 [R=308,L,NE]
-    RewriteCond %{THE_REQUEST} \s/([^\s?]*?)[^/\s?]*\.php(?:[?\s]) [NC]
-    RewriteRule ^(.+?)\.php$ /%1$1 [R=308,L,NE]
+    RewriteCond %{THE_REQUEST} \s/([^\s?]*?)\.php(?:[?\s]) [NC]
+    # %1 is the whole URL path minus `.php`, install prefix included, so a nested
+    # path like /vendor/autoload.php does not double its directory up.
+    RewriteRule ^(.+?)\.php$ /%1 [R=308,L,NE]
     RewriteCond %{THE_REQUEST} \s/([^\s?]*?)public/ [NC]
     RewriteRule ^public/(.+)$ /%1$1 [R=308,L,NE]
 
-    # Serve only public assets. DOCUMENT_ROOT is the install root under XAMPP but
-    # the app root on production, so both candidate paths are tested.
+    # Public assets are served straight from public/. This list is about *assets*
+    # (stable), not about application directories (which rot), so it is safe.
     RewriteCond %{DOCUMENT_ROOT}/public/$1 -f [OR]
     RewriteCond %{DOCUMENT_ROOT}/darkquora/public/$1 -f
-    RewriteRule ^(assets/.*|images/.*|sitemap(?:-main|-replies-[0-9]+)?\.xml|dashboard\.css|media\.js|telegram-posts\.js|favicon\.ico|robots\.txt|sw\.js)$ public/$1 [END]
+    RewriteRule ^(assets/.*|images/.*|sitemap(?:-main|-replies-[0-9]+)?\.xml|dashboard\.css|media\.js|telegram-posts\.js|favicon\.ico|robots\.txt|sw\.js|email-preview\.html)$ public/$1 [END]
 
-    # Real files/dirs at the install root (verification html, index.php, ...).
-    RewriteCond %{REQUEST_FILENAME} -f [OR]
-    RewriteCond %{REQUEST_FILENAME} -d
+    # A real file sitting directly in the install root (verification html, ...).
+    # Deeper real files deliberately fall through, so /vendor/autoload.php and
+    # /config/app.php do not leak raw source.
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteCond %{REQUEST_URI} ^/[^/]+$
     RewriteRule ^ - [END]
 
-    # Forward dynamic requests to Laravel, including existing clean routes.
+    # Everything else belongs to Laravel. Real directories are deliberately NOT
+    # short-circuited: /reports must reach the router, not be served as a folder.
     RewriteRule ^ index.php [END]
 </IfModule>
