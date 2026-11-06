@@ -789,14 +789,27 @@ class QuesviController extends Controller
     {
         $name = ltrim(trim($username), '@');
         $account = DB::table('users')->whereRaw('LOWER(username) = ?', [mb_strtolower($name)])->first(['id', 'username']);
+        $matchedByName = $account !== null;
 
         // Tolerate /user/{id} too, for any link that only knew the numeric id.
         if (! $account && ctype_digit($name)) {
             $account = DB::table('users')->where('id', (int) $name)->first(['id', 'username']);
         }
+        // A handle retired by consolidation or renaming: 301 to whoever owns it now.
+        if (! $account && Schema::hasTable('user_username_redirects')) {
+            $target = (int) DB::table('user_username_redirects')->where('username', $name)->value('user_id');
+            if ($target > 0) {
+                $account = DB::table('users')->where('id', $target)->first(['id', 'username']);
+            }
+        }
         abort_unless($account, 404);
 
-        return $this->author($request, (int) $account->id, $this->access->userUrl($account->username, (int) $account->id));
+        // Anything that did not match the handle exactly is a stale URL, so it moves permanently.
+        return $this->author(
+            $request,
+            (int) $account->id,
+            $matchedByName ? $this->access->userUrl($account->username, (int) $account->id) : null,
+        );
     }
 
     public function importedAuthor(Request $request, int $id)
