@@ -1,0 +1,7 @@
+SELECT '###RANGE';
+SELECT id, LEFT(slug,50) FROM questions WHERE id BETWEEN 7145 AND 7215 ORDER BY id;
+SELECT '###THE4';
+SELECT id, LEFT(slug,50) FROM questions WHERE id IN (72,78,79,722) ORDER BY id;
+SELECT '###MAXID';
+SELECT MAX(id), COUNT(*) FROM questions;
+SELECT '###END';

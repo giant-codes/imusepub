@@ -1,0 +1,11 @@
+SELECT '###PQ';
+SELECT q.id, q.slug, q.user_id, q.created_at FROM questions q WHERE q.id IN (7158,7185,7186,7187,7188,7189,7190,7191,7192,7193,7194,7195,7196,7197,7198,7199,7200,7201,7202) ORDER BY q.id;
+SELECT '###PU';
+SELECT id, username, email, created_at, email_verified_at FROM users WHERE id IN (2471,2472) ORDER BY id;
+SELECT '###PA';
+SELECT a.id, a.question_id, a.user_id FROM answers a WHERE a.question_id IN (7158,7185,7186,7187,7188,7189,7190,7191,7192,7193,7194,7195,7196,7197,7198,7199,7200,7201,7202) ORDER BY a.id;
+SELECT '###LQ';
+SELECT q.id, q.slug FROM questions q WHERE q.id BETWEEN 8140 AND 8170 ORDER BY q.id;
+SELECT '###LOCALMAXQ';
+SELECT MAX(id) FROM questions;
+SELECT '###END';
