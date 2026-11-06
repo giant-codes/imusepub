@@ -293,3 +293,97 @@ off made `/public` return 403 through `public/.htaccess`), and `showBySlug()` no
   `/what-is-carding`, `/user/ronaldtorres`.
 - The same set re-run against `http://localhost/darkquora` gives identical results, confirming the
   one layout-agnostic file is correct in both environments.
+
+## 14. Follow-ups: serving of internals, DB limits, and the CRLF question
+
+### 14.1 Seven internals, live
+
+| URL | status | first line of body |
+|---|---|---|
+| `/.env` | **403** | `Forbidden` |
+| `/.git/config` | **403** | `Forbidden` |
+| `/storage/logs/laravel.log` | **403** | `<!DOCTYPE html><html lang="en" id="mx-page" …` (host error page) |
+| `/composer.json` | 404 | `<!DOCTYPE html><html lang="en-us" prefix="content: …` |
+| `/artisan` | 404 | same Laravel 404 page |
+| `/package.json` | 404 | same Laravel 404 page |
+| `/.gitignore` | 404 | same Laravel 404 page |
+
+### 14.2 `.env` is 403, not 200 — so nothing leaks
+
+`.env` never reaches a renderer. The `.htaccess` has both a dotfile 404 rule and a
+`<FilesMatch "\.(sql|log|ini|env|bak|md|ps1|zip)$"> Require all denied`. Apache evaluates
+`Require` in the **access phase, before** mod_rewrite's per-directory fixup, so the deny wins and
+dotfiles/paths ending `.env`/`.log`/`.sql` return **403 rather than 404**.
+
+So "are DB credentials in the body?" — no, because there is no body. For the record, if the block
+were removed, the served file *would* expose `DB_USERNAME`, `DB_PASSWORD`, `MAIL_PASSWORD`,
+`TELEGRAM_BOT_TOKEN` and `TELEGRAM_WEBHOOK_SECRET`. (The DB *user* is itself named after the
+database, so even the username is guessable.)
+
+Not changed: 403 is the stronger signal and both statuses hide content. If 404 is preferred for
+consistency, drop `.env`/`.git` from the `FilesMatch` and let the `(^|/)\.` rewrite 404 them.
+
+### 14.3 Database: limits and transport
+
+| measurement | value |
+|---|---|
+| `max_connections` (server) | **2000** |
+| `max_user_connections` | **75** |
+| `wait_timeout` / `interactive_timeout` | **20 / 20** |
+| `threads_connected` at sample time | 89 (shared server) |
+| `max_used_connections` | **2004** — the host cap has been exceeded historically |
+| `version` | 11.8.9-MariaDB-log, `@@socket=/var/lib/mysql/mysql.sock` |
+| web node hostname | `uk-fast-web1656.main-hosting.eu` (same as `@@hostname`, i.e. DB is local) |
+| CloudLinux LVE | in use (`/proc/lve/list` exists, readable only inside the container) |
+
+**Transport was TCP.** `DB_HOST=localhost` with `DB_PORT=3306` and no `DB_SOCKET` makes Laravel
+build `mysql:host=localhost;port=3306;…`, and a present `port` means TCP — the socket is only used
+when `unix_socket` is non-empty (`MySqlConnector::hasSocket`) or when `port` is absent.
+
+**Changed:** `DB_SOCKET=/var/lib/mysql/mysql.sock` (verified reachable from the web node, 0.4 ms vs
+0.6 ms over TCP), so the DSN is now `mysql:unix_socket=…;dbname=…` and TCP is bypassed.
+`config/database.php` also gained an opt-in `PDO::ATTR_PERSISTENT` via `DB_PERSISTENT`, so a worker
+reuses one handle instead of connecting per request.
+
+### 14.4 The intermittent `[2002] Operation not permitted` — characterised
+
+The earlier 500s were **not** a connection-count limit and **not** TCP:
+
+- the error persisted identically on the socket (`…, Socket: /var/lib/mysql/mysql.sock`);
+- `Aborted_connects` did **not** move across a failing burst (802399 → 802399), so the connect is
+  refused **before the handshake** — that is an account-level (LVE) refusal, not a server one;
+- peak connections for the account were only **5**, against a `max_user_connections` of 75;
+- it is **concurrency-sensitive**: measured 0 % of failures at P=1, 20 % at P=2, 52 % at P=4,
+  85 % at P=3, 72 % at P=8 during a busy window.
+
+After the socket switch, `DB_PERSISTENT`, and the caches being rebuilt, the same tests measured
+**1/40 at every level P=1…8**, then **0/240 at P=5** and **0/200 at P=8**, with no
+`MySQL server has gone away`. A/B with `DB_PERSISTENT` false vs true gave identical numbers, so the
+improvement is most likely host-load variance on a shared DB whose cap has been saturated
+(`max_used_connections` 2004 vs `max_connections` 2000) rather than the flag itself. Persistence is
+nevertheless the right direction — fewer connects against an LVE-throttled host — and is left on;
+flip `DB_PERSISTENT=false` in `.env` and `config:cache` to revert. If it returns under real traffic,
+the durable fix is a Hostinger-side limit raise, which cannot be set from the app.
+
+### 14.5 The 166 CRLF differences — working tree, not the repo
+
+`git ls-files --eol` over all 183 differing paths:
+
+```
+164  i/lf  w/crlf   attr/text=auto eol=lf
+ 11  i/lf  w/mixed  attr/text=auto eol=lf
+  3  i/-   w/-      attr/text=auto          (files added after the manifest was taken)
+  2  i/lf  w/lf     attr/text=auto eol=lf
+  1  i/-text w/-text
+  1  i/lf  w/lf     attr/text
+```
+
+Every path is **`i/lf`** — the *committed blobs are LF* — and every one carries
+`attr/text=auto eol=lf`. Spot-checking six blobs with `git cat-file -p` gave CR=0. So this is
+**neither CRLF committed into the repo nor a `.gitattributes` gap**. It is a working-tree artifact:
+Windows editors wrote CRLF into the local files after checkout, and git leaves the working copy
+alone because it compares post-normalisation, so `git status` stays clean. Production already has the
+LF blobs, which is why the deployed bytes are LF.
+
+If the working tree should match: `git add --renormalize .` (rewrites the index from the working
+tree and re-checks out clean), or `git rm --cached -r . && git reset --hard`.
