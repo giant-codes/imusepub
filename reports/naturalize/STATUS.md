@@ -27,6 +27,13 @@ plain rsync all skip `storage/`, they ship by an explicit step in `deploy/remote
 (staging → live) after `Deploy-DarkQuora.ps1` uploads them to staging. `.htaccess` and
 `public/.htaccess` are refreshed in the same block (they are in the script's protected list).
 
+**Reduced-motion coverage is 6 of 45 creatives** — the six whose primary image is already a
+static webp; `tools/attach-ad-fallbacks.php` attached their own file as `fallback_path`, so
+their `<source>` renders and returns 200. The other 39 are animated GIFs whose fallback would
+have to be a *generated* still webp (pointing it at the same animated gif changes nothing), so
+**generating the remaining 39 webps is post-deploy work**; `tools/attach-ad-fallbacks.php --all`
+flips them to self-referencing once those exist.
+
 ## Access
 
 SSH key `~/.ssh/id_ed25519` (comment `darkquora-cline`) is **passphrase-protected**, and the
