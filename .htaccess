@@ -40,6 +40,9 @@ DirectoryIndex index.php
     RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L,NE]
 
     # Keep Laravel application code, exports and private storage off the web.
+    # `/topics` and `/questions` are ALSO routes, so the source directories of
+    # the same name must not win — otherwise every topic hub 404s.
+    RewriteCond %{REQUEST_URI} !^/(?:topics|questions)(?:/|$)
     RewriteRule ^(?:app|bootstrap|config|database|includes|resources|routes|storage|tests|tools|vendor|node_modules)(?:/|$) - [R=404,L]
     RewriteRule ^(?:artisan|composer\.(?:json|lock)|package(?:-lock)?\.json|phpunit\.xml|vite\.config\.js)$ - [R=404,L]
     RewriteRule (^|/)\. - [R=404,L]
