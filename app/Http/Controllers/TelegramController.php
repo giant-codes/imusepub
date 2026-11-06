@@ -188,6 +188,8 @@ class TelegramController extends Controller
         $name = $this->media->safeName($metadata['name'] ?? '', 'telegram-file.'.pathinfo($path, PATHINFO_EXTENSION));
         $inline = $request->query('inline') === '1' && ($metadata['storage'] ?? '') === 'private'
             && in_array($metadata['kind'] ?? '', ['image', 'video', 'audio'], true);
+        // Inline playback still needs the media bytes; only explicit attachment downloads are denied.
+        abort_if(! $inline && app(\App\Services\AdminSettings::class)->contentProtectionEnabled(), 403, 'Attachment downloads are disabled.');
         $headers = ['Content-Type' => $inline ? (new \finfo(FILEINFO_MIME_TYPE))->file($path) : 'application/octet-stream', 'Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff', 'Content-Security-Policy' => "sandbox; default-src 'none'"];
 
         return $inline ? response()->file($path, $headers) : response()->download($path, $name, $headers);

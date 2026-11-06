@@ -28,7 +28,7 @@
     <section class="member-composer-card" aria-label="Create a post">
       @if($memberAvatar)<img class="member-composer-avatar" src="{{ $memberAvatar }}" alt="">@else<span class="member-composer-avatar member-avatar-initial" aria-hidden="true">{{ user_avatar_initials($member->username) }}</span>@endif
       <div class="member-composer-content">
-        <a class="member-composer-prompt" href="{{ app_url('ask') }}">What do you want to ask or share?</a>
+        <a class="member-composer-prompt" href="{{ app_url('ask') }}" data-typing data-typing-mode="text" data-typing-delay="1350" data-typing-phrases='["What do you want to ask or share?"]'>What do you want to ask or share?</a>
         <div class="member-composer-actions" aria-label="Create content">
           <a href="{{ app_url('ask') }}"><i class="bi bi-question-circle" aria-hidden="true"></i>Ask a question</a>
           <a href="{{ app_url('dashboard?section=ideas') }}"><i class="bi bi-lightbulb" aria-hidden="true"></i>Share an insight</a>
@@ -47,6 +47,8 @@
     <section class="member-question-grid" aria-label="Latest questions in the archive">
       @forelse($questions as $question)
         @include('quesvi._card', ['dashboardCard' => true])
+        @php($memberFeedAdInsertion = $memberFeedAdInsertions[$loop->iteration] ?? [])
+        @if($memberFeedAdInsertion)<x-marketplace-ad placement="member_feed" :device="count($memberFeedAdInsertion) > 1 ? 'both' : array_key_first($memberFeedAdInsertion)" :rotation="$memberFeedAdOffset + $loop->iteration" />@endif
       @empty
         <div class="member-empty-feed"><i class="bi bi-chat-square-text" aria-hidden="true"></i><h2>{{ $dashboardTab === 'following' ? 'Nothing from your follows yet' : 'No threads here yet' }}</h2><p>{{ $dashboardTab === 'following' ? 'Follow a question or a member and their threads land here.' : 'Ask what you are stuck on, or pick a topic and start reading.' }}</p><a class="q-button" href="{{ app_url($dashboardTab === 'following' ? 'topics' : 'ask') }}">{{ $dashboardTab === 'following' ? 'Browse topics' : 'Ask a question' }}</a></div>
       @endforelse
@@ -66,6 +68,7 @@
       <div class="member-profile-stats"><span><strong>{{ number_format($stats['questions']) }}</strong>Questions</span><span><strong>{{ number_format($stats['answers']) }}</strong>Answers</span><span><strong>{{ number_format($stats['followers']) }}</strong>Followers</span></div>
     </section>
 
+    <x-marketplace-ad placement="member_feed" device="desktop" :rotation="$memberFeedAdOffset + 12" />
     <section class="member-side-card member-trending-card">
       <header><h2>Trending topics</h2><a href="{{ app_url('topics') }}">View all <i class="bi bi-arrow-right" aria-hidden="true"></i></a></header>
       @forelse($trendingTopics as $index => $topic)
@@ -73,6 +76,7 @@
       @empty<p class="member-side-empty">Topics will appear here as questions are published.</p>@endforelse
     </section>
 
+    <x-marketplace-ad placement="member_feed" device="desktop" :rotation="$memberFeedAdOffset + 18" />
     <section class="member-side-card member-messages-card">
       <header><h2>Recent messages</h2><a href="{{ app_url('messages') }}">View all <i class="bi bi-arrow-right" aria-hidden="true"></i></a></header>
       @forelse($recentMessages as $message)
@@ -83,6 +87,7 @@
       </div>
       @empty<a class="member-no-messages" href="{{ app_url('messages') }}">No messages yet. Start a conversation.</a>@endforelse
     </section>
+    <x-marketplace-ad placement="member_feed" device="desktop" :rotation="$memberFeedAdOffset + 24" />
   </aside>
 </div>
 @endsection

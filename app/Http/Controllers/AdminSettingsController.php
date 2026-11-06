@@ -73,6 +73,25 @@ class AdminSettingsController extends Controller
         return redirect(app_url('admin/settings/activity'))->with('status', 'Homepage activity popup settings saved.');
     }
 
+    public function protection(AdminSettings $settings)
+    {
+        return view('admin.settings.protection', ['enabled' => $settings->contentProtectionEnabled()]);
+    }
+
+    public function updateProtection(Request $request, AdminSettings $settings, AdminAudit $audit)
+    {
+        $request->validate(['enabled' => ['required', 'boolean']]);
+        $enabled = $request->boolean('enabled');
+        DB::transaction(function () use ($settings, $audit, $enabled): void {
+            $before = ['content_protection_enabled' => $settings->contentProtectionEnabled() ? '1' : '0'];
+            $after = ['content_protection_enabled' => $enabled ? '1' : '0'];
+            $settings->set('content_protection_enabled', $after['content_protection_enabled']);
+            $audit->record((int) Auth::guard('admin')->id(), 'content_protection.settings_updated', 'content_protection', 'global', $before, $after, 'Administrator updated website content protection.');
+        });
+
+        return redirect(app_url('admin/settings/protection'))->with('status', 'Content protection '.($enabled ? 'enabled' : 'disabled').'. Refresh open website pages to apply the change.');
+    }
+
     public function seo(AdminSettings $settings)
     {
         $values = [];

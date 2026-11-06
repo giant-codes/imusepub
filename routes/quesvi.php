@@ -7,6 +7,7 @@ use App\Http\Controllers\PagesController as P;
 use App\Http\Controllers\QaInteractionController as I;
 use App\Http\Controllers\QuesviController as Q;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AdminAdvertisementsController as Ads;
 
 // Publisher pages. Registered before the root-level {slug} catch-all in web.php so they win.
 Route::get('about', [P::class, 'about'])->name('about');
@@ -20,6 +21,10 @@ Route::get('terms', [P::class, 'terms'])->name('terms');
 // Guides. Also above the {slug} catch-all: `/guides` must not be read as a thread slug.
 Route::get('guides', [G::class, 'index'])->name('guides.index');
 Route::get('guides/{slug}', [G::class, 'show'])->where('slug', '[A-Za-z0-9\-]+')->name('guides.show');
+
+// Public media delivery only serves active GIFs referenced by an enabled placement.
+Route::get('marketplace-ad-media/{publicId}/{variant}', [Ads::class, 'publicMedia'])
+    ->whereUuid('publicId')->whereIn('variant', ['gif', 'fallback'])->name('marketplace-ads.media');
 
 Route::get('discover', fn () => redirect(auth()->check() ? app_url('dashboard') : app_url(), 301))->name('discover.legacy');
 Route::get('my-feed', fn () => redirect(app_url('dashboard'), 301))->name('feed.legacy');

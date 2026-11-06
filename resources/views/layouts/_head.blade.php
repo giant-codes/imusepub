@@ -79,12 +79,14 @@
 <link rel="manifest" href="{{ app_url('assets/img/site.webmanifest') }}">
 <meta name="msapplication-TileColor" content="#000000">
 @include('layouts._fonts')
+<link rel="stylesheet" href="{{ app_url('assets/css/content-guard.css?v='.filemtime(public_path('assets/css/content-guard.css'))) }}">
+<script src="{{ app_url('assets/js/content-guard.js?v='.filemtime(public_path('assets/js/content-guard.js'))) }}" defer></script>
 <link rel="stylesheet" href="{{ app_url('assets/vendor/bootstrap-icons/bootstrap-icons.css') }}">
 <link rel="stylesheet" href="{{ app_url('assets/css/app.css') }}">
 <link rel="stylesheet" href="{{ app_url('dashboard.css') }}">
 <link rel="stylesheet" href="{{ app_url('assets/css/responsive.css?v='.filemtime(public_path('assets/css/responsive.css'))) }}">
 <link rel="stylesheet" href="{{ app_url('assets/css/system.css?v='.filemtime(public_path('assets/css/system.css'))) }}">
-<link rel="stylesheet" href="{{ app_url('assets/css/dark-quora.css?v='.filemtime(public_path('assets/css/dark-quora.css'))) }}">
+<link rel="stylesheet" href="{{ app_url('assets/css/dark-quora.css?v='.filemtime(public_path('assets/css/dark-quora.css')).'-'.filesize(public_path('assets/css/dark-quora.css'))) }}">
 <link rel="stylesheet" href="{{ app_url('assets/css/page-preloader.css?v='.filemtime(public_path('assets/css/page-preloader.css'))) }}">
 <link rel="stylesheet" href="{{ app_url('assets/css/seo-links.css?v='.filemtime(public_path('assets/css/seo-links.css'))) }}">
 <link rel="stylesheet" href="{{ app_url('assets/css/footer.css?v='.filemtime(public_path('assets/css/footer.css'))) }}">

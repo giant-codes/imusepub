@@ -145,3 +145,11 @@ body.q-auth-body .dq-auth-card #signup-email-help {
   white-space: nowrap;
   font-size: clamp(7px, 2.8vw, 11px);
 }
+body.q-auth-body .dq-signup-card .q-auth-switch{margin-top:7px}body.q-auth-body .dq-signup-card .q-auth-switch a{display:inline-flex;align-items:center;margin-left:6px;padding:4px 12px;border:1px solid #20efa0;border-radius:999px;background:transparent;color:#20efa0!important;text-decoration:none;white-space:nowrap}body.q-auth-body .dq-signup-card .q-auth-switch a:hover,body.q-auth-body .dq-signup-card .q-auth-switch a:focus-visible{border-color:#48ffa0;color:#48ffa0!important;box-shadow:0 0 12px rgba(32,239,160,.18);outline:none}
+.dq-auth-content .dq-social-status{max-width:100%;font-size:clamp(7px,2.4vw,11px);letter-spacing:-.025em;white-space:nowrap}
+body.q-auth-body #signup-country-label{color:#20efa0!important}
+body.q-auth-body .dq-auth-card:not(.dq-signup-card) .q-auth-switch a{display:inline-flex;align-items:center;margin-left:6px;padding:4px 12px;border:1px solid #20efa0;border-radius:999px;background:transparent;color:#20efa0!important;text-decoration:none;white-space:nowrap}
+body.q-auth-body .dq-auth-card:not(.dq-signup-card) .q-auth-switch a:hover,body.q-auth-body .dq-auth-card:not(.dq-signup-card) .q-auth-switch a:focus-visible{border-color:#48ffa0;color:#48ffa0!important;box-shadow:0 0 12px rgba(32,239,160,.18);outline:none}
+body.q-auth-body .dq-auth-card:not(.dq-signup-card) .dq-login-row .auth-checkbox{color:#d1ddd5}
+body.q-auth-body .dq-auth-card:not(.dq-signup-card) .dq-login-row .auth-checkbox input{accent-color:#27ee9a}
+body.q-auth-body .dq-auth-card:not(.dq-signup-card) .dq-login-row>a{color:#ff5a6a!important}

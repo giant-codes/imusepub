@@ -57,9 +57,12 @@ class DashboardController extends Controller
             // URL so a normal refresh starts a fresh set of recommendations.
             $questions->appends(['feed_seed' => $feedSeed]);
         }
+        $memberFeedAdOffset = max(0, ((int) $questions->currentPage() - 1) * (int) $questions->perPage());
+        $memberFeedAdInsertions = app(\App\Services\MarketplaceAdService::class)
+            ->feedInsertions('member_feed', 0, $questions->count());
 
         if ($request->boolean('feed_fragment')) {
-            return response()->view('dashboard.feed-fragment', compact('questions', 'feedNotice') + [
+            return response()->view('dashboard.feed-fragment', compact('questions', 'feedNotice', 'memberFeedAdOffset', 'memberFeedAdInsertions') + [
                 'dashboardTab' => $tab,
                 'viewer' => $access->viewer($request),
             ])->header('Cache-Control', 'private, no-store');
@@ -103,9 +106,11 @@ class DashboardController extends Controller
             ->whereRaw("m.created_at > COALESCE(mine.last_read_at, '1970-01-01 00:00:00')")
             ->where(fn ($query) => $query->whereNull('m.sender_user_id')->orWhere('m.sender_user_id', '!=', $userId))->count();
 
-        return view('dashboard.feed', [
+        return response()->view('dashboard.feed', [
             'section' => 'feed',
             'questions' => $questions,
+            'memberFeedAdOffset' => $memberFeedAdOffset,
+            'memberFeedAdInsertions' => $memberFeedAdInsertions,
             'viewer' => $access->viewer($request),
             'dashboardTab' => $tab,
             'feedNotice' => $feedNotice,

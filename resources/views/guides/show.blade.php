@@ -20,6 +20,7 @@
             </p>
             <div class="rich-content q-guide-content">{!! $body !!}</div>
         </article>
+        <x-marketplace-ad placement="guide_end" />
 
         <aside class="q-guide-aside">
             @if($topic)

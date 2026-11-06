@@ -4,8 +4,6 @@
   const config = window.darkQuoraActivityPopup;
   const popup = document.querySelector('[data-community-activity-popup]');
   if (!config || !popup || !Array.isArray(config.events) || config.events.length === 0) return;
-  if (matchMedia('(max-width: 700px)').matches) return;
-
   const options = config.options || {};
   const seenKey = 'darkQuoraActivityEventKeys';
   const storageKey = 'darkQuoraActivitySoundMuted';
@@ -114,6 +112,8 @@
     Boolean(document.querySelector('.q-mobile-menu[open]'))
   );
   let phoneMenuOpen = isPhoneMenuOpen();
+  let paginationNearViewport = false;
+  let paginationCheckFrame = 0;
 
   const samePath = (url) => {
     try { return new URL(url, location.href).pathname === location.pathname; } catch (_) { return false; }
@@ -136,6 +136,7 @@
   /** Queued the instant the current card starts hiding, so the gap never stretches. */
   const scheduleNext = () => {
     window.clearTimeout(nextTimer);
+    if (paginationNearViewport) { nextTimer = null; return; }
     nextTimer = window.setTimeout(showNext, reappearMs);
   };
 
@@ -158,7 +159,12 @@
     if (flag && entry.flagUrl) {
       try {
         const parsed = new URL(entry.flagUrl, location.href);
-        if (parsed.origin === location.origin) { flag.src = parsed.href; flag.hidden = false; }
+        // APP_URL may be localhost while the page is opened from a phone over LAN.
+        // Country flags are local assets, so request the same path from this device's host.
+        if (parsed.pathname.includes('/assets/img/country-flags/')) {
+          flag.src = new URL(parsed.pathname + parsed.search, location.origin).href;
+          flag.hidden = false;
+        }
       } catch (_) {}
     } else if (flag) {
       flag.hidden = true;
@@ -178,7 +184,7 @@
   };
 
   function showNext() {
-    if (phoneMenuOpen) return;
+    if (phoneMenuOpen || paginationNearViewport) return;
     if (document.hidden) { nextTimer = window.setTimeout(showNext, reappearMs); return; }
     // Round-robin the pool for as long as the page is open — it never stops.
     let guard = 0;
@@ -201,6 +207,26 @@
     if (open) hide();
     else scheduleNext();
   };
+  const syncPaginationVisibility = () => {
+    paginationCheckFrame = 0;
+    const near = Array.from(document.querySelectorAll('.q-pagination, .pagination, .member-feed-pagination')).some((element) => {
+      const bounds = element.getBoundingClientRect();
+      return bounds.top <= window.innerHeight + 260 && bounds.bottom >= -260;
+    });
+    if (near === paginationNearViewport) return;
+    paginationNearViewport = near;
+    if (near) hide();
+    else if (!phoneMenuOpen) scheduleNext();
+  };
+  const queuePaginationVisibilityCheck = () => {
+    if (paginationCheckFrame) return;
+    paginationCheckFrame = window.requestAnimationFrame(syncPaginationVisibility);
+  };
+  window.addEventListener('scroll', queuePaginationVisibilityCheck, { passive: true });
+  window.addEventListener('resize', queuePaginationVisibilityCheck, { passive: true });
+  document.addEventListener('dq:content-swapped', queuePaginationVisibilityCheck);
+  queuePaginationVisibilityCheck();
+
   new MutationObserver(syncPhoneMenu).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   document.querySelectorAll('.q-mobile-menu').forEach((menu) => menu.addEventListener('toggle', syncPhoneMenu));
   phoneViewport.addEventListener?.('change', syncPhoneMenu);

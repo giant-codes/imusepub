@@ -31,6 +31,9 @@ class EnsureAdminAccess
             'support_admin' => $name === 'admin.dashboard' || $name === 'admin.users.index' || $name === 'admin.users.show' || str_starts_with($name, 'admin.messages.') || $name === 'admin.audit',
             default => false,
         };
+        if (str_starts_with($name, 'admin.advertisements.') && $admin->role !== 'super_admin') {
+            $allowed = false;
+        }
         if (! $allowed && ! str_starts_with($name, 'admin.password.')) {
             abort(403, 'Your administrator role does not have access to this section.');
         }

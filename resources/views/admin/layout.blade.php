@@ -25,12 +25,14 @@
             <a href="{{ app_url('admin/reports') }}" @if(request()->routeIs('admin.reports.*')) class="active" aria-current="page" @endif><i class="bi bi-flag" aria-hidden="true"></i>Content reports</a>
             <a href="{{ app_url('admin/content') }}" @if(request()->routeIs('admin.content.*')) class="active" aria-current="page" @endif><i class="bi bi-chat-square-text" aria-hidden="true"></i>Discussions</a>
             <a href="{{ app_url('admin/topics') }}" @if(request()->routeIs('admin.topics.*')) class="active" aria-current="page" @endif><i class="bi bi-grid" aria-hidden="true"></i>Topics</a>
+            @if(request()->attributes->get('quesvi_admin')?->role === 'super_admin')<a href="{{ app_url('admin/advertisements') }}" @if(request()->routeIs('admin.advertisements.*')) class="active" aria-current="page" @endif><i class="bi bi-images" aria-hidden="true"></i>Advertisements</a>@endif
             <a href="{{ app_url('admin/messages') }}" @if(request()->routeIs('admin.messages.*')) class="active" aria-current="page" @endif><i class="bi bi-envelope" aria-hidden="true"></i>Messages</a>
         </nav>
         <p class="q-nav-label member-nav-label">SETTINGS</p>
         <nav class="sidebar-nav member-topic-nav" aria-label="Admin settings">
             <a href="{{ app_url('admin/seo') }}" @if(request()->routeIs('admin.seo.*')) class="active" aria-current="page" @endif><i class="bi bi-search" aria-hidden="true"></i>SEO</a>
             <a href="{{ app_url('admin/settings/email') }}" @if(request()->routeIs('admin.email.*')) class="active" aria-current="page" @endif><i class="bi bi-gear" aria-hidden="true"></i>Email settings</a>
+            @if(request()->attributes->get('quesvi_admin')?->role === 'super_admin')<a href="{{ app_url('admin/settings/protection') }}" @if(request()->routeIs('admin.protection.*')) class="active" aria-current="page" @endif><i class="bi bi-shield-lock" aria-hidden="true"></i>Content protection</a>@endif
             <a href="{{ app_url('admin/settings/activity') }}" @if(request()->routeIs('admin.activity.*')) class="active" aria-current="page" @endif><i class="bi bi-bell" aria-hidden="true"></i>Activity popup</a>
             <a href="{{ app_url('admin/audit') }}" @if(request()->routeIs('admin.audit')) class="active" aria-current="page" @endif><i class="bi bi-clipboard-data" aria-hidden="true"></i>Audit log</a>
         </nav>
@@ -43,5 +45,6 @@
 </div>
 <script src="{{ app_url('assets/js/dark-quora.js?v='.filemtime(public_path('assets/js/dark-quora.js'))) }}" defer></script>
 <script src="{{ app_url('assets/js/instant-navigation.js?v='.filemtime(public_path('assets/js/instant-navigation.js'))) }}" defer></script>
+@stack('scripts')
 </body>
 </html>

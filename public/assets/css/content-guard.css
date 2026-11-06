@@ -1,0 +1,26 @@
+/* Browser deterrents only: public content remains available to search engines. */
+body.dq-content-protected,
+body.dq-content-protected * {
+    -webkit-user-select: none !important;
+    user-select: none !important;
+    -webkit-touch-callout: none;
+}
+
+body.dq-content-protected :is(input, textarea, select, [contenteditable]:not([contenteditable="false"]), [data-copyable="true"]),
+body.dq-content-protected :is([contenteditable]:not([contenteditable="false"]), [data-copyable="true"]) * {
+    -webkit-user-select: text !important;
+    user-select: text !important;
+    -webkit-touch-callout: default;
+}
+
+body.dq-content-protected :is(img, video, audio, picture, canvas, svg) {
+    -webkit-user-drag: none;
+}
+
+body.dq-content-protected :is(video, audio)::-webkit-media-controls-download-button {
+    display: none;
+}
+
+body.dq-content-protected a[download] {
+    display: none !important;
+}

@@ -111,6 +111,25 @@ try {
     if ((Read-Host "Type '$confirmation' to deploy this exact commit") -cne $confirmation) {
         throw 'Cancelled before production files were changed.'
     }
+    # Git-ignored marketplace media must reach the server's staging checkout before the
+    # remote script runs: the deploy only copies tracked files, and this directory is
+    # ignored by storage/app/private/.gitignore. Ignored files do not dirty the staging
+    # tree, so the script's cleanliness check still passes.
+    $mediaRel = 'storage/app/private/marketplace-ads'
+    $mediaLocal = Join-Path $ProjectRoot $mediaRel
+    $stagingMedia = "~/domains/darkquora.com/darkquora-staging/$mediaRel"
+    if (Test-Path -LiteralPath $mediaLocal) {
+        & ssh.exe -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=15 -i $IdentityFile -p ([string]$Port) "$User@$Server" "mkdir -p $stagingMedia"
+        if ($LASTEXITCODE -ne 0) { throw 'Could not create the remote marketplace media directory.' }
+        $scpSource = Join-Path $mediaLocal '.'
+        & scp.exe -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=15 -i $IdentityFile -P ([string]$Port) -r $scpSource "$User@${Server}:$stagingMedia"
+        if ($LASTEXITCODE -ne 0) { throw 'Could not upload the git-ignored marketplace ad media.' }
+        $mediaCount = (Get-ChildItem -LiteralPath $mediaLocal -File | Measure-Object).Count
+        Write-Log "Uploaded $mediaCount git-ignored marketplace media file(s) to staging."
+    } else {
+        Write-Log 'No marketplace media directory found locally; skipping the media upload.'
+    }
+
     $deployOutput = Invoke-Remote -Arguments @('deploy', $commit, $approveDeletions, $approveMigrations)
     if ($deployOutput -notmatch '(?m)^RESULT: SUCCESS\s*$') {
         throw 'Remote deployment exited without an explicit RESULT: SUCCESS; check the deployment log and marker before retrying.'

@@ -407,12 +407,12 @@ class QuesviController extends Controller
         if ($infinite && $request->boolean('feed_fragment')) {
             $adService = app(\App\Services\MarketplaceAdService::class);
             $adPlacement = null;
-            if ($viewer === null && ! $member && ! $personal) {
+            if (! $member && ! $personal) {
                 if ($randomizeLanding) {
                     $adPlacement = 'homepage_feed';
                 } elseif ($topic) {
                     $adPlacement = 'topic_feed';
-                } elseif ($search !== '' && $adService->isRelevantSearch($search)) {
+                } elseif ($search !== '') {
                     $adPlacement = 'search_feed';
                 }
             }

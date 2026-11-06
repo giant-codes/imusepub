@@ -35,6 +35,7 @@
 .q-admin-event span,.q-admin-event small { font-size:11px; }
 .q-admin-button { min-height:36px; padding:7px 13px; font-size:12px; }
 .q-admin-ghost { min-height:32px; }
+body.q-admin-body .q-admin-button.q-admin-ghost { color:#fff!important; }
 .q-admin-alert { margin-bottom:12px; padding:9px 11px; font-size:12px; }
 .q-admin-body label { margin-bottom:7px; font-size:12px; }
 .q-admin-body input,.q-admin-body select,.q-admin-body textarea { margin:5px 0 11px; padding:9px 10px; font-size:13px; }

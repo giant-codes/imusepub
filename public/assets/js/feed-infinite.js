@@ -13,6 +13,7 @@
   sentinel.setAttribute('aria-label', 'Load more discussions');
 
   let page = Number.parseInt(grid.dataset.feedPage || '1', 10);
+  const initialFeedOffset = Number.parseInt(grid.dataset.feedOffset || '0', 10);
   const lastPage = Number.parseInt(grid.dataset.feedLastPage || '1', 10);
   const seed = grid.dataset.feedSeed;
   let loading = false;
@@ -22,7 +23,11 @@
     const items = cards();
     if (!items.length) return;
     const target = items[Math.min(count, items.length) - 1];
-    if (target) target.after(sentinel);
+    if (target) {
+      let anchor = target;
+      while (anchor.nextElementSibling?.matches('[data-marketplace-ad]')) anchor = anchor.nextElementSibling;
+      anchor.after(sentinel);
+    }
   };
 
   const loadNextBatch = async () => {
@@ -38,6 +43,7 @@
     url.searchParams.set('page', String(nextPage));
     url.searchParams.set('feed_seed', seed);
     url.searchParams.set('feed_fragment', '1');
+    url.searchParams.set('feed_offset', String(initialFeedOffset + beforeCount));
 
     try {
       const response = await fetch(url, {
@@ -57,7 +63,8 @@
         return;
       }
 
-      grid.append(...incoming);
+      const fragmentNodes = Array.from(template.content.children).filter((node) => node.matches('.q-question-card, [data-marketplace-ad]'));
+      grid.append(...fragmentNodes);
       page = nextPage;
       grid.dataset.feedPage = String(page);
       document.dispatchEvent(new CustomEvent('dq:feed-appended', { detail: { cards: incoming } }));

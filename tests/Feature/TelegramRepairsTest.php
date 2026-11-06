@@ -240,6 +240,8 @@ class TelegramRepairsTest extends TestCase
         $this->assertSame('historical fixture bytes', $media->disk('public')->get('historical-fixture.jpg'));
         $this->loginMember();
         $this->get('/telegram_file?id='.$post->id.'&inline=1')->assertOk()->assertHeader('Content-Type', 'image/png');
+        $this->get('/telegram_file?id='.$post->id)->assertForbidden();
+        app(\App\Services\AdminSettings::class)->set('content_protection_enabled', '0');
         $this->get('/telegram_file?id='.$post->id)->assertOk()->assertHeader('Content-Type', 'application/octet-stream');
         $other = User::create(['username' => 'private_other_'.Str::random(7), 'email' => Str::uuid().'@example.test', 'password' => 'FixturePassword123!', 'email_verified_at' => now()]);
         $this->actingAs($other);

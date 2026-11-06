@@ -16,8 +16,8 @@
 @endphp
 <!doctype html>
 <html lang="en">
-<head>@include('layouts._head')</head>
-<body class="dashboard-page q-public-body{{ $publicMember && !request()->routeIs('root') ? ' member-topbar-page member-dashboard-page' : '' }}">
+<head>@include('layouts._head')<link rel="stylesheet" href="{{ app_url('assets/css/marketplace-ads.css?v='.filemtime(public_path('assets/css/marketplace-ads.css'))) }}"></head>
+<body class="dashboard-page{{ app(\App\Services\AdminSettings::class)->contentProtectionEnabled() ? ' dq-content-protected' : '' }} q-public-body{{ $publicMember ? ' q-public-member' : '' }}{{ $publicMember && !request()->routeIs('root') ? ' member-topbar-page member-dashboard-page' : '' }}">
 @include('components.matrix-background')
 <div class="dq-crt" aria-hidden="true"></div>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -26,7 +26,7 @@
 @include('layouts._member-topbar', ['member' => $publicMember, 'avatar' => $publicProfileAvatar, 'unreadMessages' => $publicUnreadMessages])
 <aside class="dashboard-sidebar member-dashboard-sidebar" id="dashboard-sidebar" aria-label="Dark Quora navigation">
     <nav class="sidebar-nav member-primary-nav" aria-label="Main navigation">
-        <a href="{{ app_url('dashboard') }}" @if(request()->routeIs('dashboard')) class="active" aria-current="page" @endif><i class="bi bi-house-door" aria-hidden="true"></i>Home</a>
+        <a href="{{ app_url('dashboard') }}" @if(request()->routeIs('dashboard')) class="active" aria-current="page" @endif><i class="bi bi-house-door" aria-hidden="true"></i>Dashboard</a>
         <a href="{{ app_url('ask') }}"><i class="bi bi-plus-circle" aria-hidden="true"></i>Ask a question</a>
         <a href="{{ app_url('messages') }}"><i class="bi bi-envelope" aria-hidden="true"></i>Messages @if($publicUnreadMessages)<span class="member-nav-count">{{ $publicUnreadMessages > 99 ? '99+' : $publicUnreadMessages }}</span>@endif</a>
         <a href="{{ app_url('drafts') }}"><i class="bi bi-file-earmark-text" aria-hidden="true"></i>Drafts</a>
@@ -35,10 +35,9 @@
     <p class="q-nav-label member-nav-label">TOPICS</p>
     <nav class="sidebar-nav member-topic-nav" aria-label="Topics">
         @foreach($publicTopics as $topic)<a href="{{ app_url('topics/'.$topic->slug) }}"><i class="{{ \App\Support\TopicIcons::for($topic->icon ?? null, $topic->slug) }}" aria-hidden="true"></i>{{ $topic->name }}</a>@endforeach
-        <a class="member-browse-topics" href="{{ app_url('topics') }}"><i class="bi bi-grid" aria-hidden="true"></i>Browse all topics</a>
     </nav>
-    <a class="member-sidebar-note" href="{{ app_url('topics') }}"><span>Knowledge<br>builds a safer world.</span><i aria-hidden="true">—</i></a>
-    <div class="q-sidebar-account"><a class="q-account-row" href="{{ $publicProfileUrl }}"><img src="{{ $publicProfileAvatar }}" class="profile-card-avatar" alt="" width="40" height="40"><span><strong><x-user-identity :username="$publicMember->username" :user-id="$publicMember->id" :label="$publicMember->username" :show-country="false" /></strong><small>Profile</small></span></a><form class="sidebar-logout" method="post" action="{{ app_url('logout') }}">@csrf<button type="submit" class="q-button q-button-quiet"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Log out</button></form></div>
+    <a class="member-sidebar-note" href="{{ app_url('topics') }}"><span><em data-typing data-typing-delay="150" data-typing-phrases='["Knowledge builds a safer world.","Explore ideas. Sharpen your thinking.","Ask better questions. Find clearer answers.","Knowledge grows through discussion.","Learn from the community. Share what you know.","Curiosity starts here. Keep exploring."]'>Knowledge builds a safer world.</em></span><span class="member-sidebar-note-action">Explore Topics <i class="bi bi-arrow-right" aria-hidden="true"></i></span></a>
+    <div class="q-sidebar-account"><a class="q-account-row" href="{{ $publicProfileUrl }}"><img src="{{ $publicProfileAvatar }}" class="profile-card-avatar" alt="" width="40" height="40"><span><strong><x-user-identity :username="$publicMember->username" :user-id="$publicMember->id" :label="$publicMember->username" :show-country="false" /></strong></span></a><form class="sidebar-logout" method="post" action="{{ app_url('logout') }}">@csrf<button type="submit" class="q-button q-button-quiet"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Log out</button></form></div>
 </aside>
 <button class="sidebar-backdrop" type="button" aria-label="Close navigation" data-sidebar-close hidden></button>
 <main class="dashboard-main" id="main-content" tabindex="-1"><div class="dashboard-content q-public-main">@include('layouts._messages')@yield('content')</div></main>
@@ -64,7 +63,6 @@
                         </div>
                     @endunless
                     <a href="{{ app_url('topics') }}">Explore topics</a>
-                    <a href="{{ app_url('dashboard') }}">Dashboard</a>
                     <a href="{{ app_url('ask') }}">Ask a question</a>
                     @if($publicMember)
                         <a href="{{ app_url('drafts') }}">Your drafts</a>
@@ -88,7 +86,7 @@
     @include('components.community-activity-popup', ['events' => $globalActivityPopup['events'], 'options' => $globalActivityPopup['options']])
 @endif
 <script src="{{ app_url('media.js') }}" defer></script>
-<script src="{{ app_url('assets/js/app.js') }}" defer></script>
+<script src="{{ app_url('assets/js/app.js?v='.filemtime(public_path('assets/js/app.js'))) }}" defer></script>
 <script src="{{ app_url('assets/js/dark-quora.js?v='.filemtime(public_path('assets/js/dark-quora.js'))) }}" defer></script>
 <script src="{{ app_url('assets/js/pwa-install.js?v='.filemtime(public_path('assets/js/pwa-install.js'))) }}" defer></script>
 <script src="{{ app_url('assets/js/instant-navigation.js?v='.filemtime(public_path('assets/js/instant-navigation.js'))) }}" defer></script>

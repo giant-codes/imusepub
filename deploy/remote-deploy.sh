@@ -143,6 +143,26 @@ if [ -s "$DELETED_FILE" ]; then
     done < "$DELETED_FILE"
     echo "Approved deletion backups: $DELETION_BACKUP"
 fi
+# Protected paths that must still ship with every deploy.
+#
+# `is_protected` excludes .htaccess and storage/** from the diff-based copy above, so they
+# are refreshed explicitly here. The marketplace ad media is git-ignored (its directory
+# holds a `*` .gitignore) yet the app serves it from the private disk, so a deploy without
+# it would leave every ad broken. Both are additive; nothing is removed.
+for protected_file in .htaccess public/.htaccess; do
+    if [ -f "$STAGING/$protected_file" ]; then
+        cp -a "$STAGING/$protected_file" "$LIVE/$protected_file" || fail "Could not refresh $protected_file."
+        echo "Refreshed protected file: $protected_file"
+    fi
+done
+MEDIA_REL='storage/app/private/marketplace-ads'
+if [ -d "$STAGING/$MEDIA_REL" ]; then
+    mkdir -p "$LIVE/$MEDIA_REL"
+    rsync -a "$STAGING/$MEDIA_REL/" "$LIVE/$MEDIA_REL/" || fail 'rsync failed while copying git-ignored marketplace ad media.'
+    echo "Synced git-ignored marketplace media: $(find "$LIVE/$MEDIA_REL" -type f | wc -l | tr -d ' ') file(s)"
+fi
+
+
 cd "$LIVE"
 php artisan optimize:clear || fail 'Laravel optimize:clear failed.'
 php artisan config:cache || fail 'Laravel config:cache failed.'

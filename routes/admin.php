@@ -8,6 +8,7 @@ use App\Http\Controllers\AdminTopicsController;
 use App\Http\Controllers\AdminSettingsController;
 use App\Http\Controllers\AdminUsersController;
 use App\Http\Controllers\AdminOperationsController;
+use App\Http\Controllers\AdminAdvertisementsController as Ads;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')->name('admin.')->group(function () {
@@ -19,6 +20,17 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('reset', [AdminAuthController::class, 'reset'])->middleware('throttle:6,1')->name('password.reset.submit');
 
     Route::middleware('admin.auth')->group(function () {
+        Route::get('advertisements', [Ads::class, 'index'])->name('advertisements.index');
+        Route::post('advertisements/creatives', [Ads::class, 'store'])->name('advertisements.creatives.store');
+        Route::post('advertisements/placements/{key}/upload', [Ads::class, 'uploadForPlacement'])->where('key', '[a-z_]+')->name('advertisements.placements.upload');
+        Route::put('advertisements/placements/{key}/rotation', [Ads::class, 'updateRotation'])->where('key', '[a-z_]+')->name('advertisements.placements.rotation');
+        Route::put('advertisements/creatives/{creative}', [Ads::class, 'update'])->whereNumber('creative')->name('advertisements.creatives.update');
+        Route::post('advertisements/creatives/{creative}/replace', [Ads::class, 'replace'])->whereNumber('creative')->name('advertisements.creatives.replace');
+        Route::delete('advertisements/creatives/{creative}', [Ads::class, 'destroy'])->whereNumber('creative')->name('advertisements.creatives.destroy');
+        Route::get('advertisements/creatives/{creative}/preview/{variant}', [Ads::class, 'adminPreview'])->whereNumber('creative')->name('advertisements.creatives.preview');
+        Route::put('advertisements/placements/{key}', [Ads::class, 'updatePlacement'])->where('key', '[a-z_]+')->name('advertisements.placements.update');
+        Route::put('advertisements/global', [Ads::class, 'updateGlobal'])->name('advertisements.global.update');
+        Route::post('advertisements/global/apply-all', [Ads::class, 'applyGlobal'])->name('advertisements.global.apply-all');
         Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
         Route::get('search', [AdminOperationsController::class, 'search'])->name('search');
         Route::get('audit', [AdminOperationsController::class, 'audit'])->name('audit');
@@ -56,6 +68,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('settings/email', [AdminSettingsController::class, 'email'])->name('email.index');
         Route::post('settings/email', [AdminSettingsController::class, 'updateEmail'])->name('email.update');
         Route::post('settings/email/test', [AdminSettingsController::class, 'testEmail'])->middleware('throttle:5,1')->name('email.test');
+        Route::get('settings/protection', [AdminSettingsController::class, 'protection'])->name('protection.index');
+        Route::post('settings/protection', [AdminSettingsController::class, 'updateProtection'])->name('protection.update');
         Route::get('settings/activity', [AdminSettingsController::class, 'activity'])->name('activity.index');
         Route::post('settings/activity', [AdminSettingsController::class, 'updateActivity'])->name('activity.update');
     });

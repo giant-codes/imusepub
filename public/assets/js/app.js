@@ -41,17 +41,14 @@
   const mobile = matchMedia('(max-width: 767px)');
   const menuEnabled = () => mobile.matches || Boolean(sidebar?.classList.contains('member-public-sidebar'));
   const publicMenu = document.querySelector('.q-public-header .q-mobile-menu');
-  const publicHeader = document.querySelector('.q-public-header');
   const publicPhone = matchMedia('(max-width: 575.98px)');
   const syncPublicMenu = () => {
-    if (!publicMenu || !publicHeader) return;
+    if (!publicMenu) return;
     const open = publicMenu.open && publicPhone.matches;
     document.body.classList.toggle('q-public-menu-open', open);
     const summary = publicMenu.querySelector('summary');
     summary?.setAttribute('aria-expanded', String(open));
     summary?.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-    if (open) publicMenu.style.setProperty('--dq-mobile-menu-top', `${Math.max(0, publicHeader.getBoundingClientRect().bottom)}px`);
-    else publicMenu.style.removeProperty('--dq-mobile-menu-top');
   };
   publicMenu?.addEventListener('toggle', syncPublicMenu);
   if (publicPhone.addEventListener) publicPhone.addEventListener('change', syncPublicMenu); else publicPhone.addListener(syncPublicMenu);
@@ -117,7 +114,7 @@
       if (navigator.clipboard?.writeText && window.isSecureContext) await navigator.clipboard.writeText(url);
       else {
         const input = document.createElement('textarea'); input.value = url; input.className = 'q-copy-fallback'; input.setAttribute('aria-label', 'Link to copy'); input.readOnly = true;
-        status?.replaceChildren(input); if (status) status.hidden = false; input.select();
+        status?.replaceChildren(input); if (status) status.hidden = false; input.focus({ preventScroll: true }); input.select();
         if (!document.execCommand('copy')) { showStatus(status, `Copy this link: ${url}`); return; }
       }
       showStatus(status, 'Link copied.');
@@ -137,7 +134,7 @@
       else if (navigator.clipboard?.writeText && window.isSecureContext) { await navigator.clipboard.writeText(url); showStatus(status, 'Link copied.'); }
       else {
         const input = document.createElement('textarea'); input.value = url; input.className = 'q-copy-fallback'; input.setAttribute('aria-label', 'Link to copy'); input.readOnly = true;
-        status?.replaceChildren(input); if (status) status.hidden = false; input.select();
+        status?.replaceChildren(input); if (status) status.hidden = false; input.focus({ preventScroll: true }); input.select();
         if (document.execCommand('copy')) { showStatus(status, 'Link copied.'); button.focus(); }
         else showStatus(status, `Copy this link: ${url}`);
       }
@@ -344,7 +341,7 @@
     };
     document.addEventListener('click', event => {
       const link = event.target.closest('.member-feed-tabs a[href],.member-feed-pagination a[href]');
-      if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!link || link.closest('[data-no-instant-navigation]') || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const url = new URL(link.href, location.href);
       if (url.origin !== location.origin || url.pathname !== location.pathname) return;
       event.preventDefault();

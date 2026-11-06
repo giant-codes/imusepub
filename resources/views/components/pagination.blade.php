@@ -1,6 +1,6 @@
 @props(['paginator', 'label' => 'Pagination'])
 @if($paginator->hasPages())
-<nav class="q-pagination" aria-label="{{ $label }}">
+<nav class="q-pagination" aria-label="{{ $label }}" data-no-instant-navigation>
     <p>Page {{ $paginator->currentPage() }}@if(method_exists($paginator, 'lastPage')) of {{ $paginator->lastPage() }}@endif</p>
     <div class="q-pagination-links">
         @if($paginator->onFirstPage())<span aria-disabled="true"><i class="bi bi-chevron-left" aria-hidden="true"></i><span>Previous</span></span>@else<a href="{{ $paginator->previousPageUrl() }}" rel="prev" aria-label="Previous page"><i class="bi bi-chevron-left" aria-hidden="true"></i><span>Previous</span></a>@endif

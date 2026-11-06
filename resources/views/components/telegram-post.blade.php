@@ -1,21 +1,22 @@
 @php($telegram = app(\App\Services\TelegramService::class)->present($post))
-<div data-telegram-region="media" data-telegram-key="{{ hash('sha256', json_encode(array_intersect_key($telegram, array_flip(['remote', 'source', 'url', 'kind', 'name', 'download'])))) }}">
+@php($mediaProtected = app(\App\Services\AdminSettings::class)->contentProtectionEnabled())
+<div data-telegram-region="media" data-telegram-key="{{ hash('sha256', json_encode(array_intersect_key($telegram, array_flip(['remote', 'source', 'url', 'kind', 'name', 'download']))).($mediaProtected ? ':protected' : ':open')) }}">
 @if ($telegram['remote'] && $telegram['source'] !== '')
   <div class="telegram-post-embed"><iframe class="telegram-post-frame" src="{{ $telegram['source'] . '?embed=1&userpic=false' }}" title="Telegram post" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; fullscreen" allowfullscreen></iframe></div>
 @elseif ($telegram['url'] !== '' && $telegram['kind'] === 'image')
-  <a class="telegram-image-link" href="{{ $telegram['url'] }}" target="_blank" rel="noopener"><img class="telegram-media" src="{{ $telegram['url'] }}" alt="{{ $telegram['name'] }}" loading="lazy"></a>
+  @if(!$mediaProtected)<a class="telegram-image-link" href="{{ $telegram['url'] }}" target="_blank" rel="noopener">@endif<img class="telegram-media" src="{{ $telegram['url'] }}" alt="{{ $telegram['name'] }}" loading="lazy">@if(!$mediaProtected)</a>@endif
 @elseif ($telegram['url'] !== '' && $telegram['kind'] === 'video')
-  <video class="telegram-media telegram-native-video" controls preload="metadata" playsinline><source src="{{ $telegram['url'] }}">Your browser cannot play this video. Use the download link below.</video>
+  <video class="telegram-media telegram-native-video" controls @if($mediaProtected) controlslist="nodownload" @endif preload="metadata" playsinline><source src="{{ $telegram['url'] }}">Your browser cannot play this video.</video>
 @elseif ($telegram['url'] !== '' && $telegram['kind'] === 'audio')
-  <p class="telegram-attachment-name">{{ $telegram['name'] }}</p><audio class="telegram-audio" controls preload="metadata"><source src="{{ $telegram['url'] }}">Your browser cannot play this audio. Use the download link below.</audio>
+  <p class="telegram-attachment-name">{{ $telegram['name'] }}</p><audio class="telegram-audio" controls @if($mediaProtected) controlslist="nodownload" @endif preload="metadata"><source src="{{ $telegram['url'] }}">Your browser cannot play this audio.</audio>
 @elseif ($telegram['kind'] === 'document' && $telegram['download'] !== '' && (($telegram['metadata']['status'] ?? '') === 'cached' || $telegram['url'] !== ''))
-  <a class="telegram-document" href="{{ $telegram['download'] }}"><i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i><span>{{ $telegram['name'] }}<small>Download attachment @if (! empty($telegram['metadata']['size'])) · {{ number_format($telegram['metadata']['size'] / 1024, 1) }} KB @endif</small></span></a>
+  @if($mediaProtected)<p class="telegram-attachment-name">{{ $telegram['name'] }}<small> Attachment downloads are disabled.</small></p>@else<a class="telegram-document" href="{{ $telegram['download'] }}"><i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i><span>{{ $telegram['name'] }}<small>Download attachment @if (! empty($telegram['metadata']['size'])) · {{ number_format($telegram['metadata']['size'] / 1024, 1) }} KB @endif</small></span></a>@endif
 @elseif ($telegram['kind'] !== '' && $telegram['source'] === '')
   <p class="auth-subtitle">This attachment is unavailable here. Open the original channel in Telegram to view it.</p>
 @endif
 </div>
-<div data-telegram-region="download" data-telegram-key="{{ hash('sha256', $telegram['url'].$telegram['download'].$telegram['kind'].$telegram['name'].($telegram['remote'] ? '1' : '0')) }}">
-@if ($telegram['url'] !== '' && in_array($telegram['kind'], ['image', 'video', 'audio'], true) && $telegram['download'] !== '' && ! $telegram['remote'])
+<div data-telegram-region="download" data-telegram-key="{{ hash('sha256', $telegram['url'].$telegram['download'].$telegram['kind'].$telegram['name'].($telegram['remote'] ? '1' : '0').($mediaProtected ? ':protected' : ':open')) }}">
+@if (!$mediaProtected && $telegram['url'] !== '' && in_array($telegram['kind'], ['image', 'video', 'audio'], true) && $telegram['download'] !== '' && ! $telegram['remote'])
   <p class="telegram-download"><a href="{{ $telegram['download'] }}" download="{{ $telegram['name'] }}">Download {{ $telegram['kind'] }}</a></p>
 @endif
 </div>

@@ -50,7 +50,7 @@ class AuthController extends Controller
         $request->session()->forget('url.intended');
 
         $continue = $request->input('continue');
-        if ($request->user()->email_verified_at && is_string($continue) && preg_match('#^/messages/start\?user_id=\d+$#D', $continue)) {
+        if ($request->user()->email_verified_at && is_string($continue) && preg_match('#^(?:/messages/start\?user_id=\d+|/people/\d+)$#D', $continue)) {
             return redirect(app_url(ltrim($continue, '/')));
         }
 

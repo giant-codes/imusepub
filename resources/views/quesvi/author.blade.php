@@ -1,6 +1,14 @@
 @extends(($isOwnProfile ?? false) ? 'layouts.app' : 'layouts.public')
 @section('title', ($isOwnProfile ?? false) ? 'Profile' : $author->username)
 @section('content')
+@php
+    $profileAdOffset = max(0, ((int) $questions->currentPage() - 1) * (int) $questions->perPage());
+@endphp
+@php
+    $profileAdInsertions = !($isOwnProfile ?? false)
+        ? app(\App\Services\MarketplaceAdService::class)->feedInsertions('public_profile', $profileAdOffset, $questions->count())
+        : [];
+@endphp
 <div class="q-page q-profile-page">
     <section class="q-hero q-public-profile" aria-labelledby="profile-title">
         <div class="q-profile-heading">
@@ -34,7 +42,9 @@
                         </div>
                     @elseif(!($isOwnProfile ?? false))
                         @php($messageContinue = '/messages/start?user_id='.$author->id)
+                        @php($profileContinue = '/people/'.$author->id)
                         <div class="q-profile-actions">
+                            <a class="q-profile-action q-profile-follow" href="{{ app_url('login?continue='.rawurlencode($profileContinue)) }}">Follow</a>
                             <a class="q-profile-action q-profile-message" href="{{ app_url('login?continue='.rawurlencode($messageContinue)) }}"><i class="bi bi-chat-dots" aria-hidden="true"></i> Message</a>
                         </div>
                     @endif
@@ -51,35 +61,42 @@
         </div>
     </section>
 
+    @php($profileHeroAd = $profileAdInsertions[0] ?? [])
+    @if($profileHeroAd)<x-marketplace-ad placement="public_profile" :device="count($profileHeroAd) > 1 ? 'both' : array_key_first($profileHeroAd)" :rotation="$profileAdOffset" />@endif
+
+    @if($topQuestions->isNotEmpty())
     <section class="q-profile-section">
         <h2>Top questions</h2>
-        @forelse($topQuestions as $question)
+        @foreach($topQuestions as $question)
             @include('quesvi._card')
-        @empty
-            <p class="q-meta">No public questions yet.</p>
-        @endforelse
+        @endforeach
     </section>
+    @endif
 
+    @if($topicsContributed->isNotEmpty())
+    @if(!($isOwnProfile ?? false))<x-marketplace-ad placement="public_profile" device="both" :rotation="$profileAdOffset + 7" />@endif
     <section class="q-profile-section">
         <h2>Topics</h2>
         <div class="q-topics">
-            @forelse($topicsContributed as $topic)
+            @foreach($topicsContributed as $topic)
                 <a class="q-topic-chip" href="{{ app_url('topics/'.$topic->slug) }}">{{ $topic->name }}</a>
-            @empty
-                <span class="q-meta">No topic contributions yet.</span>
-            @endforelse
+            @endforeach
         </div>
     </section>
+    @endif
 
+    @if($questions->count() > 0)
+    @if(!($isOwnProfile ?? false))<x-marketplace-ad placement="public_profile" device="both" :rotation="$profileAdOffset + 10" />@endif
     <section class="q-profile-section">
         <h2>Recent questions</h2>
-        @forelse($questions as $question)
+        @foreach($questions as $question)
             @include('quesvi._card')
-        @empty
-            <p class="q-meta">No public questions yet.</p>
-        @endforelse
+            @php($profileAdInsertion = $profileAdInsertions[$loop->iteration] ?? [])
+            @if($profileAdInsertion)<x-marketplace-ad placement="public_profile" :device="count($profileAdInsertion) > 1 ? 'both' : array_key_first($profileAdInsertion)" :rotation="$profileAdOffset + $loop->iteration" />@endif
+        @endforeach
         {{ $questions->links() }}
     </section>
+    @endif
 
     <section class="q-profile-section">
         <h2>Recent answers</h2>

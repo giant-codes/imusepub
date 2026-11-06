@@ -62,6 +62,12 @@ class AdminSettings
         return filter_var($this->get($key, $default ? '1' : '0'), FILTER_VALIDATE_BOOLEAN);
     }
 
+    /** Browser content deterrents are enabled until an administrator disables them. */
+    public function contentProtectionEnabled(): bool
+    {
+        return $this->enabled('content_protection_enabled', true);
+    }
+
     public function publicIndexingAllowed(): bool
     {
         if (! $this->enabled('public_indexing', (bool) config('quesvi.indexing'))) {

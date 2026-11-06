@@ -1,0 +1,36 @@
+# Dark Quora — status
+
+## Done and committed
+
+- **Phases 1a–9** (naturalisation + indexing) are committed on `main`, latest `fb99eea`.
+  Timeline: vocabulary strip → identity consolidation → temporal normalisation → nesting →
+  titles/duplicates → engagement thinning → schema correctness → host/noindex policy →
+  homepage payload → verification. Reports: `reports/naturalize/phase*-report.md`,
+  `final-report.md`.
+- **Codex's indexing fixes** are committed after `1c742a6` (reply pages canonicalise to their
+  parent, reply URLs dropped from the sitemap, `robots.txt` gains Claude-SearchBot /
+  Claude-User, sitemap `lastmod` follows `updated_at`).
+- `seo:scorecard` passes every target locally.
+
+## Reversible, on purpose
+
+**92,208 answers are hidden, not deleted** (`answers.hidden_at`), which is what takes the
+zero-answer share to 12%. Clearing `hidden_at` restores them. Truncated bodies keep their
+original text in `answers.body_orig`. Visible answers 52,277 · visible comments 411,851.
+
+## Marketplace media
+
+Ad GIFs live in **`storage/app/private/marketplace-ads/`** (39 gif + 6 webp, ~93 MB) and are
+**git-ignored** by `storage/app/private/.gitignore` (`*`). They are served by the app route
+`marketplace-ad-media/{publicId}/{variant}`, not statically. Because git, the diff copy and a
+plain rsync all skip `storage/`, they ship by an explicit step in `deploy/remote-deploy.sh`
+(staging → live) after `Deploy-DarkQuora.ps1` uploads them to staging. `.htaccess` and
+`public/.htaccess` are refreshed in the same block (they are in the script's protected list).
+
+## Next
+
+**Part B** — pull production's extras into local (question 7158, questions 7185–7202 with
+their 332 answers, users 2471–2472, conversations/messages/notifications/telegram/sessions),
+merge the prod twin into local's `7204–7221`, normalise only the imported rows, then prove
+local is a superset before deploying. Production verdict at the audit: **DIVERGED** (both
+sides have rows the other lacks; prod also has live activity).
