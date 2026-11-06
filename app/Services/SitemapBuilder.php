@@ -108,10 +108,12 @@ class SitemapBuilder
             // body under 120 chars. Submitting a noindexed URL is a mixed signal.
             ->whereRaw('NOT ((SELECT COUNT(*) FROM answers thin_a WHERE thin_a.question_id = q.id AND thin_a.hidden_at IS NULL AND thin_a.published_at IS NOT NULL) = 0 AND CHAR_LENGTH(TRIM(COALESCE(q.body, \'\'))) < 120)')
             ->whereNotExists(fn (Builder $sub) => $sub->selectRaw('1')->from('question_seo as qs')->whereColumn('qs.question_id', 'q.id')->where('qs.noindex', true))
-            ->orderBy('q.id')->select('q.id', 'q.slug', 'q.published_at')
+            ->orderBy('q.id')->select('q.id', 'q.slug', 'q.updated_at', 'q.published_at')
             ->chunk(500, function ($rows) use (&$xml) {
                 foreach ($rows as $q) {
-                    $xml .= $this->url(app_url($q->slug), $q->published_at ?? null);
+                    // lastmod follows the last real activity (newest child), falling back to
+                    // publication — never verified_at.
+                    $xml .= $this->url(app_url($q->slug), $q->updated_at ?? $q->published_at ?? null);
                 }
             });
 
