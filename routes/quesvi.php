@@ -22,9 +22,11 @@ Route::get('terms', [P::class, 'terms'])->name('terms');
 Route::get('guides', [G::class, 'index'])->name('guides.index');
 Route::get('guides/{slug}', [G::class, 'show'])->where('slug', '[A-Za-z0-9\-]+')->name('guides.show');
 
-// Public media delivery only serves active GIFs referenced by an enabled placement.
+// Public media delivery only serves active creatives referenced by an enabled placement.
+// Variants: gif (the uploaded original), webp (animated, lighter), still (reduced motion) and
+// the admin fallback. A missing variant simply falls through in the browser.
 Route::get('marketplace-ad-media/{publicId}/{variant}', [Ads::class, 'publicMedia'])
-    ->whereUuid('publicId')->whereIn('variant', ['gif', 'fallback'])->name('marketplace-ads.media');
+    ->whereUuid('publicId')->whereIn('variant', ['gif', 'webp', 'still', 'fallback'])->name('marketplace-ads.media');
 
 Route::get('discover', fn () => redirect(auth()->check() ? app_url('dashboard') : app_url(), 301))->name('discover.legacy');
 Route::get('my-feed', fn () => redirect(app_url('dashboard'), 301))->name('feed.legacy');

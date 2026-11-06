@@ -1,0 +1,55 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Promote the newest authored batch so it opens the landing feed for a while.
+ *
+ * The landing orders by hub_priority then a random draw, so a fresh batch otherwise sits deep
+ * behind months of threads. This sets hub_priority = HubPriority::BATCH for the titles listed in
+ * tools/data/activity-specs.txt only. Idempotent, and safe to rerun. Run it AFTER
+ * tools/seed-hub-priority.php, which recomputes the other rows from their titles.
+ *
+ * Usage: C:/xampp/php/php.exe tools/promote-activity-batch.php [--dry] [--reset]
+ */
+
+require __DIR__.'/../vendor/autoload.php';
+
+use App\Support\HubPriority;
+use Illuminate\Contracts\Console\Kernel;
+use Illuminate\Support\Facades\DB;
+
+$root = dirname(__DIR__);
+foreach (['LOCALAPPDATA' => 'C:/Users/kikom/AppData/Local', 'APP_CONFIG_CACHE' => $root.'/bootstrap/cache/config.php'] as $k => $v) {
+    putenv($k.'='.$v);
+    $_ENV[$k] = $v;
+    $_SERVER[$k] = $v;
+}
+$app = require $root.'/bootstrap/app.php';
+$app->make(Kernel::class)->bootstrap();
+
+$dry = in_array('--dry', $argv, true);
+$reset = in_array('--reset', $argv, true);
+
+$titles = [];
+foreach (file($root.'/tools/data/activity-specs.txt') ?: [] as $raw) {
+    $line = trim($raw);
+    if ($line === '' || $line[0] === '#') {
+        continue;
+    }
+    $titles[] = explode('|', $line)[1];
+}
+
+$level = $reset ? HubPriority::METHOD : HubPriority::BATCH;
+$matched = 0;
+foreach (array_chunk($titles, 200) as $chunk) {
+    $ids = DB::table('questions')->whereIn('title', $chunk)->pluck('id');
+    foreach ($ids as $id) {
+        $matched++;
+        if (! $dry) {
+            DB::table('questions')->where('id', $id)->update(['hub_priority' => $level]);
+        }
+    }
+}
+
+printf("%s batch titles=%d matched=%d level=%d\n", $dry ? 'DRY' : 'DONE', count($titles), $matched, $level);

@@ -11,12 +11,15 @@ namespace App\Support;
  *
  *   3  "how do you card ..." / "how to card ..." how-tos
  *   2  "... carding method" method threads
+ *   1  reserved
  *   0  everything else
  */
 final class HubPriority
 {
     public const HOW_TO_CARD = 3;
     public const METHOD = 2;
+    /** A deliberately promoted fresh batch (see tools/promote-activity-batch.php). */
+    public const BATCH = 4;
 
     public static function forTitle(?string $title): int
     {

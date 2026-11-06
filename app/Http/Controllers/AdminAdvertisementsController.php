@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\MarketplaceAdService;
+use App\Services\MarketplaceAdWebp;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -70,6 +71,7 @@ class AdminAdvertisementsController extends Controller
         $fileName = pathinfo($request->file('gif')->getClientOriginalName(), PATHINFO_FILENAME);
         $name = Str::limit(trim(preg_replace('/[^\\pL\\pN _.-]+/u', '', $fileName) ?: 'Advertisement'), 120, '');
         $imagePath = $this->storePrivate($request->file('gif'), $imageInfo['extension']);
+        [$webpPath, $webpBytes, $stillPath] = $this->makeWebpSiblings($imagePath, $imageInfo['extension']);
 
         DB::table('marketplace_ad_creatives')->insert([
             'public_id' => (string) Str::uuid(),
@@ -77,11 +79,14 @@ class AdminAdvertisementsController extends Controller
             'alt_text' => $data['alt_text'],
             'destination_url' => $data['destination_url'],
             'gif_path' => $imagePath,
+            'webp_path' => $webpPath,
+            'still_path' => $stillPath,
             'fallback_path' => null,
             'gif_width' => $imageInfo['width'],
             'gif_height' => $imageInfo['height'],
             'gif_frames' => $imageInfo['frames'],
             'gif_bytes' => $imageInfo['bytes'],
+            'webp_bytes' => $webpBytes,
             'active' => true,
             'created_at' => now(),
             'updated_at' => now(),
@@ -103,21 +108,25 @@ class AdminAdvertisementsController extends Controller
         $fileName = pathinfo($request->file('gif')->getClientOriginalName(), PATHINFO_FILENAME);
         $name = Str::limit(trim(preg_replace('/[^\\pL\\pN _.-]+/u', '', $fileName) ?: $placement->name), 120, '');
         $imagePath = $this->storePrivate($request->file('gif'), $imageInfo['extension']);
+        [$webpPath, $webpBytes, $stillPath] = $this->makeWebpSiblings($imagePath, $imageInfo['extension']);
 
         $addedToRotation = false;
         try {
-            DB::transaction(function () use ($placement, $data, $imageInfo, $imagePath, $name, &$addedToRotation): void {
+            DB::transaction(function () use ($placement, $data, $imageInfo, $imagePath, $name, $webpPath, $webpBytes, $stillPath, &$addedToRotation): void {
                 $creativeId = DB::table('marketplace_ad_creatives')->insertGetId([
                     'public_id' => (string) Str::uuid(),
                     'name' => $name,
                     'alt_text' => $name,
                     'destination_url' => $data['destination_url'],
                     'gif_path' => $imagePath,
+                    'webp_path' => $webpPath,
+                    'still_path' => $stillPath,
                     'fallback_path' => null,
                     'gif_width' => $imageInfo['width'],
                     'gif_height' => $imageInfo['height'],
                     'gif_frames' => $imageInfo['frames'],
                     'gif_bytes' => $imageInfo['bytes'],
+                    'webp_bytes' => $webpBytes,
                     'active' => true,
                     'created_at' => now(),
                     'updated_at' => now(),
@@ -267,19 +276,29 @@ class AdminAdvertisementsController extends Controller
         $imageInfo = $this->validateAdImage($request->file('gif'));
         $fallbackInfo = $request->file('fallback') ? $this->validateFallback($request->file('fallback')) : null;
         $imagePath = $this->storePrivate($request->file('gif'), $imageInfo['extension']);
+        [$webpPath, $webpBytes, $stillPath] = $this->makeWebpSiblings($imagePath, $imageInfo['extension']);
         $fallbackPath = $request->file('fallback') ? $this->storePrivate($request->file('fallback'), $fallbackInfo['extension']) : $row->fallback_path;
 
         DB::table('marketplace_ad_creatives')->where('id', $creative)->update([
             'gif_path' => $imagePath,
+            'webp_path' => $webpPath,
+            'still_path' => $stillPath,
             'fallback_path' => $fallbackPath,
             'gif_width' => $imageInfo['width'],
             'gif_height' => $imageInfo['height'],
             'gif_frames' => $imageInfo['frames'],
             'gif_bytes' => $imageInfo['bytes'],
+            'webp_bytes' => $webpBytes,
             'updated_at' => now(),
         ]);
         if ($row->gif_path && $row->gif_path !== $imagePath) {
             Storage::disk('local')->delete($row->gif_path);
+        }
+        if (($row->webp_path ?? null) && $row->webp_path !== $webpPath) {
+            Storage::disk('local')->delete($row->webp_path);
+        }
+        if (($row->still_path ?? null) && $row->still_path !== $stillPath) {
+            Storage::disk('local')->delete($row->still_path);
         }
         if ($request->file('fallback') && $row->fallback_path) {
             Storage::disk('local')->delete($row->fallback_path);
@@ -314,7 +333,7 @@ class AdminAdvertisementsController extends Controller
 
             return $row;
         });
-        Storage::disk('local')->delete(array_filter([$row->gif_path, $row->fallback_path]));
+        Storage::disk('local')->delete(array_filter([$row->gif_path, $row->webp_path ?? null, $row->still_path ?? null, $row->fallback_path]));
 
         return back()->with('status', 'Advertisement deleted from placements and global settings.');
     }
@@ -421,7 +440,8 @@ class AdminAdvertisementsController extends Controller
     {
         $creative = $ads->publicCreative($publicId, $variant);
         abort_unless($creative, 404);
-        $path = $variant === 'gif' ? $creative->gif_path : $creative->fallback_path;
+        $path = $this->variantPath($creative, $variant);
+        abort_unless($path, 404);
 
         // `s-maxage` is the shared/edge directive and `max-age` the browser directive, so the
         // edge TTL is named explicitly instead of being inferred from max-age. The browser
@@ -429,22 +449,22 @@ class AdminAdvertisementsController extends Controller
         // an admin replaces the image, so `immutable` only holds inside that window; the
         // stale-while-revalidate lets the edge answer instantly while it refreshes.
         return response()->file(Storage::disk('local')->path($path), [
-            'Content-Type' => $variant === 'gif' ? $this->adImageMime($path) : $this->fallbackMime($path),
+            'Content-Type' => $this->adImageMime($path),
             'X-Content-Type-Options' => 'nosniff',
             'Cache-Control' => 'public, max-age=3600, s-maxage=3600, stale-while-revalidate=600, immutable',
-            'Content-Disposition' => 'inline; filename="'.$publicId.'-'.($variant === 'gif' ? 'image' : 'fallback').'.'.pathinfo($path, PATHINFO_EXTENSION).'"',
+            'Content-Disposition' => 'inline; filename="'.$publicId.'-'.$variant.'.'.pathinfo($path, PATHINFO_EXTENSION).'"',
         ]);
     }
 
     public function adminPreview(int $creative, string $variant): BinaryFileResponse
     {
-        abort_unless(in_array($variant, ['gif', 'fallback'], true), 404);
+        abort_unless(in_array($variant, ['gif', 'webp', 'still', 'fallback'], true), 404);
         $row = DB::table('marketplace_ad_creatives')->where('id', $creative)->firstOrFail();
-        $path = $variant === 'gif' ? $row->gif_path : $row->fallback_path;
+        $path = $this->variantPath($row, $variant);
         abort_unless($path && Storage::disk('local')->exists($path), 404);
 
         $response = response()->file(Storage::disk('local')->path($path), [
-            'Content-Type' => $variant === 'gif' ? $this->adImageMime($path) : $this->fallbackMime($path),
+            'Content-Type' => $this->adImageMime($path),
             'X-Content-Type-Options' => 'nosniff',
             'Content-Disposition' => 'inline; filename="preview.'.pathinfo($path, PATHINFO_EXTENSION).'"',
         ]);
@@ -469,8 +489,66 @@ class AdminAdvertisementsController extends Controller
             'gif' => 'image/gif',
             'png' => 'image/png',
             'webp' => 'image/webp',
+            'jpg', 'jpeg' => 'image/jpeg',
             default => 'application/octet-stream',
         };
+    }
+
+    /** Resolve the stored path for a media variant, so all four are served the same way. */
+    private function variantPath(object $creative, string $variant): ?string
+    {
+        return match ($variant) {
+            'gif' => $creative->gif_path,
+            'webp' => $creative->webp_path ?? null,
+            'still' => $creative->still_path ?? null,
+            default => $creative->fallback_path,
+        };
+    }
+
+    /**
+     * Best effort: transcode a stored GIF into an animated WebP (primary, much lighter) and a
+     * single frame still WebP (reduced motion). Returns [webpPath, webpBytes, stillPath]; any
+     * entry is null when no converter is available, so the GIF stays the only source.
+     *
+     * @return array{0:?string,1:int,2:?string}
+     */
+    private function makeWebpSiblings(string $gifRelPath, string $extension): array
+    {
+        if ($extension !== '.gif') {
+            return [null, 0, null];
+        }
+        $disk = Storage::disk('local');
+        $gifAbs = $disk->path($gifRelPath);
+        if (! is_file($gifAbs)) {
+            return [null, 0, null];
+        }
+        $converter = app(MarketplaceAdWebp::class);
+
+        $webpRel = null;
+        $webpBytes = 0;
+        if ($converter->animatedDriver() !== null) {
+            $candidate = 'marketplace-ads/'.Str::uuid().'.webp';
+            $candidateAbs = $disk->path($candidate);
+            if ($converter->writeAnimated($gifAbs, $candidateAbs) && $converter->smallerThan($candidateAbs, $gifAbs)) {
+                $webpRel = $candidate;
+                $webpBytes = (int) filesize($candidateAbs);
+            } else {
+                @unlink($candidateAbs);
+            }
+        }
+
+        $stillRel = null;
+        if ($converter->stillAvailable()) {
+            $candidate = 'marketplace-ads/'.Str::uuid().'.webp';
+            $candidateAbs = $disk->path($candidate);
+            if ($converter->writeStill($gifAbs, $candidateAbs)) {
+                $stillRel = $candidate;
+            } else {
+                @unlink($candidateAbs);
+            }
+        }
+
+        return [$webpRel, $webpBytes, $stillRel];
     }
 
     private function storePrivate(\Illuminate\Http\UploadedFile $file, string $extension): string

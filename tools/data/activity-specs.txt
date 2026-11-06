@@ -1,0 +1,210 @@
+# Activity series. Fresh merchants, 2026 angles and community fuel threads.
+# slug|title|question|topics|product|X,Y|mode
+# Modes: g = carding veteran, h = technical, k = crypto/money, d = dark web, y = general.
+# Clusters: nm new merchant methods, bin26 bins/non-vbv/3ds, why26 troubleshooting, cash26 cashout/banks/identity, op26 ops/infra/tools, ask26 beginner + community, k26/d26 crypto + dark web, meta26 culture + meta.
+nm-kroger-carding-method|Kroger Carding: Loyalty, Fuel Points and Delivery|Kroger ties every discount to a loyalty card, so does that change how an order behaves?|carding,sites|a kroger account|loyalty,fuel points|g
+nm-publix-carding-method|Publix Carding: Regional Grocery Behaviour|A regional grocer with its own checkout rules, what actually differs here?|carding,sites|a publix account|region,grocery|g
+nm-wegmans-carding-method|Wegmans Carding: Premium Grocery and Pickup|Higher basket values and tight pickup windows change the maths.|carding,sites|a wegmans account|pickup,basket|g
+nm-trader-joes-carding-method|Trader Joe's Carding: Small Baskets and Store Rules|Small baskets and quirky store policies, is it even worth it?|carding,sites|a trader joes account|basket,stores|g
+nm-whole-foods-carding-method|Whole Foods Carding: Amazon Ties and Delivery|The Amazon tie decides a lot of the outcome here.|carding,sites|a whole foods account|amazon,delivery|g
+nm-lowes-carding-method|Lowe's Carding: Appliances, Pro Desk and Delivery|Big ticket appliances and a pro desk that asks questions.|carding,sites|a lowes account|appliances,pro desk|g
+nm-menards-carding-method|Menards Carding: Rebates and Contractor Orders|Rebate mail ins and contractor channels add friction.|carding,sites|a menards account|rebates,contractors|g
+nm-ace-hardware-carding-method|Ace Hardware Carding: Small Stores and Collection|Franchise stores mean inconsistent policy countrywide.|carding,sites|an ace account|franchise,collection|g
+nm-harbor-freight-carding-method|Harbor Freight Carding: Tools and Constant Discounts|Permanent discounts make the real price hard to judge.|carding,sites|a harbor freight account|tools,discounts|g
+nm-micro-center-carding-method|Micro Center Carding: In Store Builds and Bundles|Store only bundles and in store stock change the whole plan.|carding,sites|a micro center account|bundles,instore|g
+nm-bh-photo-carding-method|B&H Photo Carding: Bodies, Lenses and Address Rules|Strict address verification on high value photo gear.|carding,sites|a bh account|photo,address|g
+nm-sams-club-carding-method|Sam's Club Carding: Membership Ties and Bulk|Membership ties and bulk pricing, does it actually hold?|carding,sites|a sams club account|membership,bulk|g
+nm-uniqlo-carding-method|Uniqlo Carding: Basics, Sizing and Returns|Sizing and returns, the boring parts decide the run.|carding,sites|a uniqlo account|sizing,returns|g
+nm-mango-carding-method|Mango Carding: Fast Fashion in Europe|A European fast fashion basket with its own quirks.|carding,sites|a mango account|europe,fashion|g
+nm-cos-carding-method|COS Carding: Minimalist Fashion and Fit|Premium basics, a tighter fit and higher tickets.|carding,sites|a cos account|fit,tickets|g
+nm-massimo-dutti-carding-method|Massimo Dutti Carding: Premium Basics|A quiet premium line that behaves like its parent brand.|carding,sites|a massimo dutti account|premium,parent|g
+nm-gap-old-navy-carding-method|Gap and Old Navy Carding: Volume and Baskets|Volume fashion with sibling brands under one login.|carding,sites|a gap account|volume,siblings|g
+nm-urban-outfitters-carding-method|Urban Outfitters Carding: Trends and Returns|Trend stock turns over fast and returns are generous.|carding,sites|an urban outfitters account|trends,turnover|g
+nm-lululemon-carding-method|Lululemon Carding: High Ticket Activewear|High tickets on small, light items.|carding,sites|a lululemon account|activewear,tickets|g
+nm-gymshark-carding-method|Gymshark Carding: Drops and Sizing Risk|Drop timing matters more than the card here.|carding,sites|a gymshark account|drops,sizing|g
+nm-boohoo-plt-carding-method|Boohoo and PrettyLittleThing Carding: Cheap Baskets|Very cheap baskets, so scale comes from repeat orders.|carding,sites|a boohoo account|cheap,repeat|g
+nm-superdry-carding-method|Superdry Carding: UK Behaviour|A UK high street brand with its own fraud rules.|carding,sites|a superdry account|uk,highstreet|g
+nm-allsaints-carding-method|AllSaints Carding: Leather and Premium SKUs|Leather goods raise the ticket and the scrutiny.|carding,sites|an allsaints account|leather,premium|g
+nm-mr-porter-carding-method|Mr Porter Carding: Designer Menswear|Designer menswear with fast moving seasonal stock.|carding,sites|a mr porter account|designer,seasonal|g
+nm-gucci-carding-method|Gucci Carding: Luxury Direct and Boutiques|Luxury direct holds stock and checks names closely.|carding,sites|a gucci account|luxury,names|g
+nm-louis-vuitton-carding-method|Louis Vuitton Carding: Waitlists and Name Rules|Waitlists and strict name rules change the whole plan.|carding,sites|a louis vuitton account|waitlist,names|g
+nm-moncler-carding-method|Moncler Carding: Outerwear and High Tickets|Outerwear season and genuinely high tickets.|carding,sites|a moncler account|outerwear,tickets|g
+nm-stone-island-carding-method|Stone Island Carding: Niche Demand and Resale|A niche brand with a surprisingly strong resale floor.|carding,sites|a stone island account|niche,resale|g
+nm-goat-flight-club-carding-method|GOAT and Flight Club Carding: Authenticated Sneakers|Authentication adds a step to sneaker resale.|carding,sites|a goat account|authentication,sneakers|g
+nm-stadium-goods-carding-method|Stadium Goods Carding: Resale Sneakers|Resale sneakers, tight stock and fast flips.|carding,sites|a stadium goods account|resale,flips|g
+nm-adorama-carding-method|Adorama Carding: Cameras and Used Gear|Used gear sits next to new at very different tickets.|carding,sites|an adorama account|cameras,used|g
+nm-scan-ebuyer-carding-method|Scan and Ebuyer Carding: UK Components|Two UK component retailers, both with account ties.|carding,sites|a scan account|components,uk|g
+nm-overclockers-carding-method|Overclockers UK Carding: Builds and Preorders|Preorders and build bundles complicate timing.|carding,sites|an overclockers account|preorder,builds|g
+nm-autozone-carding-method|AutoZone Carding: Parts and Core Charges|Core charges and fitment data create friction.|carding,sites|an autozone account|parts,core|g
+nm-halfords-carding-method|Halfords Carding: Bikes, Tools and Fitting|Bikes and an in store fitting service change the basket.|carding,sites|a halfords account|bikes,fitting|g
+nm-euro-car-parts-carding-method|Euro Car Parts Carding: Reg Plates and Fitment|A reg lookup ties the order to one specific car.|carding,sites|a euro car parts account|reg,fitment|g
+nm-bq-carding-method|B&Q Carding: DIY and Collection|DIY retail with collection and trade channels.|carding,sites|a bq account|diy,collection|g
+nm-wickes-carding-method|Wickes Carding: Trade Counters and Kitchens|Trade counters and very large kitchen tickets.|carding,sites|a wickes account|trade,kitchens|g
+nm-homebase-carding-method|Homebase Carding: Garden and Decor|Garden and decor with sharp seasonal spikes.|carding,sites|a homebase account|garden,seasonal|g
+nm-the-entertainer-carding-method|The Entertainer Carding: Toys and Sale Cycles|Toy sale cycles and deliberately low tickets.|carding,sites|an entertainer account|toys,sales|g
+nm-lego-store-carding-method|LEGO Store Carding: Sets, VIP and Drops|Sets, drops and a VIP scheme all in one place.|carding,sites|a lego account|sets,drops|g
+nm-collectibles-limited-carding-method|Collectibles and Limited Runs Carding|Limited runs make timing and resale the whole game.|carding,sites|a collectibles account|limited,resale|g
+nm-chewy-carding-method|Chewy Carding: Autoship and Refunds|Autoship ties and a famously refund friendly culture.|carding,sites|a chewy account|autoship,refunds|g
+nm-petco-carding-method|Petco Carding: Food, Vets and Subscriptions|Subscriptions and services sit right beside goods.|carding,sites|a petco account|subscriptions,services|g
+nm-back-market-carding-method|Back Market Carding: Refurbished Devices|Refurbished devices where the refund policy is the variable.|carding,sites|a back market account|refurb,refunds|g
+nm-cex-carding-method|CeX Carding: Trade In and Secondhand|Trade in credit and secondhand store stock rules.|carding,sites|a cex account|tradein,secondhand|g
+nm-booking-carding-method|Booking.com Carding: Pay at Hotel vs Prepay|Pay at hotel and prepay behave completely differently.|carding,travel|a booking account|prepay,hotel|g
+nm-expedia-carding-method|Expedia Carding: Bundles and Cancellations|Bundles and flexible cancellations change the risk.|carding,travel|an expedia account|bundles,cancellation|g
+nm-airbnb-carding-method|Airbnb Carding: Guest Accounts and Host Checks|Hosts approve bookings and each policy differs.|carding,travel|an airbnb account|guests,hosts|g
+nm-agoda-carding-method|Agoda Carding: Asia Inventory and Names|Asia heavy inventory and name checks at check in.|carding,travel|an agoda account|asia,names|g
+nm-ryanair-carding-method|Ryanair Carding: Fare Rules and Passenger Names|Strict name matching and non refundable fares.|carding,travel|a ryanair account|names,fares|g
+nm-easyjet-carding-method|easyJet Carding: Cabin Bags and Changes|Bag rules and change fees decide the real value.|carding,travel|an easyjet account|bags,changes|g
+nm-deliveroo-carding-method|Deliveroo Carding: Riders, Refunds and Repeat|A rider network and a refund culture, is it worth it?|carding,verticals|a deliveroo account|riders,refunds|g
+nm-just-eat-carding-method|Just Eat Carding: UK Takeaways|UK takeaways, small tickets and fast repeat.|carding,verticals|a just eat account|takeaway,repeat|g
+nm-doordash-carding-method|DoorDash Carding: Dashers and Refund Rules|Dashers and strict, short refund windows.|carding,verticals|a doordash account|dashers,refunds|g
+nm-dominos-carding-method|Domino's Carding: Vouchers and Collection|Vouchers and collection make tiny tickets viable.|carding,verticals|a dominos account|vouchers,collection|g
+nm-bet365-carding-method|bet365 Carding: Welcome Offers and Withdrawal|Sign up offers and withdrawal checks interact badly.|carding,verticals|a bet365 account|offers,withdrawal|g
+nm-draftkings-fanduel-carding-method|DraftKings and FanDuel Carding: US Sportsbooks|US sportsbooks with state by state rules.|carding,verticals|a draftkings account|sportsbooks,states|g
+nm-seatgeek-stubhub-carding-method|SeatGeek and StubHub Carding: Resale Tickets|Resale tickets with transfer and timing risk.|carding,verticals|a seatgeek account|tickets,transfer|g
+nm-tesco-clubcard-nectar-carding-method|Tesco Clubcard and Nectar: Which Loyalty Tie Hurts?|Loyalty schemes tie a basket to a household.|carding,sites|a tesco account|loyalty,fuel|g
+nm-notion-subscription-carding|Notion and Workspace Subscriptions Carding|Per seat SaaS on a single card, what actually breaks?|carding,subscriptions|a notion account|saas,seats|h
+nm-chatgpt-plus-carding|ChatGPT Plus and AI Subscription Carding|AI subscriptions are cheap and repeat every month.|carding,subscriptions|an ai account|ai,monthly|h
+nm-adobe-cc-carding|Adobe Creative Cloud Carding: Seats and Ties|Seat bundles and annual ties complicate it fast.|carding,subscriptions|an adobe account|seats,annual|h
+nm-microsoft-365-carding|Microsoft 365 Carding: Tenant and Billing Ties|A tenant tie means the card is one of many.|carding,subscriptions|a microsoft account|tenant,billing|h
+nm-google-workspace-carding|Google Workspace Carding: Domain and Billing|A domain tie leaves a trail between orders.|carding,subscriptions|a google workspace account|domain,billing|h
+nm-cloud-credits-carding|Cloud Credits Carding: AWS, Azure and GCP|Cloud bills by usage, so thresholds matter.|carding,tools|a cloud account|thresholds,usage|h
+nm-vps-resellers-carding|VPS Resellers Carding: Speccy versus Real|Resellers oversell, so specs are marketing.|carding,tools|a vps|oversell,specs|h
+nm-domain-resellers-carding|Domain Resellers and Privacy Carding|Domains are cheap and instantly useful.|carding,tools|a domain registrar|privacy,cheap|h
+nm-fortnite-vbucks-carding|Fortnite V-Bucks Carding: Skins and Bundles|In game currency is instant and very low value.|carding,verticals|a fortnite account|vbucks,skins|g
+nm-xbox-gamepass-carding|Xbox and Game Pass Top Up Carding|Game Pass and top ups live on one account.|carding,verticals|an xbox account|gamepass,topup|g
+nm-nintendo-eshop-carding|Nintendo eShop Carding: Region Locks|Region locks decide which store you can even use.|carding,verticals|a nintendo account|region,eshop|g
+nm-meta-ads-carding|Meta Ads Carding: Ad Accounts and Spend Caps|Ad accounts and daily spend caps burn fast.|carding,verticals|a meta ads account|adspend,caps|g
+nm-google-ads-carding|Google Ads Carding: Billing Thresholds|Threshold billing can run up a huge first bill.|carding,verticals|a google ads account|thresholds,billing|g
+nm-tiktok-ads-carding|TikTok Ads Carding: Self Serve and Spend Caps|Self serve ad windows and instant usage.|carding,verticals|a tiktok ads account|selfserve,caps|g
+bin26-bin-sponsor-meaning|What Is a BIN Sponsor and Why It Decides So Much?|A sponsor sets the checkout rules you inherit.|carding,bins|a bin sponsor|sponsor,rules|g
+bin26-same-bin-different-behaviour|Why Do Two Cards From One BIN Behave Differently?|Issued in the same range but scored differently.|carding,bins|a card pair|issuer,scoring|g
+bin26-issuer-risk-appetite|How Issuer Risk Appetite Changes Between Checkouts|Appetite shifts by merchant and by time.|carding,bins|an issuer|appetite,scoring|g
+bin26-trustlist-what-it-does|What a Trustlist Actually Does at 3DS|A trustlist exempts a merchant from challenges.|carding,threeds|a trustlist|exemption,merchant|h
+bin26-frictionless-3ds|Frictionless 3DS: When There Is No Challenge|No challenge does not mean no scoring.|carding,threeds|a frictionless request|frictionless,scoring|g
+bin26-3ds-mobile-vs-desktop|Why 3DS Challenges More on Mobile Than Desktop|Device signals feed the challenge decision.|carding,threeds|a mobile session|device,challenge|g
+bin26-bin-data-ages|How BIN Data Ages and Why Lists Go Stale|Behaviour moves far faster than published lists.|carding,bins|a bin list|staleness,behaviour|g
+bin26-bin-attributes-that-predict|Which BIN Attributes Actually Predict a Pass?|A few attributes matter, most are noise.|carding,bins|a bin record|attributes,prediction|g
+bin26-prepaid-debit-credit|Prepaid vs Debit vs Credit for CNP|The funding type changes the authorisation.|carding,bins|a card type|funding,auth|g
+bin26-business-vs-consumer|Business vs Consumer Cards at Checkout|Business cards carry different limits and rules.|carding,bins|a business card|limits,rules|g
+bin26-card-present-mirrors-cnp|How Card Present Behaviour Mirrors CNP|Counter behaviour predicts online behaviour.|carding,bins|a card present test|mirror,prediction|g
+bin26-cardable-site-score|What Is a Cardable Site Score, Really?|A score summarises behaviour, it is not a rule.|carding,sites|a site score|score,behaviour|g
+bin26-test-non-vbv-bin|How to Test a Non-VBV BIN Without Burning It|Test small, read the response, do not scale yet.|carding,bins|a test order|test,response|g
+bin26-non-vbv-still-fails|Why Some Non-VBV Cards Still Fail at 3DS|Non-VBV is issuer behaviour, not a guarantee.|carding,threeds|a non vbv card|issuer,behaviour|g
+bin26-region-match-ip|Region Matching: Must Card Country Match the IP?|Mismatch is scored, not automatically blocked.|carding,opsec|a region|geo,mismatch|g
+bin26-avs-streets-break-cards|How AVS Streets Break an Otherwise Perfect Card|A street mismatch can void a clean auth.|carding,avs|an avs check|address,mismatch|g
+bin26-small-test-order|Why a Small Test Order Beats a Big First Order|The first order reveals, it should not spend.|carding,method|a test order|testing,reveal|g
+bin26-auth-response-codes|Reading an Auth Response Code Without Guessing|Codes have meanings, learn the common ones.|carding,declines|an auth response|codes,meaning|g
+bin26-soft-decline|What a Soft Decline Is Actually Telling You|Soft declines invite a retry with one change.|carding,declines|a soft decline|retry,change|g
+bin26-bin-tracking-sheet|How to Build a Personal BIN Tracking Sheet|Track what worked, for whom, and when.|carding,method|a spreadsheet|tracking,history|g
+why26-auth-then-cancelled|Why Did My Order Authorise Then Get Cancelled?|Cancellation after auth is a review, not a decline.|carding,support|a review queue|review,cancel|g
+why26-held-at-dispatch|Why Was My Order Held for Review at Dispatch?|Dispatch review checks the order, not the card.|carding,support|a dispatch desk|review,dispatch|g
+why26-second-site-decline|Why Did a Clean Card Decline on the Second Site?|Velocity and reuse raise the second attempt's risk.|carding,support|a second site|velocity,reuse|g
+why26-site-rejects-everything|Why Does One Site Reject Every Card You Try?|Sometimes the site, not the card, is the problem.|carding,support|a stubborn site|site,rules|g
+why26-otp-never-arrives|Why Did the OTP Never Arrive?|Delivery rails fail more than people admit.|carding,support|an otp number|otp,delivery|g
+why26-pass-3ds-fail-capture|Why Did My Card Pass 3DS but Fail Capture?|Authorisation and capture are two separate steps.|carding,support|a capture step|capture,auth|g
+why26-late-refund|Why Did the Site Refund the Order Days Later?|Late refunds are almost always fraud review.|carding,support|a late refund|refund,review|g
+why26-drop-flagged|Why Did the Drop Address Get Flagged?|An address carries its own reputation.|carding,drops|a drop address|address,reputation|g
+why26-worked-yesterday|Why Did the Same Card Work Yesterday and Not Today?|Issuer state moves day to day.|carding,support|a card|issuer,state|g
+why26-checker-live-order-fail|Why Did the Checker Say Live but the Order Fail?|Live is a status, not an authorisation.|carding,support|a balance checker|checker,status|g
+why26-wrong-address|Why Did the Order Ship to the Wrong Address?|Address defaults and typos cause it.|carding,drops|a shipping label|address,shipping|g
+why26-proxy-decline-wave|Why Did My Proxy Cause a Sudden Decline Wave?|A bad IP range poisons every attempt.|carding,opsec|a proxy pool|proxy,reputation|g
+why26-id-at-collection|Why Did the Site Ask for ID at Collection?|Collection ID rules are set by the courier.|carding,drops|a collection point|collection,id|g
+why26-giftcard-drain|Why Did a Gift Card Balance Suddenly Drain?|Some balances are shared or reversible.|carding,verticals|a gift card|balance,drain|g
+why26-exchange-froze-deposit|Why Did the Exchange Freeze the Deposit?|Source of funds checks freeze funds.|carding,crypto|an exchange account|exchange,funds|h
+why26-withdrawal-triggered-kyc|Why Did a Withdrawal Trigger KYC?|Small deposits and large withdrawals draw checks.|carding,crypto|a withdrawal|kyc,withdrawal|g
+why26-first-ok-rest-fail|Why Did the First Order Work and the Rest Fail?|First order novelty hides, then velocity bites.|carding,support|a first order|novelty,velocity|g
+why26-methods-work-for-others|Why Do Methods Work for Others and Not for You?|The variables you skipped are the answer.|carding,method|a method|variables,discipline|g
+cash26-cashout-by-size|How Do You Choose a Cashout Route by Order Size?|Size decides the route, not personal preference.|cashout,method|a cashout route|size,route|g
+cash26-routes-that-age|Which Cashout Routes Age Best in 2026?|Longevity matters more than the headline rate.|cashout,method|a cashout route|longevity,rate|g
+cash26-split-large-cashout|How Do You Split a Large Cashout Safely?|Splitting reduces the blast radius.|cashout,method|a large cashout|splitting,risk|g
+cash26-logs-vs-card-funded|How Do Bank Logs and Card Funded Accounts Differ?|A log is an account, a card is a rail.|cashout,banks|a bank log|logs,accounts|g
+cash26-read-a-bank-log|Reading a Bank Log: What to Check First|Balance is the last thing to check.|cashout,banks|a bank log|balance,access|g
+cash26-use-log-without-burning|How Do You Use a Log Without Burning It?|Session and device consistency protect it.|cashout,banks|a bank log|session,consistency|g
+cash26-mobile-cheque-deposit|Mobile Cheque Deposit: When Is It Worth It?|Cheque deposit opens accounts, slowly.|cashout,banks|a cheque|cheque,slow|g
+cash26-move-value-no-bank|How Do You Move Value Without Touching a Bank?|Some routes never touch a bank at all.|cashout,method|a value route|routes,avoidance|g
+cash26-banks-dispute-fastest|Which Banks Dispute Fastest?|Chargeback culture differs wildly by bank.|cashout,banks|a dispute|dispute,banks|g
+cash26-ach-wire-redirection|Payroll, ACH and Wire Redirection Basics|Redirection targets income, not balance.|cashout,banks|a payroll deposit|ach,payroll|g
+cash26-tradelines-au-slots|How Tradelines and AU Slots Work|AU slots borrow history, they do not create it.|identity,credit|a tradeline|tradelines,au|h
+cash26-cpn-credit-file|Building a Credit File From Scratch With a CPN|A CPN spaces a file, it is not a new person.|identity,credit|a cpn|cpn,file|g
+cash26-age-a-profile|How Do You Age a Profile Safely?|Age is patience, not activity.|identity,credit|a credit profile|age,patience|h
+cash26-fullz-log-cc-goal|Fullz vs Log vs CC: Choosing by Goal|Pick the product by the goal, not the price.|cashout,method|a fullz|product,goal|g
+cash26-grade-a-fullz|How Do You Grade a Fullz Before Buying?|Freshness and completeness decide the value.|cashout,method|a fullz|grading,freshness|g
+cash26-kyc-bypass-vs-dodge|KYC Bypass vs KYC Dodge: What Actually Works|Bypass fools the check, dodge avoids it.|identity,method|a kyc check|bypass,dodge|g
+cash26-virtual-cards|Virtual Cards and Single Use PANs: Worth It?|Single use numbers reduce reuse risk.|carding,tools|a virtual card|virtual,reuse|h
+cash26-prepaid-reloadables|How Do Prepaid Reloadables Fit a Cashout?|Reloadables hold value across runs.|cashout,method|a prepaid card|reloadable,holding|g
+cash26-transfer-clean|Which Transfer Services Still Send Clean?|Some services flag a source pattern quickly.|cashout,method|a transfer service|transfer,flags|g
+cash26-currency-spread-bleed|Currency Spread: Where a Cashout Silently Bleeds|Spread is the quiet cost of every conversion.|cashout,method|a currency pair|spread,conversion|g
+op26-post-your-stack|Post Your 2026 Carding Stack|Share the tools you actually run today.|opsec,tools|a stack|stack,tools|h
+op26-profile-consistency|How Do You Keep Profiles Consistent Between Runs?|Consistency beats clever spoofing.|opsec,method|a browser profile|consistency,spoof|h
+op26-rdp-vps-local-vm|RDP vs VPS vs Local VM: Which and Why|Each option has a different failure mode.|opsec,infra|a remote box|rdp,vps|h
+op26-how-many-profiles|How Many Browser Profiles Do You Actually Need?|More profiles is not automatically safer.|opsec,method|a browser profile|profiles,discipline|h
+op26-warm-a-profile|How Do You Warm a Profile Before a Run?|Warming builds the history a site expects.|opsec,method|a warmed profile|warming,history|h
+op26-antidetect-settings|Which Antidetect Settings Actually Matter?|Most settings are noise, a few decide.|opsec,tools|an antidetect browser|antidetect,settings|h
+op26-test-proxies|How Do You Test Proxies Before a Run?|Reputation, not speed, is the variable.|opsec,infra|a proxy|proxy,reputation|h
+op26-sticky-vs-rotating|Sticky vs Rotating Sessions for Checkout|Checkout punishes mid session IP changes.|opsec,method|a checkout session|sticky,rotation|h
+op26-otp-number-reliable|How Do You Keep an OTP Number Reliable?|A cheap number fails at the worst moment.|opsec,tools|an otp number|otp,numbers|h
+op26-organise-card-data|How Do You Organise Card Data Across Runs?|Spreadsheets rot, structure survives.|method,tools|a card sheet|data,order|h
+op26-log-every-attempt|What Do You Log for Every Attempt and Why?|Records turn luck into a method.|method,records|an attempt log|logging,history|h
+op26-recover-burned-profile|How Do You Recover a Burned Profile?|Some profiles are recoverable, some are not.|opsec,method|a burned profile|recover,retire|h
+op26-tools-worth-paying|Which Tools Are Worth Paying For This Year?|A paid tool must beat a free habit.|tools,method|a paid tool|paid,value|h
+op26-backup-wallets-seeds|How Do You Back Up Wallets and Seeds Properly?|Two places, read it back, test a restore.|crypto,opsec|a wallet|backup,seed|h
+op26-compare-balance-checkers|How Do You Compare Balance Checkers?|A checker is a data source first.|tools,checkers|a checker|checker,accuracy|g
+op26-vet-a-new-shop|How Do You Vet a New Shop Before Buying?|Start small, read the policy, then scale.|markets,shops|a new shop|vetting,policy|g
+op26-escrow-vs-direct|Escrow vs Direct: What Do You Actually Use?|Escrow costs time, direct costs trust.|markets,shops|an escrow deal|escrow,direct|g
+op26-track-spend-profit|How Do You Track Spend and Profit Per Run?|Profit is a number, not a feeling.|method,money|a ledger|profit,tracking|g
+ask26-learn-first|Brand New: What Should I Learn First This Month?|One tool and one method, not ten.|beginners,method|a learning plan|start,order|g
+ask26-wish-knew-day-one|Beginners: What Do You Wish You Knew on Day One?|The mistakes are remarkably similar.|beginners,culture|a first week|mistakes,start|g
+ask26-veteran-one-tip|Veterans: One Tip That Saved You Real Money|The expensive lessons, shared cheaply.|beginners,culture|a saved tip|tips,lessons|g
+ask26-cheapest-start|What Is the Cheapest Way to Start Carding Today?|You can start with almost nothing.|beginners,method|a starter kit|cheap,start|g
+ask26-first-cashout-100|How Do You Get a First Cashout With $100?|Small money teaches the whole loop.|beginners,cashout|a first cashout|cashout,small|g
+ask26-when-run-goes-wrong|What Do You Do When a Run Goes Wrong?|Stop, record, then change one variable.|beginners,method|a failed run|reset,diagnosis|g
+ask26-biggest-loss|Post Your Biggest Loss and What It Taught You|Costly lessons deserve an audience.|culture,method|a big loss|loss,lessons|g
+ask26-cleanest-run|Post Your Cleanest Run This Month|What did you do right this time?|culture,method|a clean run|success,repeat|g
+ask26-underrated-method|What Is the Most Underrated Method Right Now?|Quiet methods beat loud ones.|culture,method|a quiet method|underrated,quiet|g
+ask26-overhyped-method|Which Method Do You Think Is Overhyped?|Hype often lags the reality.|culture,method|an overhyped method|hype,reality|g
+ask26-is-carding-dead|Is Carding Actually Dead in 2026?|Every year someone says it died.|culture,method|the scene|dead,status|g
+ask26-best-time-to-run|Best Time of Day and Week to Run Orders?|Timing shifts review rates and stock.|method,timing|a run window|time,review|g
+ask26-attempts-before-scaling|How Many Attempts Before You Scale Up?|Scale only after a repeatable result.|method,scale|a test batch|attempts,scale|g
+ask26-what-made-it-click|What Finally Made Carding Click for You?|The moment the moving parts lined up.|beginners,culture|a turning point|clarity,click|g
+ask26-rate-my-setup|Rate My Beginner Setup|Honest feedback beats expensive gear.|beginners,tools|a beginner setup|setup,feedback|h
+ask26-introductions|Introductions: Who Are You and Where From?|Say hello, this is a small community.|culture,meta|an intro post|intro,people|y
+ask26-best-country-conditions|Which Country Has the Best Carding Conditions?|Issuer behaviour varies sharply by country.|culture,method|a country|country,conditions|g
+ask26-best-checker-now|Which Shop Has the Best Checker Right Now?|Checkers move, so the answer moves too.|tools,shops|a checker|checker,shops|g
+ask26-avoid-burnout|How Do You Avoid Burnout Running Orders?|This is a grind, so pace it.|culture,method|a weekly routine|burnout,pace|y
+ask26-tell-a-friend|What Would You Tell a Friend Starting Tomorrow?|The short version, no jargon.|beginners,culture|a friend|advice,short|g
+k26-card-to-crypto|How Do You Turn Card Balance Into Crypto Safely?|The on ramp is where most value leaks.|crypto,carding|an on ramp|onramp,safety|g
+k26-onramps-accepting-card|Which On Ramps Still Accept Card Deposits?|Policy changes faster than the guides do.|crypto,exchanges|an on ramp|onramp,deposit|h
+k26-btc-vs-stablecoins|BTC vs Stablecoins for Holding a Cashout|Volatility is a choice, not a default.|crypto,method|a holding coin|hold,volatility|k
+k26-avoid-kyc-exchange|How Do You Avoid KYC on an Exchange Deposit?|Small amounts and P2P sidestep it.|crypto,kyc|an exchange|kyc,p2p|k
+k26-p2p-vs-otc|P2P vs OTC for Off Ramping|OTC is discreet, P2P is flexible.|crypto,offramp|an off ramp|p2p,otc|k
+k26-move-between-chains|How Do You Move Funds Between Chains Cheaply?|Bridges cost far less than they used to.|crypto,method|a bridge|bridge,fees|k
+k26-wallets-to-trust|Which Wallets Do You Actually Trust in 2026?|Custody is a decision, not a default.|crypto,wallets|a wallet|wallet,custody|k
+k26-onchain-reputation|Reading On Chain Reputation Before You Send|History is public, so use it.|crypto,method|an address|onchain,history|k
+d26-market-vs-shop|How Do Markets Differ From Shops for Sourcing?|A market is an aggregator, a shop is a brand.|dark-web,markets|a market|market,shop|d
+d26-vet-a-market-vendor|How Do You Vet a Vendor on a Market Today?|Feedback has to be read, not believed.|dark-web,markets|a vendor|vendor,feedback|d
+d26-tor-vs-vpn|Tor vs VPN: What Do You Actually Run?|They solve genuinely different problems.|dark-web,opsec|a network layer|tor,vpn|d
+d26-onion-shop-account|How Do You Keep an Onion Shop Account Safe?|Key handling matters far more than the shop.|dark-web,opsec|an onion account|account,keys|d
+d26-pgp-two-minute|PGP and Signatures: The Two Minute Version|What it does, and what it does not.|dark-web,tools|a pgp key|pgp,signatures|d
+d26-market-exit-with-funds|How Do You Handle a Market Exit With Funds In?|Exit early, not on the news.|dark-web,markets|an exit plan|exit,funds|d
+meta26-shop-vs-self|Shop Bought vs Self Carded: Which Side Are You On?|Convenience versus margin.|culture,shops|a sourcing choice|shop,self|g
+meta26-paid-bin-lists|Are Paid BIN Lists Worth It?|A paid list must beat a good habit.|culture,bins|a bin list|paid,lists|g
+meta26-ai-helping|Are AI Tools Actually Helping Carding Yet?|Hype versus the work they actually remove.|culture,tools|an ai tool|ai,hype|h
+meta26-clearnet-vs-darknet-sources|Clearnet vs Darknet Sources for Cards|Both have a place, for different goals.|culture,markets|a source|clearnet,darknet|g
+meta26-telegram-vs-forum|Telegram Sellers or Forums: Who Do You Trust More?|Chat is fast, a forum is searchable.|culture,markets|a seller channel|telegram,forum|d
+meta26-grade-a-vendor|What Is the Correct Way to Grade a Vendor?|Consistency and honesty, not one good order.|culture,markets|a vendor record|vendor,grading|d
+meta26-drops-forwarders-lockers|Drops, Forwarders or Lockers in 2026?|Each one has a different exposure.|culture,drops|a receiving method|drops,forwarders|g
+meta26-rate-the-forum|Rate the Forum: What Should We Add Next?|Tell us what is missing.|culture,meta|the forum|feedback,forum|y
+meta26-most-argued-topic|What Topic Gets Argued About Most Here?|The arguments reveal the gaps.|culture,meta|a hot topic|debate,topics|y
+meta26-guide-that-helped|Which Guide on Here Helped You Most?|Point new members at the good ones.|culture,meta|a guide|guides,help|y
+meta26-weekly-routine|What Is Your Weekly Money Routine?|Routines beat bursts.|culture,method|a routine|routine,weekly|y
+meta26-fulltime-vs-side|Full Time vs Side Hustle: How Do You Treat This?|Attention is the real budget.|culture,meta|a time budget|fulltime,side|y
+meta26-explain-to-outsider|How Do You Explain Carding to a Total Outsider?|The one paragraph version.|culture,meta|an explanation|explain,intro|y
+meta26-asking-for-help-etiquette|What Is the Correct Etiquette When Asking for Help?|Show the work, then ask.|culture,meta|a help request|etiquette,help|y
+meta26-myths-to-delete|Myths You Want Deleted From Every Carding Thread|The repeated nonsense, once and for all.|culture,method|a myth|myths,noise|g
+meta26-start-over|If You Started Over Today, What Would You Change?|What would you skip, and what would you keep?|culture,method|a fresh start|restart,lessons|g
+
+
+
+
+
+

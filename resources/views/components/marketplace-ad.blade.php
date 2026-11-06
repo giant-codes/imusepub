@@ -7,9 +7,12 @@
             @if($ad[$variant])
                 <a class="dq-marketplace-ad__creative {{ $class }}" href="{{ $ad[$variant]['creative']->destination_url }}" target="_self" rel="noopener" aria-label="Marketplace promotion: {{ $ad[$variant]['creative']->name }}">
                     <picture style="--dq-ad-ratio: {{ $ad[$variant]['creative']->gif_width }} / {{ $ad[$variant]['creative']->gif_height }};">
-                        {{-- Only when the service set a fallback, i.e. fallback_path is set AND the
-                             file exists, so a reduced-motion visitor never fetches a 404 still. --}}
-                        @if($ad[$variant]['fallback'])<source media="(prefers-reduced-motion: reduce)" srcset="{{ $ad[$variant]['fallback'] }}">@endif
+                        {{-- Reduced motion: prefer the auto still WebP, else the admin fallback. Only
+                             emitted when the file exists, so a reduced-motion visitor never fetches 404. --}}
+                        @php($still = ($ad[$variant]['still'] ?? null) ?: $ad[$variant]['fallback'])
+                        @if($still)<source media="(prefers-reduced-motion: reduce)" srcset="{{ $still }}">@endif
+                        {{-- Animated WebP when present: roughly 60-80% lighter than the GIF, same frames. --}}
+                        @if($ad[$variant]['webp'] ?? null)<source type="image/webp" srcset="{{ $ad[$variant]['webp'] }}">@endif
                         <img src="{{ $ad[$variant]['gif'] }}" alt="{{ $ad[$variant]['creative']->alt_text }}" width="{{ $ad[$variant]['creative']->gif_width }}" height="{{ $ad[$variant]['creative']->gif_height }}" loading="lazy" decoding="async">
                     </picture>
                 </a>

@@ -94,10 +94,22 @@ class MarketplaceAdService
         $fallbackVersion = $candidate->fallback_path
             ? substr(hash('sha256', (string) $candidate->updated_at.'|'.$candidate->fallback_path), 0, 12)
             : null;
+        $webpVersion = ($candidate->webp_path ?? null)
+            ? substr(hash('sha256', (string) $candidate->updated_at.'|'.$candidate->webp_path), 0, 12)
+            : null;
+        $stillVersion = ($candidate->still_path ?? null)
+            ? substr(hash('sha256', (string) $candidate->updated_at.'|'.$candidate->still_path), 0, 12)
+            : null;
 
         return [
             'creative' => $candidate,
             'gif' => route('marketplace-ads.media', [$candidate->public_id, 'gif']).'?v='.$imageVersion,
+            'webp' => ($candidate->webp_path ?? null) && Storage::disk('local')->exists($candidate->webp_path)
+                ? route('marketplace-ads.media', [$candidate->public_id, 'webp']).'?v='.$webpVersion
+                : null,
+            'still' => ($candidate->still_path ?? null) && Storage::disk('local')->exists($candidate->still_path)
+                ? route('marketplace-ads.media', [$candidate->public_id, 'still']).'?v='.$stillVersion
+                : null,
             'fallback' => $candidate->fallback_path && Storage::disk('local')->exists($candidate->fallback_path)
                 ? route('marketplace-ads.media', [$candidate->public_id, 'fallback']).'?v='.$fallbackVersion
                 : null,
@@ -147,7 +159,7 @@ class MarketplaceAdService
 
     public function publicCreative(string $publicId, string $variant): ?object
     {
-        if (! in_array($variant, ['gif', 'fallback'], true)) {
+        if (! in_array($variant, ['gif', 'webp', 'still', 'fallback'], true)) {
             return null;
         }
 
@@ -181,7 +193,12 @@ class MarketplaceAdService
             return null;
         }
 
-        $path = $variant === 'gif' ? $creative->gif_path : $creative->fallback_path;
+        $path = match ($variant) {
+            'gif' => $creative->gif_path,
+            'webp' => $creative->webp_path ?? null,
+            'still' => $creative->still_path ?? null,
+            default => $creative->fallback_path,
+        };
         if (! $path || ! Storage::disk('local')->exists($path)) {
             return null;
         }
