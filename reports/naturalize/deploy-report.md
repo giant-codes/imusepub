@@ -224,3 +224,72 @@ Do these after the tokens exist in Admin → SEO settings.
   hand-write. Derived from the corpus, not invented.
 - `tools/naturalize/` retains every phase tool so the whole pipeline is reproducible.
 - `tools/_d_*.sh`, `tools/_e_*.sh` — the deploy and verification harness scripts.
+
+## 13. Surface audit — document root vs routes
+
+Trigger: `/topics` was suspected of being shadowed by a `topics/` source directory. Enumerated both
+sides instead of guessing.
+
+**Directories directly under `public/`:** `assets`, `images` — **no intersection with any route.**
+
+That is the wrong set to check on its own. The `.htaccess` sits at the **document root**, which on
+production *is* the app root, so the names that can collide are the root directories:
+
+`app bootstrap config database deploy docs public reports resources routes storage tests tools vendor`
+
+**Top-level route segments:** 76 (from `route:list`).
+
+**Intersection (root directory × top-level route): `reports`, `storage`.**
+Secondary: `public/` files that are also routes — `sitemap.xml`, `sitemap-main.xml` (served from
+`public/`, which is correct).
+
+### What was actually broken
+
+| path | before | after |
+|---|---|---|
+| `/reports` (dir **and** route) | 301 → `/reports/` → route | **302 → /login, one hop** |
+| `/storage` (dir, no bare route) | 404 (shadowed by the rule) | 404 (from Laravel) |
+| `/app`, `/vendor`, `/config`, `/docs`, `/tests`, `/tools`, `/database`, `/bootstrap`, `/resources`, `/routes` | 404, but `/docs` was 301 → `/docs/` → **403** | clean **404** |
+| `/public`, `/public/` | 301 → `/public/` → **200** | 301 → `/public/` → **404** |
+| `/vendor/autoload.php` | 404 | 308 → `/vendor/autoload` → 404 |
+| `/public/` (live only) | **500** `Too few arguments to showBySlug()` | 404 |
+
+Two genuine bugs, both fixed:
+
+1. **`/topics` / `/questions` were never the problem.** The exception I had added
+   (`RewriteCond %{REQUEST_URI} !^/(?:topics|questions)…`) was a **no-op** — neither name is a
+   document-root directory, and neither is in the rule's alternation. Removed. The earlier `/topics`
+   404 was Hostinger's edge cache replaying a 404 from the window in which the whole site 404'd on
+   the bad `RewriteBase`.
+2. **The legacy `.php` rule double-prefixed nested paths:** `/vendor/autoload.php` 308'd to
+   `/vendor/vendor/autoload`, and `/config/app.php` to `/config/config/app`. Masked before, because
+   the app-directory rule 404'd those paths before the redirect could ever be seen.
+
+### The rule now generalises — no per-directory list
+
+The `app|bootstrap|config|…` alternation is **gone**. Instead:
+
+- real files under `public/` are served from there;
+- a real *file* directly in the install root is served as-is;
+- **everything else goes to Laravel** — real directories are deliberately not short-circuited.
+
+A route therefore always wins over a same-named directory, and app internals 404 through the router.
+Adding a directory or a route tomorrow cannot collide. The only list left is the *asset* alternation,
+which is about assets, not about application structure.
+
+Also settled in the same pass: `DirectorySlash` is left at its default after measurement (turning it
+off made `/public` return 403 through `public/.htaccess`), and `showBySlug()` now defaults
+`$slug = ''` so an unbound parameter is a 404 rather than a 500.
+
+### Verification (origin, no edge cache)
+
+- **All 76 top-level segments: 0 with 5xx or 403.** The 404s are parent-only segments
+  (`/answer`, `/q`, `/user`, `/webhooks`, …) plus `/communities`, which is deliberate
+  (`Route::get('communities', fn () => abort(404))->name('communities.removed')`). 405s are POST-only
+  routes; 401s are authenticated Ajax endpoints.
+- **880 real files under `public/`: 0 unreachable.**
+- Checklist over HTTPS, all 200: `/`, `/guides`, `/people`, `/about`, `/login`, `/signup`, `/terms`,
+  `/privacy`, `/editorial-policy`, `/sitemap.xml`, `/robots.txt`, `/topics`, `/topics/method`,
+  `/what-is-carding`, `/user/ronaldtorres`.
+- The same set re-run against `http://localhost/darkquora` gives identical results, confirming the
+  one layout-agnostic file is correct in both environments.
