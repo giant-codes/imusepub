@@ -1,0 +1,71 @@
+# Pre-deploy baseline — recorded before any production write
+
+Purpose: a fixed reference for the restore rehearsal and for proving parity after deploy.
+Nothing here has been modified since.
+
+## Local database (u709919885_quesvi, XAMPP MySQL/MariaDB on 127.0.0.1)
+
+| table | rows |
+|---|---|
+| questions | 7525 |
+| answers | 144819 |
+| answer_comments | 4356898 |
+| users | 2257 |
+
+Derived, for cross-checking the same way the deploy verification will:
+
+| metric | value |
+|---|---|
+| live (non-hidden) questions | 7498 |
+| hidden questions | 27 |
+| visible answers | 52611 |
+| visible comments | 414535 |
+
+## Asset file counts
+
+| path | files |
+|---|---|
+| public/assets/avatars | 802 |
+| storage/app/private/marketplace-ads | 45 |
+
+## Production database (u709919885_darkquora, read-only)
+
+| table | rows |
+|---|---|
+| questions | 7506 |
+| answers | 144485 |
+| answer_comments | 4346815 |
+| users | 2239 |
+| topics | 305 |
+| conversations | 28 |
+| private_messages | 4 |
+| conversation_participants | 4 |
+| notifications | 104 |
+| telegram_posts | 22 |
+| user_sessions | 56 |
+
+## Recorded
+
+| artifact | path | size | sha256 |
+|---|---|---|---|
+| local backup | `storage/backups/pre-deploy-local-20261106-122615.sql` | 1,392,545,347 B | `872165F1E4ACF3DB9B58F18309619406388710FC6D9C2AB3CEDF91FFC000223F` |
+| production backup (server) | `/home/u709919885/db-backups/pre-deploy-prod-20261106-092540.sql` | 1,382,450,755 B | `acde27c63fb81943755a94e92790e3dfca7b0fb41b9b2053728500ffffef5edb` |
+| production backup (local copy) | `storage/backups/pre-deploy-prod-20261106-092540.sql` | 1,382,450,755 B | `ACDE27C63FB81943755A94E92790E3DFCA7B0FB41B9B2053728500FFFFEF5EDB` — **matches the server hash exactly** |
+| same dump, client-marker line stripped | `storage/backups/pre-deploy-prod-20261106-092540.clean.sql` | 1,382,450,714 B | `C5634A3082F0F1094D7BDAC0B6242B3EDF4D02EEF650836979BBED53A041CCBD` |
+| media copy outside the deploy path | `storage/backups/media-20261106-122615/` | 45 files, 98.4 MB | — |
+
+Local dump has 85 tables; the production dump has 72 — local carries the naturalisation
+migrations that production has not run yet.
+
+## Restore rehearsal — PASSED
+
+Production dump -> scratch database `darkquora_restore_test` on local MySQL/MariaDB:
+
+- imported cleanly (36 min; two 4.3M-row tables dominate)
+- **all 72 tables matched production exactly**, 9,293,541 rows on both sides
+- scratch database dropped afterwards (0 remain)
+
+Gotcha worth keeping: the MariaDB-11 dump starts with `/*M!999999\- enable the sandbox mode */`,
+which XAMPP's `mysql` client rejects as an unknown command and **aborts the whole import at
+line 1** (silently — 0 tables). `tools/_clean_dump.php` strips that one line; the cleaned copy
+is what the rehearsal used and what the deploy import should use.
