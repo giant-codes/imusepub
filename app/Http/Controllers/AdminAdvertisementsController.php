@@ -423,10 +423,15 @@ class AdminAdvertisementsController extends Controller
         abort_unless($creative, 404);
         $path = $variant === 'gif' ? $creative->gif_path : $creative->fallback_path;
 
+        // `s-maxage` is the shared/edge directive and `max-age` the browser directive, so the
+        // edge TTL is named explicitly instead of being inferred from max-age. The browser
+        // window stays at an hour because this URL is keyed by public_id and is reused when
+        // an admin replaces the image, so `immutable` only holds inside that window; the
+        // stale-while-revalidate lets the edge answer instantly while it refreshes.
         return response()->file(Storage::disk('local')->path($path), [
             'Content-Type' => $variant === 'gif' ? $this->adImageMime($path) : $this->fallbackMime($path),
             'X-Content-Type-Options' => 'nosniff',
-            'Cache-Control' => 'public, max-age=3600, immutable',
+            'Cache-Control' => 'public, max-age=3600, s-maxage=3600, stale-while-revalidate=600, immutable',
             'Content-Disposition' => 'inline; filename="'.$publicId.'-'.($variant === 'gif' ? 'image' : 'fallback').'.'.pathinfo($path, PATHINFO_EXTENSION).'"',
         ]);
     }

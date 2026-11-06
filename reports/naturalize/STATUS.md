@@ -27,6 +27,13 @@ plain rsync all skip `storage/`, they ship by an explicit step in `deploy/remote
 (staging → live) after `Deploy-DarkQuora.ps1` uploads them to staging. `.htaccess` and
 `public/.htaccess` are refreshed in the same block (they are in the script's protected list).
 
+## Access
+
+SSH key `~/.ssh/id_ed25519` (comment `darkquora-cline`) is **passphrase-protected**, and the
+passphrase also sits in clear text in `tools/_askpass.cmd`, which is pointed at by `SSH_ASKPASS`
+so `ssh-agent` can load the key non-interactively (needed because `ssh -o BatchMode=yes` cannot
+prompt). Server: `u709919885@194.36.184.22:65002`, docroot `~/domains/darkquora.com/public_html`.
+
 ## Next
 
 **Part B** — pull production's extras into local (question 7158, questions 7185–7202 with
