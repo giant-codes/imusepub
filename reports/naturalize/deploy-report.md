@@ -387,3 +387,39 @@ LF blobs, which is why the deployed bytes are LF.
 
 If the working tree should match: `git add --renormalize .` (rewrites the index from the working
 tree and re-checks out clean), or `git rm --cached -r . && git reset --hard`.
+
+### 14.6 Root cause of the 503 and the EPERM connect failures: an LVE process limit
+
+While working through 14.3/14.4 the node went hard down — Hostinger's edge (`Server: hcdn`) served
+**503** for the whole site and every SSH `exec` failed with
+**`bash: fork: Resource temporarily unavailable`**, while key auth still succeeded. That is a
+**process/fork limit on the account, not a code or config fault**.
+
+What was actually running: only **16 processes**, of which
+
+- 3 × `codex … app-server` / `codex app-server proxy` (left over from an earlier session, ~21 min old),
+- 4 → 11 × `lsphp` workers (LiteSpeed),
+- **4 orphaned login shells** (`-bash` at 52 min, 1 h 04, 1 h 00, and `/usr/bin/bash` at 24 min) —
+  leftovers from the long test sessions.
+
+`ulimit -Su` reports 2059152, which is the container's, not LVE's; `CloudLinux 8` here has no
+`/proc/user_beancounters`. With lsphp holding ~9–11 workers and only a handful of slots spare, new
+forks failed: PHP could not spawn → **503**, and — because **LVE counts MySQL connections against the
+same process budget** — new DB connects came back as `EPERM`
+(`[2002] Operation not permitted`) before ever reaching the server. That matches every observation in
+14.4: refused pre-handshake (`Aborted_connects` frozen), no correlation with `max_connections`, and
+strong sensitivity to concurrency.
+
+**Cleared:** killed the 4 orphaned shells and the 3 `codex` processes. Process count went 16 → **7**,
+fork became reliable (4/4 SSH execs), the 503 cleared, and the site returned to 200 across the board.
+SSH had also been closing outright (`Connection closed by … port 65002`) purely from this pressure.
+
+Practical consequences:
+
+- While load-testing this host, keep concurrency modest and **always kill background loops**; an
+  orphaned `while true` loop is enough to consume the headroom.
+- Under real traffic the same cliff exists, because idle `lsphp` workers already occupy most of the
+  budget. If 503s recur, ask Hostinger to raise the LVE process limit or reduce the LiteSpeed PHP
+  worker count; it cannot be set from the app.
+- This is also the most likely explanation for the intermittent 2002s that started this thread of
+  enquiry — not `max_connections`, and not TCP.
