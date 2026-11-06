@@ -721,8 +721,18 @@ class QuesviController extends Controller
     }
 
     /** Root level permalink handler, e.g. /what-is-a-drop. */
-    public function showBySlug(Request $request, string $slug)
+    /**
+     * $slug defaults to '' because a URL that maps to a real directory can reach
+     * this catch-all with the parameter unbound (DirectoryIndex serves
+     * public/index.php for /public/, and Apache then reports a path with no
+     * segment to bind). Without the default that is a 500, not a 404.
+     */
+    public function showBySlug(Request $request, string $slug = '')
     {
+        if ($slug === '') {
+            abort(404);
+        }
+
         $id = (int) DB::table('questions')->where('slug', $slug)->value('id');
         if ($id < 1 && Schema::hasTable('question_slug_redirects')) {
             // A retired slug: 301 to wherever the thread lives now rather than 404.
