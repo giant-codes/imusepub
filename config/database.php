@@ -62,7 +62,13 @@ return [
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
                 (PHP_VERSION_ID >= 80500 ? Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA) => env('MYSQL_ATTR_SSL_CA'),
-            ]) : [],
+                // Reuse one connection per PHP worker instead of connecting per request.
+                // Under CloudLinux LVE a connect made during any concurrency window can
+                // come back as SQLSTATE[HY000] [2002] Operation not permitted, and the
+                // server never sees it (Aborted_connects does not move). Reusing removes
+                // most connects.
+                PDO::ATTR_PERSISTENT => env('DB_PERSISTENT', false),
+            ], static fn ($v) => $v !== null) : [],
         ],
 
         'mariadb' => [
@@ -82,7 +88,8 @@ return [
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
                 (PHP_VERSION_ID >= 80500 ? Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA) => env('MYSQL_ATTR_SSL_CA'),
-            ]) : [],
+                PDO::ATTR_PERSISTENT => env('DB_PERSISTENT', false),
+            ], static fn ($v) => $v !== null) : [],
         ],
 
         'pgsql' => [
