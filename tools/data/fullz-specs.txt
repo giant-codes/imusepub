@@ -1,0 +1,219 @@
+# Fullz by country, humanised SEO batch. slug|title|question|topics|product|X,Y|mode
+# Target markets: USA, UK, Canada, Australia, France, Germany, Netherlands, Ireland, New Zealand,
+# Italy, Spain, Sweden, Switzerland, UAE, India, Brazil, Japan, Singapore, South Africa, Poland, plus
+# cross border, credit and identity angles. Mode g = carding veteran voice, whose pool carries a
+# dedicated fullz angle. Dates are assigned across this year (Jan..today) at generation time.
+# Cluster A country primers, B country comparisons and formats, C fullz basics and definitions,
+# D credit and identity, E practical use, F beginner, community, scams, risk and future.
+
+# --- Cluster A: country primers (the "can someone help me understand" threads) ---
+understand-usa-fullz|Can Someone Help Me Understand USA Fullz?|Everyone calls fullz stolen data, so can someone actually break down what a US fullz contains, why it matters and how to stay safe?|fullz,identity|a US fullz|ssn,credit file|g
+understand-uk-fullz|Can Someone Help Me Understand UK Fullz?|UK fullz keep getting lumped in with everything else, so can someone explain what actually sits in a UK fullz and how it differs?|fullz,identity|a UK fullz|national insurance,credit file|g
+understand-canada-fullz|Can Someone Help Me Understand Canada Fullz?|A Canadian fullz reads differently to a US one, so can someone actually explain the fields, the SIN and why it is worth knowing?|fullz,identity|a Canada fullz|sin,credit bureau|g
+understand-australia-fullz|Can Someone Help Me Understand Australia Fullz?|Australian fullz carry a TFN, so can someone plainly explain what an AU fullz holds and where it is normally used?|fullz,identity|an Australia fullz|tfn,credit file|g
+understand-france-fullz|Can Someone Help Me Understand France Fullz?|French fullz tie to an INSEE number and a very different address format, so can someone explain what they actually contain?|fullz,identity|a France fullz|insee,address format|g
+understand-germany-fullz|Can Someone Help Me Understand Germany Fullz?|German fullz lean on a tax ID and a Schufa record, so can someone explain what a DE fullz actually holds?|fullz,identity|a Germany fullz|tax id,schufa|g
+understand-netherlands-fullz|Can Someone Help Me Understand Netherlands Fullz?|Dutch fullz use a BSN rather than an SSN, so can someone explain what a NL fullz contains and how it behaves?|fullz,identity|a Netherlands fullz|bsn,address|g
+understand-ireland-fullz|Can Someone Help Me Understand Ireland Fullz?|Irish fullz carry a PPS number and an Eircode, so can someone explain what an IE fullz actually looks like?|fullz,identity|an Ireland fullz|pps number,eircode|g
+understand-new-zealand-fullz|Can Someone Help Me Understand New Zealand Fullz?|New Zealand fullz are small in volume but still sell, so can someone explain the IRD number and the fields involved?|fullz,identity|a New Zealand fullz|ird number,address|g
+understand-italy-fullz|Can Someone Help Me Understand Italy Fullz?|Italian fullz hinge on a codice fiscale, so can someone explain what an IT fullz actually contains?|fullz,identity|an Italy fullz|codice fiscale,address|g
+understand-spain-fullz|Can Someone Help Me Understand Spain Fullz?|Spanish fullz use a DNI or NIE, so can someone explain what an ES fullz holds and where it is used?|fullz,identity|a Spain fullz|dni,address|g
+understand-sweden-fullz|Can Someone Help Me Understand Sweden Fullz?|Swedish fullz rest on a personnummer, so can someone explain what a SE fullz actually contains?|fullz,identity|a Sweden fullz|personnummer,credit|g
+understand-switzerland-fullz|Can Someone Help Me Understand Switzerland Fullz?|Swiss fullz use an AHV number and a strict address style, so can someone explain what a CH fullz involves?|fullz,identity|a Switzerland fullz|ahv number,address|g
+understand-uae-fullz|Can Someone Help Me Understand UAE Fullz?|UAE fullz centre on an Emirates ID, so can someone explain what an AE fullz contains and how it is used?|fullz,identity|a UAE fullz|emirates id,bureau|g
+understand-india-fullz|Can Someone Help Me Understand India Fullz?|Indian fullz rest on Aadhaar and PAN, so can someone explain what an IN fullz actually holds?|fullz,identity|an India fullz|aadhaar,pan|g
+understand-brazil-fullz|Can Someone Help Me Understand Brazil Fullz?|Brazilian fullz use a CPF and a Serasa record, so can someone explain what a BR fullz really contains?|fullz,identity|a Brazil fullz|cpf,serasa|g
+understand-japan-fullz|Can Someone Help Me Understand Japan Fullz?|Japanese fullz use a My Number and a very different script, so can someone explain what a JP fullz holds?|fullz,identity|a Japan fullz|my number,romaji|g
+understand-singapore-fullz|Can Someone Help Me Understand Singapore Fullz?|Singapore fullz use an NRIC, so can someone explain what an SG fullz contains and where it is accepted?|fullz,identity|a Singapore fullz|nric,credit bureau|g
+understand-south-africa-fullz|Can Someone Help Me Understand South Africa Fullz?|South African fullz carry a 13 digit ID number, so can someone explain what a ZA fullz actually holds?|fullz,identity|a South Africa fullz|id number,credit|g
+understand-poland-fullz|Can Someone Help Me Understand Poland Fullz?|Polish fullz use a PESEL number, so can someone explain what a PL fullz contains and how it behaves?|fullz,identity|a Poland fullz|pesel,bik|g
+
+# --- Cluster B: country comparisons, cross border and address formats ---
+fullz-usa-vs-uk|USA Fullz vs UK Fullz: What Actually Differs?|Two English speaking markets but two different data sets, so what genuinely separates a US fullz from a UK one?|fullz,countries|a fullz record|ssn,national insurance|g
+fullz-usa-vs-canada|USA Fullz vs Canada Fullz: The Real Differences|Neighbours share an address style but not an ID number, so what changes between a US and a Canadian fullz?|fullz,countries|a fullz record|ssn,sin|g
+fullz-uk-vs-eu|UK Fullz vs EU Fullz After Brexit|Data flows changed after Brexit, so what is actually different about a UK fullz against an EU one?|fullz,countries|a fullz record|gdpr,address|g
+fullz-usa-vs-australia|USA Fullz vs Australia Fullz|Both use long numeric IDs but they are not the same, so how do a US and an AU fullz differ in practice?|fullz,countries|a fullz record|ssn,tfn|g
+which-country-fullz-is-best|Which Country Fullz Are Actually Best?|Every vendor claims one country is cleanest, so which fullz country genuinely performs and why?|fullz,countries|a fullz record|country,hit rate|g
+best-cheap-fullz-country|Which Country Has the Cheapest Fullz?|Price varies wildly country to country, so which markets actually offer cheap fullz and what is the catch?|fullz,countries|a fullz record|price,volume|g
+foreign-fullz-on-a-us-site|Do Foreign Fullz Work on US Sites?|A US checkout expects a US billing address, so can a foreign fullz actually be used on a US site?|fullz,countries|a foreign fullz|avs,country|g
+us-fullz-on-uk-sites|Do US Fullz Work on UK Sites?|The billing address and the postcode format differ, so can a US fullz be used on a UK checkout?|fullz,countries|a US fullz|billing address,postcode|g
+cross-border-fullz-avs|Why Cross Border Fullz Orders Fail AVS|The address never matches when the country is wrong, so how does AVS break a cross border fullz order?|fullz,avs|a fullz address|avs,country|g
+fullz-address-format-usa|What Does a US Fullz Address Look Like?|State, ZIP and the standard format matter, so what does a correctly formatted US fullz address look like?|fullz,identity|a US address|state,zip|g
+fullz-address-format-uk|What Does a UK Fullz Address Look Like?|A UK address runs postcode backwards from a US one, so what does a proper UK fullz address format look like?|fullz,identity|a UK address|postcode,county|g
+fullz-address-format-canada|What Does a Canadian Fullz Address Look Like?|Canada uses an alphanumeric postcode, so what does a correctly formatted Canadian fullz address look like?|fullz,identity|a Canadian address|postal code,province|g
+fullz-address-format-australia|What Does an Australian Fullz Address Look Like?|Australia uses a four digit postcode by state, so what does a valid AU fullz address look like?|fullz,identity|an Australian address|state,postcode|g
+fullz-postcode-and-avs|Why the Postcode Decides an AVS Result|AVS checks the numeric part, so how much does the postcode actually matter on a fullz order?|fullz,avs|a fullz postcode|avs,postcode|g
+zip-vs-postcode-in-fullz|ZIP Code vs Postcode in a Fullz|They are not the same thing, so how do ZIP and postcode differ across US, UK and EU fullz?|fullz,countries|a fullz address|zip,postcode|g
+ssn-vs-national-insurance|SSN vs National Insurance Number in a Fullz|Two national IDs, two very different formats, so how do the US SSN and the UK NI number differ?|fullz,identity|an ssn|national insurance,format|g
+sin-vs-ssn-in-fullz|SIN vs SSN: What Is the Difference?|Both are nine digits but they belong to different countries, so how do a SIN and an SSN actually differ?|fullz,identity|a sin|ssn,canada|g
+tfn-vs-ssn-in-fullz|TFN vs SSN: What Is the Difference?|The Australian TFN and the US SSN are not interchangeable, so how do they differ in a fullz?|fullz,identity|a tfn|ssn,australia|g
+pps-number-in-a-fullz|What Is a PPS Number in an Irish Fullz?|Ireland uses a PPS number rather than an SSN, so what is it and how does it appear in a fullz?|fullz,identity|a pps number|ireland,format|g
+bsn-vs-ssn-in-fullz|BSN vs SSN: How Do They Differ?|The Dutch BSN and the US SSN look similar and are not, so what actually separates them?|fullz,identity|a bsn|ssn,netherlands|g
+aadhaar-in-a-fullz|What Is Aadhaar in an Indian Fullz?|Aadhaar is a 12 digit number with its own rules, so how does it sit inside an Indian fullz?|fullz,identity|an aadhaar|pan,india|g
+cpf-in-a-fullz|What Is a CPF in a Brazilian Fullz?|The CPF is the Brazilian tax ID, so how does it appear in a fullz and what does it unlock?|fullz,identity|a cpf|brazil,serasa|g
+emirates-id-in-a-fullz|What Is an Emirates ID in a UAE Fullz?|The Emirates ID is the core of a UAE fullz, so what does it hold and how is it used?|fullz,identity|an emirates id|uae,bureau|g
+my-number-in-a-fullz|What Is a My Number in a Japanese Fullz?|Japan uses a 12 digit My Number, so how does it appear in a fullz and what does it tie to?|fullz,identity|a my number|japan,credit|g
+nric-in-a-fullz|What Is an NRIC in a Singapore Fullz?|The NRIC is the Singapore national ID, so what does it contain and how is it used in a fullz?|fullz,identity|an nric|singapore,format|g
+personnummer-in-a-fullz|What Is a Personnummer in a Swedish Fullz?|Sweden uses a personnummer with a checksum, so how does it sit inside a fullz?|fullz,identity|a personnummer|sweden,credit|g
+codice-fiscale-in-a-fullz|What Is a Codice Fiscale in an Italian Fullz?|Italy derives a tax code from the person, so how does it appear inside a fullz?|fullz,identity|a codice fiscale|italy,format|g
+fullz-phone-number-by-country|How Phone Numbers Differ Across Fullz|The phone format and the OTP behaviour change country to country, so what should you check in every fullz?|fullz,identity|a fullz phone|dial code,otp|g
+fullz-country-of-issue|How Do You Tell Where a Fullz Was Issued?|The address, the ID format and the phone all point to a country, so how do you actually identify where a fullz came from?|fullz,countries|a fullz record|country,format|g
+fullz-and-a-billing-country|Does the Billing Country Matter on a Fullz?|A country field follows the address, so how much does the billing country actually affect the outcome?|fullz,avs|a billing country|avs,country|g
+
+# --- Cluster C: what fullz are, definitions and legality ---
+what-are-fullz|What Are Fullz, Exactly?|Fullz get described as complete identity sets, so what are they actually and where did the term come from?|fullz,identity|a fullz record|definition,identity|g
+what-is-a-fullz|What Is a Fullz Record?|A fullz is one row of personal data, so what is actually inside a fullz record?|fullz,identity|a fullz record|fields,identity|g
+fullz-meaning|What Does the Word Fullz Mean?|The word sounds like slang because it is, so what does fullz actually mean in practice?|fullz,identity|a fullz record|slang,meaning|g
+what-does-a-fullz-contain|What Does a Fullz Actually Contain?|A fullz is not one fixed file, so what fields does a real fullz normally carry?|fullz,identity|a fullz record|fields,data|g
+fullz-fields-meaning|The Fields in a Fullz, Explained|Every field in a fullz has a purpose, so what do the common fields actually mean?|fullz,identity|a fullz field|fields,meaning|g
+fullz-vs-dumps|Fullz vs Dumps: What Is the Difference?|They get sold side by side and are not the same, so what separates a fullz from a dump?|fullz,dumps|a fullz record|dumps,tracks|g
+fullz-vs-cvv|Fullz vs CVV: What Is the Difference?|A CVV is a few digits and a fullz is a whole identity, so how do the two actually differ?|fullz,cvv|a fullz record|cvv,scope|g
+fullz-vs-logs|Fullz vs Logs: What Is the Difference?|A log is an access and a fullz is an identity, so what is actually different between them?|fullz,bank-logs|a fullz record|logs,access|g
+fullz-vs-dumps-and-logs|Fullz, Dumps and Logs Compared|Three products sold in the same shops, so how do fullz, dumps and logs actually compare?|fullz,dumps|a fullz record|dumps,logs|g
+are-fullz-illegal|Are Fullz Illegal?|Fullz move through unofficial channels, so is buying or using a fullz actually against the law?|fullz,identity|a fullz record|law,legality|g
+is-buying-fullz-legal|Is It Legal to Buy Fullz?|Nobody gets charged in most cases, so what is the actual legal position on buying fullz?|fullz,identity|a fullz record|legal,risk|g
+fullz-legal-status-usa|Are Fullz Illegal in the USA?|US law treats identity theft separately from the trade in data, so where do fullz actually stand legally?|fullz,identity|a US fullz|ftc,law|g
+fullz-legal-status-uk|Are Fullz Illegal in the UK?|UK law frames this as fraud and misuse of data, so what is the real legal position on fullz?|fullz,identity|a UK fullz|fraud,law|g
+do-fullz-include-cvv|Do Fullz Come With a CVV?|Some fullz carry the card details and some do not, so does a proper fullz include a CVV?|fullz,cvv|a fullz record|cvv,fields|g
+fullz-with-cvv|What Is a Fullz With CVV?|A fullz that carries card data is priced higher, so what exactly is a fullz with CVV?|fullz,cvv|a fullz with cvv|cvv,price|g
+fullz-with-dob|What Is a Fullz With DOB?|Date of birth is a key identity field, so why do fullz with DOB matter so much?|fullz,identity|a fullz with dob|dob,identity|g
+fullz-with-drivers-license|Do Fullz Come With a Drivers License?|Some fullz include licence details and some are just core data, so what should you expect?|fullz,identity|a fullz record|licence,documents|g
+fullz-with-ssn|What Is a Fullz With SSN?|SSN carrying fullz are the US benchmark, so what does a fullz with an SSN actually include?|fullz,identity|a fullz with ssn|ssn,us|g
+fullz-with-mothers-maiden-name|Does a Fullz Carry a Maiden Name?|Security questions often ask for it, so do fullz actually include a mother maiden name?|fullz,identity|a fullz record|security questions,identity|g
+fullz-with-credit-score|Do Fullz Come With a Credit Score?|Some vendors list a score and some do not, so can a fullz actually carry a credit score?|fullz,credit|a fullz record|credit score,credit file|g
+fullz-with-bank-login|What Is a Fullz With a Bank Login?|A bank log attached to a fullz is a bigger package, so what does a fullz with a bank login involve?|fullz,bank-logs|a fullz and a log|bank login,access|g
+fullz-with-email-access|Do Fullz Come With Email Access?|Email access is what makes a fullz auditable, so do fullz actually include the mailbox?|fullz,identity|a fullz email|email,access|g
+fullz-price|What Should a Fullz Cost?|Prices swing from a few dollars to hundreds, so what should a fair fullz actually cost?|fullz,pricing|a fullz record|price,value|g
+how-much-do-fullz-cost|How Much Do Fullz Cost by Country?|Price depends on the country and the fields included, so what do fullz actually cost?|fullz,pricing|a fullz record|price,country|g
+cheap-fullz-worth-it|Are Cheap Fullz Worth It?|Bulk fullz sell for pennies and half of them fail, so are cheap fullz actually worth buying?|fullz,pricing|a cheap fullz|price,quality|g
+fresh-vs-aged-fullz|Fresh Fullz vs Aged Fullz|Freshness and age change what a fullz is good for, so how do the two actually compare?|fullz,identity|an aged fullz|freshness,age|g
+aged-fullz-explained|What Is an Aged Fullz?|An aged fullz has history behind it, so what is an aged fullz and why does age matter?|fullz,identity|an aged fullz|age,history|g
+fullz-grades-explained|What Do Fullz Grades Mean?|Vendors grade fullz A to C, so what do those grades actually mean?|fullz,quality|a fullz grade|grades,quality|g
+grade-a-fullz|What Makes a Grade A Fullz?|Top graded fullz cost more, so what actually separates a grade A fullz from the rest?|fullz,quality|a fullz record|grade,quality|g
+how-fullz-are-pulled|How Are Fullz Actually Pulled?|Fullz come out of breaches and checkers, so how are fullz actually assembled?|fullz,identity|a fullz record|breach,source|g
+where-do-fullz-come-from|Where Do Fullz Come From?|Every fullz traces back to a source, so where do fullz actually originate?|fullz,identity|a fullz record|breach,source|g
+fullz-and-data-breaches|How Do Data Breaches Become Fullz?|A breach leaks fields and a fullz combines them, so how does a breach actually turn into a fullz?|fullz,security|a fullz record|breach,aggregation|g
+fullz-and-combolists|What Is a Combolist Doing in Fullz?|Combolists are email and password pairs, so how do they relate to a fullz?|fullz,identity|a combolist|combos,email|g
+fullz-line-format|What Is the Standard Fullz Format?|Fullz are written in a fixed line, so what is the standard fullz format and field order?|fullz,identity|a fullz line|format,fields|g
+how-to-read-a-fullz|How Do You Read a Fullz?|The line looks cryptic the first time, so how do you actually read a fullz correctly?|fullz,beginners|a fullz line|format,reading|g
+fullz-format-explained|The Fullz Format Explained Field by Field|Every position in the line means something, so what does each fullz field actually hold?|fullz,identity|a fullz line|format,fields|g
+what-a-fullz-is-not|What a Fullz Is Not|The term gets stretched to cover anything, so what is a fullz definitely not?|fullz,identity|a fullz record|definition,myths|g
+fullz-terms-explained|Fullz Terms Explained for Beginners|The vocabulary is half the confusion, so what do the common fullz terms actually mean?|fullz,beginners|a fullz record|terms,glossary|g
+fullz-myths|Fullz Myths That Refuse to Die|Old claims keep recycling online, so which fullz myths are actually wrong?|fullz,identity|a fullz record|myths,facts|g
+fullz-confusions|Fullz, Dumps, Logs and CVV: Untangling the Confusion|Four words used interchangeably in shops, so how do you separate them properly?|fullz,dumps|a fullz record|confusion,definitions|g
+
+# --- Cluster D: credit, identity and how fullz meet the system ---
+cpn-vs-fullz|CPN vs Fullz: What Is the Difference?|A CPN is built and a fullz is borrowed, so how do the two actually differ?|fullz,credit|a cpn|cpn,credit|g
+fullz-and-cpn|Can You Use a Fullz to Build a CPN?|A CPN needs consistent identity details, so can a fullz be the base for one?|fullz,credit|a fullz and a cpn|cpn,consistency|g
+synthetic-identity-vs-fullz|Synthetic Identity vs Fullz|One is real and one is assembled, so how does a synthetic identity differ from a fullz?|fullz,identity|a synthetic identity|synthetic,identity|g
+fullz-and-credit-bureaus|Which Credit Bureaus Matter for a Fullz?|The three US bureaus are not equal, so which ones actually matter when checking a fullz?|fullz,credit|a fullz credit file|equifax,experian|g
+fullz-equifax-experian-transunion|Equifax, Experian and TransUnion: What Changes?|Each bureau merges and reports differently, so what actually changes between them for a fullz?|fullz,credit|a credit file|bureaus,reporting|g
+fullz-and-credit-freeze|Should You Freeze Credit After a Fullz?|A freeze blocks new accounts, so does freezing actually help after a fullz leak?|fullz,credit|a credit freeze|freeze,privacy|g
+fullz-and-kyc|How Does KYC React to a Fullz?|KYC checks a document against a database, so how does a fullz actually behave against KYC?|fullz,kyc|a kyc check|kyc,documents|g
+passing-kyc-with-a-fullz|Can You Pass KYC With a Fullz?|A fullz is a real identity, so can it actually pass a modern KYC check?|fullz,kyc|a fullz identity|kyc,verification|g
+fullz-for-a-loan|Can You Use a Fullz for a Loan?|Loans need history and income, so where does a fullz actually fit?|fullz,credit|a fullz file|loan,credit|g
+fullz-for-a-credit-card|Can You Get a Credit Card With a Fullz?|Issuers score the file, so can a fullz actually support a new card application?|fullz,credit|a fullz file|application,scoring|g
+fullz-and-account-takeover|How Does a Fullz Cause Account Takeover?|The fullz carries the reset fields, so how does account takeover actually happen from one?|fullz,security|a fullz record|ato,reset|g
+fullz-and-paypal|Can You Use a Fullz on PayPal?|PayPal checks identity and history, so how does a fullz behave on PayPal?|fullz,identity|a fullz record|paypal,identity|g
+fullz-and-cashapp|How Does a Fullz Work on Cash App?|A wallet links to identity, so how does a fullz actually behave on Cash App?|fullz,identity|a fullz record|cash app,wallet|g
+fullz-and-a-bank-account|Can a Fullz Open a Bank Account?|Banks run their own checks, so can a fullz actually be used to open an account?|fullz,banks|a fullz record|bank account,kyc|g
+fullz-and-address-history|Why Address History Matters in a Fullz|Lenders read the address trail, so why does address history matter in a fullz?|fullz,credit|an address history|history,lenders|g
+fullz-and-a-phone-number|Why a Phone Number Matters in a Fullz|The phone carries OTP and tenure, so why is the number such an important fullz field?|fullz,identity|a fullz phone number|phone,otp|g
+fullz-and-two-factor-auth|How Does 2FA Break a Fullz?|Two factor puts a second gate in the way, so how does 2FA actually break a fullz run?|fullz,security|a 2fa step|2fa,otp|g
+fullz-and-sms-otp|How Do You Handle SMS OTP With a Fullz?|The number is not always yours, so how do people actually clear an SMS OTP?|fullz,otp|an sms otp|otp,esim|g
+fullz-and-esim|Using an eSIM Number With a Fullz|A virtual number can receive the code, so how are eSIM numbers used with fullz?|fullz,otp|an esim number|esim,otp|g
+fullz-email-access|Why Email Access Matters With a Fullz|The mailbox is the recovery route, so why does email access matter so much?|fullz,security|a fullz email|email,recovery|g
+fullz-and-ssn-trace|What Is an SSN Trace From a Fullz?|An SSN trace rebuilds an address history, so what does one actually show?|fullz,identity|an ssn trace|trace,history|g
+fullz-and-identity-theft|When Does a Fullz Become Identity Theft?|Possession is not theft, so when does a fullz actually turn into identity theft?|fullz,identity|a fullz record|theft,definition|g
+fullz-and-credit-monitoring|Does Credit Monitoring Catch a Fullz?|Alerts tell you after the fact, so does monitoring actually catch fullz misuse?|fullz,credit|a credit alert|monitoring,alerts|g
+fullz-and-fraud-alerts|Should You Add a Fraud Alert to Your File?|A fraud alert forces extra checks, so does it help after a fullz leak?|fullz,credit|a fraud alert|alert,checks|g
+fullz-and-having-been-pwned|How Do You Check if Your Details Are in a Fullz?|Breach checkers list leaked fields, so how do you actually check if a fullz carries your data?|fullz,security|a breach check|breach,checker|g
+fullz-and-the-ftc|What Does the FTC Say About Fullz?|The FTC tracks identity theft complaints, so what is the official line on fullz?|fullz,identity|an ftc complaint|ftc,report|g
+reporting-fullz-fraud-ic3|How Do You Report Fullz Fraud to the IC3?|The FBI runs the IC3 for internet crime, so how do you actually file a fullz report?|fullz,identity|an ic3 report|ic3,report|g
+fullz-and-gdpr|Does GDPR Cover Fullz?|A fullz is personal data, so does GDPR actually cover fullz in the EU?|fullz,identity|a gdpr request|gdpr,privacy|g
+fullz-and-uk-data-protection|Does UK Data Protection Cover Fullz?|The UK keeps its own data law after Brexit, so does it actually cover fullz?|fullz,identity|a uk subject request|uk,data law|g
+fullz-and-thin-credit-files|What Is a Thin File in a Fullz?|Some fullz have barely any history, so what is a thin file and why does it matter?|fullz,credit|a thin file|credit,history|g
+fullz-and-score-lines|Why Score Lines Differ Between Fullz Sources|Scores never match source to source, so why do score lines differ so much?|fullz,credit|a credit score|score,variance|g
+fullz-and-a-credit-file|Reading a Credit File Behind a Fullz|The file is the real asset, so how do you actually read a credit file behind a fullz?|fullz,credit|a credit file|file,reading|g
+fullz-and-address-only|What Is an Address Only Fullz?|Some fullz are just an address and a name, so what is an address only fullz good for?|fullz,identity|an address only fullz|address,minimal|g
+fullz-and-date-of-birth|Why Date of Birth Is a Core Fullz Field|DOB anchors the identity, so why does one date matter so much in a fullz?|fullz,identity|a date of birth|dob,anchor|g
+fullz-and-national-id|How Important Is the National ID in a Fullz?|The national ID is the strongest field, so how much does it actually matter?|fullz,identity|a national id|national id,identity|g
+
+# --- Cluster E: using a fullz in practice ---
+how-to-use-a-fullz|How Do You Actually Use a Fullz?|A fullz is a set of details before it is a purchase, so how do you use one from start to finish?|fullz,carding|a fullz record|usage,method|g
+using-a-fullz-on-a-website|Using a Fullz on a Website, Step by Step|The order matters as much as the data, so what is the correct order of steps with a fullz?|fullz,carding|a fullz record|steps,checkout|g
+testing-a-fullz|How Do You Test a Fullz?|You should not learn on a big order, so how do you actually test a fullz safely?|fullz,carding|a fullz record|test,small order|g
+fullz-success-rate|What Success Rate Should a Fullz Have?|Vendors quote rosy numbers, so what is a realistic success rate for a fullz?|fullz,carding|a fullz record|success rate,expectation|g
+why-a-fullz-declines|Why Does a Fullz Decline?|A decline is a decision, not a verdict on the fullz, so what actually causes it?|fullz,declines|a declined order|decline,reason|g
+fullz-and-avs-mismatch|Why an AVS Mismatch Kills a Fullz Order|AVS compares the address, so how does a mismatch actually kill a fullz order?|fullz,avs|a fullz address|avs,mismatch|g
+fullz-and-non-vbv|Using a Non VBV Fullz|Non VBV removes one challenge, so what changes when a fullz is non VBV?|fullz,non-vbv-cards|a non vbv fullz|non vbv,challenge|g
+fullz-and-3ds|How Does 3DS Affect a Fullz Order?|3DS asks the issuer, so how does it actually change a fullz order?|fullz,3ds|a 3ds step|3ds,challenge|g
+fullz-and-otp|How Do You Clear an OTP With a Fullz?|The code goes to the registered number, so how do you actually clear an OTP?|fullz,otp|an otp|otp,number|g
+fullz-billing-address|Does the Billing Address Have to Match the Fullz?|The billing address follows the card and the shipping does not, so what must actually match?|fullz,avs|a billing address|billing,avs|g
+fullz-shipping-address|Where Should a Fullz Order Actually Ship?|The drop and the billing address are separate, so where should a fullz order actually be sent?|fullz,drops|a shipping address|shipping,drop|g
+fullz-without-cvv|Can You Use a Fullz With No CVV?|Some sites never ask for the code, so how do you use a fullz with no CVV?|fullz,cvv|a fullz without cvv|cvv,site|g
+fullz-without-otp|Using a Fullz With No OTP|Non OTP ranges skip the code, so how do you use a fullz when there is no OTP?|fullz,otp|a fullz without otp|otp,non vbv|g
+fullz-and-opsec|What Opsec Does a Fullz Run Need?|The details are only half the work, so what opsec does a fullz run actually need?|fullz,opsec|a fullz setup|opsec,discipline|g
+fullz-and-antidetect|Do You Need an Antidetect Browser for Fullz?|Fingerprints link accounts, so do you actually need an antidetect browser with a fullz?|fullz,opsec|an antidetect browser|fingerprint,antidetect|g
+fullz-and-a-matching-proxy|Why the Proxy Country Should Match the Fullz|The IP and the address should agree, so why does the proxy country actually matter?|fullz,opsec|a matching proxy|proxy,country|g
+fullz-and-vpn-country|Does a VPN Country Matter With a Fullz?|A wrong country IP looks odd, so does the VPN country actually matter?|fullz,opsec|a vpn country|vpn,country|g
+fullz-and-browser-fingerprint|How Does a Browser Fingerprint Betray a Fullz?|The fingerprint outlives the cookie, so how does it actually betray a fullz run?|fullz,opsec|a browser fingerprint|fingerprint,linkage|g
+fullz-and-cookies|Do Cookies Matter When Using a Fullz?|Cookies tie sessions together, so do they actually matter on a fullz run?|fullz,opsec|a browser session|cookies,session|g
+fullz-for-digital-goods|Using a Fullz for Digital Goods|Digital goods deliver instantly, so how does a fullz order behave on digital goods?|fullz,carding|a digital order|digital,instant|g
+fullz-for-physical-goods|Using a Fullz for Physical Goods|Physical goods add shipping and drops, so what changes with a fullz on physical orders?|fullz,drops|a physical order|shipping,drops|g
+fullz-small-tickets|Why Small Ticket Orders Suit a New Fullz|Small orders reveal behaviour cheaply, so why do small tickets suit a new fullz?|fullz,carding|a small order|small ticket,test|g
+fullz-high-tickets|When a High Ticket Fullz Order Makes Sense|High tickets lift the risk, so when does a high ticket fullz order actually make sense?|fullz,carding|a high ticket order|high ticket,risk|g
+fullz-and-timezone|Why the Timezone Should Match the Fullz|A wrong clock is a signal, so why does the timezone actually matter?|fullz,opsec|a timezone|timezone,signals|g
+fullz-and-ip-matching|Should the IP Match the Fullz Address?|The IP city and the address should agree, so how closely should the IP match?|fullz,opsec|a matching ip|ip,geo|g
+fullz-and-drops|How Do Drops Fit a Fullz Run?|The drop takes the goods and the fullz takes the check, so how do the two fit together?|fullz,drops|a drop address|drops,delivery|g
+fullz-and-reship|What Is Reshipping in a Fullz Run?|A reshipper moves goods onward, so where does reshipping fit a fullz run?|fullz,drops|a reshipper|reship,forwarding|g
+fullz-and-forwarding|How Does Parcel Forwarding Work With a Fullz?|Forwarders bridge two countries, so how does forwarding actually work with a fullz?|fullz,drops|a forwarder|forwarding,address|g
+fullz-and-atm-withdrawals|Withdrawing Cash With a Fullz and a PIN|A PIN carrying fullz unlocks cash, so how does an ATM withdrawal actually work?|fullz,cashout|a pin fullz|pin,atm|g
+fullz-with-a-pin|What Is a Fullz With a PIN?|A PIN fullz covers cash as well as card not present, so what does one actually allow?|fullz,cashout|a fullz with pin|pin,cash|g
+fullz-and-a-bank-drop|Matching a Fullz to a Bank Drop|The name on the fullz and the account should agree, so how do you match them safely?|fullz,banks|a bank drop|bank drop,names|g
+fullz-and-return-windows|Do Return Windows Matter in a Fullz Run?|A return can double the yield, so do return windows actually matter?|fullz,carding|a return window|returns,window|g
+fullz-first-order|What Should a First Fullz Order Look Like?|The first order teaches the most, so what should a beginner actually try first?|fullz,beginners|a first order|first order,beginners|g
+cashing-out-a-fullz|How Do You Cash Out a Fullz?|The exit is where value is realised, so how do you actually cash out a fullz cleanly?|fullz,cashout|a cashout route|cashout,exit|g
+fullz-and-velocity-checks|What Are Velocity Checks Telling You About a Fullz?|Issuers count activity over time, so what are velocity checks actually flagging?|fullz,declines|a velocity check|velocity,checks|g
+
+# --- Cluster F: beginners, scams, community, risk engines and the future ---
+first-fullz-for-a-beginner|Which Fullz Should a Beginner Buy First?|The first purchase sets the tone, so which fullz should a beginner actually start with?|fullz,beginners|a first fullz|beginner,choice|g
+beginner-fullz-mistakes|The Fullz Mistakes Beginners Keep Making|The same errors recur on every board, so which fullz mistakes should beginners avoid?|fullz,beginners|a fullz run|mistakes,beginners|g
+how-to-avoid-fullz-scams|How Do You Avoid Fullz Scams?|Sellers vanish and files mismatch, so how do you actually avoid fullz scams?|fullz,scams|a fullz vendor|scams,vendors|g
+fullz-scams-explained|The Most Common Fullz Scams Explained|Fake files and fake vouches are everywhere, so how do the common fullz scams actually work?|fullz,scams|a fullz vendor|scams,fake|g
+spot-a-fake-fullz|How Do You Spot a Fake Fullz?|A copied line is not a fresh fullz, so how do you actually spot a fake one?|fullz,quality|a fullz record|fake,verification|g
+fullz-vendor-trust|How Do You Trust a Fullz Vendor?|Reviews are easy to fake, so how do you actually judge a fullz vendor?|fullz,vendors|a fullz vendor|trust,vendor|g
+where-to-buy-fullz|Where Do People Actually Buy Fullz?|Shops, forums and chats all sell them, so where do people actually buy fullz?|fullz,markets|a fullz shop|shops,markets|g
+are-fullz-shops-legit|Are Fullz Shops Legitimate?|Most are just sellers with a site, so are fullz shops actually legitimate?|fullz,markets|a fullz shop|legitimacy,shops|g
+fullz-checklist|A Fullz Checklist Before You Buy|Ten minutes of checking saves a bad purchase, so what should be on a fullz checklist?|fullz,beginners|a fullz record|checklist,verification|g
+fullz-faq|Fullz: The Questions Everyone Asks|The same questions come up weekly, so what are the common fullz questions and answers?|fullz,beginners|a fullz record|faq,questions|g
+fullz-tips|Ten Fullz Tips Worth Keeping|Small habits beat big theories, so which fullz tips actually hold up?|fullz,beginners|a fullz run|tips,habits|g
+fullz-jargon-decoded|Fullz Jargon Decoded|The slang is a barrier for newcomers, so what does the fullz jargon actually mean?|fullz,beginners|a fullz record|jargon,terms|g
+free-fullz-sites|Are Free Fullz Sites Any Good?|Free lookups promise a lot, so are free fullz sites actually any good?|fullz,tools|a free lookup|free,lookup|g
+fullz-checkers|What Do Fullz Checkers Actually Check?|A checker validates, it does not guarantee, so what do fullz checkers actually do?|fullz,tools|a fullz checker|checkers,limits|g
+fullz-and-bins|How Does the BIN Relate to a Fullz?|The BIN is card, not person, so how does it actually relate to a fullz?|fullz,bins|a bin|bin,card|g
+fullz-in-2026|Fullz in 2026: What Has Actually Changed?|Risk engines moved faster than the data trade, so what has actually changed about fullz in 2026?|fullz,security|a fullz record|2026,change|g
+fullz-outlook-2026|The 2026 Outlook for Fullz|More automation and more 3DS exemptions, so where are fullz actually heading?|fullz,security|a fullz record|outlook,2026|g
+fullz-and-ai-fraud-scoring|How AI Fraud Scoring Reads a Fullz|Models score behaviour and not fields, so how does AI actually read a fullz?|fullz,security|a fraud score|ai,scoring|g
+fullz-and-open-banking|Does Open Banking Change Fullz?|Open banking checks the account, so does it actually change how fullz work?|fullz,payments|an open banking check|open banking,accounts|g
+fullz-and-psd3|How Does PSD3 Affect Fullz?|PSD3 rewrites SCA friction, so how does it actually affect fullz orders?|fullz,3ds|a psd3 rule|psd3,sca|g
+fullz-and-instant-payments|Do Instant Payments Change Fullz Cashout?|Instant rails settle in seconds, so how do they change fullz cashout?|fullz,cashout|an instant rail|instant,settlement|g
+fullz-future|What Is the Future of Fullz?|Tokenisation and AI squeeze the old model, so what is actually ahead for fullz?|fullz,security|a fullz record|future,tokenisation|g
+fullz-and-tokenisation|Does Tokenisation Kill Fullz?|A token replaces the PAN, so does tokenisation actually kill fullz?|fullz,cards|a network token|tokenisation,pan|g
+fullz-and-biometrics|How Do Biometrics Affect Fullz?|Face and finger checks raise the bar, so how do biometrics actually affect fullz?|fullz,security|a biometric check|biometrics,kyc|g
+fullz-and-passkeys|Do Passkeys Change Fullz Logins?|Passkeys remove the password, so do they actually change fullz logins?|fullz,security|a passkey|passkeys,login|g
+are-fullz-still-worth-it|Are Fullz Still Worth It in 2026?|Every year someone declares fullz dead, so are they still actually worth it?|fullz,beginners|a fullz record|value,2026|g
+fullz-vs-a-credit-card-only|Fullz vs Card Details Only|A fullz is an identity and a card is a number, so when do you actually need the full fullz?|fullz,cards|a fullz record|identity,card|g
+fullz-story|What a Real Fullz Run Looks Like|Theory collapses on contact, so what does an actual fullz run really look like?|fullz,carding|a fullz run|story,walkthrough|g
+how-do-fullz-fit-together|How Do the Fullz Fields Fit Together?|Each field supports the next, so how do the fullz fields actually fit together?|fullz,identity|a fullz record|fields,logic|g
+fullz-and-identity-graph|The Identity Graph Behind a Fullz|Data brokers link fragments, so what is the identity graph behind a fullz?|fullz,security|an identity graph|graph,linkage|g
+fullz-and-device-graph|What Is a Device Graph Doing to Fullz?|Shared attributes link accounts, so how does a device graph actually catch a fullz?|fullz,security|a device graph|device,linkage|g
+fullz-and-reuse-detection|How Does Reuse Detection Catch a Fullz?|The same details reappear, so how does reuse detection actually flag a fullz?|fullz,security|a reuse rule|reuse,detection|g
+fullz-and-fraud-engines|How Do Fraud Engines Score a Fullz Order?|The engine scores the session, so how does it actually decide on a fullz order?|fullz,security|a fraud engine|engine,scoring|g
+fullz-and-risk-scores|Reading a Risk Score on a Fullz Order|A score is a probability, so how should you actually read one?|fullz,security|a risk score|risk,score|g
+fullz-and-issuer-risk-appetite|How Issuer Risk Appetite Shapes a Fullz Order|Every issuer has an appetite, so how does it actually shape the outcome?|fullz,banks|an issuer profile|issuer,appetite|g
+fullz-and-acquiring-banks|What Does the Acquiring Bank See on a Fullz Order?|The acquirer sees the merchant side, so what does it actually see?|fullz,banks|an acquirer|acquirer,merchant|g
+fullz-and-3ds-exemptions|Do 3DS Exemptions Help a Fullz Order?|Exemptions skip the challenge, so when do they actually help?|fullz,3ds|a trustlist|exemptions,trustlist|g
+fullz-and-subscriptions|Using a Fullz for Subscriptions|Recurring charges test longevity, so how do fullz work on subscriptions?|fullz,carding|a subscription|subscription,recurring|g
+fullz-and-gift-cards|Using a Fullz to Buy Gift Cards|Gift cards are bearer value, so how does a fullz fit a gift card run?|fullz,gift-cards|a gift card|gift card,resale|g
+fullz-and-a-dispute|What Happens If a Fullz Order Is Disputed?|A chargeback reverses the money, so what actually happens on a fullz dispute?|fullz,banks|a dispute|chargeback,dispute|g
