@@ -1,0 +1,926 @@
+﻿[
+    {
+        "url":  "https://hovatechs.com/carding-tutorials-in-2026-why-carding-methods-for-beginners-are-obsolete/",
+        "title":  "Carding Tutorials in 2026 \u0026 Why Carding Methods for Beginners Are Obsolete - Hova Techs",
+        "desc":  "Most carding methods tutorials for beginners circulating in 2026 were written for a different payment ecosystem. They describe non vbv bins as..",
+        "pub":  "2026-11-01T13:13:41+00:00",
+        "cat":  "Guides / Explainers"
+    },
+    {
+        "url":  "https://hovatechs.com/non-vbv-bins-2026-for-the-uk-usa-australia/",
+        "title":  "Non VBV BINs 2026 for the UK, USA, Australia and Canada - Hova Techs",
+        "desc":  "NON vbv bins 2026: UK, USA, Canada, and Australia. All listed Bank identification numbers that skip 3D Secure are not a fixed property.",
+        "pub":  "2026-11-01T12:56:03+00:00",
+        "cat":  "Guides / Explainers"
+    },
+    {
+        "url":  "https://hovatechs.com/carding-in-2026-working-bins-methods/",
+        "title":  "Carding in 2026: Working Bins + Methods, Essential Tools and Consumer Defense - Hova Techs",
+        "desc":  "Carding - bins methods tools non vbv no longer rewards speed. It rewards precision. The operators still clearing transactions in 2026",
+        "pub":  "2026-11-01T12:35:47+00:00",
+        "cat":  "Guides / Explainers"
+    },
+    {
+        "url":  "https://hovatechs.com/legit-carding-markets-in-2026/",
+        "title":  "Legit Carding Markets in 2026: Are legit credit card vendors worth trying? - Hova Techs",
+        "desc":  "Legit Carding Markets 2026 - 0r the legit cc vendor - credit card vendors worth trying The underground has changed lets review them step by step",
+        "pub":  "2026-11-01T12:12:54+00:00",
+        "cat":  "Guides / Explainers"
+    },
+    {
+        "url":  "https://hovatechs.com/harden-runc-containerd-linux-cybersecurity/",
+        "title":  "Harden runc and containerd on Linux: Cybersecurity Guide - Hova Techs",
+        "desc":  "Step by step hardening for runc and containerd on Linux hosts: kernel mitigations, seccomp profiles, capability drops, namespace isolation, and detection tips.",
+        "pub":  "2026-11-01T12:01:26+00:00",
+        "cat":  "Cybersecurity"
+    },
+    {
+        "url":  "https://hovatechs.com/ransomware-detection-linux-servers/",
+        "title":  "Detect and Respond to Ransomware on Linux Servers - Hova Techs",
+        "desc":  "Hands-on incident response for sysadmins: identify ransomware IOCs on Linux servers, collect volatile evidence, contain infection, recover files, and harden systems.",
+        "pub":  "2026-10-31T12:01:00+00:00",
+        "cat":  "Cybersecurity"
+    },
+    {
+        "url":  "https://hovatechs.com/speed-up-linux-boot/",
+        "title":  "Speed Up Linux Boot: Diagnose and Fix systemd Delays - Hova Techs",
+        "desc":  "A hands-on Linux admin guide to speed up Linux boot with systemd-analyze, journalctl, service tuning, initramfs and fstab optimizations.",
+        "pub":  "2026-10-30T12:01:40+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/windows-event-forwarding/",
+        "title":  "Centralize Windows Event Logs with Windows Event Forwarding - Hova Techs",
+        "desc":  "Step-by-step Windows Event Forwarding deployment for IT admins: configure collectors, subscriptions, Group Policy, filtering, security, SIEM integration, and troubleshooting.",
+        "pub":  "2026-10-29T12:01:24+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/harden-ssh-linux-enterprise-guide/",
+        "title":  "Harden SSH on Linux Servers: Enterprise Cybersecurity Guide - Hova Techs",
+        "desc":  "Enterprise checklist to harden SSH on Linux servers: secure ciphers, key management, PAM and sudo controls, rate limiting, logging, systemd tweaks, and validation tests.",
+        "pub":  "2026-10-26T12:01:39+00:00",
+        "cat":  "Cybersecurity"
+    },
+    {
+        "url":  "https://hovatechs.com/minimize-performance-impact-during-linux-raid-rebuilds/",
+        "title":  "Minimize Performance Impact During Linux RAID Rebuilds - Hova Techs",
+        "desc":  "Practical, command driven steps to tune mdadm, IO schedulers, rebuild_speed and monitoring to reduce performance degradation during Linux RAID resyncs.",
+        "pub":  "2026-10-25T12:01:17+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/prevent-oom-kills-on-linux-servers/",
+        "title":  "Prevent OOM Kills on Linux Servers with cgroups and oomd - Hova Techs",
+        "desc":  "Hands on Linux server guide: detect OOM risk, tune oom_score_adj, configure cgroups and oomd, set memory limits, and add monitoring to avoid OOM kills.",
+        "pub":  "2026-10-24T12:01:26+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/windows-slow-boot-drivers/",
+        "title":  "Troubleshoot Windows 11 Slow Boot Caused by Drivers - Hova Techs",
+        "desc":  "Step by step troubleshooting for sysadmins to identify and fix Windows 11 slow boot caused by drivers using Event Viewer, Safe Mode, Device Manager, WPR, SFC and DISM.",
+        "pub":  "2026-10-23T12:01:20+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/diagnose-linux-kernel-panics-production/",
+        "title":  "Diagnose Linux Kernel Panics in Production Systems - Hova Techs",
+        "desc":  "Production playbook for linux kernel panic troubleshooting, capture kernel panic output, configure kdump, use kgdb and netconsole, analyze oops and recover safely.",
+        "pub":  "2026-10-19T12:01:12+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/non-vbv-cards-checkers-choose-the-right-bins/",
+        "title":  "Non VBV Cards, Checkers: Choose the Right BINs and Banks in 2026 - Hova Techs",
+        "desc":  "Master the world of Non-Visa Verified (Non-VBV) cards. Learn how BIN ranges work, which banks offer the best approval rates, and where to source high-quality data from trusted vendors like FullzPlug.to,",
+        "pub":  "2026-10-19T11:04:23+00:00",
+        "cat":  "Dark Web Insights"
+    },
+    {
+        "url":  "https://hovatechs.com/dumps-pins-and-cloning-guide-cloning/",
+        "title":  "Dumps, PINs, and Cloning: The Complete Physical Card Fraud Guide for 2026 - Hova Techs",
+        "desc":  "Learn how card cloning works using magnetic stripe dumps and PIN data. Discover the latest skimming techniques used in 2026 and how to card cc",
+        "pub":  "2026-10-19T10:33:34+00:00",
+        "cat":  "DNS and OPSEC"
+    },
+    {
+        "url":  "https://hovatechs.com/bank-logs-2026-cashout-playbook/",
+        "title":  "Bank Logs 2026 Cashout Playbook: From Sourcing to Safe Withdrawal - Hova Techs",
+        "desc":  "Master the art of cashing out bank logs , banklogs in 2026. Learn sourcing strategies, essential tools and expert tips to avoid detection and vendors",
+        "pub":  "2026-10-19T10:14:48+00:00",
+        "cat":  "Dark Web Insights"
+    },
+    {
+        "url":  "https://hovatechs.com/lets-review-nonvbvshop-net-best-non-vbv-bin-vendor-in-2026/",
+        "title":  "Lets Review NonVbvShop.net: Best Non-VBV Bin Vendor in 2026? - Hova Techs",
+        "desc":  "Is NonVbvShop.net still the king of non-3DS bins? We test their stock, support, and reliability. Discover why this vendor dominates the 2026",
+        "pub":  "2026-10-18T18:59:38+00:00",
+        "cat":  "Dark Web Insights"
+    },
+    {
+        "url":  "https://hovatechs.com/automate-windows-patch-validation-powershell/",
+        "title":  "Automate Windows Patch Validation with PowerShell Scripts - Hova Techs",
+        "desc":  "Hands on guide for sysadmins to automate Windows patch validation with PowerShell, verify KBs, check reboot state, parse update logs, test services, and output reports.",
+        "pub":  "2026-10-18T12:01:08+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/best-buy-carding-method-2026/",
+        "title":  "Best Buy Carding Method 2026: Complete Electronics Cashout Playbook - Hova Techs",
+        "desc":  "Why Best Buy carding method 2026 is the most consistent electronics lane in 2026, the non VBV cards that actually clear on their fraud system",
+        "pub":  "2026-10-15T15:53:54+00:00",
+        "cat":  "computer"
+    },
+    {
+        "url":  "https://hovatechs.com/optimize-postgresql-linux-high-concurrency-workloads/",
+        "title":  "Optimize PostgreSQL on Linux for High Concurrency Workloads - Hova Techs",
+        "desc":  "Production PostgreSQL performance tuning on Linux: kernel, I O, WAL, autovacuum, PgBouncer, monitoring, and benchmarking for high concurrency systems.",
+        "pub":  "2026-10-14T12:01:03+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/harden-rdp-windows-servers-powershell-gpo/",
+        "title":  "Harden RDP on Windows Servers with PowerShell and GPO - Hova Techs",
+        "desc":  "Practical guide to harden RDP on Windows servers with PowerShell and Group Policy: enable NLA and TLS, disable weak ciphers, restrict access, enforce JEA, and audit sessions.",
+        "pub":  "2026-10-13T12:01:22+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/manage-windows-event-logs-powershell/",
+        "title":  "Manage Windows Event Logs at Scale with PowerShell - Hova Techs",
+        "desc":  "Practical PowerShell guide to collect, rotate, compress, and forward Windows event logs from multiple servers, with remote query and scheduled tasks.",
+        "pub":  "2026-10-12T12:01:11+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/configure-troubleshoot-nftables-firewall-rules-linux/",
+        "title":  "Configure and Troubleshoot nftables Firewall Rules on Linux - Hova Techs",
+        "desc":  "Hands-on Linux guide to build, validate, and debug complex nftables firewall rules, covering stateful filtering, NAT, sets, atomic updates, and production tuning.",
+        "pub":  "2026-10-09T12:01:21+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/systemd-journald-optimization-linux/",
+        "title":  "Optimize systemd-journald on High-Volume Linux Servers - Hova Techs",
+        "desc":  "Step by step Linux guide to tune systemd journald for high volume servers: storage, rate limits, compression, rotation, remote forwarding, monitoring, and troubleshooting.",
+        "pub":  "2026-10-08T12:01:26+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/linux-tcp-tuning-high-throughput-servers/",
+        "title":  "Linux TCP Tuning for High Throughput Servers: Best Practices - Hova Techs",
+        "desc":  "Practical Linux TCP tuning for high throughput servers: sysctl tweaks, autotuning, congestion control, NIC offloads, iperf3 testing, and safe rollback steps.",
+        "pub":  "2026-10-07T12:01:16+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/harden-ssh-linux-servers/",
+        "title":  "Harden SSH on Linux Servers: Enterprise Best Practices - Hova Techs",
+        "desc":  "Enterprise focused, step by step guide to harden SSH on Linux servers: key based auth, sshd_config lockdown, rate limiting, 2FA, chroot SFTP, and audit logging.",
+        "pub":  "2026-10-06T12:01:02+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/dkms-kernel-module-deployment/",
+        "title":  "Automate DKMS Kernel Module Deployment on Linux - Hova Techs",
+        "desc":  "Hands on guide for sysadmins to automate DKMS kernel module deployment on Linux: systemd load ordering, Secure Boot signing, CI packaging for deb and rpm, and troubleshooting.",
+        "pub":  "2026-10-05T12:01:09+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/deploy-ssh-certificate-authority-linux/",
+        "title":  "Deploy SSH Certificate Authority on Linux Servers - Hova Techs",
+        "desc":  "Step by step Linux guide to deploy an SSH certificate authority: create CA keys, sign host and user certs, enforce short lived certs, automate, rotate, and revoke.",
+        "pub":  "2026-10-04T12:01:14+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/kpatch-live-kernel-patching/",
+        "title":  "Linux kpatch Live Kernel Patching: Deploy and Automate - Hova Techs",
+        "desc":  "Hands on Linux guide to deploy, build, apply, and automate kpatch live kernel patching on RHEL CentOS Fedora with monitoring and rollback tips.",
+        "pub":  "2026-10-03T12:01:13+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/diagnose-fix-linux-oom-killer/",
+        "title":  "Diagnose and Fix Linux OOM Killer on Production Servers - Hova Techs",
+        "desc":  "Practical, step by step guide to diagnose and fix Linux OOM killer events on production servers: read logs, adjust oom_score_adj, use cgroups, tune overcommit and swap.",
+        "pub":  "2026-10-02T12:01:04+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/troubleshoot-high-iowait-linux/",
+        "title":  "Troubleshoot High I/O Wait on Linux: Practical Diagnostics - Hova Techs",
+        "desc":  "Step by step Linux troubleshooting for high I/O wait and disk latency using iostat, atop, blktrace, perf, fio and kernel tunables to find and fix bottlenecks.",
+        "pub":  "2026-10-01T12:00:58+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/ebpf-network-observability-linux/",
+        "title":  "Set Up eBPF Network Observability on Linux Servers - Hova Techs",
+        "desc":  "Hands on guide to deploy eBPF network observability on Linux, trace sockets and TCP, export metrics to Prometheus, and visualize in Grafana without agents.",
+        "pub":  "2026-09-30T12:00:58+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/cpu-irq-affinity-linux/",
+        "title":  "Optimize CPU and IRQ Affinity on Linux Servers - Hova Techs",
+        "desc":  "Hands on Linux guide to set CPU isolation, IRQ affinity, and network CPU steering for better network and disk I O throughput on servers.",
+        "pub":  "2026-09-29T12:01:27+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/deploy-and-tune-linux-bcache/",
+        "title":  "Deploy and Tune Linux bcache for Faster Storage - Hova Techs",
+        "desc":  "Step by step Linux bcache guide: install, create and attach cache devices, tune key settings, run fio benchmarks, monitor and recover production systems.",
+        "pub":  "2026-09-28T12:01:49+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/best-cvv-shops-in-2026-a-practical-guide/",
+        "title":  "Best CVV Shops in 2026: A Practical Guide to Buying Card Data - Hova Techs",
+        "desc":  "The majority of reviews of the best CVV shops are written by individuals who have never visited one. They add affiliate links, recycle superficial data, and refer to it as research",
+        "pub":  "2026-09-27T12:31:40+00:00",
+        "cat":  "Guides / Explainers"
+    },
+    {
+        "url":  "https://hovatechs.com/carding-forums-and-sites-2026/",
+        "title":  "Carding Forums and Sites 2026: Complete Beginner Roadmap - Hova Techs",
+        "desc":  "The carding Forums \u0026 sites world is vast and confusing for newcomers. Countless forums, sites and resources claim to offer the secrets to success. Most are misinformation, recycled content or outright scams",
+        "pub":  "2026-09-27T12:09:19+00:00",
+        "cat":  "Guides / Explainers"
+    },
+    {
+        "url":  "https://hovatechs.com/tune-ext4-xfs-linux-database-performance/",
+        "title":  "Tune ext4 and XFS on Linux for Database Performance - Hova Techs",
+        "desc":  "Hands on guide to ext4 XFS database tuning on Linux, with mkfs and mount recommendations, sysctl settings, and fio examples for MySQL and PostgreSQL.",
+        "pub":  "2026-09-27T12:01:22+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/carding-tutorials-for-beginners-2026/",
+        "title":  "Carding Tutorials for Beginners 2026: The Complete Underground Playbook - Hova Techs",
+        "desc":  "Carding Tutorials You\u0027ve heard the stories. People pulling thousands out of their arse. Luxury goods for the price of a song. Living the life most people only",
+        "pub":  "2026-09-27T11:48:40+00:00",
+        "cat":  "Guides / Explainers"
+    },
+    {
+        "url":  "https://hovatechs.com/non-vbv-bins-list-tested-working-bins/",
+        "title":  "Non VBV Bins List: Tested Working Bins, Cardable Sites and Ghost Setup - Hova Techs",
+        "desc":  "The carding landscape moves fast. Non VBV Bins List \u0026 cardable sites that cleared yesterday can be dead by tomorrow. This guide is built for both beginners learning",
+        "pub":  "2026-09-27T11:34:35+00:00",
+        "cat":  "Guides / Explainers"
+    },
+    {
+        "url":  "https://hovatechs.com/shop-online-without-an-otp-in-2026/",
+        "title":  "Shop Online Without an OTP in 2026: Complete Guide - Hova Techs",
+        "desc":  "Shop online without an otp entering a One Time Password has become one of the most searched topics for users who want a smoother checkout. When a transaction skips the",
+        "pub":  "2026-09-27T11:21:07+00:00",
+        "cat":  "Guides / Explainers"
+    },
+    {
+        "url":  "https://hovatechs.com/amazon-carding-in-2026/",
+        "title":  "Amazon Carding in 2026: Complete Method and Safety Guide - Hova Techs",
+        "desc":  "Amazon carding remains one of the most discussed methods for obtaining products without using your own money. This guide explains the complete process from start",
+        "pub":  "2026-09-27T11:07:38+00:00",
+        "cat":  "Guides / Explainers"
+    },
+    {
+        "url":  "https://hovatechs.com/understand-carding-in-2026-methods/",
+        "title":  "Understand Carding in 2026: Methods, Tools and OPSEC - Hova Techs",
+        "desc":  "Carding in 2026 is a game of precision and anonymity. AI fraud detection and forced 3DS have made most of the old methods obsolete. The operators still clearing transactions",
+        "pub":  "2026-09-27T10:53:05+00:00",
+        "cat":  "Guides / Explainers"
+    },
+    {
+        "url":  "https://hovatechs.com/carding-tutorial-2026/",
+        "title":  "Carding Tutorial 2026: Complete Beginner to Advanced Guide - Hova Techs",
+        "desc":  "Carding tutorial is the process of using stolen credit card information to purchase products or services online. This guide walks through everything from",
+        "pub":  "2026-09-27T10:42:13+00:00",
+        "cat":  "Guides / Explainers"
+    },
+    {
+        "url":  "https://hovatechs.com/dark-web-markets-and-carding-markets-in-2026/",
+        "title":  "Top Legit Dark Web Markets and Carding Markets in 2026 - Hova Techs",
+        "desc":  "Carding markets represent a specialized corner of the dark web ecosystem focused entirely on stolen payment card data, financial fraud tools and related services. Unlike broader dark web marketplaces that trade drug",
+        "pub":  "2026-09-27T10:24:27+00:00",
+        "cat":  "Guides / Explainers"
+    },
+    {
+        "url":  "https://hovatechs.com/finding-a-legit-cc-vendor-in-2026/",
+        "title":  "Finding a Legit CC Vendor in 2026: Vetting, Red Flags and Safe Sourcing - Hova Techs",
+        "desc":  "Finding a trustworthy legit CC vendor in 2026 is harder than it has ever been. The scene is flooded with scammers, exit scams and low quality sellers",
+        "pub":  "2026-09-27T10:12:26+00:00",
+        "cat":  "Guides / Explainers"
+    },
+    {
+        "url":  "https://hovatechs.com/harden-windows-rdp-nla-rdg-tls/",
+        "title":  "Harden Windows RDP: NLA, RD Gateway, TLS Deployment - Hova Techs",
+        "desc":  "Enterprise steps to harden Windows RDP: enable NLA, restrict admin, bind TLS certificates, deploy RD Gateway with MFA, and lock down firewall and logging.",
+        "pub":  "2026-09-26T12:01:14+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/configure-systemd-journald-linux-production-logging/",
+        "title":  "Configure systemd journald on Linux for Production Logging - Hova Techs",
+        "desc":  "Step by step guide to configure and harden systemd journald on Linux: persistent logs, rotation, compression, rate limits, forwarding, SELinux and troubleshooting.",
+        "pub":  "2026-09-23T12:01:47+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/troubleshoot-windows-slow-boot/",
+        "title":  "Troubleshoot Windows slow boot: Drivers, Services, BCD - Hova Techs",
+        "desc":  "Practical, step by step troubleshooting for Windows slow boot, with commands and fixes for drivers, services, BCD, firmware, and disk I O.",
+        "pub":  "2026-09-21T12:01:39+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/windows-event-forwarding-deploy-secure-troubleshoot/",
+        "title":  "Windows Event Forwarding: Deploy, Secure, and Troubleshoot - Hova Techs",
+        "desc":  "Step-by-step Windows Event Forwarding guide for admins: configure collectors and clients, GPOs, certificates, performance tuning, retention, and SIEM integration.",
+        "pub":  "2026-09-20T12:01:04+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/optimize-hyper-v-vm-storage-performance-windows/",
+        "title":  "Optimize Hyper-V VM Storage Performance on Windows - Hova Techs",
+        "desc":  "Step-by-step troubleshooting and tuning guide for Hyper-V VM storage performance on Windows Server, covering VHDX, controllers, SMB3, Storage Spaces, NUMA, and benchmarking.",
+        "pub":  "2026-09-19T12:01:18+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/detect-block-dns-exfiltration-linux/",
+        "title":  "Linux Cybersecurity: Detect and Block DNS Exfiltration - Hova Techs",
+        "desc":  "Hands-on Linux cybersecurity guide to detect and block DNS exfiltration using Zeek, Suricata, nftables, packet indicators, Sigma examples, and alert triage.",
+        "pub":  "2026-09-15T12:01:51+00:00",
+        "cat":  "Cybersecurity"
+    },
+    {
+        "url":  "https://hovatechs.com/contain-remediate-ransomware-linux-servers/",
+        "title":  "Cybersecurity: Contain and Remediate Ransomware on Linux - Hova Techs",
+        "desc":  "Practical incident response playbook for IT pros to detect, contain, preserve evidence, recover files, restore services, and harden Linux servers against ransomware.",
+        "pub":  "2026-09-14T12:01:49+00:00",
+        "cat":  "Cybersecurity"
+    },
+    {
+        "url":  "https://hovatechs.com/detect-golden-ticket-attacks-ad/",
+        "title":  "Cybersecurity: Detect Golden Ticket Attacks in AD - Hova Techs",
+        "desc":  "Hands-on Golden Ticket detection for Cybersecurity teams, with SIEM/Splunk/Elastic queries, Windows Event IDs, Sysmon rules, PowerShell tools, and containment steps.",
+        "pub":  "2026-09-12T12:03:06+00:00",
+        "cat":  "Cybersecurity"
+    },
+    {
+        "url":  "https://hovatechs.com/nvme-ssd-performance-linux-tuning/",
+        "title":  "Optimize NVMe SSD Performance on Linux Servers - Hova Techs",
+        "desc":  "Hands on guide to tune NVMe SSD performance on Linux: kernel and IO settings, nvme cli tips, mount options, fio benchmarks, and recommended configs.",
+        "pub":  "2026-09-11T12:02:47+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/harden-ssh-linux-bastion-2fa-audit/",
+        "title":  "Harden Linux SSH: Bastion Hosts, 2FA, and Auditing - Hova Techs",
+        "desc":  "Step-by-step Linux SSH hardening: deploy a bastion host, enforce SSH keys, add 2FA with OTP and YubiKey, and centralize audit logs for production systems.",
+        "pub":  "2026-09-10T12:01:35+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/optimize-linux-tcp-stack-high-throughput-low-latency/",
+        "title":  "Optimize Linux TCP Stack for High Throughput and Low Latency - Hova Techs",
+        "desc":  "Step by step Linux TCP tuning: sysctl, socket buffers, IRQ affinity, NIC offloads, ethtool tweaks and iperf benchmarks to boost throughput and reduce latency.",
+        "pub":  "2026-09-09T12:01:33+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/harden-windows-rdp-policies-network-controls-audit/",
+        "title":  "Harden Windows RDP: Policies, Network Controls \u0026 Audit - Hova Techs",
+        "desc":  "Practical Windows RDP hardening for sysadmins: enforce NLA, lock down logon accounts, deploy RD Gateway + MFA, apply Group Policy and registry controls, tighten firewall segmentation, patch RDP, and enable auditing with key Event IDs.",
+        "pub":  "2026-09-08T12:02:34+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/chkdsk-sfc-windows-repair/",
+        "title":  "Fix Windows File System Corruption with chkdsk and SFC - Hova Techs",
+        "desc":  "Practical Windows guide to detect, analyze, and repair NTFS and system file corruption with chkdsk, SFC, DISM, offline repairs, logs, and automation tips.",
+        "pub":  "2026-09-07T12:01:37+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/optimize-windows-11-storage-spaces-performance/",
+        "title":  "Optimize Windows 11 Storage Spaces Performance: Tuning Guide - Hova Techs",
+        "desc":  "Hands-on tuning, benchmarking, and troubleshooting to improve Windows Storage Spaces performance on desktops and servers running Windows 11.",
+        "pub":  "2026-09-06T12:01:12+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/troubleshoot-windows-memory-leaks-rammap-poolmon/",
+        "title":  "Troubleshoot Windows Memory Leaks with RAMMap and PoolMon - Hova Techs",
+        "desc":  "Step-by-step Windows memory leak troubleshooting using RAMMap, PoolMon, Process Explorer, Task Manager, and kernel dump analysis.",
+        "pub":  "2026-09-05T12:01:25+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/detect-remove-windows-scheduled-task-malware/",
+        "title":  "Detect and Remove Windows Scheduled Task Malware Fast - Hova Techs",
+        "desc":  "Step-by-step Windows guide to detect, triage, and remove persistent scheduled-task malware using PowerShell, Task Scheduler, registry checks, and hardening tips.",
+        "pub":  "2026-09-04T12:01:19+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/diagnose-slow-windows-boot-wpr-autoruns-logs/",
+        "title":  "Diagnose Slow Windows Boot with WPR, Autoruns, Event Logs - Hova Techs",
+        "desc":  "Step by step Windows guide to diagnose slow Windows boot using WPR, WPA, Autoruns, Event Viewer, and DriverVerifier for targeted fixes.",
+        "pub":  "2026-09-03T12:01:26+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/sudo-abuse-detection/",
+        "title":  "Linux Cybersecurity: Detect and Mitigate Sudo Abuse - Hova Techs",
+        "desc":  "Practical incident response for sudo abuse detection on Linux, using auditd, sudo logs, journalctl, alerting rules, and automated containment steps.",
+        "pub":  "2026-08-31T12:01:31+00:00",
+        "cat":  "Cybersecurity"
+    },
+    {
+        "url":  "https://hovatechs.com/journald-log-management/",
+        "title":  "Linux Journald Log Management: Inspect, Limit, Vacuum - Hova Techs",
+        "desc":  "Practical Linux guide to inspect and control systemd journald growth, set retention and rate limits, vacuum journals, and forward logs for production servers.",
+        "pub":  "2026-08-30T12:01:28+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/systemd-boot-optimization-linux/",
+        "title":  "Diagnose and Speed Linux Boot: systemd Unit Tuning - Hova Techs",
+        "desc":  "Practical Linux guide to diagnose slow boots and optimize systemd units using systemd analyze, journalctl, unit tuning, masking, and parallel startup techniques.",
+        "pub":  "2026-08-29T12:01:41+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/harden-ssh-on-linux/",
+        "title":  "Harden SSH on Linux: Practical Server Security Guide - Hova Techs",
+        "desc":  "Step by step guide for sysadmins to Harden SSH on Linux, covering key auth, bastion hosts, chroot, PAM and sudo hardening, rate limiting, fail2ban, and auditing.",
+        "pub":  "2026-08-28T12:01:34+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/cardable-sites-list-2026/",
+        "title":  "Cardable Sites Lists 2026: Beyond the Rumors - Hova Techs",
+        "desc":  "You’re here because you know the basics are for beginners. You know what a cardable sites list is in theory—a curated index of online stores",
+        "pub":  "2026-08-27T12:27:10+00:00",
+        "cat":  "Guides / Explainers"
+    },
+    {
+        "url":  "https://hovatechs.com/cash-app-linkables/",
+        "title":  "Cash App Linkables 2026 – Instant Link and Method - Hova Techs",
+        "desc":  "Cash App linkables remain one of the most reliable cashout methods in 2026. When you have the right setup, debit fullz, and a clean drop account,",
+        "pub":  "2026-08-27T12:11:19+00:00",
+        "cat":  "Guides / Explainers"
+    },
+    {
+        "url":  "https://hovatechs.com/websites-that-requires-no-cvv-2026/",
+        "title":  "Websites That Requires No CVV 2026 –Cardable List - Hova Techs",
+        "desc":  "Websites that requires no CVV 2026 are the holy grail for carders in 2026. With only the card number and expiry date (and sometimes the billing address",
+        "pub":  "2026-08-27T12:03:05+00:00",
+        "cat":  "Uncategorized"
+    },
+    {
+        "url":  "https://hovatechs.com/windbg-memory-dump-analysis-windows/",
+        "title":  "Windows WinDbg Memory Dump Analysis: Practical Guide - Hova Techs",
+        "desc":  "Hands-on Windows guide to WinDbg memory dump analysis: collect dumps, configure symbols, run commands, interpret BSODs, and automate basic triage.",
+        "pub":  "2026-08-27T12:02:02+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/carding-stores-in-2026/",
+        "title":  "Carding Stores in 2026 – Where Ghosts Buy CCs, Dumps \u0026 fullz - Hova Techs",
+        "desc":  "Carding stores are the entry point for every carder. In 2026, the number of CC shops has exploded, but only a handful are actually trustworthy.",
+        "pub":  "2026-08-27T11:46:49+00:00",
+        "cat":  "Uncategorized"
+    },
+    {
+        "url":  "https://hovatechs.com/bins-methods-2026s-carding-methods/",
+        "title":  "Bins + Methods 2026 – Working BINs + Carding Methods - Hova Techs",
+        "desc":  "Successful Carding Methods in 2026 comes down to two critical factors: having the right BINs",
+        "pub":  "2026-08-27T11:22:56+00:00",
+        "cat":  "Guides / Explainers"
+    },
+    {
+        "url":  "https://hovatechs.com/cc-methods-credit-card-methods-2026/",
+        "title":  "CC Methods – Credit Card Cashout Methods 2026 - Hova Techs",
+        "desc":  "Cc methods or cashout methods in 2026 have evolved significantly. The era of simply swiping a card on PayPal or Amazo",
+        "pub":  "2026-08-27T11:12:27+00:00",
+        "cat":  "Guides / Explainers"
+    },
+    {
+        "url":  "https://hovatechs.com/carding-sites-best-carding-sites-and-marketplaces/",
+        "title":  "Carding Sites – Best Carding Sites and Market places 2026 - Hova Techs",
+        "desc":  "Finding legitimate carding sites in 2026 is a minefield. For every real marketplace with working escrow and verified vendors, there are dozens",
+        "pub":  "2026-08-27T11:01:07+00:00",
+        "cat":  "Guides / Explainers"
+    },
+    {
+        "url":  "https://hovatechs.com/non-vbv-2026-guide-3d-secure-and-vbv/",
+        "title":  "Non VBV 2026 – Guide to Bypassing 3D Secure and VBV - Hova Techs",
+        "desc":  "In the high-stakes arena of digital payments and carding, Non VBV is not just a feature; it is the cornerstone of success. Understanding what Non VBV means,",
+        "pub":  "2026-08-27T10:47:52+00:00",
+        "cat":  "Guides / Explainers"
+    },
+    {
+        "url":  "https://hovatechs.com/600-cardable-sites-non-vbv-no-otp-list-2026/",
+        "title":  "600+ Cardable Sites – Non VBV No OTP List 2026 - Hova Techs",
+        "desc":  "In the dynamic world of digital payments, knowing where your card will slide without friction is the ultimate advantage. A cardable site is any online store,",
+        "pub":  "2026-08-27T10:30:33+00:00",
+        "cat":  "Guides / Explainers"
+    },
+    {
+        "url":  "https://hovatechs.com/non-vbv-banks-2026/",
+        "title":  "Non VBV Banks 2026 Banks Still Issue Non VBV Cards? - Hova Techs",
+        "desc":  "In the high-stakes Non VBV Banks world of digital payments, not all banks are created equal. In 2026, the ability to distinguish between banks that",
+        "pub":  "2026-08-27T10:14:43+00:00",
+        "cat":  "Cybersecurity"
+    },
+    {
+        "url":  "https://hovatechs.com/what-are-dumps-in-2026/",
+        "title":  "What Are Dumps in 2026? The Complete Guide to Track 1/2, PINs - Hova Techs",
+        "desc":  "In the ever-evolving landscape of digital fraud and carding, \"dumps\" remain a cornerstone of high-yield operations. Dumps in 2026 While CVV-only cards",
+        "pub":  "2026-08-27T09:14:50+00:00",
+        "cat":  "Cybersecurity"
+    },
+    {
+        "url":  "https://hovatechs.com/ebay-carding-method-2026-the-ultimate-step-by-step/",
+        "title":  "eBay Carding Method 2026 – The Ultimate Step-by-Step Tutorial for - Hova Techs",
+        "desc":  "n the evolving landscape of digital fraud and carding, eBay remains a goldmine for high-yield operations in 2026. eBay Carding Method 2026 cUnlike credit card processors that often",
+        "pub":  "2026-08-26T13:42:04+00:00",
+        "cat":  "Guides / Explainers"
+    },
+    {
+        "url":  "https://hovatechs.com/how-to-check-if-card-is-non-vbv-or-vbv-blueprint/",
+        "title":  "How to Check if Card is NON VBV or VBV – Blueprint - Hova Techs",
+        "desc":  "In the high stakes world of digital payments and carding, the difference between a successful transaction and a declined one often comes down to a single",
+        "pub":  "2026-08-26T13:06:17+00:00",
+        "cat":  "Uncategorized"
+    },
+    {
+        "url":  "https://hovatechs.com/kernel-livepatch-linux-ubuntu-centos/",
+        "title":  "Kernel Livepatch on Linux: Ubuntu and CentOS Guide - Hova Techs",
+        "desc":  "Hands-on guide to implement kernel livepatching on Linux: configure Canonical Livepatch for Ubuntu, kpatch for CentOS, automate, verify, and rollback.",
+        "pub":  "2026-08-24T12:01:20+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/optimize-windows-11-boot-time-troubleshoot/",
+        "title":  "Optimize Windows 11 Boot Time: Troubleshoot Slow Startup - Hova Techs",
+        "desc":  "Hands-on guide for IT pros to diagnose and fix Windows 11 slow startup, using Event Viewer, WPR, msconfig, drivers, firmware, and SSD tuning for faster boots.",
+        "pub":  "2026-08-23T12:01:27+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/harden-windows-server-2022-post-install-checklist/",
+        "title":  "Harden Windows Server 2022: Post Install Security Checklist - Hova Techs",
+        "desc":  "Practical post install hardening checklist for Windows Server 2022 with PowerShell and Group Policy steps to secure RDP, firewall, Defender, SMB, auditing, and LAPS.",
+        "pub":  "2026-08-22T12:01:45+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/windows-event-forwarding-siem/",
+        "title":  "Windows Event Forwarding Guide for Enterprise SIEM - Hova Techs",
+        "desc":  "Step-by-step Windows Event Forwarding guide for sysadmins: deploy collectors, subscriptions via GPO, secure with certificates, optimize channels, and forward to SIEM.",
+        "pub":  "2026-08-21T12:01:00+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/automate-windows-patch-management-powershell-wsus/",
+        "title":  "Automate Windows Patch Management with PowerShell \u0026 WSUS - Hova Techs",
+        "desc":  "Step-by-step PowerShell guide to automate Windows patch management with WSUS: schedule, test, report, and rollback updates for servers and endpoints.",
+        "pub":  "2026-08-20T12:02:01+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/harden-ssh-linux-key-auth-rate-limit-2fa/",
+        "title":  "Harden SSH on Linux: Key Auth, Rate Limit, and 2FA - Hova Techs",
+        "desc":  "Practical SSH hardening for Linux: enforce key only auth, tune sshd_config, add IP rate limit, deploy fail2ban, integrate 2FA, and verify or roll back safely.",
+        "pub":  "2026-08-14T12:02:01+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/optimize-systemd-boot-performance-linux/",
+        "title":  "Optimize systemd Boot Performance on Linux Servers - Hova Techs",
+        "desc":  "Step-by-step sysadmin guide to measure, profile, and reduce Linux server boot time with systemd-analyze, journalctl, service masking, initramfs and kernel tuning.",
+        "pub":  "2026-08-13T12:01:26+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/centralize-bitlocker-recovery-keys-ad/",
+        "title":  "Windows: Centralize BitLocker Recovery Keys in AD - Hova Techs",
+        "desc":  "Practical Windows guide to configure Group Policy and PowerShell to escrow BitLocker recovery keys to on-prem Active Directory, verify schema, automate backup, and recover keys.",
+        "pub":  "2026-08-12T12:02:06+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/automate-windows-service-recovery-powershell/",
+        "title":  "Automate Windows Service Recovery with PowerShell - Hova Techs",
+        "desc":  "Step by step PowerShell guide to configure Windows service failure actions, restart thresholds, custom recovery scripts, logging, and alerts for production servers.",
+        "pub":  "2026-08-11T12:01:31+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/audit-remediate-windows-scheduled-tasks/",
+        "title":  "Audit and Remediate Windows Scheduled Tasks for Security - Hova Techs",
+        "desc":  "Step-by-step Windows scheduled tasks audit for sysadmins: inventory tasks with PowerShell, detect malicious activity via Event Log queries, remediate and harden at scale.",
+        "pub":  "2026-08-10T12:01:19+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/disable-audit-windows-11-telemetry/",
+        "title":  "Disable and Audit Windows 11 Telemetry at Scale - Hova Techs",
+        "desc":  "Step by step guide for sysadmins to disable, audit, and monitor Windows 11 telemetry across the enterprise using GPO, MDM, registry, and verification tips.",
+        "pub":  "2026-08-09T12:01:47+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/troubleshoot-windows-driver-failures/",
+        "title":  "Troubleshoot Windows Driver Failures: DPC, WHEA, BSOD - Hova Techs",
+        "desc":  "Practical Windows driver troubleshooting for sysadmins: diagnose and fix DPC latency, WHEA errors, and BSOD using built in Windows tools.",
+        "pub":  "2026-08-08T12:01:08+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/automate-windows-patch-deployment-powershell/",
+        "title":  "Automate Windows Patch Deployment with PowerShell - Hova Techs",
+        "desc":  "Hands-on guide for sysadmins to automate Windows patching with PSWindowsUpdate, scheduled scripts, reboot control, logging, and optional WSUS integration.",
+        "pub":  "2026-08-07T12:01:43+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/optimize-windows-11-boot-services-drivers-fast-startup/",
+        "title":  "Optimize Windows 11 Boot: Services, Drivers, Fast Startup - Hova Techs",
+        "desc":  "Step by step guide for sysadmins to reduce Windows 11 boot time: analyze with Event Viewer and WPT, trim startups, fix drivers, and configure Fast Startup.",
+        "pub":  "2026-08-06T12:01:45+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/windows-firewall-powershell-dsc/",
+        "title":  "Manage Windows Firewall with PowerShell DSC at Scale - Hova Techs",
+        "desc":  "Practical guide to author, deploy, test, rollback, and audit Windows Firewall configurations across fleets using Windows Firewall PowerShell DSC.",
+        "pub":  "2026-08-05T12:01:52+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/winlogbeat-windows-event-forwarding/",
+        "title":  "Forward Windows Event Logs to Elastic Stack with Winlogbeat - Hova Techs",
+        "desc":  "Step by step guide for sysadmins to install and configure Winlogbeat on Windows and forward event logs to Elastic Stack securely and at scale.",
+        "pub":  "2026-08-04T12:01:39+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/kubernetes-api-server-hardening-checklist/",
+        "title":  "Kubernetes API Server Hardening: Practical Security Checklist - Hova Techs",
+        "desc":  "Step-by-step Kubernetes API Server hardening checklist for Cybersecurity pros, with exact flags, audit policies, RBAC examples, TLS and network controls.",
+        "pub":  "2026-08-01T12:01:11+00:00",
+        "cat":  "Cybersecurity"
+    },
+    {
+        "url":  "https://hovatechs.com/ssh-hardening-linux/",
+        "title":  "Linux SSH Hardening Guide: Keys, Rate Limits, Audit - Hova Techs",
+        "desc":  "Hands on Linux SSH hardening: enforce key based auth, disable password and root login, tune sshd_config, apply rate limits with nftables or iptables, add Fail2Ban.",
+        "pub":  "2026-07-31T12:02:01+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/tune-linux-vm-swappiness/",
+        "title":  "Tune Linux vm.swappiness for Server Performance - Hova Techs",
+        "desc":  "Hands-on Linux server guide to measure swap, benchmark latency and throughput, tune vm.swappiness, enable zswap/zram, and make safe persistent changes.",
+        "pub":  "2026-07-30T12:01:40+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/speed-up-linux-boot-diagnose-fix/",
+        "title":  "Speed Up Linux Boot: Diagnose and Fix Boot Delays - Hova Techs",
+        "desc":  "Practical Linux troubleshooting to speed up Linux boot times, using systemd-analyze, journalctl, bootchart, service masking, initramfs and kernel tuning.",
+        "pub":  "2026-07-29T12:01:40+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/limit-systemd-journald-disk-usage/",
+        "title":  "Limit systemd-journald Disk Usage on Linux Servers - Hova Techs",
+        "desc":  "Practical guide to control systemd-journald disk usage on Linux servers, including limits, vacuuming, compression, relocation, and monitoring to prevent full disks.",
+        "pub":  "2026-07-28T12:01:53+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/linux-disk-io-optimization-fio/",
+        "title":  "Linux Disk I/O Optimization and Tuning with fio - Hova Techs",
+        "desc":  "Step-by-step, command-focused guide to diagnose and optimize Linux disk I/O using fio, iostat, blktrace, sysctl tweaks, scheduler and filesystem tuning.",
+        "pub":  "2026-07-27T12:01:32+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/windows-patch-deployment-powershell-dsc/",
+        "title":  "Automate Windows Patch Deployment with PowerShell DSC - Hova Techs",
+        "desc":  "A practical guide for IT pros to automate Windows patch deployment using PowerShell DSC: authoring configurations, targeting servers, scheduling, reboots, rollback, and reporting.",
+        "pub":  "2026-07-26T12:01:40+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/windows-11-rdp-hardening/",
+        "title":  "Harden Windows 11 Remote Desktop for Enterprise Security - Hova Techs",
+        "desc":  "Practical Windows 11 RDP hardening guide for enterprise remote access: enforce NLA, TLS 1.2 or later, restrict accounts, configure Group Policy, firewall, logging, and recovery.",
+        "pub":  "2026-07-25T12:01:08+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/troubleshoot-windows-server-memory-leaks/",
+        "title":  "Troubleshoot Windows Server Memory Leaks: Tools \u0026 Fixes - Hova Techs",
+        "desc":  "Step-by-step Windows Server memory leak troubleshooting for IT pros: detect leaks with Perfmon, RAMMap, VMMap, ProcDump, WinDbg and PowerShell automation.",
+        "pub":  "2026-07-24T12:01:46+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/troubleshoot-linux-packet-loss-servers/",
+        "title":  "Troubleshoot Linux Packet Loss on Servers: Commands \u0026 Fixes - Hova Techs",
+        "desc":  "Command-first Linux packet loss troubleshooting for servers: NICs and drivers, MTU, bonding/bridging, offloads, queues/QoS, firewall/routing, packet captures and monitoring.",
+        "pub":  "2026-07-21T12:02:43+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/linux-rootkit-removal/",
+        "title":  "Linux Rootkit Removal for Production Servers, Step by Step - Hova Techs",
+        "desc":  "Hands on Linux rootkit removal for production servers, including live forensic commands, rkhunter and chkrootkit use, persistence cleanup, and safe recovery steps.",
+        "pub":  "2026-07-20T12:01:24+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/linux-ssh-hardening-enterprise-servers/",
+        "title":  "Hardening Linux SSH for Enterprise Servers: Practical Steps - Hova Techs",
+        "desc":  "Operational guide to secure SSH on production Linux servers with config examples, key management, two factor integration, bastion patterns, auditing, and rollback.",
+        "pub":  "2026-07-19T12:01:26+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/linux-systemd-troubleshooting-fix-failed-units/",
+        "title":  "Linux Systemd Troubleshooting: Fix Failed Units Fast - Hova Techs",
+        "desc":  "Step-by-step Linux systemd troubleshooting for sysadmins to diagnose and repair failed units using journalctl, systemctl, unit debugging, and safe recovery.",
+        "pub":  "2026-07-18T12:01:20+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/powershell-automation-windows-patch-management/",
+        "title":  "PowerShell Automation for Windows Patch Management - Hova Techs",
+        "desc":  "Production guide to automate Windows patch management with PowerShell: PSWindowsUpdate, scheduled tasks, WSUS integration, testing, reporting, and rollback.",
+        "pub":  "2026-07-17T12:02:08+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/computer-content-strategy-better-engagement/",
+        "title":  "Computer Content Strategy for Better Engagement - Hova Techs",
+        "desc":  "Practical computer content strategy guide with audits, topic planning, SEO, and engagement tips for tech publishers.",
+        "pub":  "2026-07-15T12:01:23+00:00",
+        "cat":  "computer"
+    },
+    {
+        "url":  "https://hovatechs.com/cybersecurity-workflow-checklist-it-teams/",
+        "title":  "Cybersecurity Workflow Checklist for IT Teams - Hova Techs",
+        "desc":  "Practical cybersecurity workflow checklist for IT teams, with tools, launch steps, QA, and common pitfalls.",
+        "pub":  "2026-07-14T12:01:05+00:00",
+        "cat":  "Cybersecurity"
+    },
+    {
+        "url":  "https://hovatechs.com/linux-backup-checklist-reliable-recovery/",
+        "title":  "Linux Backup Checklist for Reliable Recovery - Hova Techs",
+        "desc":  "Practical Linux backup checklist covering data scope, storage, automation, restore testing, and security.",
+        "pub":  "2026-07-13T12:01:36+00:00",
+        "cat":  "Linux"
+    },
+    {
+        "url":  "https://hovatechs.com/local-seo-checklist-small-business-2026/",
+        "title":  "Local SEO Checklist for Small Businesses in 2026 - Hova Techs",
+        "desc":  "A practical local SEO checklist for small businesses in 2026, covering audits, Google Business Profile, on page fixes, citations, content and tracking.",
+        "pub":  "2026-07-10T21:15:42+00:00",
+        "cat":  "windows"
+    },
+    {
+        "url":  "https://hovatechs.com/law-enforcement-dark-web-investigations/",
+        "title":  "How Law Enforcement Tracks Criminals on the Dark Web in 2026 - Hova Techs",
+        "desc":  "Discover how law enforcement investigates criminals on the dark web using digital forensics, blockchain analysis, undercover operations, and global",
+        "pub":  "2026-07-04T12:55:57+00:00",
+        "cat":  "Dark Web Insights"
+    },
+    {
+        "url":  "https://hovatechs.com/ai-deepfake-voice-scams-2026/",
+        "title":  "AI Deepfake Voice Scams 2026: How They Work \u0026 How to Stay Safe - Hova Techs",
+        "desc":  "AI Deepfake Voice Scams 2026. Learn how deepfake voice cloning works, real scam tactics, and how to protect yourself from this new threat.",
+        "pub":  "2026-05-10T13:04:00+00:00",
+        "cat":  "fraud detection"
+    },
+    {
+        "url":  "https://hovatechs.com/when-ai-shops-for-you/",
+        "title":  "Agentic Commerce: When AI Shops for You (The 2026 Security Guide) - Hova Techs",
+        "desc":  "When AI Shops for You To understand Agentic Commerce, we have to look past the chat interface. In 2026, an AI agent is a multi-layered softwa",
+        "pub":  "2026-05-09T14:42:57+00:00",
+        "cat":  "Cybersecurity"
+    },
+    {
+        "url":  "https://hovatechs.com/non-vbv-bins-2026/",
+        "title":  "Non VBV BINs 2026: A Historical Analysis of Pre-OTP Payment Systems - Hova Techs",
+        "desc":  "Explore non VBV BINs 2026 in this deep historical analysis of pre-OTP payment systems, online verification gaps, and the evolution of global e-commerce security.",
+        "pub":  "2026-04-22T12:09:16+00:00",
+        "cat":  "Guides / Explainers"
+    },
+    {
+        "url":  "https://hovatechs.com/what-is-shadow-ai-2026-privacy-gap/",
+        "title":  "What is Shadow AI? The 2026 Privacy Gap You Haven’t Heard of Yet - Hova Techs",
+        "desc":  "Shadow AI is the #1 data leak risk in 2026. Learn how unsanctioned AI tools bypass your security and how to protect your company\u0027s privacy today.",
+        "pub":  "2026-04-18T09:59:49+00:00",
+        "cat":  "online threats"
+    },
+    {
+        "url":  "https://hovatechs.com/how-websites-track-users-without-cookies/",
+        "title":  "How Websites Track Users Without Cookies (2026 Guide) - Hova Techs",
+        "desc":  "Learn how websites track users without cookies in 2026 using fingerprinting, IP tracking, and behavioral analysis. Understand modern tracking..",
+        "pub":  "2026-03-25T17:05:09+00:00",
+        "cat":  "Privacy \u0026 Tracking"
+    },
+    {
+        "url":  "https://hovatechs.com/cardable-sites-2026-truth/",
+        "title":  "Why “Cardable Sites” Still Trend in 2026 — The Truth Behind the Keyword - Hova Techs",
+        "desc":  "The keyword “cardable sites 2026” hasn’t disappeared—it just changed form. It still circulates through search engines and digital spaces like a leftover from the early underground, carrying the illusion that something still works the way it used to.",
+        "pub":  "2026-04-17T09:45:38+00:00",
+        "cat":  "Guides / Explainers"
+    },
+    {
+        "url":  "https://hovatechs.com/dark-web-explained-2026-myths-risks/",
+        "title":  "Dark Web Explained (2026): Myths, Reality \u0026 Online Risks - Hova Techs",
+        "desc":  "The dark web explained 2026 Dark Web actually illegal? Discover the 2026 reality of the hidden web, from AI-driven cyber threats to protecting your.",
+        "pub":  "2026-04-01T16:50:45+00:00",
+        "cat":  "Dark Web Insights"
+    },
+    {
+        "url":  "https://hovatechs.com/passkeys-explained-2026/",
+        "title":  "Passkeys Explained: The Future of Login Security (2026 Guide) - Hova Techs",
+        "desc":  "Passkeys Explained: Discover how passkeys work and why they are replacing passwords in 2026. Follow our guide to secure your Google, Apple",
+        "pub":  "2026-04-01T18:17:21+00:00",
+        "cat":  "Cybersecurity"
+    },
+    {
+        "url":  "https://hovatechs.com/top-5-privacy-first-browsers-of-2026/",
+        "title":  "Top 5 Privacy-First Browsers of 2026 (Stay Anonymous Online) - Hova Techs",
+        "desc":  "Top 5 Privacy-First Browsers of 2026 Online privacy has become one of the biggest concerns in today’s digital world. From trackers and cookies",
+        "pub":  "2026-04-01T19:41:26+00:00",
+        "cat":  "Cybersecurity"
+    },
+    {
+        "url":  "https://hovatechs.com/safe-mobile-wallet-practices-for-apple-pay/",
+        "title":  "Safe Mobile Wallet Practices for Apple Pay and Google Pay in 2026: A Comprehensive Guide - Hova Techs",
+        "desc":  "Safe Mobile Wallet Practices for Apple Pay The year 2026 marks a turning point in digital payments. Mobile wallets such as Apple Pay and Google Wallet (the rebranded evolution of Google Pay)",
+        "pub":  "2026-01-07T09:41:24+00:00",
+        "cat":  "Safe Mobile Wallet Practices for Apple Pay"
+    },
+    {
+        "url":  "https://hovatechs.com/understanding-online-credit-card-fraud/",
+        "title":  "Understanding Online Credit Card Fraud: Key Risks and Prevention Strategies in 2026 - Hova Techs",
+        "desc":  "Understanding Online Credit Card Fraud: Key Risks and Prevention Strategies in 2026 As we move into 2026, online payment fraud continues to evolve with ad",
+        "pub":  "2026-01-07T08:43:51+00:00",
+        "cat":  "Prevention Strategies in 2026"
+    },
+    {
+        "url":  "https://hovatechs.com/protect-my-credit-card-from-hackers/",
+        "title":  "How Can I Protect My Credit Card from Hackers in 2026? A Comprehensive Guide - Hova Techs",
+        "desc":  "Protect My Credit Card from Hackersn an era where digital transactions dominate daily life, the question “How can I protect my credit card from hackers in 2026?” has become more urgent than ever. With global e-commerce projected to",
+        "pub":  "2026-01-07T08:52:40+00:00",
+        "cat":  "Protect my credit card"
+    },
+    {
+        "url":  "https://hovatechs.com/10-signs-of-credit-card-fraud/",
+        "title":  "10 Signs of Credit Card Fraud You Should Never Ignore in 2026 - Hova Techs",
+        "desc":  "10 Signs of Credit Card FraudAs we enter 2026, credit card fraud remains a persistent and evolving threat in our increasingly digital world. Global losses from payment card fraud are p",
+        "pub":  "2026-01-07T09:05:20+00:00",
+        "cat":  "10 Signs of Credit Card Fraud"
+    },
+    {
+        "url":  "https://hovatechs.com/device-fingerprinting-explained/",
+        "title":  "Device Fingerprinting Explained: The End of Anonymous Browsing 2026 - Hova Techs",
+        "desc":  "Discover how device fingerprinting works and why modern websites rely on browser data and behavior patterns to identify devices online.",
+        "pub":  "2026-03-23T18:28:59+00:00",
+        "cat":  "device fingerprinting"
+    },
+    {
+        "url":  "https://hovatechs.com/passive-dns-digital-footprints/",
+        "title":  "Passive DNS and Digital Footprints: How the Internet Never Forgets 2026 - Hova Techs",
+        "desc":  "Explore passive DNS and digital footprints — a deep analysis of how DNS records, nameservers, and infrastructure patterns reveal hidden connections across the internet.",
+        "pub":  "2026-03-23T14:24:39+00:00",
+        "cat":  "DNS and OPSEC"
+    },
+    {
+        "url":  "https://hovatechs.com/dns-and-opsec-weak-link/",
+        "title":  "DNS and OPSEC 2026: Why Nameservers Became the Weak Link in Cyber Empire Building - Hova Techs",
+        "desc":  "Explore the connection between DNS and OPSEC in this deep underground analysis. Learn how nameservers, passive DNS, and internet infrastructure exposed hidden patterns in early cyber ecosystems.",
+        "pub":  "2026-03-23T11:30:52+00:00",
+        "cat":  "DNS and OPSEC"
+    },
+    {
+        "url":  "https://hovatechs.com/cardable-sites-2026/",
+        "title":  "Cardable Sites 2026: The Truth About the E-Commerce Ecosystem - Hova Techs",
+        "desc":  "Cardable Sites 2026 — Inside the Underground E-Commerce Ecosystem Explore the reality behind cardable sites 2026 — a deep underground analysis of e-commerce systems, fraud terminology, and evolving online marketplaces.",
+        "pub":  "2026-03-23T12:14:25+00:00",
+        "cat":  "online payment security"
+    }
+]
