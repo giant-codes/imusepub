@@ -32,12 +32,14 @@ $dry = in_array('--dry', $argv, true);
 $reset = in_array('--reset', $argv, true);
 
 $titles = [];
-foreach (file($root.'/tools/data/activity-specs.txt') ?: [] as $raw) {
-    $line = trim($raw);
-    if ($line === '' || $line[0] === '#') {
-        continue;
+foreach (['activity-specs', 'human-specs'] as $specFile) {
+    foreach (file($root.'/tools/data/'.$specFile.'.txt') ?: [] as $raw) {
+        $line = trim($raw);
+        if ($line === '' || $line[0] === '#') {
+            continue;
+        }
+        $titles[] = explode('|', $line)[1];
     }
-    $titles[] = explode('|', $line)[1];
 }
 
 $level = $reset ? HubPriority::METHOD : HubPriority::BATCH;

@@ -1,0 +1,9 @@
+# Humanised SEO batch: the six reader questions, answered in a forum voice.
+# slug|title|question|topics|product|X,Y|mode
+# Modes: g carding, h technical. All threads dated today; shop mentions name cardexmarket.shop.
+hc-clone-card-cash-out|How Can You Clone a Card and Cash Out?|Cloning a card is the easy half, turning it into usable cash is the part that catches people out, so what is the honest end to end route?|carding,cashout|a cloned card|cloning,cashout|g
+hc-avoid-atm-card-swapping|How Do You Avoid ATM Card Swapping Fraud When Withdrawing Cash?|A kiosk that keeps your card and hands back a lookalike is the quiet version of skimming, so which habits actually stop it?|skimming,opsec|an atm kiosk|card swapping,pin|g
+hc-carding-only-card-details|How Is Carding Done With Only Card Details?|No plastic, no chip, just the number, expiry and CVV, so how does someone actually turn that into a purchase?|carding,cvv|a fullz|card details,cnp|g
+hc-upi-telegram-carding-blocked|I Sent Money Over UPI to a Telegram Carding Seller and Got Blocked, Now What?|The channel had reviews and the iPhone 17 Pro price looked right, then the block came the moment the UPI cleared, so where does the money actually go?|carding,markets|a telegram seller|upi,telegram|g
+hc-get-money-back-telegram-carding|How Do You Get Your Money Back After a Telegram Carding Deal Goes Wrong?|I lost money to a Telegram seller and the account is still there but silent, so what is the realistic way to chase it and what do you write?|carding,markets|a telegram seller|refund,dispute|g
+hc-why-separate-cvv-code|Why Do Cards Have a Separate Three Digit Security Code?|If those extra digits are what makes a card secure, why not simply make the card number three digits longer?|carding,cvv|a cvv2|cvv2,authorisation|h
