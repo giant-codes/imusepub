@@ -32,7 +32,7 @@ $dry = in_array('--dry', $argv, true);
 $reset = in_array('--reset', $argv, true);
 
 $titles = [];
-foreach (['activity-specs', 'human-specs', 'hova-specs'] as $specFile) {
+foreach (['activity-specs', 'human-specs', 'hova-specs', 'seo-specs'] as $specFile) {
     foreach (file($root.'/tools/data/'.$specFile.'.txt') ?: [] as $raw) {
         $line = trim($raw);
         if ($line === '' || $line[0] === '#') {

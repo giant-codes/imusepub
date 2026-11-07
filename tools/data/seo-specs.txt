@@ -1,0 +1,349 @@
+# SEO query batch. slug|title|question|topics|product|X,Y|mode
+# Titles avoid years. Dates are assigned this year (Jan..today). Likes range 284..435.
+bin-first-digits-meaning|What the First Digits of a Card Number Actually Tell You|The leading digits are not random padding, so what do they really encode?|carding,bins|a bin|prefix,issuer|g
+bin-vs-iin-difference|BIN vs IIN: What Is the Difference?|Two acronyms used as if they were the same thing, but are they?|carding,bins|a bin|iin,issuer|g
+bin-number-length|How Many Digits Long Is a BIN?|Six is standard and eight exists, so why the difference?|carding,bins|a bin|digits,standard|g
+eight-digit-bin-explained|What Is an Eight Digit BIN?|An extended range narrows the issuer, so what actually changes?|carding,bins|a bin|extended,issuer|g
+bin-to-issuing-bank|How a BIN Maps to an Issuing Bank|The prefix identifies the issuer, not the person holding the card.|carding,bins|a bin|issuer,mapping|g
+bin-country-code|Does a BIN Reveal the Card Country?|The prefix points to where the card was issued, not where it is used.|carding,bins|a bin|country,geo|g
+bin-card-brand|How Card Brands Show Up in a BIN|The first digit and the range point to a network.|carding,bins|a bin|brand,network|g
+bin-debit-or-credit|Can a BIN Tell Debit From Credit?|Sometimes, and the funding type changes how authorisation behaves.|carding,bins|a bin|funding,auth|g
+prepaid-bin-behaviour|How Do Prepaid BINs Behave at Checkout?|Prepaid ranges carry their own quirks and limits.|carding,bins|a bin|prepaid,behaviour|g
+commercial-vs-consumer-bin|Commercial vs Consumer BINs|Business ranges follow different rules than personal ones.|carding,bins|a bin|commercial,consumer|g
+bin-full-form|What Does BIN Stand For?|An abbreviation that gets used constantly and explained rarely.|carding,bins|a bin|abbreviation,usage|g
+bin-in-banking|What Does a BIN Mean in Banking?|The same six digits show up in banking and in carding with one meaning.|carding,bins|a bin|banking,meaning|g
+bank-identification-number|What Is a Bank Identification Number?|A label that points to the institution behind a card.|carding,bins|a bin|bank,identifier|g
+bin-vs-account-number|BIN vs Account Number|One points to the bank and one points to the account.|carding,bins|a bin|account,distinction|g
+bin-lookup-basics|How to Read a BIN Lookup Result|A lookup gives you the issuer and type, nothing more.|carding,bins|a bin|lookup,reading|g
+bin-sponsor|What Is a BIN Sponsor?|The sponsor sets the rules the card inherits.|carding,bins|a bin|sponsor,rules|g
+bin-ranges-and-shares|Why Two Cards From One BIN Behave Differently|One range, two consumers, two different scores.|carding,bins|a bin|range,scoring|g
+bin-ageing|Why Do BIN Lists Go Stale?|Issuer behaviour moves faster than any published list.|carding,bins|a bin|staleness,behaviour|g
+bin-database-accuracy|How Accurate Is BIN Data?|The database describes the issuer, not the outcome.|carding,bins|a bin|accuracy,limits|g
+does-bin-change|Does a BIN Ever Change?|Portfolios move between issuers, so the mapping is not permanent.|carding,bins|a bin|portfolios,change|g
+bin-first-digit-4|What Does a Card Number Starting With 4 Mean?|A single digit points at one network in particular.|carding,bins|a bin|network,visa|g
+bin-first-digit-5|What Does a Card Starting With 5 Mean?|The range narrows to one network and its rules.|carding,bins|a bin|network,mastercard|g
+bin-first-digit-3|What Does a Card Starting With 3 Mean?|A travel and charge network uses this prefix.|carding,bins|a bin|amex,prefix|g
+bin-first-digit-6|What Does a Card Starting With 6 Mean?|Discovery ranges sit here, and so do newer schemes.|carding,bins|a bin|discover,prefix|g
+bin-luhn-checksum|What Is the Luhn Check on a Card Number?|A checksum catches typos, not fraud.|carding,bins|a bin|luhn,checksum|g
+bin-number-example|A Worked Card Number Example, Digit by Digit|Each block has a job, and reading them in order helps.|carding,bins|a bin|anatomy,example|g
+bin-vs-pan|BIN vs PAN: Two Different Things|One identifies the issuer and one identifies the card.|carding,bins|a bin|pan,distinction|g
+bin-last-digit|What Is the Last Digit of a Card Number?|A checksum digit, not a serial.|carding,bins|a bin|checksum,lastdigit|g
+bin-token-number|What Is a Tokenised Card Number?|A token replaces the PAN and looks nothing like it.|carding,bins|a token|token,pan|h
+bin-checker-vs-lookup|BIN Checker vs BIN Lookup|One guesses value and one states facts.|carding,bins|a bin|checker,lookup|g
+bin-issuer-country-mismatch|When the BIN Country and IP Country Differ|A mismatch is scored, not blocked.|carding,bins|a bin|geo,mismatch|g
+bin-bank-name-lookup|How to Find the Bank From a Card Prefix|The prefix maps to an institution in a database.|carding,bins|a bin|bank,lookup|g
+bin-eight-vs-six|Eight Digit BINs vs Six: Which to Use|More digits narrow the issuer but cover fewer cards.|carding,bins|a bin|precision,coverage|g
+bin-misread-as-risk|Why a BIN Is Not a Risk Score|The prefix describes the issuer, not the outcome.|carding,bins|a bin|risk,misread|g
+
+non-vbv-meaning|What Does Non VBV Actually Mean?|The label describes issuer behaviour at authentication, nothing more.|carding,non-vbv-cards|a non vbv card|behaviour,authentication|g
+non-vbv-vs-vbv|Non VBV vs VBV: The Practical Difference|One challenges the shopper and one does not.|carding,non-vbv-cards|a vbv|challenge,flow|g
+are-non-vbv-cards-safe|Are Non VBV Cards Safer?|Fewer challenges does not automatically mean fewer declines.|carding,non-vbv-cards|a non vbv card|declines,risk|g
+what-cards-are-non-vbv|What Sort of Cards Are Non VBV?|It is a property of the issuer range, not the network.|carding,non-vbv-cards|a bin|issuer,range|g
+non-vbv-bins-list-reading|How to Read a Non VBV Bins List|A list is a snapshot, so verify before you trust it.|carding,non-vbv-cards|a bin list|snapshot,verification|g
+high-balance-non-vbv|What Are High Balance Non VBV Bins?|A filter that sorts ranges by the balances behind them.|carding,non-vbv-cards|a bin list|balance,filter|g
+non-vbv-gateways|What Is a Non VBV Gateway?|The gateway decides whether a challenge is even offered.|carding,non-vbv-cards|a gateway|gateway,challenge|g
+why-non-vbv-still-challenges|Why a Non VBV Card Still Gets Challenged|Thresholds and risk rules can override the label.|carding,non-vbv-cards|a non vbv card|thresholds,override|g
+non-vbv-by-country|Why Non VBV Behaviour Varies by Country|Issuer policy follows local rules and appetite.|carding,non-vbv-cards|a region|region,policy|g
+non-vbv-vs-3ds|Non VBV vs 3D Secure|They describe the same step from opposite sides.|carding,non-vbv-cards|a 3ds step|3ds,step|g
+cvv-full-meaning|What Does CVV Actually Stand For?|A card verification value with a precise purpose.|carding,cvv|a cvv|abbreviation,usage|g
+cvv-short-code|What Is the Short Code on the Back of a Card?|Three digits that only exist to prove the card is present.|carding,cvv|a cvv|cvv2,purpose|g
+cvv-vs-cvv2|CVV vs CVV2: What Is the Difference?|One is on the stripe and one is printed.|carding,cvv|a cvv2|stripe,printed|g
+where-is-cvv|Where Do You Find a Card CVV?|The answer differs by network and by card type.|carding,cvv|a cvv|location,networks|g
+cvv-and-3ds|Does a CVV Replace 3D Secure?|A code proves possession and 3DS proves the person.|carding,cvv|a cvv|possession,person|g
+pay-without-cvv|Can You Pay Online Without a CVV?|Some merchants accept it and some insist on the code.|carding,cvv|a checkout|merchant,policy|g
+bypass-cvv|How Do You Bypass a CVV Check?|You complete a card that is missing its code.|carding,cvv|a cvv|completion,check|g
+cvv-not-required-sites|Which Sites Ignore the CVV?|Small merchants and some rails never ask for it.|carding,cvv|a checkout|cvv,merchant|g
+no-cvv-non-vbv|No CVV and Non VBV: How They Combine|Two different checks that often get confused.|carding,cvv|a card|checks,confusion|g
+american-express-cid|What Are the Amex CID Digits?|A four digit code unique to one network.|carding,cvv|a cid|cid,amex|g
+discover-cid|Where Is the Discover Card Code?|The network places its code in a different spot.|carding,cvv|a cid|cid,location|g
+cvv-not-listed|Why a CVV Is Not Stored the Same Way|Processors differ in what they keep and what they drop.|carding,cvv|a cvv|storage,processor|g
+cvv-without-card|How Do You Use a Card With Only the Number and CVV?|That is a card not present transaction by definition.|carding,cvv|a card|cnp,usage|g
+non-vbv-no-otp|How Are Non VBV and No OTP Related?|An OTP is a challenge and non VBV skips it.|carding,non-vbv-cards|a non vbv card|otp,challenge|g
+non-vbv-hidden-charge|Why a Small Charge Appears Before a Non VBV Order|Verification posts a tiny amount and reverses it.|carding,non-vbv-cards|a non vbv card|verification,hold|g
+non-vbv-list-of-banks|Reading a List of Non VBV Banks|The bank decides policy, so the bank list is the useful one.|carding,non-vbv-cards|a bank|bank,policy|g
+non-vbv-by-network|Do Networks Decide Non VBV?|The issuer decides and the network carries the message.|carding,non-vbv-cards|a network|network,issuer|g
+non-vbv-prepaid|How Do Prepaid Non VBV Ranges Behave?|Some prepaid ranges challenge less, and some fall over.|carding,non-vbv-cards|a prepaid card|prepaid,behaviour|g
+non-vbv-credit-vs-debit|Non VBV on Credit vs Debit|The funding type changes the outcome more than the label.|carding,non-vbv-cards|a debit card|funding,outcome|g
+testing-a-non-vbv-bin|How Do You Test a Non VBV Range?|Small orders, read the response, then scale.|carding,non-vbv-cards|a bin|test,response|g
+non-vbv-vs-non-3ds|Non VBV vs Non 3DS: Same Thing?|Two names that describe one behaviour.|carding,non-vbv-cards|a non vbv card|naming,meaning|g
+non-vbv-exemptions|How Do Issuer Exemptions Relate to Non VBV?|A trustlist can skip a challenge the label would allow.|carding,non-vbv-cards|a trustlist|exemption,trustlist|g
+non-vbv-declines|Why a Non VBV Card Still Declines|Speed is not authorisation.|carding,non-vbv-cards|a decline|declines,reason|g
+cvv-shop-quality|How Do You Judge a CVV Shop?|Freshness and replace policy decide the value.|carding,cvv|a cvv|cvv,shop|g
+strong-customer-authentication-meaning|What Does Strong Customer Authentication Mean?|A rule that asks for two independent proofs at checkout.|carding,sca|an sca step|authentication,proofs|h
+sca-in-plain-english|Strong Customer Authentication Explained Plainly|What it asks for, who enforces it, and where it stops.|carding,sca|an sca step|regulation,enforcement|h
+sca-requirements|What Are the SCA Requirements?|Two factors from two different categories, with exemptions.|carding,sca|an sca rule|factors,exemptions|h
+sca-three-factors|The Three SCA Factor Categories|Knowledge, possession and inherence, choose two.|carding,sca|a factor|knowledge,possession|h
+sca-exemptions|What Are SCA Exemptions?|Trustlists, low value and low risk can skip the challenge.|carding,sca|an exemption|trustlist,lowvalue|h
+sca-low-value-exemption|How Does the Low Value SCA Exemption Work?|Small tickets skip the challenge until a counter trips.|carding,sca|a low value order|threshold,counter|h
+sca-trustlist|What Is an SCA Trustlist?|A merchant whitelist that removes the challenge.|carding,sca|a trustlist|whitelist,merchant|h
+sca-vs-3ds|SCA vs 3D Secure: How They Relate|One is a rule and one is common way of meeting it.|carding,sca|a 3ds step|rule,method|h
+sca-mit-vs-cit|MIT vs CIT and Which One Challenges|Merchant and customer initiated traffic are scored apart.|carding,sca|a recurring charge|mit,cit|h
+sca-merchant-initiated|Why Merchant Initiated Transactions Skip SCA|The first payment carried the authentication.|carding,sca|a recurring charge|recurring,exemption|h
+sca-in-payments|What Does SCA Change in Payments?|It moves friction from the fraud team to the checkout.|carding,sca|a checkout|friction,checkout|h
+sca-in-banking|How Does SCA Apply to Banking?|Login and payment both count as protected actions.|carding,sca|a bank login|login,action|h
+sca-soft-decline|Why SCA Throws a Soft Decline|The issuer wants a challenge, not a refusal.|carding,sca|a soft decline|challenge,retry|h
+additional-authentication-required|Why a Checkout Asks for Additional Authentication|The issuer decided the session looked off.|carding,sca|a challenge|risk,challenge|h
+secure-customer-authentication|Secure Customer Authentication vs Strong|Two phrasings for one idea, with one correct term.|carding,sca|an sca step|naming,meaning|h
+strong-consumer-authentication|Strong Consumer Authentication: Correct Term?|A common misspelling of the formal name.|carding,sca|an sca step|naming,term|h
+sca-regulation-psd2|Which Rule Brought In SCA?|A European directive put it into payment law.|carding,sca|a regulation|directive,europe|h
+sca-outside-europe|Does SCA Apply Outside Europe?|The rule is regional and the behaviour leaks outward.|carding,sca|a region|region,scope|h
+sca-phishing|How Does SCA Interact With Phishing?|A redirected challenge still asks the real issuer.|carding,sca|a challenge|phishing,issuer|h
+sca-and-non-europe-cards|Why a Non European Card May Still Be Challenged|Labels are guesses where the rule does not reach.|carding,sca|a card|label,guess|h
+sca-for-subscriptions|How Do Subscriptions Handle SCA?|The first charge authenticates and the rest ride on it.|carding,sca|a subscription|recurring,auth|h
+vby-meaning|What Does VBV Mean?|A brand name for one network's challenge programme.|carding,vbv|a vbv|brand,challenge|h
+vbv-vs-securecode|VBV vs SecureCode: Different Names, One Idea|Each network brands the same step differently.|carding,vbv|a vbv|brand,network|h
+vbv-card-meaning|What Does a VBV Card Mean?|The card is enrolled in a network challenge programme.|carding,vbv|a vbv card|enrolment,programme|h
+vbv-enrolment|How Does a Card Get Enrolled in VBV?|The issuer opts the range in, usually by default.|carding,vbv|a vbv card|enrolment,issuer|h
+vbv-registration|What Is VBV Registration?|A one time password setup that follows the card.|carding,vbv|a vbv card|registration,otp|h
+vbv-forgot-password|What Happens If You Lose a VBV Password?|The challenge falls back to a code at the number on file.|carding,vbv|a vbv card|fallback,otp|h
+verifying-vbv-pass|How Do You Pass a VBV Check?|You need the code that lands at the cardholder's number.|carding,vbv|a vbv card|otp,pass|h
+3d-secure-purpose|What Is 3D Secure For?|It shifts liability and proves the shopper at once.|carding,threeds|a 3ds step|liability,proof|h
+3ds2-flow|How Does the 3DS2 Flow Work?|A risk step runs first, then a challenge only if needed.|carding,threeds|a 3ds2 request|risk,challenge|h
+3ds2-frictionless|What Is a Frictionless 3DS2 Check?|No challenge does not mean no scoring.|carding,threeds|a frictionless request|frictionless,scoring|h
+3ds2-vs-3ds1|3DS2 vs the Old 3DS|The new version works in app and shares far more signals.|carding,threeds|a 3ds step|version,signals|h
+3ds-gateway|What Does a 3DS Gateway Do?|It brokers the challenge between merchant and issuer.|carding,threeds|a gateway|gateway,broker|h
+3ds-in-app|How Does 3DS Behave in an App?|The challenge renders inside the app rather than a redirect.|carding,threeds|an in app flow|inapp,challenge|h
+3ds-liability-shift|What Is 3DS Liability Shift?|A passed challenge moves chargeback liability.|carding,threeds|a liability shift|liability,chargeback|h
+3ds-abandonment|Why Shoppers Abandon at a 3DS Challenge|Friction costs sales at the last step.|carding,threeds|a checkout|abandonment,friction|h
+3ds-bank-app|Why a 3DS Challenge Opens a Banking App|In app confirmation replaced the old password.|carding,threeds|a banking app|inapp,confirmation|h
+3ds-token|How Do 3DS and Tokens Interact?|A token can carry its own authentication result.|carding,threeds|a token|token,auth|h
+3ds-decline-reasons|Why a 3DS Challenge Ends in a Decline|Failed or timed out challenges are recorded.|carding,threeds|a decline|decline,timeout|h
+3ds-sms-otp-risk|Why SMS Is a Weak SCA Factor|The number is reassignable and readable.|carding,threeds|an sms otp|sms,factor|h
+avs-what-it-is|What Is AVS and What Does It Check?|A postcode and street check against the issuer file.|carding,avs|an avs check|postcode,street|h
+avs-full-form|What Does AVS Stand For?|A long name for a short and narrow check.|carding,avs|an avs check|abbreviation,meaning|h
+avs-meaning-payments|What Does AVS Mean in Payments?|It compares the billing address to the issuer record.|carding,avs|an avs check|billing,issuer|h
+avs-explained|Address Verification Service Explained|A mismatch is scored and sometimes voids the sale.|carding,avs|an avs check|mismatch,score|h
+avs-response-codes|Reading AVS Response Codes|A single letter tells the merchant what matched.|carding,avs|a response code|code,meaning|h
+avs-vs-cvv|AVS vs CVV: Two Different Checks|One tests the address and one tests the card.|carding,avs|a cvv|address,card|h
+avs-vs-3ds|AVS vs 3D Secure|One is silent and one can challenge the shopper.|carding,avs|a 3ds step|silent,challenge|h
+avs-partial-match|What Is a Partial AVS Match?|Street matched and postcode did not, or the reverse.|carding,avs|a partial match|partial,rule|h
+avs-international|Why AVS Fails for International Orders|Some countries have no postcode system at all.|carding,avs|an overseas order|international,postcode|h
+avs-limitations|What AVS Cannot Do|It says nothing about whether funds exist.|carding,avs|an avs check|limits,funds|h
+avs-merchant-settings|How Merchants Set AVS Strictness|Rules decide what declines and what gets reviewed.|carding,avs|a merchant|settings,review|h
+avs-fraud-filtering|AVS as a Fraud Filter|A blunt instrument that is still worth having.|carding,avs|a filter|filter,value|h
+avs-street-format|Why Street Formatting Breaks AVS|Abbreviations and directionals differ by country.|carding,avs|a street address|format,mismatch|h
+avs-postcode-system|How AVS Reads a Postcode|Numeric for some countries and alphanumeric for others.|carding,avs|a postcode|postcode,format|h
+avs-billing-name|Does AVS Check the Name?|The name is usually handled separately from AVS.|carding,avs|a billing name|name,separate|h
+avs-settings-meaning|What Do AVS Settings Mean?|Options run from ignore to strict, with review between.|carding,avs|a setting|setting,review|h
+avs-and-declines|Why an AVS Mismatch Causes a Decline|The issuer refused on the address mismatch.|carding,avs|a decline|decline,mismatch|h
+avs-updated-address|What If the Address Changed Recently?|A stale record trips AVS until the issuer catches up.|carding,avs|an address|staleness,record|h
+avs-with-non-vbv|How AVS and Non VBV Interact|One is silent and one is about the challenge.|carding,avs|a non vbv card|silent,challenge|h
+avs-against-fullz|How AVS Reads Against a Fullz|The address in the record is what gets compared.|carding,avs|a fullz|record,comparison|h
+avs-manual-review|What Happens on a Soft AVS Mismatch|Some merchants review instead of declining.|carding,avs|a review queue|review,soft|h
+avs-for-digital-goods|Does AVS Make Sense for Digital Goods?|Address carries less weight when nothing ships.|carding,avs|a digital order|digital,address|h
+avs-to-issuer|How an AVS Request Reaches the Issuer|It travels inside the authorisation message.|carding,avs|an auth message|message,issuer|h
+avs-history|Where AVS Came From and Why|Built for mail order before the web existed.|carding,avs|an avs check|history,origin|h
+payment-tokenisation|What Is Payment Tokenisation?|The card number is swapped for a stand in.|carding,tokenisation|a token|token,pan|h
+card-tokenisation-how|How Card Tokenisation Works|A vault stores the number and returns a reference.|carding,tokenisation|a token vault|vault,reference|h
+network-tokens|What Are Network Tokens?|A scheme level token tied to a device or merchant.|carding,tokenisation|a network token|scheme,device|h
+pan-tokenisation|What Is PAN Tokenisation?|The primary account number is replaced, not disguised.|carding,tokenisation|a pan|pan,replacement|h
+token-vs-pan|Token vs PAN: What Actually Changes|A token is useless outside its relationship.|carding,tokenisation|a token|relationship,scope|h
+tokenisation-vs-encryption|Tokenisation vs Encryption|Encryption is reversible and a token is not.|carding,tokenisation|a token|encryption,difference|h
+tokenisation-cnp-fraud|How Tokenisation Cuts CNP Fraud|The raw number is seen by far fewer parties.|carding,tokenisation|a token|exposure,parties|h
+token-vault-scope|Why Token Scope Matters|A token good at one merchant can fail at another.|carding,tokenisation|a token|scope,merchant|h
+tokenisation-failure|What Does a Tokenisation Failure Mean?|The vault could not resolve the token to a number.|carding,tokenisation|a token|failure,vault|h
+token-migration-risk|The Risk in Token Migration|Which vault and which scheme decide the blast radius.|carding,tokenisation|a migration|migration,risk|h
+tokenised-digits|Why a Token Looks Nothing Like a Card|It has its own prefix and its own length rules.|carding,tokenisation|a token|format,rules|h
+token-lifecycle|How a Token Is Issued and Retired|Lifecycle and revocation matter more than length.|carding,tokenisation|a token|lifecycle,revocation|h
+token-and-3ds|How Tokens Pair With Authentication|The token can carry the authentication result.|carding,tokenisation|a token|auth,carry|h
+token-for-subscriptions|Tokens and Recurring Billing|A token keeps working when the plastic is replaced.|carding,tokenisation|a subscription|recurring,durability|h
+token-acquirer-token|Acquirer Tokens vs Scheme Tokens|One is per processor and one crosses the network.|carding,tokenisation|an acquirer|acquirer,scheme|h
+token-and-chargebacks|Tokens and Chargebacks|Disputes still need the underlying transaction.|carding,tokenisation|a dispute|dispute,record|h
+token-vs-virtual-card|Token vs Virtual Card Number|One is a reference and one is a real number.|carding,tokenisation|a virtual card|virtual,reference|h
+token-leak-exposure|When a Token Leaks, What Is Exposed|A token is narrow, so the damage is contained.|carding,tokenisation|a token|leak,containment|h
+tokenisation-regulations|Which Rules Drive Tokenisation?|Scheme mandates and privacy law, together.|carding,tokenisation|a mandate|mandate,privacy|h
+token-mobile-wallet|How Mobile Wallets Use Tokens|The device holds a token, never the number.|carding,tokenisation|a mobile wallet|wallet,device|h
+token-issuer-vs-merchant|Issuer Tokens vs Merchant Tokens|One protects the card and one protects the merchant.|carding,tokenisation|a token|issuer,merchant|h
+tokenisation-cost|What Does Tokenisation Cost to Run?|A vault, keys and audit on top of integration.|carding,tokenisation|a vault|cost,operations|h
+tokenisation-vs-fpe|Tokenisation vs Format Preserving Encryption|One keeps the look and one changes it.|carding,tokenisation|a token|format,encryption|h
+token-and-pci|How Tokenisation Shrinks PCI Scope|Stored tokens mean fewer systems touch the number.|carding,tokenisation|a pci scope|scope,pci|h
+cnp-fraud-meaning|What Is Card Not Present Fraud?|A charge with no plastic and no chip to inspect.|carding,fraud|a cnp charge|cnp,definition|h
+cnp-vs-cp|Card Present vs Card Not Present|The difference decides which checks even apply.|carding,fraud|a transaction|cp,cnp|h
+cnp-fraud-detection|How Is CNP Fraud Detected?|Signals, velocity and behaviour, scored in real time.|carding,fraud|a scoring engine|signals,velocity|h
+cnp-fraud-reduction|How Do You Reduce CNP Fraud?|Layer cheap checks before the expensive ones.|carding,fraud|a checkout|layers,checks|h
+cnp-fraud-small-business|How Small Merchants Cut CNP Fraud|AVS, CVV and 3DS, in that order.|carding,fraud|a merchant|checklist,layers|h
+cnp-false-declines|Why Good Orders Get Declined|A blunt rule catches real buyers too.|carding,fraud|a decline|declines,rules|h
+why-card-info-stolen|Why Card Details Get Stolen|Volume and reuse make the number valuable.|carding,fraud|a card|theft,reuse|h
+how-thieves-use-stolen-cards|How Stolen Card Details Get Used|Small tests first, then a real purchase.|carding,fraud|a stolen card|testing,use|h
+stolen-card-online|How to Use a Stolen Card Online, Simply|The number, the code and a matching address.|carding,fraud|a card|number,address|h
+credit-card-skimming|What Is Credit Card Skimming?|A reader copies the stripe as the card passes.|skimming,fraud|a skimmer|stripe,copy|h
+how-skimming-works|How Card Skimming Works|The data is captured and later written to a blank.|skimming,fraud|a skimmer|skim,write|h
+atm-skimming|How ATM Skimming Works|An overlay reads the stripe and a camera or pad reads the PIN.|skimming,fraud|an atm|overlay,pin|h
+gas-pump-skimming|Why Petrol Pumps Get Skimmed|Unattended, outdoors and slow to inspect.|skimming,fraud|a fuel pump|pump,unattended|h
+atr-and-skimmers|What an ATR Copier Does|It echoes the chip conversation so a clone behaves.|skimming,fraud|an atr changer|atr,emulation|h
+skimmer-vs-shadow-skimmer|Skimmer vs Deep Insert Skimmer|One sits outside the slot and one hides inside it.|skimming,fraud|an insert skimmer|insert,detection|h
+spotting-a-skimmer|How Do You Spot a Skimmer?|Wiggle the slot and check the keypad feel.|skimming,fraud|an atm|inspection,wiggle|h
+emv-skimming|Does EMV Stop Skimming?|It reduces it at the chip and leaves the stripe exposed.|skimming,fraud|an emv card|emv,stripe|h
+magecart-explained|What Is Magecart?|Injected scripts that skim card fields on a checkout page.|fraud,skimming|a web skimmer|script,checkout|h
+magecart-how-it-works|How a Magecart Script Steals a Card|It listens to the form and posts the values away.|fraud,skimming|a checkout form|form,capture|h
+formjacking|What Is Formjacking?|A subset of skimming that targets the payment form itself.|fraud,skimming|a payment form|form,target|h
+web-skimming-third-party|How Third Party Scripts Enable Web Skimming|Every tag is another place to hide.|fraud,skimming|a tag manager|tags,supplychain|h
+magecart-detection|How Do You Detect a Magecart Script?|Diff the page and watch outbound calls.|fraud,skimming|a page monitor|diff,detection|h
+magecart-vs-card-processor|Magecart Once a Processor Is Breached, What Changes|A different path to the same number.|fraud,skimming|a breach|breach,path|h
+bin-attack|What Is a BIN Attack?|Many small guesses against cleverly named cards.|fraud,bins|a bin attack|enumeration,guess|h
+card-testing|What Is Card Testing?|Tiny charges probe which numbers are live.|fraud,method|a test charge|test,probe|h
+card-testing-merchant-view|Card Testing as Seen by a Merchant|A wave of tiny auths and a spike in declines.|fraud,method|a merchant|wave,declines|h
+friendly-fraud|What Is Friendly Fraud?|A real purchase later disputed by the buyer.|fraud,chargeback|a chargeback|dispute,chargeback|h
+friendly-vs-chargeback-fraud|Friendly Fraud vs Criminal Chargeback Fraud|Intent separates the two.|fraud,chargeback|a dispute|intent,dispute|h
+triangulation-fraud|What Is Triangulation Fraud?|A marketplace seller ships a genuine order bought with a stolen card.|fraud,verticals|a marketplace|marketplace,seller|h
+velocity-checks|How Velocity Checks Stop Fraud|Too many attempts in too short a window.|fraud,method|a velocity rule|velocity,window|h
+device-fingerprint-fraud|How Device Fingerprints Fight CNP Fraud|Shared attributes link accounts that try to look new.|fraud,opsec|a device graph|device,link|h
+ml-in-payments-fraud|How Machine Learning Scores a Payment|Behaviour models, not card data, drive the decision.|fraud,tools|a scoring model|ml,behaviour|h
+
+
+phishing-explained|What Is Phishing, Properly Explained|A message that pushes you to a lookalike page.|fraud,phishing|a phishing page|message,page|h
+vishing-explained|What Is Vishing?|A voice call that talks you into a code or a transfer.|fraud,phishing|a phone call|voice,call|h
+smishing-explained|What Is Smishing?|The same trick delivered by text message.|fraud,phishing|a text message|sms,text|h
+pharming-explained|What Is Pharming?|DNS is redirected so the address is right and the page is not.|fraud,phishing|a dns entry|dns,redirect|h
+phishing-vs-vishing|Phishing vs Vishing|One arrives as a message and one as a call.|fraud,phishing|a channel|channel,channel|h
+vishing-vs-smishing|Vishing vs Smishing|Both social, one voice and one text.|fraud,phishing|a channel|voice,sms|h
+smishing-vs-phishing|Smishing vs Phishing|The lure is the same and the channel changes.|fraud,phishing|a channel|sms,email|h
+phishing-pharming-vishing-smishing|Phishing, Pharming, Vishing and Smishing Together|Four names, one habit of trust.|fraud,phishing|a channel|names,trust|h
+spear-phishing|What Is Spear Phishing?|A message aimed at one person with real detail.|fraud,phishing|a target|target,detail|h
+how-did-my-card-get-stolen|How Did My Card Number Get Stolen?|Usually a breach, a skimmer or a scam, in that order.|fraud,method|a card|breach,skimmer|h
+card-compromise-paths|How Cards Get Compromised|The number leaks long before the plastic does.|fraud,method|a card|leak,paths|h
+what-to-do-card-stolen|What to Do When Card Details Leak|Freeze, reissue, then read the statement closely.|fraud,method|a card|freeze,reissue|h
+check-if-card-hacked|How to Check If Your Card Was Used Fraudulently|Small unfamiliar charges are the usual tell.|fraud,method|a statement|statement,checks|h
+unfamiliar-charge|What to Do About One Strange Charge|Confirm, then dispute within the window.|fraud,method|a charge|dispute,window|h
+otp-interception|How OTP Interception Works|The code is read before the real owner sees it.|fraud,opsec|an otp|otp,intercept|h
+sim-swap|What Is a SIM Swap?|The number is ported away and every OTP follows.|fraud,opsec|a sim|sim,port|h
+bogus-card|What Is a Bogus Card?|A record stitched from fragments that may authorise.|fraud,method|a bogus card|stitched,fragments|h
+synthetic-identity|What Is a Synthetic Identity?|A real SSN with invented details, aged until trusted.|fraud,banks|a synthetic profile|ssn,ageing|h
+keystroke-timing|How Keystroke Timing Spots a Synthetic Identity|Typing rhythm is hard to fake consistently.|fraud,opsec|a typing rhythm|typing,biometrics|h
+data-breach-card|What a Card Does in a Breach|It is resold for years after the news cycle ends.|fraud,method|a breach|resale,longevity|h
+breach-check|How to Check If Your Details Were Breached|Aggregators list buckets, freshness matters most.|fraud,method|a breach list|breach,check|h
+password-reuse-card|Why Password Reuse Magnifies a Card Leak|One door opens several houses.|fraud,opsec|a password|reuse,leak|h
+card-email-phishing|Why Order Confirmation Emails Get Faked|They look routine and get clicked.|fraud,phishing|an email|email,fake|h
+merchant-breach-vs-processor|Merchant Breach vs Processor Breach|One exposes a shop and one exposes many shops.|fraud,method|a breach|scope,breach|h
+carding-explained|What Is Carding, Explained Simply|Using card details someone else holds to buy things.|carding,method|a card|definition,use|g
+how-carding-works|How Carding Actually Works|A number, a matching profile and a clean exit.|carding,method|a card|steps,flow|g
+carding-methods|What Are Carding Methods?|A method is a repeatable route from card to cash.|carding,method|a method|method,route|g
+carding-for-beginners|Where Should a Beginner Start With Carding?|One method and one shop beats ten of each.|carding,beginners|a starter setup|start,order|g
+carding-tutorial-noobs|A Noob Friendly Carding Walkthrough|Follow one order from start to finish.|carding,beginners|a walkthrough|walkthrough,order|g
+carding-setup|What Goes Into a Carding Setup?|Profile, proxy and a clean receiving point.|carding,method|a setup|setup,profile|g
+carding-shop|How Do You Choose a Carding Shop?|Start small and read the replace policy.|carding,markets|a shop|shop,vetting|g
+carding-markets|How Carding Markets Differ From Shops|A market aggregates sellers and a shop is a brand.|carding,markets|a market|market,shop|g
+legit-carding-markets|How to Tell a Legit Carding Market|Consistency over months beats one loud review.|carding,markets|a market|trust,consistency|g
+carding-forums|What Makes a Carding Forum Worth Reading?|Searchable history and dated answers.|carding,culture|a forum|forum,history|g
+trusted-carding-forum|What Is a Trusted Carding Forum?|One that shows the date on every claim.|carding,culture|a forum|trust,dates|g
+carding-telegram|Are Telegram Carding Channels Reliable?|Fast to start and thin on recourse.|carding,markets|a telegram channel|telegram,risk|g
+carding-telegram-scam|How Telegram Carding Sellers Scam Buyers|Payment first, then silence.|carding,markets|a telegram seller|scam,payment|g
+what-is-a-linkable|What Is a Linkable Card?|A prepaid card whose BIN links to many other cards.|carding,method|a linkable card|linkable,prepaid|g
+linkable-method|What Is the Linkable Method?|It uses the shared BIN as a lever, not the balance.|carding,method|a linkable card|bin,link|g
+linkable-debit-cards|Linkable Debit Cards Explained|The BIN is the point and the balance is secondary.|carding,method|a linkable card|bin,debit|g
+linkable-vs-prepaid|Linkable vs Ordinary Prepaid|One range links back and one stands alone.|carding,method|a prepaid card|link,standalone|g
+cc-to-btc|What Is a CC to BTC Method?|Card funds become Bitcoin with no bank in the middle.|carding,crypto|a crypto exchange|crypto,onramp|g
+fullz-explained|What Is a Fullz?|A record with name, address and card in one bundle.|carding,method|a fullz|record,bundle|g
+drops-explained|What Is a Drop Address?|A receiving point that is not the cardholder.|carding,drops|a drop|address,receiving|g
+cashout-routes|What Are Cashout Routes?|The paths that turn a balance into usable money.|carding,cashout|a cashout|routes,exit|g
+rdp-carding|What Is an RDP in Carding?|A remote machine that keeps one consistent identity.|carding,opsec|an rdp|remote,identity|g
+vpn-for-carding|How Do You Choose a VPN for Carding?|Reputation and consistency beat raw speed.|carding,opsec|a vpn|vpn,reputation|g
+best-vpn-carding|What Makes a VPN Good for Carding Work?|A stable exit node you actually reuse.|carding,opsec|a vpn|stability,node|g
+antidetect-browser|What Does an Antidetect Browser Do?|It freezes a profile so each run looks like one machine.|carding,opsec|a browser profile|profile,consistency|g
+socks5-android|How to Use SOCKS5 on Android|The proxy is set per network, not per app.|carding,opsec|a socks5 proxy|android,proxy|g
+residential-vs-datacenter|Residential vs Datacenter Proxies|The IP class decides the reputation you inherit.|carding,opsec|a proxy pool|residential,reputation|g
+carding-web-vs-app|Web Carding vs App Carding|The interface changes the signals a site sees.|carding,method|an app flow|web,app|g
+free-carding-sites|What Are Free Carding Sites?|Places to read and test before spending.|carding,beginners|a free tier|free,practice|g
+cardable-sites|What Makes a Site Cardable?|Clean checkout, sane rules and a fast refund path.|carding,sites|a site|checkout,rules|g
+carding-products|What Products Get Carded Most?|Light, high value and easy to resell.|carding,verticals|a product|product,resale|g
+credit-carding|Credit Carding vs Debit Carding|The funding type changes how a charge settles.|carding,method|a credit card|funding,settle|g
+dark-web-carding|How Dark Web Carding Sellers Operate|Sourcing on the dark net and selling on the clear net.|carding,dark-web|a vendor|sourcing,clear|g
+carding-profit|How Do You Measure Carding Profit?|Cost per landed order, not per attempt.|carding,method|a ledger|profit,cost|g
+carding-records|Why Keep Records While Carding|Notes turn luck into something repeatable.|carding,method|a log|records,repeat|g
+carding-first-order|The Right First Order to Try|Small, light and fast to judge.|carding,beginners|a first order|test,small|g
+carding-burn|What Does Burning a Card Mean?|The issuer flags the identity you used.|carding,method|a card|burn,flag|g
+carding-freshness|Why Freshness Beats Volume|A live card now beats ten stale ones.|carding,method|a card|freshness,timing|g
+carding-forum-etiquette|How to Ask for Help in a Carding Forum|Show the work, then ask the question.|carding,culture|a help request|etiquette,help|g
+hack-bank-account-meaning|What Does It Mean to Hack a Bank Account?|Usually access, not intrusion, in the carding sense.|banks,method|a bank log|access,logs|g
+how-bank-accounts-get-hacked|How Bank Accounts Get Hacked|Credential reuse and phishing first, malware second.|banks,method|a bank account|phishing,reuse|g
+account-takeover|What Is Account Takeover?|A live session taken over rather than a password guessed.|banks,fraud|an account|session,takeover|g
+bank-logs-explained|What Are Bank Logs?|A username, a password and often the balance.|banks,markets|a bank log|username,balance|g
+buy-bank-log|How Do You Buy a Bank Log?|Grade the balance, the bank and the age.|banks,markets|a bank log|grading,bank|g
+sites-to-buy-bank-logs|Where Are Bank Logs Sold?|Shops, markets and chat, each with different recourse.|banks,markets|a bank log|source,recourse|g
+bank-log-vs-cc|Bank Log vs Card: What Is the Difference?|One is an account and one is a card.|banks,method|a bank log|account,card|g
+bank-id-number|What Is a Bank ID Number?|An identifier for the institution, not the person.|banks,bins|a bank id|identifier,bank|g
+banking-identification-number|Banking Identification Number Explained|The label that routes a payment to the right bank.|banks,bins|a bank id|routing,label|g
+iin-range|What Is an IIN Range?|The issuer identifier, used far beyond cards.|banks,bins|an iin|iin,issuer|g
+account-and-routing|Account Number vs Routing Number|One finds the bank and one finds the account.|banks,method|an account|routing,account|g
+online-banking-takeover|How Online Banking Takeover Happens|An old password and a reused email is often enough.|banks,fraud|a login|password,email|g
+bank-wire-vs-ach|Wire vs ACH: The Difference|One is fast and final and one is slow and reversible.|banks,method|a transfer|wire,ach|g
+push-to-card|What Is a Push to Card Payment?|A near instant credit to a debit card.|banks,method|a push payment|instant,debit|g
+bank-mules|What Is a Mule Account?|A receiving account that holds someone else value.|banks,method|a mule|receiving,account|g
+structuring-deposits|What Is Structuring a Deposit?|Splitting amounts to stay under a reporting line.|banks,method|a deposit|thresholds,reporting|g
+bank-velocity|Why Banks Flag Sudden Activity|Velocity moves faster than the customer history.|banks,fraud|a velocity rule|velocity,flag|g
+bank-kyc|What Does KYC Mean at a Bank?|Identity checks applied unevenly across products.|banks,method|a kyc check|kyc,checks|g
+bank-aml|What Does AML Mean?|Monitoring for laundering patterns rather than one rule.|banks,method|an aml check|aml,patterns|g
+western-union-carding|How Does Western Union Carding Work?|Cash collected in person from a funded transfer.|banks,cashout|a transfer|cashout,transfer|g
+bank-log-grading|How to Grade a Bank Log Before Buying|Balance, bank and access quality, in that order.|banks,markets|a bank log|grading,balance|g
+bank-log-burn|How Does a Bank Log Get Burned?|Too many sessions from too many places.|banks,method|a bank log|session,burn|g
+bank-transfer-limits|Why Banks Cap Transfers|Limits protect the bank and slow the cashout.|banks,method|a transfer|limits,cashout|g
+chargeback-bank-view|What a Chargeback Looks Like to a Bank|A dispute with a deadline attached.|banks,chargeback|a chargeback|dispute,deadline|g
+best-browser-dark-web|What Is the Best Browser for the Dark Web?|One is built for it and the rest need help.|dark-web,opsec|a browser|tor,alternatives|h
+free-dark-web-browser|Is There a Free Dark Web Browser?|Tor Browser is free and needs no account.|dark-web,opsec|a browser|free,tor|h
+dark-web-browsers-compared|Dark Web Browsers Compared|Fingerprint resistance is the real axis.|dark-web,opsec|a browser|fingerprint,compare|h
+tor-browser-why|Why Tor Browser Is the Baseline|It ships the hardening most browsers leave off.|dark-web,opsec|tor browser|tor,hardening|h
+brave-tor-window|What Does Brave's Tor Window Actually Do|It routes a private tab over Tor.|dark-web,opsec|a browser|brave,tor|h
+mullvad-browser|What Is the Mullvad Browser For?|A privacy build tuned against fingerprinting.|dark-web,opsec|a browser|privacy,fingerprint|h
+duckduckgo-browser|Is the DuckDuckGo Browser Private Enough?|Good by default, not a Tor replacement.|dark-web,opsec|a browser|privacy,limits|h
+fingerprint-resistance|What Is Browser Fingerprint Resistance?|Looking like every other user in the crowd.|dark-web,opsec|a fingerprint|fingerprint,blend|h
+webrtc-leak|How Does WebRTC Leak an Address?|It can expose an IP the proxy hid.|dark-web,opsec|a browser|webrtc,leak|h
+dns-leak|What Is a DNS Leak?|Lookups travel outside the tunnel and reveal you.|dark-web,opsec|a dns resolver|dns,leak|h
+javascript-fingerprint|How JavaScript Fingerprints a Browser|Canvas, fonts and timing add up.|dark-web,opsec|a browser|javascript,canvas|h
+antifingerprint-browser|What Is an Anti Fingerprint Browser?|Consistency across sessions is the goal.|dark-web,opsec|a browser|consistency,profile|h
+tor-bridges-intro|What Are Tor Bridges For?|They reach Tor where the directory is blocked.|dark-web,opsec|a tor bridge|bridge,block|h
+onion-hosting|How Does Onion Hosting Work?|A service publishes itself without a DNS record.|dark-web,hosting|an onion service|onion,hosting|h
+dark-web-access|Do You Need Special Software for the Dark Web?|A browser and patience, nothing exotic.|dark-web,opsec|an onion|access,basics|h
+clear-vs-dark-web|Clearnet vs Dark Web Sources|Reach and recourse trade off against each other.|dark-web,markets|a source|clearnet,onion|h
+jailbreaking-worth-it|Is Jailbreaking an iPhone Still Worth It?|Once it changed everything and now iOS copies most of it.|tech,mobile|an iphone|jailbreak,value|h
+ios-jailbreak-basics|What Does Jailbreaking an iPhone Actually Give You?|Sideloaded tweaks and deeper system access.|tech,mobile|an iphone|jailbreak,sideload|h
+jailbreak-vs-root|Jailbreaking vs Rooting Android|Two names for similar levels of access.|tech,mobile|a phone|jailbreak,root|h
+jailbreak-tradeoffs|The Real Tradeoffs of Jailbreaking|Updates lag and some banking apps object.|tech,mobile|a phone|tradeoffs,updates|h
+sideloading-vs-jailbreak|Sideloading vs Jailbreaking|One adds apps and one changes the system.|tech,mobile|a phone|sideload,system|h
+xiot-firmware-analysis|How Do You Analyse an IoT Firmware Image?|Unpack the image, then read the boot and the services.|tech,embedded|a firmware image|firmware,analysis|h
+iot-firmware-contents|What Is Inside an IoT Firmware Image?|A kernel, a busybox, config and often credentials.|tech,embedded|a firmware image|firmware,contents|h
+firmware-extraction|How Do You Extract an IoT Firmware?|A scanner finds the filesystems buried inside.|tech,embedded|a firmware image|extract,scan|h
+firmware-rehosting|What Is Firmware Rehosting?|Run the image in an emulator and poke the services.|tech,embedded|an emulator|emulation,firmware|h
+embedded-attack-surface|What Is an Embedded Device Attack Surface?|Web panels, UART, JTAG and hardcoded secrets.|tech,embedded|a device|uart,jtag|h
+uart-and-jtag|UART and JTAG on Devices Explained|Two debug interfaces that often stay open.|tech,embedded|a debug port|uart,jtag|h
+u-boot-bootloader|What Is U-Boot?|A bootloader that hands control to the kernel.|tech,embedded|a bootloader|uboot,boot|h
+busybox-in-firmware|Why Busybox Appears in Firmware|A tiny toolset standing in for a full userland.|tech,embedded|a firmware image|busybox,userland|h
+firmware-hardcoded-secrets|Hardcoded Secrets in Firmware|Credentials and keys baked into the image.|tech,embedded|a firmware image|secrets,keys|h
+pan-meaning-card|What Does PAN Stand For on a Card?|A term that is more precise than card number.|carding,cvv|a pan|pan,meaning|h
+emv-tokenization|How EMV Tokenization Differs From Vault Tokenization|One lives in the chip and one lives in a store.|carding,tokenisation|an emv token|emv,token|h
+network-false-declines|Can Network Tools Cut False Declines?|Better data narrows the grey zone.|fraud,tools|a network tool|declines,data|h
+enterprise-cnp-prevention|How Do Enterprises Prevent CNP Fraud?|Layered scoring with rules as a floor.|fraud,method|a fraud stack|layers,scoring|h
+smb-cnp-prevention|How Do Small Businesses Prevent CNP Fraud?|AVS, CVV and 3DS, tuned carefully.|fraud,method|a small merchant|avs,threeds|h
+cp-fraud-small-shop|How Do Small Shops Reduce Card Present Fraud?|Chip, contactless limits and staff checks.|fraud,method|a terminal|chip,limits|h
+customer-verification-cnp|What Verification Cuts CNP Fraud Most?|A challenge with an address and code check behind it.|fraud,method|a verification step|verification,layers|h
+hospitality-sca|How Does SCA Affect Hotels and Bookings?|Deposits and no shows get scored differently.|carding,sca|a booking|deposit,booking|h
+merchant-3ds-tuning|How a Merchant Tunes 3DS Rules|Challenge thresholds decide sales and losses.|fraud,tools|a risk rule|thresholds,tuning|h
+fraud-review-queue|How a Fraud Review Queue Should Work|Slow the doubtful and free the obvious.|fraud,tools|a review queue|review,priority|h
+cvv-code-proves|What Does a CVV Code Actually Prove?|It shows someone holds the card, or its details.|carding,cvv|a cvv|proof,possession|h
+card-without-cvv|Can You Card Without the CVV?|Some sites accept it and some refuse.|carding,cvv|a card|cvv,accept|g
+non-vbv-bins-usa-reading|How to Read Non VBV Bins for the USA|Ranges and behaviour move, so date every list.|carding,non-vbv-cards|a bin list|usa,list|g
+non-vbv-bins-uk-reading|Reading Non VBV Bins for the UK|UK issuers lean a particular way at the challenge step.|carding,non-vbv-cards|a bin list|uk,issuer|g
+non-vbv-bins-canada-reading|What to Know About Non VBV Bins in Canada|Fewer ranges and a smaller pool.|carding,non-vbv-cards|a bin list|canada,pools|g
+non-vbv-bins-australia-reading|Non VBV Bins in Australia Explained|A small market with its own issuer habits.|carding,non-vbv-cards|a bin list|australia,habits|g
+sca-card-meaning|What Does an SCA Card Mean?|The card is subject to the challenge rules.|carding,sca|an sca card|sca,card|h
+sca-required-meaning|What Does SCA Required Mean at a Checkout?|The session could not earn an exemption.|carding,sca|a checkout|exemption,required|h
+sca-authentication-flow|How SCA Authentication Flows|Risk first, then a challenge only if needed.|carding,sca|an auth step|risk,challenge|h
+avs-check-meaning|What Is an AVS Check, Exactly?|A numeric comparison with a coded answer.|carding,avs|an avs check|check,code|h
+bin-number-meaning|What Does BIN Number Mean?|The first digits and the institution behind them.|carding,bins|a bin|meaning,digits|g
+bin-number-on-card|What Is a BIN Number on a Card?|A prefix, not a serial.|carding,bins|a bin|prefix,card|g
+bin-stand-for-banking|What Does BIN Stand For in Banking?|A short form with one meaning everywhere.|carding,bins|a bin|banking,short|g
+eight-digit-bin-precision|Why Eight Digit BINs Narrow the Issuer|More precision and a smaller card pool.|carding,bins|a bin|precision,pool|g
+tokenised-card-meaning|What Does a Tokenised Card Number Mean?|The number you store is not the number that clears.|carding,tokenisation|a token|store,clear|h
+gateway-requires-cvv|Do Payment Gateways Require a CVV?|Most do and a few make it optional.|carding,cvv|a gateway|gateway,cvv|h
+card-present-vs-cnp|Comparing Card Present and CNP Checks|Different data, different risk and different rules.|fraud,method|a transaction|checks,rules|h
+skimming-vs-cloning|Skimming vs Cloning|One captures data and one writes it to a blank.|skimming,method|a clone|skim,clone|g
+cloning-apply-online|What Does Card Cloning Apply Online Mean?|Cloning a card and using it online are two steps.|carding,method|a clone|clone,apply|g
+carding-forum-shortlist|How to Shortlist a Carding Forum|Find one with dated and searchable answers.|carding,culture|a forum|shortlist,forum|g
+
+
+
+
+carding-avoid-scams|How to Avoid Carding Scams|Escrow, small starts and dated evidence.|carding,markets|an escrow deal|escrow,scam|g
+
+
+
+
