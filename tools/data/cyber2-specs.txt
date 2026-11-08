@@ -1,0 +1,977 @@
+# Second cyber batch: slug|title|pattern|angle
+# Titles are the reader questions verbatim. Pattern (1-25) drives the human framing sentence.
+# Angle selects the subtopic voice pool. Topics and ordering are derived from the angle.
+cy2-digital-footprints-q1|Does anyone else feel that digital footprints gets explained in a way that's too complicated? What's the simple version?|1|digital-footprints
+cy2-digital-footprints-q2|What's a real-world example that helped you understand digital footprints?|2|digital-footprints
+cy2-digital-footprints-q3|Are there any common myths about digital footprints that we should stop repeating?|3|digital-footprints
+cy2-digital-footprints-q4|What should you check before trusting a guide or tool related to digital footprints?|4|digital-footprints
+cy2-digital-footprints-q5|How would you explain the risks around digital footprints to a friend who isn't technical?|5|digital-footprints
+cy2-privacy-settings-q1|I'm seeing a lot of conflicting advice on privacy settings. What actually matters most?|6|privacy-settings
+cy2-privacy-settings-q2|Has anyone found a reliable way to learn about privacy settings without falling for misinformation?|7|privacy-settings
+cy2-privacy-settings-q3|When does privacy settings become a genuine concern rather than just a theoretical risk?|8|privacy-settings
+cy2-privacy-settings-q4|What should someone avoid doing when they're new to privacy settings?|9|privacy-settings
+cy2-privacy-settings-q5|What questions would you ask an expert before relying on their advice about privacy settings?|10|privacy-settings
+cy2-tracking-cookies-q1|What's the most overlooked detail about tracking cookies that deserves more discussion?|11|tracking-cookies
+cy2-tracking-cookies-q2|What are some signs that a claim about tracking cookies isn't credible?|12|tracking-cookies
+cy2-tracking-cookies-q3|How has your understanding of tracking cookies changed over the last few years?|13|tracking-cookies
+cy2-tracking-cookies-q4|What would you include in a beginner-friendly checklist for tracking cookies?|14|tracking-cookies
+cy2-tracking-cookies-q5|Where do you draw the line between being cautious and overthinking tracking cookies?|15|tracking-cookies
+cy2-vpn-privacy-q1|I'm curious how experienced people approach VPN privacy differently from beginners. What changes?|16|vpn-privacy
+cy2-vpn-privacy-q2|What is one practical lesson you've learned about VPN privacy that you wish you'd known earlier?|17|vpn-privacy
+cy2-vpn-privacy-q3|Which assumptions about VPN privacy tend to cause the most problems?|18|vpn-privacy
+cy2-vpn-privacy-q4|If you're comparing two approaches to VPN privacy, what factors would you look at first?|19|vpn-privacy
+cy2-vpn-privacy-q5|What resources helped you understand VPN privacy without getting lost in jargon?|20|vpn-privacy
+cy2-tor-browser-q1|I'm trying to get better at Tor Browser safety. Where would you start if you were learning it today?|21|tor-browser
+cy2-tor-browser-q2|What's something people commonly misunderstand about Tor Browser safety?|22|tor-browser
+cy2-tor-browser-q3|Have you ever changed your approach to Tor Browser safety after a bad experience?|23|tor-browser
+cy2-tor-browser-q4|Which warning signs should someone watch for when dealing with Tor Browser safety?|24|tor-browser
+cy2-tor-browser-q5|What does a sensible, low-cost approach to Tor Browser safety look like for an ordinary person?|25|tor-browser
+cy2-metadata-removal-q1|Does anyone else feel that metadata removal gets explained in a way that's too complicated? What's the simple version?|1|metadata-removal
+cy2-metadata-removal-q2|What's a real-world example that helped you understand metadata removal?|2|metadata-removal
+cy2-metadata-removal-q3|Are there any common myths about metadata removal that we should stop repeating?|3|metadata-removal
+cy2-metadata-removal-q4|What should you check before trusting a guide or tool related to metadata removal?|4|metadata-removal
+cy2-metadata-removal-q5|How would you explain the risks around metadata removal to a friend who isn't technical?|5|metadata-removal
+cy2-private-messaging-q1|I'm seeing a lot of conflicting advice on private messaging. What actually matters most?|6|private-messaging
+cy2-private-messaging-q2|Has anyone found a reliable way to learn about private messaging without falling for misinformation?|7|private-messaging
+cy2-private-messaging-q3|When does private messaging become a genuine concern rather than just a theoretical risk?|8|private-messaging
+cy2-private-messaging-q4|What should someone avoid doing when they're new to private messaging?|9|private-messaging
+cy2-private-messaging-q5|What questions would you ask an expert before relying on their advice about private messaging?|10|private-messaging
+cy2-data-brokers-q1|What's the most overlooked detail about data brokers that deserves more discussion?|11|data-brokers
+cy2-data-brokers-q2|What are some signs that a claim about data brokers isn't credible?|12|data-brokers
+cy2-data-brokers-q3|How has your understanding of data brokers changed over the last few years?|13|data-brokers
+cy2-data-brokers-q4|What would you include in a beginner-friendly checklist for data brokers?|14|data-brokers
+cy2-data-brokers-q5|Where do you draw the line between being cautious and overthinking data brokers?|15|data-brokers
+cy2-location-privacy-q1|I'm curious how experienced people approach location privacy differently from beginners. What changes?|16|location-privacy
+cy2-location-privacy-q2|What is one practical lesson you've learned about location privacy that you wish you'd known earlier?|17|location-privacy
+cy2-location-privacy-q3|Which assumptions about location privacy tend to cause the most problems?|18|location-privacy
+cy2-location-privacy-q4|If you're comparing two approaches to location privacy, what factors would you look at first?|19|location-privacy
+cy2-location-privacy-q5|What resources helped you understand location privacy without getting lost in jargon?|20|location-privacy
+cy2-anonymous-browsing-q1|I'm trying to get better at anonymous browsing. Where would you start if you were learning it today?|21|anonymous-browsing
+cy2-anonymous-browsing-q2|What's something people commonly misunderstand about anonymous browsing?|22|anonymous-browsing
+cy2-anonymous-browsing-q3|Have you ever changed your approach to anonymous browsing after a bad experience?|23|anonymous-browsing
+cy2-anonymous-browsing-q4|Which warning signs should someone watch for when dealing with anonymous browsing?|24|anonymous-browsing
+cy2-anonymous-browsing-q5|What does a sensible, low-cost approach to anonymous browsing look like for an ordinary person?|25|anonymous-browsing
+cy2-onion-services-q1|I'm seeing a lot of conflicting advice on onion services. What actually matters most?|6|onion-services
+cy2-onion-services-q2|Has anyone found a reliable way to learn about onion services without falling for misinformation?|7|onion-services
+cy2-onion-services-q3|When does onion services become a genuine concern rather than just a theoretical risk?|8|onion-services
+cy2-onion-services-q4|What should someone avoid doing when they're new to onion services?|9|onion-services
+cy2-onion-services-q5|What questions would you ask an expert before relying on their advice about onion services?|10|onion-services
+cy2-tor-exit-nodes-q1|What's the most overlooked detail about Tor exit nodes that deserves more discussion?|11|tor-exit-nodes
+cy2-tor-exit-nodes-q2|What are some signs that a claim about Tor exit nodes isn't credible?|12|tor-exit-nodes
+cy2-tor-exit-nodes-q3|How has your understanding of Tor exit nodes changed over the last few years?|13|tor-exit-nodes
+cy2-tor-exit-nodes-q4|What would you include in a beginner-friendly checklist for Tor exit nodes?|14|tor-exit-nodes
+cy2-tor-exit-nodes-q5|Where do you draw the line between being cautious and overthinking Tor exit nodes?|15|tor-exit-nodes
+cy2-darkweb-myths-q1|I'm curious how experienced people approach dark web myths differently from beginners. What changes?|16|darkweb-myths
+cy2-darkweb-myths-q2|What is one practical lesson you've learned about dark web myths that you wish you'd known earlier?|17|darkweb-myths
+cy2-darkweb-myths-q3|Which assumptions about dark web myths tend to cause the most problems?|18|darkweb-myths
+cy2-darkweb-myths-q4|If you're comparing two approaches to dark web myths, what factors would you look at first?|19|darkweb-myths
+cy2-darkweb-myths-q5|What resources helped you understand dark web myths without getting lost in jargon?|20|darkweb-myths
+cy2-hidden-service-reliability-q1|I'm trying to get better at hidden service reliability. Where would you start if you were learning it today?|21|hidden-service-reliability
+cy2-hidden-service-reliability-q2|What's something people commonly misunderstand about hidden service reliability?|22|hidden-service-reliability
+cy2-hidden-service-reliability-q3|Have you ever changed your approach to hidden service reliability after a bad experience?|23|hidden-service-reliability
+cy2-hidden-service-reliability-q4|Which warning signs should someone watch for when dealing with hidden service reliability?|24|hidden-service-reliability
+cy2-hidden-service-reliability-q5|What does a sensible, low-cost approach to hidden service reliability look like for an ordinary person?|25|hidden-service-reliability
+cy2-darkweb-scams-q1|Does anyone else feel that dark web scams gets explained in a way that's too complicated? What's the simple version?|1|darkweb-scams
+cy2-darkweb-scams-q2|What's a real-world example that helped you understand dark web scams?|2|darkweb-scams
+cy2-darkweb-scams-q3|Are there any common myths about dark web scams that we should stop repeating?|3|darkweb-scams
+cy2-darkweb-scams-q4|What should you check before trusting a guide or tool related to dark web scams?|4|darkweb-scams
+cy2-darkweb-scams-q5|How would you explain the risks around dark web scams to a friend who isn't technical?|5|darkweb-scams
+cy2-darkweb-ethics-q1|I'm seeing a lot of conflicting advice on dark web research ethics. What actually matters most?|6|darkweb-ethics
+cy2-darkweb-ethics-q2|Has anyone found a reliable way to learn about dark web research ethics without falling for misinformation?|7|darkweb-ethics
+cy2-darkweb-ethics-q3|When does dark web research ethics become a genuine concern rather than just a theoretical risk?|8|darkweb-ethics
+cy2-darkweb-ethics-q4|What should someone avoid doing when they're new to dark web research ethics?|9|darkweb-ethics
+cy2-onion-link-verification-q1|What's the most overlooked detail about onion link verification that deserves more discussion?|11|onion-link-verification
+cy2-onion-link-verification-q2|What are some signs that a claim about onion link verification isn't credible?|12|onion-link-verification
+cy2-onion-link-verification-q3|How has your understanding of onion link verification changed over the last few years?|13|onion-link-verification
+cy2-onion-link-verification-q4|What would you include in a beginner-friendly checklist for onion link verification?|14|onion-link-verification
+cy2-onion-link-verification-q5|Where do you draw the line between being cautious and overthinking onion link verification?|15|onion-link-verification
+cy2-darkweb-malware-q1|I'm curious how experienced people approach dark web malware risks differently from beginners. What changes?|16|darkweb-malware
+cy2-darkweb-malware-q2|What is one practical lesson you've learned about dark web malware risks that you wish you'd known earlier?|17|darkweb-malware
+cy2-darkweb-malware-q3|Which assumptions about dark web malware risks tend to cause the most problems?|18|darkweb-malware
+cy2-darkweb-malware-q4|If you're comparing two approaches to dark web malware risks, what factors would you look at first?|19|darkweb-malware
+cy2-darkweb-malware-q5|What resources helped you understand dark web malware risks without getting lost in jargon?|20|darkweb-malware
+cy2-marketplace-fraud-warnings-q1|I'm trying to get better at marketplace fraud warnings. Where would you start if you were learning it today?|21|marketplace-fraud-warnings
+cy2-marketplace-fraud-warnings-q2|What's something people commonly misunderstand about marketplace fraud warnings?|22|marketplace-fraud-warnings
+cy2-marketplace-fraud-warnings-q3|Have you ever changed your approach to marketplace fraud warnings after a bad experience?|23|marketplace-fraud-warnings
+cy2-marketplace-fraud-warnings-q4|Which warning signs should someone watch for when dealing with marketplace fraud warnings?|24|marketplace-fraud-warnings
+cy2-marketplace-fraud-warnings-q5|What does a sensible, low-cost approach to marketplace fraud warnings look like for an ordinary person?|25|marketplace-fraud-warnings
+cy2-darkweb-journalism-q1|Does anyone else feel that dark web journalism gets explained in a way that's too complicated? What's the simple version?|1|darkweb-journalism
+cy2-darkweb-journalism-q2|What's a real-world example that helped you understand dark web journalism?|2|darkweb-journalism
+cy2-darkweb-journalism-q3|Are there any common myths about dark web journalism that we should stop repeating?|3|darkweb-journalism
+cy2-darkweb-journalism-q4|What should you check before trusting a guide or tool related to dark web journalism?|4|darkweb-journalism
+cy2-darkweb-journalism-q5|How would you explain the risks around dark web journalism to a friend who isn't technical?|5|darkweb-journalism
+cy2-advance-fee-q1|What's the most overlooked detail about advance-fee scams that deserves more discussion?|11|advance-fee
+cy2-advance-fee-q2|What are some signs that a claim about advance-fee scams isn't credible?|12|advance-fee
+cy2-advance-fee-q3|How has your understanding of advance-fee scams changed over the last few years?|13|advance-fee
+cy2-advance-fee-q4|What would you include in a beginner-friendly checklist for advance-fee scams?|14|advance-fee
+cy2-advance-fee-q5|Where do you draw the line between being cautious and overthinking advance-fee scams?|15|advance-fee
+cy2-fake-escrow-q1|I'm curious how experienced people approach fake escrow differently from beginners. What changes?|16|fake-escrow
+cy2-fake-escrow-q2|What is one practical lesson you've learned about fake escrow that you wish you'd known earlier?|17|fake-escrow
+cy2-fake-escrow-q3|Which assumptions about fake escrow tend to cause the most problems?|18|fake-escrow
+cy2-fake-escrow-q4|If you're comparing two approaches to fake escrow, what factors would you look at first?|19|fake-escrow
+cy2-fake-escrow-q5|What resources helped you understand fake escrow without getting lost in jargon?|20|fake-escrow
+cy2-romance-scams-q1|I'm trying to get better at romance scams. Where would you start if you were learning it today?|21|romance-scams
+cy2-romance-scams-q2|What's something people commonly misunderstand about romance scams?|22|romance-scams
+cy2-romance-scams-q3|Have you ever changed your approach to romance scams after a bad experience?|23|romance-scams
+cy2-romance-scams-q4|Which warning signs should someone watch for when dealing with romance scams?|24|romance-scams
+cy2-romance-scams-q5|What does a sensible, low-cost approach to romance scams look like for an ordinary person?|25|romance-scams
+cy2-investment-scams-q1|Does anyone else feel that investment scams gets explained in a way that's too complicated? What's the simple version?|1|investment-scams
+cy2-investment-scams-q2|What's a real-world example that helped you understand investment scams?|2|investment-scams
+cy2-investment-scams-q3|Are there any common myths about investment scams that we should stop repeating?|3|investment-scams
+cy2-investment-scams-q4|What should you check before trusting a guide or tool related to investment scams?|4|investment-scams
+cy2-impersonation-scams-q1|I'm seeing a lot of conflicting advice on impersonation scams. What actually matters most?|6|impersonation-scams
+cy2-impersonation-scams-q2|Has anyone found a reliable way to learn about impersonation scams without falling for misinformation?|7|impersonation-scams
+cy2-impersonation-scams-q3|When does impersonation scams become a genuine concern rather than just a theoretical risk?|8|impersonation-scams
+cy2-impersonation-scams-q4|What should someone avoid doing when they're new to impersonation scams?|9|impersonation-scams
+cy2-impersonation-scams-q5|What questions would you ask an expert before relying on their advice about impersonation scams?|10|impersonation-scams
+cy2-job-scams-q1|What's the most overlooked detail about job scams that deserves more discussion?|11|job-scams
+cy2-job-scams-q2|What are some signs that a claim about job scams isn't credible?|12|job-scams
+cy2-job-scams-q3|How has your understanding of job scams changed over the last few years?|13|job-scams
+cy2-job-scams-q4|What would you include in a beginner-friendly checklist for job scams?|14|job-scams
+cy2-job-scams-q5|Where do you draw the line between being cautious and overthinking job scams?|15|job-scams
+cy2-delivery-scams-q1|I'm curious how experienced people approach delivery scams differently from beginners. What changes?|16|delivery-scams
+cy2-delivery-scams-q2|What is one practical lesson you've learned about delivery scams that you wish you'd known earlier?|17|delivery-scams
+cy2-delivery-scams-q3|Which assumptions about delivery scams tend to cause the most problems?|18|delivery-scams
+cy2-delivery-scams-q4|If you're comparing two approaches to delivery scams, what factors would you look at first?|19|delivery-scams
+cy2-delivery-scams-q5|What resources helped you understand delivery scams without getting lost in jargon?|20|delivery-scams
+cy2-fake-support-q1|I'm trying to get better at fake support scams. Where would you start if you were learning it today?|21|fake-support
+cy2-fake-support-q2|What's something people commonly misunderstand about fake support scams?|22|fake-support
+cy2-fake-support-q3|Have you ever changed your approach to fake support scams after a bad experience?|23|fake-support
+cy2-fake-support-q4|Which warning signs should someone watch for when dealing with fake support scams?|24|fake-support
+cy2-fake-support-q5|What does a sensible, low-cost approach to fake support scams look like for an ordinary person?|25|fake-support
+cy2-refund-scams-q1|Does anyone else feel that refund scams gets explained in a way that's too complicated? What's the simple version?|1|refund-scams
+cy2-refund-scams-q2|What's a real-world example that helped you understand refund scams?|2|refund-scams
+cy2-refund-scams-q3|Are there any common myths about refund scams that we should stop repeating?|3|refund-scams
+cy2-refund-scams-q4|What should you check before trusting a guide or tool related to refund scams?|4|refund-scams
+cy2-refund-scams-q5|How would you explain the risks around refund scams to a friend who isn't technical?|5|refund-scams
+cy2-social-engineering-q1|I'm seeing a lot of conflicting advice on social engineering. What actually matters most?|6|social-engineering
+cy2-social-engineering-q2|Has anyone found a reliable way to learn about social engineering without falling for misinformation?|7|social-engineering
+cy2-social-engineering-q3|When does social engineering become a genuine concern rather than just a theoretical risk?|8|social-engineering
+cy2-social-engineering-q4|What should someone avoid doing when they're new to social engineering?|9|social-engineering
+cy2-social-engineering-q5|What questions would you ask an expert before relying on their advice about social engineering?|10|social-engineering
+cy2-cnp-fraud-q1|I'm curious how experienced people approach card-not-present fraud differently from beginners. What changes?|16|cnp-fraud
+cy2-cnp-fraud-q2|What is one practical lesson you've learned about card-not-present fraud that you wish you'd known earlier?|17|cnp-fraud
+cy2-cnp-fraud-q3|Which assumptions about card-not-present fraud tend to cause the most problems?|18|cnp-fraud
+cy2-cnp-fraud-q4|If you're comparing two approaches to card-not-present fraud, what factors would you look at first?|19|cnp-fraud
+cy2-cnp-fraud-q5|What resources helped you understand card-not-present fraud without getting lost in jargon?|20|cnp-fraud
+cy2-three-d-secure-q1|I'm trying to get better at 3-D Secure. Where would you start if you were learning it today?|21|three-d-secure
+cy2-three-d-secure-q2|What's something people commonly misunderstand about 3-D Secure?|22|three-d-secure
+cy2-three-d-secure-q3|Have you ever changed your approach to 3-D Secure after a bad experience?|23|three-d-secure
+cy2-three-d-secure-q4|Which warning signs should someone watch for when dealing with 3-D Secure?|24|three-d-secure
+cy2-chargebacks-q1|Does anyone else feel that chargebacks gets explained in a way that's too complicated? What's the simple version?|1|chargebacks
+cy2-chargebacks-q2|What's a real-world example that helped you understand chargebacks?|2|chargebacks
+cy2-chargebacks-q3|Are there any common myths about chargebacks that we should stop repeating?|3|chargebacks
+cy2-chargebacks-q4|What should you check before trusting a guide or tool related to chargebacks?|4|chargebacks
+cy2-chargebacks-q5|How would you explain the risks around chargebacks to a friend who isn't technical?|5|chargebacks
+cy2-card-skimming-q1|I'm seeing a lot of conflicting advice on card skimming. What actually matters most?|6|card-skimming
+cy2-card-skimming-q2|Has anyone found a reliable way to learn about card skimming without falling for misinformation?|7|card-skimming
+cy2-card-skimming-q3|When does card skimming become a genuine concern rather than just a theoretical risk?|8|card-skimming
+cy2-card-skimming-q4|What should someone avoid doing when they're new to card skimming?|9|card-skimming
+cy2-card-skimming-q5|What questions would you ask an expert before relying on their advice about card skimming?|10|card-skimming
+cy2-bank-alerts-q1|What's the most overlooked detail about bank alerts that deserves more discussion?|11|bank-alerts
+cy2-bank-alerts-q2|What are some signs that a claim about bank alerts isn't credible?|12|bank-alerts
+cy2-bank-alerts-q3|How has your understanding of bank alerts changed over the last few years?|13|bank-alerts
+cy2-bank-alerts-q4|What would you include in a beginner-friendly checklist for bank alerts?|14|bank-alerts
+cy2-bank-alerts-q5|Where do you draw the line between being cautious and overthinking bank alerts?|15|bank-alerts
+cy2-virtual-cards-q1|I'm curious how experienced people approach virtual cards differently from beginners. What changes?|16|virtual-cards
+cy2-virtual-cards-q2|What is one practical lesson you've learned about virtual cards that you wish you'd known earlier?|17|virtual-cards
+cy2-virtual-cards-q3|Which assumptions about virtual cards tend to cause the most problems?|18|virtual-cards
+cy2-virtual-cards-q4|If you're comparing two approaches to virtual cards, what factors would you look at first?|19|virtual-cards
+cy2-virtual-cards-q5|What resources helped you understand virtual cards without getting lost in jargon?|20|virtual-cards
+cy2-merchant-disputes-q1|I'm trying to get better at merchant disputes. Where would you start if you were learning it today?|21|merchant-disputes
+cy2-merchant-disputes-q2|What's something people commonly misunderstand about merchant disputes?|22|merchant-disputes
+cy2-merchant-disputes-q3|Have you ever changed your approach to merchant disputes after a bad experience?|23|merchant-disputes
+cy2-merchant-disputes-q4|Which warning signs should someone watch for when dealing with merchant disputes?|24|merchant-disputes
+cy2-merchant-disputes-q5|What does a sensible, low-cost approach to merchant disputes look like for an ordinary person?|25|merchant-disputes
+cy2-payment-tokenization-q1|Does anyone else feel that payment tokenization gets explained in a way that's too complicated? What's the simple version?|1|payment-tokenization
+cy2-payment-tokenization-q2|What's a real-world example that helped you understand payment tokenization?|2|payment-tokenization
+cy2-payment-tokenization-q3|Are there any common myths about payment tokenization that we should stop repeating?|3|payment-tokenization
+cy2-payment-tokenization-q4|What should you check before trusting a guide or tool related to payment tokenization?|4|payment-tokenization
+cy2-payment-tokenization-q5|How would you explain the risks around payment tokenization to a friend who isn't technical?|5|payment-tokenization
+cy2-account-takeover-q1|I'm seeing a lot of conflicting advice on bank account takeover. What actually matters most?|6|account-takeover
+cy2-account-takeover-q2|Has anyone found a reliable way to learn about bank account takeover without falling for misinformation?|7|account-takeover
+cy2-account-takeover-q3|When does bank account takeover become a genuine concern rather than just a theoretical risk?|8|account-takeover
+cy2-account-takeover-q4|What should someone avoid doing when they're new to bank account takeover?|9|account-takeover
+cy2-account-takeover-q5|What questions would you ask an expert before relying on their advice about bank account takeover?|10|account-takeover
+cy2-fraud-reporting-q1|What's the most overlooked detail about fraud reporting that deserves more discussion?|11|fraud-reporting
+cy2-fraud-reporting-q2|What are some signs that a claim about fraud reporting isn't credible?|12|fraud-reporting
+cy2-fraud-reporting-q3|How has your understanding of fraud reporting changed over the last few years?|13|fraud-reporting
+cy2-fraud-reporting-q4|What would you include in a beginner-friendly checklist for fraud reporting?|14|fraud-reporting
+cy2-seed-phrases-q1|I'm trying to get better at wallet seed phrases. Where would you start if you were learning it today?|21|seed-phrases
+cy2-seed-phrases-q2|What's something people commonly misunderstand about wallet seed phrases?|22|seed-phrases
+cy2-seed-phrases-q3|Have you ever changed your approach to wallet seed phrases after a bad experience?|23|seed-phrases
+cy2-seed-phrases-q4|Which warning signs should someone watch for when dealing with wallet seed phrases?|24|seed-phrases
+cy2-seed-phrases-q5|What does a sensible, low-cost approach to wallet seed phrases look like for an ordinary person?|25|seed-phrases
+cy2-hardware-wallets-q1|Does anyone else feel that hardware wallets gets explained in a way that's too complicated? What's the simple version?|1|hardware-wallets
+cy2-hardware-wallets-q2|What's a real-world example that helped you understand hardware wallets?|2|hardware-wallets
+cy2-hardware-wallets-q3|Are there any common myths about hardware wallets that we should stop repeating?|3|hardware-wallets
+cy2-hardware-wallets-q4|What should you check before trusting a guide or tool related to hardware wallets?|4|hardware-wallets
+cy2-hardware-wallets-q5|How would you explain the risks around hardware wallets to a friend who isn't technical?|5|hardware-wallets
+cy2-smart-contract-approvals-q1|I'm seeing a lot of conflicting advice on smart contract approvals. What actually matters most?|6|smart-contract-approvals
+cy2-smart-contract-approvals-q2|Has anyone found a reliable way to learn about smart contract approvals without falling for misinformation?|7|smart-contract-approvals
+cy2-smart-contract-approvals-q3|When does smart contract approvals become a genuine concern rather than just a theoretical risk?|8|smart-contract-approvals
+cy2-smart-contract-approvals-q4|What should someone avoid doing when they're new to smart contract approvals?|9|smart-contract-approvals
+cy2-smart-contract-approvals-q5|What questions would you ask an expert before relying on their advice about smart contract approvals?|10|smart-contract-approvals
+cy2-crypto-phishing-q1|What's the most overlooked detail about crypto phishing that deserves more discussion?|11|crypto-phishing
+cy2-crypto-phishing-q2|What are some signs that a claim about crypto phishing isn't credible?|12|crypto-phishing
+cy2-crypto-phishing-q3|How has your understanding of crypto phishing changed over the last few years?|13|crypto-phishing
+cy2-crypto-phishing-q4|What would you include in a beginner-friendly checklist for crypto phishing?|14|crypto-phishing
+cy2-crypto-phishing-q5|Where do you draw the line between being cautious and overthinking crypto phishing?|15|crypto-phishing
+cy2-exchange-custody-q1|I'm curious how experienced people approach exchange custody differently from beginners. What changes?|16|exchange-custody
+cy2-exchange-custody-q2|What is one practical lesson you've learned about exchange custody that you wish you'd known earlier?|17|exchange-custody
+cy2-exchange-custody-q3|Which assumptions about exchange custody tend to cause the most problems?|18|exchange-custody
+cy2-exchange-custody-q4|If you're comparing two approaches to exchange custody, what factors would you look at first?|19|exchange-custody
+cy2-exchange-custody-q5|What resources helped you understand exchange custody without getting lost in jargon?|20|exchange-custody
+cy2-stablecoin-risks-q1|I'm trying to get better at stablecoin risks. Where would you start if you were learning it today?|21|stablecoin-risks
+cy2-stablecoin-risks-q2|What's something people commonly misunderstand about stablecoin risks?|22|stablecoin-risks
+cy2-stablecoin-risks-q3|Have you ever changed your approach to stablecoin risks after a bad experience?|23|stablecoin-risks
+cy2-stablecoin-risks-q4|Which warning signs should someone watch for when dealing with stablecoin risks?|24|stablecoin-risks
+cy2-stablecoin-risks-q5|What does a sensible, low-cost approach to stablecoin risks look like for an ordinary person?|25|stablecoin-risks
+cy2-wallet-recovery-q1|Does anyone else feel that wallet recovery gets explained in a way that's too complicated? What's the simple version?|1|wallet-recovery
+cy2-wallet-recovery-q2|What's a real-world example that helped you understand wallet recovery?|2|wallet-recovery
+cy2-wallet-recovery-q3|Are there any common myths about wallet recovery that we should stop repeating?|3|wallet-recovery
+cy2-wallet-recovery-q4|What should you check before trusting a guide or tool related to wallet recovery?|4|wallet-recovery
+cy2-wallet-recovery-q5|How would you explain the risks around wallet recovery to a friend who isn't technical?|5|wallet-recovery
+cy2-transaction-tracing-q1|I'm seeing a lot of conflicting advice on transaction tracing. What actually matters most?|6|transaction-tracing
+cy2-transaction-tracing-q2|Has anyone found a reliable way to learn about transaction tracing without falling for misinformation?|7|transaction-tracing
+cy2-transaction-tracing-q3|When does transaction tracing become a genuine concern rather than just a theoretical risk?|8|transaction-tracing
+cy2-transaction-tracing-q4|What should someone avoid doing when they're new to transaction tracing?|9|transaction-tracing
+cy2-rug-pulls-q1|What's the most overlooked detail about rug pulls that deserves more discussion?|11|rug-pulls
+cy2-rug-pulls-q2|What are some signs that a claim about rug pulls isn't credible?|12|rug-pulls
+cy2-rug-pulls-q3|How has your understanding of rug pulls changed over the last few years?|13|rug-pulls
+cy2-rug-pulls-q4|What would you include in a beginner-friendly checklist for rug pulls?|14|rug-pulls
+cy2-rug-pulls-q5|Where do you draw the line between being cautious and overthinking rug pulls?|15|rug-pulls
+cy2-crypto-tax-records-q1|I'm curious how experienced people approach crypto tax recordkeeping differently from beginners. What changes?|16|crypto-tax-records
+cy2-crypto-tax-records-q2|What is one practical lesson you've learned about crypto tax recordkeeping that you wish you'd known earlier?|17|crypto-tax-records
+cy2-crypto-tax-records-q3|Which assumptions about crypto tax recordkeeping tend to cause the most problems?|18|crypto-tax-records
+cy2-crypto-tax-records-q4|If you're comparing two approaches to crypto tax recordkeeping, what factors would you look at first?|19|crypto-tax-records
+cy2-crypto-tax-records-q5|What resources helped you understand crypto tax recordkeeping without getting lost in jargon?|20|crypto-tax-records
+cy2-ai-phishing-detection-q1|Does anyone else feel that AI phishing detection gets explained in a way that's too complicated? What's the simple version?|1|ai-phishing-detection
+cy2-ai-phishing-detection-q2|What's a real-world example that helped you understand AI phishing detection?|2|ai-phishing-detection
+cy2-ai-phishing-detection-q3|Are there any common myths about AI phishing detection that we should stop repeating?|3|ai-phishing-detection
+cy2-ai-phishing-detection-q4|What should you check before trusting a guide or tool related to AI phishing detection?|4|ai-phishing-detection
+cy2-ai-phishing-detection-q5|How would you explain the risks around AI phishing detection to a friend who isn't technical?|5|ai-phishing-detection
+cy2-prompt-injection-q1|I'm seeing a lot of conflicting advice on prompt injection. What actually matters most?|6|prompt-injection
+cy2-prompt-injection-q2|Has anyone found a reliable way to learn about prompt injection without falling for misinformation?|7|prompt-injection
+cy2-prompt-injection-q3|When does prompt injection become a genuine concern rather than just a theoretical risk?|8|prompt-injection
+cy2-prompt-injection-q4|What should someone avoid doing when they're new to prompt injection?|9|prompt-injection
+cy2-prompt-injection-q5|What questions would you ask an expert before relying on their advice about prompt injection?|10|prompt-injection
+cy2-ai-generated-scams-q1|What's the most overlooked detail about AI-generated scams that deserves more discussion?|11|ai-generated-scams
+cy2-ai-generated-scams-q2|What are some signs that a claim about AI-generated scams isn't credible?|12|ai-generated-scams
+cy2-ai-generated-scams-q3|How has your understanding of AI-generated scams changed over the last few years?|13|ai-generated-scams
+cy2-ai-generated-scams-q4|What would you include in a beginner-friendly checklist for AI-generated scams?|14|ai-generated-scams
+cy2-ai-generated-scams-q5|Where do you draw the line between being cautious and overthinking AI-generated scams?|15|ai-generated-scams
+cy2-deepfake-detection-q1|I'm curious how experienced people approach deepfake detection differently from beginners. What changes?|16|deepfake-detection
+cy2-deepfake-detection-q2|What is one practical lesson you've learned about deepfake detection that you wish you'd known earlier?|17|deepfake-detection
+cy2-deepfake-detection-q3|Which assumptions about deepfake detection tend to cause the most problems?|18|deepfake-detection
+cy2-deepfake-detection-q4|If you're comparing two approaches to deepfake detection, what factors would you look at first?|19|deepfake-detection
+cy2-deepfake-detection-q5|What resources helped you understand deepfake detection without getting lost in jargon?|20|deepfake-detection
+cy2-ai-coding-assistants-q1|I'm trying to get better at AI coding assistants. Where would you start if you were learning it today?|21|ai-coding-assistants
+cy2-ai-coding-assistants-q2|What's something people commonly misunderstand about AI coding assistants?|22|ai-coding-assistants
+cy2-ai-coding-assistants-q3|Have you ever changed your approach to AI coding assistants after a bad experience?|23|ai-coding-assistants
+cy2-ai-coding-assistants-q4|Which warning signs should someone watch for when dealing with AI coding assistants?|24|ai-coding-assistants
+cy2-ai-coding-assistants-q5|What does a sensible, low-cost approach to AI coding assistants look like for an ordinary person?|25|ai-coding-assistants
+cy2-model-privacy-q1|Does anyone else feel that model privacy gets explained in a way that's too complicated? What's the simple version?|1|model-privacy
+cy2-model-privacy-q2|What's a real-world example that helped you understand model privacy?|2|model-privacy
+cy2-model-privacy-q3|Are there any common myths about model privacy that we should stop repeating?|3|model-privacy
+cy2-model-privacy-q4|What should you check before trusting a guide or tool related to model privacy?|4|model-privacy
+cy2-ai-security-testing-q1|I'm seeing a lot of conflicting advice on AI security testing. What actually matters most?|6|ai-security-testing
+cy2-ai-security-testing-q2|Has anyone found a reliable way to learn about AI security testing without falling for misinformation?|7|ai-security-testing
+cy2-ai-security-testing-q3|When does AI security testing become a genuine concern rather than just a theoretical risk?|8|ai-security-testing
+cy2-ai-security-testing-q4|What should someone avoid doing when they're new to AI security testing?|9|ai-security-testing
+cy2-ai-security-testing-q5|What questions would you ask an expert before relying on their advice about AI security testing?|10|ai-security-testing
+cy2-synthetic-identities-q1|What's the most overlooked detail about synthetic identities that deserves more discussion?|11|synthetic-identities
+cy2-synthetic-identities-q2|What are some signs that a claim about synthetic identities isn't credible?|12|synthetic-identities
+cy2-synthetic-identities-q3|How has your understanding of synthetic identities changed over the last few years?|13|synthetic-identities
+cy2-synthetic-identities-q4|What would you include in a beginner-friendly checklist for synthetic identities?|14|synthetic-identities
+cy2-synthetic-identities-q5|Where do you draw the line between being cautious and overthinking synthetic identities?|15|synthetic-identities
+cy2-ai-incident-response-q1|I'm curious how experienced people approach AI incident response differently from beginners. What changes?|16|ai-incident-response
+cy2-ai-incident-response-q2|What is one practical lesson you've learned about AI incident response that you wish you'd known earlier?|17|ai-incident-response
+cy2-ai-incident-response-q3|Which assumptions about AI incident response tend to cause the most problems?|18|ai-incident-response
+cy2-ai-incident-response-q4|If you're comparing two approaches to AI incident response, what factors would you look at first?|19|ai-incident-response
+cy2-ai-incident-response-q5|What resources helped you understand AI incident response without getting lost in jargon?|20|ai-incident-response
+cy2-ai-misinformation-q1|I'm trying to get better at AI misinformation. Where would you start if you were learning it today?|21|ai-misinformation
+cy2-ai-misinformation-q2|What's something people commonly misunderstand about AI misinformation?|22|ai-misinformation
+cy2-ai-misinformation-q3|Have you ever changed your approach to AI misinformation after a bad experience?|23|ai-misinformation
+cy2-ai-misinformation-q4|Which warning signs should someone watch for when dealing with AI misinformation?|24|ai-misinformation
+cy2-ai-misinformation-q5|What does a sensible, low-cost approach to AI misinformation look like for an ordinary person?|25|ai-misinformation
+cy2-pentest-careers-q1|I'm seeing a lot of conflicting advice on penetration testing careers. What actually matters most?|6|pentest-careers
+cy2-pentest-careers-q2|Has anyone found a reliable way to learn about penetration testing careers without falling for misinformation?|7|pentest-careers
+cy2-pentest-careers-q3|When does penetration testing careers become a genuine concern rather than just a theoretical risk?|8|pentest-careers
+cy2-pentest-careers-q4|What should someone avoid doing when they're new to penetration testing careers?|9|pentest-careers
+cy2-pentest-careers-q5|What questions would you ask an expert before relying on their advice about penetration testing careers?|10|pentest-careers
+cy2-ctf-competitions-q1|What's the most overlooked detail about CTF competitions that deserves more discussion?|11|ctf-competitions
+cy2-ctf-competitions-q2|What are some signs that a claim about CTF competitions isn't credible?|12|ctf-competitions
+cy2-ctf-competitions-q3|How has your understanding of CTF competitions changed over the last few years?|13|ctf-competitions
+cy2-ctf-competitions-q4|What would you include in a beginner-friendly checklist for CTF competitions?|14|ctf-competitions
+cy2-ctf-competitions-q5|Where do you draw the line between being cautious and overthinking CTF competitions?|15|ctf-competitions
+cy2-bug-bounty-rules-q1|I'm curious how experienced people approach bug bounty rules differently from beginners. What changes?|16|bug-bounty-rules
+cy2-bug-bounty-rules-q2|What is one practical lesson you've learned about bug bounty rules that you wish you'd known earlier?|17|bug-bounty-rules
+cy2-bug-bounty-rules-q3|Which assumptions about bug bounty rules tend to cause the most problems?|18|bug-bounty-rules
+cy2-bug-bounty-rules-q4|If you're comparing two approaches to bug bounty rules, what factors would you look at first?|19|bug-bounty-rules
+cy2-bug-bounty-rules-q5|What resources helped you understand bug bounty rules without getting lost in jargon?|20|bug-bounty-rules
+cy2-security-certifications-q1|I'm trying to get better at security certifications. Where would you start if you were learning it today?|21|security-certifications
+cy2-security-certifications-q2|What's something people commonly misunderstand about security certifications?|22|security-certifications
+cy2-security-certifications-q3|Have you ever changed your approach to security certifications after a bad experience?|23|security-certifications
+cy2-security-certifications-q4|Which warning signs should someone watch for when dealing with security certifications?|24|security-certifications
+cy2-home-labs-q1|Does anyone else feel that home labs gets explained in a way that's too complicated? What's the simple version?|1|home-labs
+cy2-home-labs-q2|What's a real-world example that helped you understand home labs?|2|home-labs
+cy2-home-labs-q3|Are there any common myths about home labs that we should stop repeating?|3|home-labs
+cy2-home-labs-q4|What should you check before trusting a guide or tool related to home labs?|4|home-labs
+cy2-home-labs-q5|How would you explain the risks around home labs to a friend who isn't technical?|5|home-labs
+cy2-responsible-disclosure-careers-q1|I'm seeing a lot of conflicting advice on responsible disclosure. What actually matters most?|6|responsible-disclosure-careers
+cy2-responsible-disclosure-careers-q2|Has anyone found a reliable way to learn about responsible disclosure without falling for misinformation?|7|responsible-disclosure-careers
+cy2-responsible-disclosure-careers-q3|When does responsible disclosure become a genuine concern rather than just a theoretical risk?|8|responsible-disclosure-careers
+cy2-responsible-disclosure-careers-q4|What should someone avoid doing when they're new to responsible disclosure?|9|responsible-disclosure-careers
+cy2-responsible-disclosure-careers-q5|What questions would you ask an expert before relying on their advice about responsible disclosure?|10|responsible-disclosure-careers
+cy2-security-portfolios-q1|What's the most overlooked detail about security portfolios that deserves more discussion?|11|security-portfolios
+cy2-security-portfolios-q2|What are some signs that a claim about security portfolios isn't credible?|12|security-portfolios
+cy2-security-portfolios-q3|How has your understanding of security portfolios changed over the last few years?|13|security-portfolios
+cy2-security-portfolios-q4|What would you include in a beginner-friendly checklist for security portfolios?|14|security-portfolios
+cy2-security-portfolios-q5|Where do you draw the line between being cautious and overthinking security portfolios?|15|security-portfolios
+cy2-interview-preparation-q1|I'm curious how experienced people approach interview preparation differently from beginners. What changes?|16|interview-preparation
+cy2-interview-preparation-q2|What is one practical lesson you've learned about interview preparation that you wish you'd known earlier?|17|interview-preparation
+cy2-interview-preparation-q3|Which assumptions about interview preparation tend to cause the most problems?|18|interview-preparation
+cy2-interview-preparation-q4|If you're comparing two approaches to interview preparation, what factors would you look at first?|19|interview-preparation
+cy2-interview-preparation-q5|What resources helped you understand interview preparation without getting lost in jargon?|20|interview-preparation
+cy2-security-mentoring-q1|I'm trying to get better at security mentoring. Where would you start if you were learning it today?|21|security-mentoring
+cy2-security-mentoring-q2|What's something people commonly misunderstand about security mentoring?|22|security-mentoring
+cy2-security-mentoring-q3|Have you ever changed your approach to security mentoring after a bad experience?|23|security-mentoring
+cy2-security-mentoring-q4|Which warning signs should someone watch for when dealing with security mentoring?|24|security-mentoring
+cy2-security-mentoring-q5|What does a sensible, low-cost approach to security mentoring look like for an ordinary person?|25|security-mentoring
+cy2-legal-authorization-q1|Does anyone else feel that legal authorization gets explained in a way that's too complicated? What's the simple version?|1|legal-authorization
+cy2-legal-authorization-q2|What's a real-world example that helped you understand legal authorization?|2|legal-authorization
+cy2-legal-authorization-q3|Are there any common myths about legal authorization that we should stop repeating?|3|legal-authorization
+cy2-legal-authorization-q4|What should you check before trusting a guide or tool related to legal authorization?|4|legal-authorization
+cy2-legal-authorization-q5|How would you explain the risks around legal authorization to a friend who isn't technical?|5|legal-authorization
+cy2-sql-injection-q1|What's the most overlooked detail about SQL injection prevention that deserves more discussion?|11|sql-injection
+cy2-sql-injection-q2|What are some signs that a claim about SQL injection prevention isn't credible?|12|sql-injection
+cy2-sql-injection-q3|How has your understanding of SQL injection prevention changed over the last few years?|13|sql-injection
+cy2-sql-injection-q4|What would you include in a beginner-friendly checklist for SQL injection prevention?|14|sql-injection
+cy2-sql-injection-q5|Where do you draw the line between being cautious and overthinking SQL injection prevention?|15|sql-injection
+cy2-xss-q1|I'm curious how experienced people approach cross-site scripting differently from beginners. What changes?|16|xss
+cy2-xss-q2|What is one practical lesson you've learned about cross-site scripting that you wish you'd known earlier?|17|xss
+cy2-xss-q3|Which assumptions about cross-site scripting tend to cause the most problems?|18|xss
+cy2-xss-q4|If you're comparing two approaches to cross-site scripting, what factors would you look at first?|19|xss
+cy2-csrf-q1|I'm trying to get better at CSRF protection. Where would you start if you were learning it today?|21|csrf
+cy2-csrf-q2|What's something people commonly misunderstand about CSRF protection?|22|csrf
+cy2-csrf-q3|Have you ever changed your approach to CSRF protection after a bad experience?|23|csrf
+cy2-csrf-q4|Which warning signs should someone watch for when dealing with CSRF protection?|24|csrf
+cy2-csrf-q5|What does a sensible, low-cost approach to CSRF protection look like for an ordinary person?|25|csrf
+cy2-secure-sessions-q1|Does anyone else feel that secure sessions gets explained in a way that's too complicated? What's the simple version?|1|secure-sessions
+cy2-secure-sessions-q2|What's a real-world example that helped you understand secure sessions?|2|secure-sessions
+cy2-secure-sessions-q3|Are there any common myths about secure sessions that we should stop repeating?|3|secure-sessions
+cy2-secure-sessions-q4|What should you check before trusting a guide or tool related to secure sessions?|4|secure-sessions
+cy2-secure-sessions-q5|How would you explain the risks around secure sessions to a friend who isn't technical?|5|secure-sessions
+cy2-api-authentication-q1|I'm seeing a lot of conflicting advice on API authentication. What actually matters most?|6|api-authentication
+cy2-api-authentication-q2|Has anyone found a reliable way to learn about API authentication without falling for misinformation?|7|api-authentication
+cy2-api-authentication-q3|When does API authentication become a genuine concern rather than just a theoretical risk?|8|api-authentication
+cy2-api-authentication-q4|What should someone avoid doing when they're new to API authentication?|9|api-authentication
+cy2-api-authentication-q5|What questions would you ask an expert before relying on their advice about API authentication?|10|api-authentication
+cy2-rate-limiting-q1|What's the most overlooked detail about rate limiting that deserves more discussion?|11|rate-limiting
+cy2-rate-limiting-q2|What are some signs that a claim about rate limiting isn't credible?|12|rate-limiting
+cy2-rate-limiting-q3|How has your understanding of rate limiting changed over the last few years?|13|rate-limiting
+cy2-rate-limiting-q4|What would you include in a beginner-friendly checklist for rate limiting?|14|rate-limiting
+cy2-rate-limiting-q5|Where do you draw the line between being cautious and overthinking rate limiting?|15|rate-limiting
+cy2-file-upload-security-q1|I'm curious how experienced people approach file upload security differently from beginners. What changes?|16|file-upload-security
+cy2-file-upload-security-q2|What is one practical lesson you've learned about file upload security that you wish you'd known earlier?|17|file-upload-security
+cy2-file-upload-security-q3|Which assumptions about file upload security tend to cause the most problems?|18|file-upload-security
+cy2-file-upload-security-q4|If you're comparing two approaches to file upload security, what factors would you look at first?|19|file-upload-security
+cy2-file-upload-security-q5|What resources helped you understand file upload security without getting lost in jargon?|20|file-upload-security
+cy2-dependency-vulnerabilities-q1|I'm trying to get better at dependency vulnerabilities. Where would you start if you were learning it today?|21|dependency-vulnerabilities
+cy2-dependency-vulnerabilities-q2|What's something people commonly misunderstand about dependency vulnerabilities?|22|dependency-vulnerabilities
+cy2-dependency-vulnerabilities-q3|Have you ever changed your approach to dependency vulnerabilities after a bad experience?|23|dependency-vulnerabilities
+cy2-dependency-vulnerabilities-q4|Which warning signs should someone watch for when dealing with dependency vulnerabilities?|24|dependency-vulnerabilities
+cy2-dependency-vulnerabilities-q5|What does a sensible, low-cost approach to dependency vulnerabilities look like for an ordinary person?|25|dependency-vulnerabilities
+cy2-security-headers-q1|Does anyone else feel that security headers gets explained in a way that's too complicated? What's the simple version?|1|security-headers
+cy2-security-headers-q2|What's a real-world example that helped you understand security headers?|2|security-headers
+cy2-security-headers-q3|Are there any common myths about security headers that we should stop repeating?|3|security-headers
+cy2-security-headers-q4|What should you check before trusting a guide or tool related to security headers?|4|security-headers
+cy2-security-headers-q5|How would you explain the risks around security headers to a friend who isn't technical?|5|security-headers
+cy2-access-control-q1|I'm seeing a lot of conflicting advice on access control. What actually matters most?|6|access-control
+cy2-access-control-q2|Has anyone found a reliable way to learn about access control without falling for misinformation?|7|access-control
+cy2-access-control-q3|When does access control become a genuine concern rather than just a theoretical risk?|8|access-control
+cy2-access-control-q4|What should someone avoid doing when they're new to access control?|9|access-control
+cy2-android-permissions-q1|I'm curious how experienced people approach Android permissions differently from beginners. What changes?|16|android-permissions
+cy2-android-permissions-q2|What is one practical lesson you've learned about Android permissions that you wish you'd known earlier?|17|android-permissions
+cy2-android-permissions-q3|Which assumptions about Android permissions tend to cause the most problems?|18|android-permissions
+cy2-android-permissions-q4|If you're comparing two approaches to Android permissions, what factors would you look at first?|19|android-permissions
+cy2-android-permissions-q5|What resources helped you understand Android permissions without getting lost in jargon?|20|android-permissions
+cy2-iphone-privacy-q1|I'm trying to get better at iPhone privacy. Where would you start if you were learning it today?|21|iphone-privacy
+cy2-iphone-privacy-q2|What's something people commonly misunderstand about iPhone privacy?|22|iphone-privacy
+cy2-iphone-privacy-q3|Have you ever changed your approach to iPhone privacy after a bad experience?|23|iphone-privacy
+cy2-iphone-privacy-q4|Which warning signs should someone watch for when dealing with iPhone privacy?|24|iphone-privacy
+cy2-iphone-privacy-q5|What does a sensible, low-cost approach to iPhone privacy look like for an ordinary person?|25|iphone-privacy
+cy2-mobile-malware-q1|Does anyone else feel that mobile malware gets explained in a way that's too complicated? What's the simple version?|1|mobile-malware
+cy2-mobile-malware-q2|What's a real-world example that helped you understand mobile malware?|2|mobile-malware
+cy2-mobile-malware-q3|Are there any common myths about mobile malware that we should stop repeating?|3|mobile-malware
+cy2-mobile-malware-q4|What should you check before trusting a guide or tool related to mobile malware?|4|mobile-malware
+cy2-mobile-malware-q5|How would you explain the risks around mobile malware to a friend who isn't technical?|5|mobile-malware
+cy2-sim-swapping-q1|I'm seeing a lot of conflicting advice on SIM swapping. What actually matters most?|6|sim-swapping
+cy2-sim-swapping-q2|Has anyone found a reliable way to learn about SIM swapping without falling for misinformation?|7|sim-swapping
+cy2-sim-swapping-q3|When does SIM swapping become a genuine concern rather than just a theoretical risk?|8|sim-swapping
+cy2-sim-swapping-q4|What should someone avoid doing when they're new to SIM swapping?|9|sim-swapping
+cy2-sim-swapping-q5|What questions would you ask an expert before relying on their advice about SIM swapping?|10|sim-swapping
+cy2-app-sideloading-q1|What's the most overlooked detail about app sideloading that deserves more discussion?|11|app-sideloading
+cy2-app-sideloading-q2|What are some signs that a claim about app sideloading isn't credible?|12|app-sideloading
+cy2-app-sideloading-q3|How has your understanding of app sideloading changed over the last few years?|13|app-sideloading
+cy2-app-sideloading-q4|What would you include in a beginner-friendly checklist for app sideloading?|14|app-sideloading
+cy2-app-sideloading-q5|Where do you draw the line between being cautious and overthinking app sideloading?|15|app-sideloading
+cy2-mobile-backups-q1|I'm curious how experienced people approach mobile backups differently from beginners. What changes?|16|mobile-backups
+cy2-mobile-backups-q2|What is one practical lesson you've learned about mobile backups that you wish you'd known earlier?|17|mobile-backups
+cy2-mobile-backups-q3|Which assumptions about mobile backups tend to cause the most problems?|18|mobile-backups
+cy2-mobile-backups-q4|If you're comparing two approaches to mobile backups, what factors would you look at first?|19|mobile-backups
+cy2-mobile-backups-q5|What resources helped you understand mobile backups without getting lost in jargon?|20|mobile-backups
+cy2-public-charging-q1|I'm trying to get better at public charging. Where would you start if you were learning it today?|21|public-charging
+cy2-public-charging-q2|What's something people commonly misunderstand about public charging?|22|public-charging
+cy2-public-charging-q3|Have you ever changed your approach to public charging after a bad experience?|23|public-charging
+cy2-public-charging-q4|Which warning signs should someone watch for when dealing with public charging?|24|public-charging
+cy2-public-charging-q5|What does a sensible, low-cost approach to public charging look like for an ordinary person?|25|public-charging
+cy2-lost-phone-q1|Does anyone else feel that lost phone response gets explained in a way that's too complicated? What's the simple version?|1|lost-phone
+cy2-lost-phone-q2|What's a real-world example that helped you understand lost phone response?|2|lost-phone
+cy2-lost-phone-q3|Are there any common myths about lost phone response that we should stop repeating?|3|lost-phone
+cy2-lost-phone-q4|What should you check before trusting a guide or tool related to lost phone response?|4|lost-phone
+cy2-mobile-authentication-q1|I'm seeing a lot of conflicting advice on mobile authentication. What actually matters most?|6|mobile-authentication
+cy2-mobile-authentication-q2|Has anyone found a reliable way to learn about mobile authentication without falling for misinformation?|7|mobile-authentication
+cy2-mobile-authentication-q3|When does mobile authentication become a genuine concern rather than just a theoretical risk?|8|mobile-authentication
+cy2-mobile-authentication-q4|What should someone avoid doing when they're new to mobile authentication?|9|mobile-authentication
+cy2-mobile-authentication-q5|What questions would you ask an expert before relying on their advice about mobile authentication?|10|mobile-authentication
+cy2-app-store-scams-q1|What's the most overlooked detail about app store scams that deserves more discussion?|11|app-store-scams
+cy2-app-store-scams-q2|What are some signs that a claim about app store scams isn't credible?|12|app-store-scams
+cy2-app-store-scams-q3|How has your understanding of app store scams changed over the last few years?|13|app-store-scams
+cy2-app-store-scams-q4|What would you include in a beginner-friendly checklist for app store scams?|14|app-store-scams
+cy2-app-store-scams-q5|Where do you draw the line between being cautious and overthinking app store scams?|15|app-store-scams
+cy2-router-firmware-q1|I'm trying to get better at router firmware. Where would you start if you were learning it today?|21|router-firmware
+cy2-router-firmware-q2|What's something people commonly misunderstand about router firmware?|22|router-firmware
+cy2-router-firmware-q3|Have you ever changed your approach to router firmware after a bad experience?|23|router-firmware
+cy2-router-firmware-q4|Which warning signs should someone watch for when dealing with router firmware?|24|router-firmware
+cy2-router-firmware-q5|What does a sensible, low-cost approach to router firmware look like for an ordinary person?|25|router-firmware
+cy2-wpa3-q1|Does anyone else feel that WPA3 security gets explained in a way that's too complicated? What's the simple version?|1|wpa3
+cy2-wpa3-q2|What's a real-world example that helped you understand WPA3 security?|2|wpa3
+cy2-wpa3-q3|Are there any common myths about WPA3 security that we should stop repeating?|3|wpa3
+cy2-wpa3-q4|What should you check before trusting a guide or tool related to WPA3 security?|4|wpa3
+cy2-wpa3-q5|How would you explain the risks around WPA3 security to a friend who isn't technical?|5|wpa3
+cy2-guest-networks-q1|I'm seeing a lot of conflicting advice on guest networks. What actually matters most?|6|guest-networks
+cy2-guest-networks-q2|Has anyone found a reliable way to learn about guest networks without falling for misinformation?|7|guest-networks
+cy2-guest-networks-q3|When does guest networks become a genuine concern rather than just a theoretical risk?|8|guest-networks
+cy2-guest-networks-q4|What should someone avoid doing when they're new to guest networks?|9|guest-networks
+cy2-guest-networks-q5|What questions would you ask an expert before relying on their advice about guest networks?|10|guest-networks
+cy2-dns-privacy-q1|What's the most overlooked detail about DNS privacy that deserves more discussion?|11|dns-privacy
+cy2-dns-privacy-q2|What are some signs that a claim about DNS privacy isn't credible?|12|dns-privacy
+cy2-dns-privacy-q3|How has your understanding of DNS privacy changed over the last few years?|13|dns-privacy
+cy2-dns-privacy-q4|What would you include in a beginner-friendly checklist for DNS privacy?|14|dns-privacy
+cy2-dns-privacy-q5|Where do you draw the line between being cautious and overthinking DNS privacy?|15|dns-privacy
+cy2-public-wifi-q1|I'm curious how experienced people approach public Wi-Fi differently from beginners. What changes?|16|public-wifi
+cy2-public-wifi-q2|What is one practical lesson you've learned about public Wi-Fi that you wish you'd known earlier?|17|public-wifi
+cy2-public-wifi-q3|Which assumptions about public Wi-Fi tend to cause the most problems?|18|public-wifi
+cy2-public-wifi-q4|If you're comparing two approaches to public Wi-Fi, what factors would you look at first?|19|public-wifi
+cy2-public-wifi-q5|What resources helped you understand public Wi-Fi without getting lost in jargon?|20|public-wifi
+cy2-network-segmentation-q1|I'm trying to get better at network segmentation. Where would you start if you were learning it today?|21|network-segmentation
+cy2-network-segmentation-q2|What's something people commonly misunderstand about network segmentation?|22|network-segmentation
+cy2-network-segmentation-q3|Have you ever changed your approach to network segmentation after a bad experience?|23|network-segmentation
+cy2-network-segmentation-q4|Which warning signs should someone watch for when dealing with network segmentation?|24|network-segmentation
+cy2-iot-isolation-q1|Does anyone else feel that IoT isolation gets explained in a way that's too complicated? What's the simple version?|1|iot-isolation
+cy2-iot-isolation-q2|What's a real-world example that helped you understand IoT isolation?|2|iot-isolation
+cy2-iot-isolation-q3|Are there any common myths about IoT isolation that we should stop repeating?|3|iot-isolation
+cy2-iot-isolation-q4|What should you check before trusting a guide or tool related to IoT isolation?|4|iot-isolation
+cy2-iot-isolation-q5|How would you explain the risks around IoT isolation to a friend who isn't technical?|5|iot-isolation
+cy2-firewall-rules-q1|I'm seeing a lot of conflicting advice on firewall rules. What actually matters most?|6|firewall-rules
+cy2-firewall-rules-q2|Has anyone found a reliable way to learn about firewall rules without falling for misinformation?|7|firewall-rules
+cy2-firewall-rules-q3|When does firewall rules become a genuine concern rather than just a theoretical risk?|8|firewall-rules
+cy2-firewall-rules-q4|What should someone avoid doing when they're new to firewall rules?|9|firewall-rules
+cy2-firewall-rules-q5|What questions would you ask an expert before relying on their advice about firewall rules?|10|firewall-rules
+cy2-home-vpn-q1|What's the most overlooked detail about home VPN that deserves more discussion?|11|home-vpn
+cy2-home-vpn-q2|What are some signs that a claim about home VPN isn't credible?|12|home-vpn
+cy2-home-vpn-q3|How has your understanding of home VPN changed over the last few years?|13|home-vpn
+cy2-home-vpn-q4|What would you include in a beginner-friendly checklist for home VPN?|14|home-vpn
+cy2-home-vpn-q5|Where do you draw the line between being cautious and overthinking home VPN?|15|home-vpn
+cy2-network-monitoring-q1|I'm curious how experienced people approach network monitoring differently from beginners. What changes?|16|network-monitoring
+cy2-network-monitoring-q2|What is one practical lesson you've learned about network monitoring that you wish you'd known earlier?|17|network-monitoring
+cy2-network-monitoring-q3|Which assumptions about network monitoring tend to cause the most problems?|18|network-monitoring
+cy2-network-monitoring-q4|If you're comparing two approaches to network monitoring, what factors would you look at first?|19|network-monitoring
+cy2-network-monitoring-q5|What resources helped you understand network monitoring without getting lost in jargon?|20|network-monitoring
+cy2-ransomware-backups-q1|Does anyone else feel that ransomware backups gets explained in a way that's too complicated? What's the simple version?|1|ransomware-backups
+cy2-ransomware-backups-q2|What's a real-world example that helped you understand ransomware backups?|2|ransomware-backups
+cy2-ransomware-backups-q3|Are there any common myths about ransomware backups that we should stop repeating?|3|ransomware-backups
+cy2-ransomware-backups-q4|What should you check before trusting a guide or tool related to ransomware backups?|4|ransomware-backups
+cy2-ransomware-backups-q5|How would you explain the risks around ransomware backups to a friend who isn't technical?|5|ransomware-backups
+cy2-malware-indicators-q1|I'm seeing a lot of conflicting advice on malware indicators. What actually matters most?|6|malware-indicators
+cy2-malware-indicators-q2|Has anyone found a reliable way to learn about malware indicators without falling for misinformation?|7|malware-indicators
+cy2-malware-indicators-q3|When does malware indicators become a genuine concern rather than just a theoretical risk?|8|malware-indicators
+cy2-malware-indicators-q4|What should someone avoid doing when they're new to malware indicators?|9|malware-indicators
+cy2-malware-indicators-q5|What questions would you ask an expert before relying on their advice about malware indicators?|10|malware-indicators
+cy2-endpoint-protection-q1|What's the most overlooked detail about endpoint protection that deserves more discussion?|11|endpoint-protection
+cy2-endpoint-protection-q2|What are some signs that a claim about endpoint protection isn't credible?|12|endpoint-protection
+cy2-endpoint-protection-q3|How has your understanding of endpoint protection changed over the last few years?|13|endpoint-protection
+cy2-endpoint-protection-q4|What would you include in a beginner-friendly checklist for endpoint protection?|14|endpoint-protection
+cy2-endpoint-protection-q5|Where do you draw the line between being cautious and overthinking endpoint protection?|15|endpoint-protection
+cy2-malicious-attachments-q1|I'm curious how experienced people approach malicious attachments differently from beginners. What changes?|16|malicious-attachments
+cy2-malicious-attachments-q2|What is one practical lesson you've learned about malicious attachments that you wish you'd known earlier?|17|malicious-attachments
+cy2-malicious-attachments-q3|Which assumptions about malicious attachments tend to cause the most problems?|18|malicious-attachments
+cy2-malicious-attachments-q4|If you're comparing two approaches to malicious attachments, what factors would you look at first?|19|malicious-attachments
+cy2-browser-extensions-q1|I'm trying to get better at browser extensions. Where would you start if you were learning it today?|21|browser-extensions
+cy2-browser-extensions-q2|What's something people commonly misunderstand about browser extensions?|22|browser-extensions
+cy2-browser-extensions-q3|Have you ever changed your approach to browser extensions after a bad experience?|23|browser-extensions
+cy2-browser-extensions-q4|Which warning signs should someone watch for when dealing with browser extensions?|24|browser-extensions
+cy2-browser-extensions-q5|What does a sensible, low-cost approach to browser extensions look like for an ordinary person?|25|browser-extensions
+cy2-incident-containment-q1|Does anyone else feel that incident containment gets explained in a way that's too complicated? What's the simple version?|1|incident-containment
+cy2-incident-containment-q2|What's a real-world example that helped you understand incident containment?|2|incident-containment
+cy2-incident-containment-q3|Are there any common myths about incident containment that we should stop repeating?|3|incident-containment
+cy2-incident-containment-q4|What should you check before trusting a guide or tool related to incident containment?|4|incident-containment
+cy2-incident-containment-q5|How would you explain the risks around incident containment to a friend who isn't technical?|5|incident-containment
+cy2-recovery-planning-q1|I'm seeing a lot of conflicting advice on recovery planning. What actually matters most?|6|recovery-planning
+cy2-recovery-planning-q2|Has anyone found a reliable way to learn about recovery planning without falling for misinformation?|7|recovery-planning
+cy2-recovery-planning-q3|When does recovery planning become a genuine concern rather than just a theoretical risk?|8|recovery-planning
+cy2-recovery-planning-q4|What should someone avoid doing when they're new to recovery planning?|9|recovery-planning
+cy2-recovery-planning-q5|What questions would you ask an expert before relying on their advice about recovery planning?|10|recovery-planning
+cy2-malvertising-q1|What's the most overlooked detail about malvertising that deserves more discussion?|11|malvertising
+cy2-malvertising-q2|What are some signs that a claim about malvertising isn't credible?|12|malvertising
+cy2-malvertising-q3|How has your understanding of malvertising changed over the last few years?|13|malvertising
+cy2-malvertising-q4|What would you include in a beginner-friendly checklist for malvertising?|14|malvertising
+cy2-malvertising-q5|Where do you draw the line between being cautious and overthinking malvertising?|15|malvertising
+cy2-supply-chain-q1|I'm curious how experienced people approach software supply chain differently from beginners. What changes?|16|supply-chain
+cy2-supply-chain-q2|What is one practical lesson you've learned about software supply chain that you wish you'd known earlier?|17|supply-chain
+cy2-supply-chain-q3|Which assumptions about software supply chain tend to cause the most problems?|18|supply-chain
+cy2-supply-chain-q4|If you're comparing two approaches to software supply chain, what factors would you look at first?|19|supply-chain
+cy2-supply-chain-q5|What resources helped you understand software supply chain without getting lost in jargon?|20|supply-chain
+cy2-malware-analysis-labs-q1|I'm trying to get better at malware analysis labs. Where would you start if you were learning it today?|21|malware-analysis-labs
+cy2-malware-analysis-labs-q2|What's something people commonly misunderstand about malware analysis labs?|22|malware-analysis-labs
+cy2-malware-analysis-labs-q3|Have you ever changed your approach to malware analysis labs after a bad experience?|23|malware-analysis-labs
+cy2-malware-analysis-labs-q4|Which warning signs should someone watch for when dealing with malware analysis labs?|24|malware-analysis-labs
+cy2-malware-analysis-labs-q5|What does a sensible, low-cost approach to malware analysis labs look like for an ordinary person?|25|malware-analysis-labs
+cy2-chain-of-custody-q1|I'm seeing a lot of conflicting advice on chain of custody. What actually matters most?|6|chain-of-custody
+cy2-chain-of-custody-q2|Has anyone found a reliable way to learn about chain of custody without falling for misinformation?|7|chain-of-custody
+cy2-chain-of-custody-q3|When does chain of custody become a genuine concern rather than just a theoretical risk?|8|chain-of-custody
+cy2-chain-of-custody-q4|What should someone avoid doing when they're new to chain of custody?|9|chain-of-custody
+cy2-chain-of-custody-q5|What questions would you ask an expert before relying on their advice about chain of custody?|10|chain-of-custody
+cy2-disk-imaging-q1|What's the most overlooked detail about disk imaging that deserves more discussion?|11|disk-imaging
+cy2-disk-imaging-q2|What are some signs that a claim about disk imaging isn't credible?|12|disk-imaging
+cy2-disk-imaging-q3|How has your understanding of disk imaging changed over the last few years?|13|disk-imaging
+cy2-disk-imaging-q4|What would you include in a beginner-friendly checklist for disk imaging?|14|disk-imaging
+cy2-log-preservation-q1|I'm curious how experienced people approach log preservation differently from beginners. What changes?|16|log-preservation
+cy2-log-preservation-q2|What is one practical lesson you've learned about log preservation that you wish you'd known earlier?|17|log-preservation
+cy2-log-preservation-q3|Which assumptions about log preservation tend to cause the most problems?|18|log-preservation
+cy2-log-preservation-q4|If you're comparing two approaches to log preservation, what factors would you look at first?|19|log-preservation
+cy2-log-preservation-q5|What resources helped you understand log preservation without getting lost in jargon?|20|log-preservation
+cy2-browser-artifacts-q1|I'm trying to get better at browser artifacts. Where would you start if you were learning it today?|21|browser-artifacts
+cy2-browser-artifacts-q2|What's something people commonly misunderstand about browser artifacts?|22|browser-artifacts
+cy2-browser-artifacts-q3|Have you ever changed your approach to browser artifacts after a bad experience?|23|browser-artifacts
+cy2-browser-artifacts-q4|Which warning signs should someone watch for when dealing with browser artifacts?|24|browser-artifacts
+cy2-browser-artifacts-q5|What does a sensible, low-cost approach to browser artifacts look like for an ordinary person?|25|browser-artifacts
+cy2-mobile-forensics-q1|Does anyone else feel that mobile forensics gets explained in a way that's too complicated? What's the simple version?|1|mobile-forensics
+cy2-mobile-forensics-q2|What's a real-world example that helped you understand mobile forensics?|2|mobile-forensics
+cy2-mobile-forensics-q3|Are there any common myths about mobile forensics that we should stop repeating?|3|mobile-forensics
+cy2-mobile-forensics-q4|What should you check before trusting a guide or tool related to mobile forensics?|4|mobile-forensics
+cy2-mobile-forensics-q5|How would you explain the risks around mobile forensics to a friend who isn't technical?|5|mobile-forensics
+cy2-timeline-analysis-q1|I'm seeing a lot of conflicting advice on timeline analysis. What actually matters most?|6|timeline-analysis
+cy2-timeline-analysis-q2|Has anyone found a reliable way to learn about timeline analysis without falling for misinformation?|7|timeline-analysis
+cy2-timeline-analysis-q3|When does timeline analysis become a genuine concern rather than just a theoretical risk?|8|timeline-analysis
+cy2-timeline-analysis-q4|What should someone avoid doing when they're new to timeline analysis?|9|timeline-analysis
+cy2-timeline-analysis-q5|What questions would you ask an expert before relying on their advice about timeline analysis?|10|timeline-analysis
+cy2-memory-forensics-q1|What's the most overlooked detail about memory forensics that deserves more discussion?|11|memory-forensics
+cy2-memory-forensics-q2|What are some signs that a claim about memory forensics isn't credible?|12|memory-forensics
+cy2-memory-forensics-q3|How has your understanding of memory forensics changed over the last few years?|13|memory-forensics
+cy2-memory-forensics-q4|What would you include in a beginner-friendly checklist for memory forensics?|14|memory-forensics
+cy2-memory-forensics-q5|Where do you draw the line between being cautious and overthinking memory forensics?|15|memory-forensics
+cy2-cloud-evidence-q1|I'm curious how experienced people approach cloud evidence differently from beginners. What changes?|16|cloud-evidence
+cy2-cloud-evidence-q2|What is one practical lesson you've learned about cloud evidence that you wish you'd known earlier?|17|cloud-evidence
+cy2-cloud-evidence-q3|Which assumptions about cloud evidence tend to cause the most problems?|18|cloud-evidence
+cy2-cloud-evidence-q4|If you're comparing two approaches to cloud evidence, what factors would you look at first?|19|cloud-evidence
+cy2-cloud-evidence-q5|What resources helped you understand cloud evidence without getting lost in jargon?|20|cloud-evidence
+cy2-metadata-analysis-q1|I'm trying to get better at metadata analysis. Where would you start if you were learning it today?|21|metadata-analysis
+cy2-metadata-analysis-q2|What's something people commonly misunderstand about metadata analysis?|22|metadata-analysis
+cy2-metadata-analysis-q3|Have you ever changed your approach to metadata analysis after a bad experience?|23|metadata-analysis
+cy2-metadata-analysis-q4|Which warning signs should someone watch for when dealing with metadata analysis?|24|metadata-analysis
+cy2-metadata-analysis-q5|What does a sensible, low-cost approach to metadata analysis look like for an ordinary person?|25|metadata-analysis
+cy2-forensic-reporting-q1|Does anyone else feel that forensic reporting gets explained in a way that's too complicated? What's the simple version?|1|forensic-reporting
+cy2-forensic-reporting-q2|What's a real-world example that helped you understand forensic reporting?|2|forensic-reporting
+cy2-forensic-reporting-q3|Are there any common myths about forensic reporting that we should stop repeating?|3|forensic-reporting
+cy2-forensic-reporting-q4|What should you check before trusting a guide or tool related to forensic reporting?|4|forensic-reporting
+cy2-reverse-image-search-q1|What's the most overlooked detail about reverse image search that deserves more discussion?|11|reverse-image-search
+cy2-reverse-image-search-q2|What are some signs that a claim about reverse image search isn't credible?|12|reverse-image-search
+cy2-reverse-image-search-q3|How has your understanding of reverse image search changed over the last few years?|13|reverse-image-search
+cy2-reverse-image-search-q4|What would you include in a beginner-friendly checklist for reverse image search?|14|reverse-image-search
+cy2-reverse-image-search-q5|Where do you draw the line between being cautious and overthinking reverse image search?|15|reverse-image-search
+cy2-domain-history-q1|I'm curious how experienced people approach domain history differently from beginners. What changes?|16|domain-history
+cy2-domain-history-q2|What is one practical lesson you've learned about domain history that you wish you'd known earlier?|17|domain-history
+cy2-domain-history-q3|Which assumptions about domain history tend to cause the most problems?|18|domain-history
+cy2-domain-history-q4|If you're comparing two approaches to domain history, what factors would you look at first?|19|domain-history
+cy2-domain-history-q5|What resources helped you understand domain history without getting lost in jargon?|20|domain-history
+cy2-source-verification-q1|I'm trying to get better at source verification. Where would you start if you were learning it today?|21|source-verification
+cy2-source-verification-q2|What's something people commonly misunderstand about source verification?|22|source-verification
+cy2-source-verification-q3|Have you ever changed your approach to source verification after a bad experience?|23|source-verification
+cy2-source-verification-q4|Which warning signs should someone watch for when dealing with source verification?|24|source-verification
+cy2-source-verification-q5|What does a sensible, low-cost approach to source verification look like for an ordinary person?|25|source-verification
+cy2-geolocation-ethics-q1|Does anyone else feel that geolocation ethics gets explained in a way that's too complicated? What's the simple version?|1|geolocation-ethics
+cy2-geolocation-ethics-q2|What's a real-world example that helped you understand geolocation ethics?|2|geolocation-ethics
+cy2-geolocation-ethics-q3|Are there any common myths about geolocation ethics that we should stop repeating?|3|geolocation-ethics
+cy2-geolocation-ethics-q4|What should you check before trusting a guide or tool related to geolocation ethics?|4|geolocation-ethics
+cy2-geolocation-ethics-q5|How would you explain the risks around geolocation ethics to a friend who isn't technical?|5|geolocation-ethics
+cy2-public-records-q1|I'm seeing a lot of conflicting advice on public records. What actually matters most?|6|public-records
+cy2-public-records-q2|Has anyone found a reliable way to learn about public records without falling for misinformation?|7|public-records
+cy2-public-records-q3|When does public records become a genuine concern rather than just a theoretical risk?|8|public-records
+cy2-public-records-q4|What should someone avoid doing when they're new to public records?|9|public-records
+cy2-public-records-q5|What questions would you ask an expert before relying on their advice about public records?|10|public-records
+cy2-social-media-verification-q1|What's the most overlooked detail about social media verification that deserves more discussion?|11|social-media-verification
+cy2-social-media-verification-q2|What are some signs that a claim about social media verification isn't credible?|12|social-media-verification
+cy2-social-media-verification-q3|How has your understanding of social media verification changed over the last few years?|13|social-media-verification
+cy2-social-media-verification-q4|What would you include in a beginner-friendly checklist for social media verification?|14|social-media-verification
+cy2-social-media-verification-q5|Where do you draw the line between being cautious and overthinking social media verification?|15|social-media-verification
+cy2-bot-detection-q1|I'm curious how experienced people approach bot detection differently from beginners. What changes?|16|bot-detection
+cy2-bot-detection-q2|What is one practical lesson you've learned about bot detection that you wish you'd known earlier?|17|bot-detection
+cy2-bot-detection-q3|Which assumptions about bot detection tend to cause the most problems?|18|bot-detection
+cy2-bot-detection-q4|If you're comparing two approaches to bot detection, what factors would you look at first?|19|bot-detection
+cy2-bot-detection-q5|What resources helped you understand bot detection without getting lost in jargon?|20|bot-detection
+cy2-fake-profiles-q1|I'm trying to get better at fake profiles. Where would you start if you were learning it today?|21|fake-profiles
+cy2-fake-profiles-q2|What's something people commonly misunderstand about fake profiles?|22|fake-profiles
+cy2-fake-profiles-q3|Have you ever changed your approach to fake profiles after a bad experience?|23|fake-profiles
+cy2-fake-profiles-q4|Which warning signs should someone watch for when dealing with fake profiles?|24|fake-profiles
+cy2-archive-research-q1|Does anyone else feel that archive research gets explained in a way that's too complicated? What's the simple version?|1|archive-research
+cy2-archive-research-q2|What's a real-world example that helped you understand archive research?|2|archive-research
+cy2-archive-research-q3|Are there any common myths about archive research that we should stop repeating?|3|archive-research
+cy2-archive-research-q4|What should you check before trusting a guide or tool related to archive research?|4|archive-research
+cy2-archive-research-q5|How would you explain the risks around archive research to a friend who isn't technical?|5|archive-research
+cy2-osint-documentation-q1|I'm seeing a lot of conflicting advice on OSINT documentation. What actually matters most?|6|osint-documentation
+cy2-osint-documentation-q2|Has anyone found a reliable way to learn about OSINT documentation without falling for misinformation?|7|osint-documentation
+cy2-osint-documentation-q3|When does OSINT documentation become a genuine concern rather than just a theoretical risk?|8|osint-documentation
+cy2-osint-documentation-q4|What should someone avoid doing when they're new to OSINT documentation?|9|osint-documentation
+cy2-osint-documentation-q5|What questions would you ask an expert before relying on their advice about OSINT documentation?|10|osint-documentation
+cy2-ssh-hardening-q1|I'm curious how experienced people approach SSH hardening differently from beginners. What changes?|16|ssh-hardening
+cy2-ssh-hardening-q2|What is one practical lesson you've learned about SSH hardening that you wish you'd known earlier?|17|ssh-hardening
+cy2-ssh-hardening-q3|Which assumptions about SSH hardening tend to cause the most problems?|18|ssh-hardening
+cy2-ssh-hardening-q4|If you're comparing two approaches to SSH hardening, what factors would you look at first?|19|ssh-hardening
+cy2-ssh-hardening-q5|What resources helped you understand SSH hardening without getting lost in jargon?|20|ssh-hardening
+cy2-cloud-iam-q1|I'm trying to get better at cloud IAM. Where would you start if you were learning it today?|21|cloud-iam
+cy2-cloud-iam-q2|What's something people commonly misunderstand about cloud IAM?|22|cloud-iam
+cy2-cloud-iam-q3|Have you ever changed your approach to cloud IAM after a bad experience?|23|cloud-iam
+cy2-cloud-iam-q4|Which warning signs should someone watch for when dealing with cloud IAM?|24|cloud-iam
+cy2-cloud-iam-q5|What does a sensible, low-cost approach to cloud IAM look like for an ordinary person?|25|cloud-iam
+cy2-secret-management-q1|Does anyone else feel that secret management gets explained in a way that's too complicated? What's the simple version?|1|secret-management
+cy2-secret-management-q2|What's a real-world example that helped you understand secret management?|2|secret-management
+cy2-secret-management-q3|Are there any common myths about secret management that we should stop repeating?|3|secret-management
+cy2-secret-management-q4|What should you check before trusting a guide or tool related to secret management?|4|secret-management
+cy2-secret-management-q5|How would you explain the risks around secret management to a friend who isn't technical?|5|secret-management
+cy2-database-backups-q1|I'm seeing a lot of conflicting advice on database backups. What actually matters most?|6|database-backups
+cy2-database-backups-q2|Has anyone found a reliable way to learn about database backups without falling for misinformation?|7|database-backups
+cy2-database-backups-q3|When does database backups become a genuine concern rather than just a theoretical risk?|8|database-backups
+cy2-database-backups-q4|What should someone avoid doing when they're new to database backups?|9|database-backups
+cy2-database-backups-q5|What questions would you ask an expert before relying on their advice about database backups?|10|database-backups
+cy2-container-security-q1|What's the most overlooked detail about container security that deserves more discussion?|11|container-security
+cy2-container-security-q2|What are some signs that a claim about container security isn't credible?|12|container-security
+cy2-container-security-q3|How has your understanding of container security changed over the last few years?|13|container-security
+cy2-container-security-q4|What would you include in a beginner-friendly checklist for container security?|14|container-security
+cy2-container-security-q5|Where do you draw the line between being cautious and overthinking container security?|15|container-security
+cy2-cloud-logging-q1|I'm curious how experienced people approach cloud logging differently from beginners. What changes?|16|cloud-logging
+cy2-cloud-logging-q2|What is one practical lesson you've learned about cloud logging that you wish you'd known earlier?|17|cloud-logging
+cy2-cloud-logging-q3|Which assumptions about cloud logging tend to cause the most problems?|18|cloud-logging
+cy2-cloud-logging-q4|If you're comparing two approaches to cloud logging, what factors would you look at first?|19|cloud-logging
+cy2-server-patching-q1|I'm trying to get better at server patching. Where would you start if you were learning it today?|21|server-patching
+cy2-server-patching-q2|What's something people commonly misunderstand about server patching?|22|server-patching
+cy2-server-patching-q3|Have you ever changed your approach to server patching after a bad experience?|23|server-patching
+cy2-server-patching-q4|Which warning signs should someone watch for when dealing with server patching?|24|server-patching
+cy2-server-patching-q5|What does a sensible, low-cost approach to server patching look like for an ordinary person?|25|server-patching
+cy2-ddos-protection-q1|Does anyone else feel that DDoS protection gets explained in a way that's too complicated? What's the simple version?|1|ddos-protection
+cy2-ddos-protection-q2|What's a real-world example that helped you understand DDoS protection?|2|ddos-protection
+cy2-ddos-protection-q3|Are there any common myths about DDoS protection that we should stop repeating?|3|ddos-protection
+cy2-ddos-protection-q4|What should you check before trusting a guide or tool related to DDoS protection?|4|ddos-protection
+cy2-ddos-protection-q5|How would you explain the risks around DDoS protection to a friend who isn't technical?|5|ddos-protection
+cy2-tls-certificates-q1|I'm seeing a lot of conflicting advice on TLS certificates. What actually matters most?|6|tls-certificates
+cy2-tls-certificates-q2|Has anyone found a reliable way to learn about TLS certificates without falling for misinformation?|7|tls-certificates
+cy2-tls-certificates-q3|When does TLS certificates become a genuine concern rather than just a theoretical risk?|8|tls-certificates
+cy2-tls-certificates-q4|What should someone avoid doing when they're new to TLS certificates?|9|tls-certificates
+cy2-tls-certificates-q5|What questions would you ask an expert before relying on their advice about TLS certificates?|10|tls-certificates
+cy2-cloud-misconfiguration-q1|What's the most overlooked detail about cloud misconfiguration that deserves more discussion?|11|cloud-misconfiguration
+cy2-cloud-misconfiguration-q2|What are some signs that a claim about cloud misconfiguration isn't credible?|12|cloud-misconfiguration
+cy2-cloud-misconfiguration-q3|How has your understanding of cloud misconfiguration changed over the last few years?|13|cloud-misconfiguration
+cy2-cloud-misconfiguration-q4|What would you include in a beginner-friendly checklist for cloud misconfiguration?|14|cloud-misconfiguration
+cy2-cloud-misconfiguration-q5|Where do you draw the line between being cautious and overthinking cloud misconfiguration?|15|cloud-misconfiguration
+cy2-passkeys-q1|I'm trying to get better at passkeys. Where would you start if you were learning it today?|21|passkeys
+cy2-passkeys-q2|What's something people commonly misunderstand about passkeys?|22|passkeys
+cy2-passkeys-q3|Have you ever changed your approach to passkeys after a bad experience?|23|passkeys
+cy2-passkeys-q4|Which warning signs should someone watch for when dealing with passkeys?|24|passkeys
+cy2-passkeys-q5|What does a sensible, low-cost approach to passkeys look like for an ordinary person?|25|passkeys
+cy2-password-managers-q1|Does anyone else feel that password managers gets explained in a way that's too complicated? What's the simple version?|1|password-managers
+cy2-password-managers-q2|What's a real-world example that helped you understand password managers?|2|password-managers
+cy2-password-managers-q3|Are there any common myths about password managers that we should stop repeating?|3|password-managers
+cy2-password-managers-q4|What should you check before trusting a guide or tool related to password managers?|4|password-managers
+cy2-password-managers-q5|How would you explain the risks around password managers to a friend who isn't technical?|5|password-managers
+cy2-account-recovery-q1|I'm seeing a lot of conflicting advice on account recovery. What actually matters most?|6|account-recovery
+cy2-account-recovery-q2|Has anyone found a reliable way to learn about account recovery without falling for misinformation?|7|account-recovery
+cy2-account-recovery-q3|When does account recovery become a genuine concern rather than just a theoretical risk?|8|account-recovery
+cy2-account-recovery-q4|What should someone avoid doing when they're new to account recovery?|9|account-recovery
+cy2-account-recovery-q5|What questions would you ask an expert before relying on their advice about account recovery?|10|account-recovery
+cy2-oauth-consent-q1|What's the most overlooked detail about OAuth consent that deserves more discussion?|11|oauth-consent
+cy2-oauth-consent-q2|What are some signs that a claim about OAuth consent isn't credible?|12|oauth-consent
+cy2-oauth-consent-q3|How has your understanding of OAuth consent changed over the last few years?|13|oauth-consent
+cy2-oauth-consent-q4|What would you include in a beginner-friendly checklist for OAuth consent?|14|oauth-consent
+cy2-single-sign-on-q1|I'm curious how experienced people approach single sign-on differently from beginners. What changes?|16|single-sign-on
+cy2-single-sign-on-q2|What is one practical lesson you've learned about single sign-on that you wish you'd known earlier?|17|single-sign-on
+cy2-single-sign-on-q3|Which assumptions about single sign-on tend to cause the most problems?|18|single-sign-on
+cy2-single-sign-on-q4|If you're comparing two approaches to single sign-on, what factors would you look at first?|19|single-sign-on
+cy2-single-sign-on-q5|What resources helped you understand single sign-on without getting lost in jargon?|20|single-sign-on
+cy2-identity-theft-q1|I'm trying to get better at identity theft. Where would you start if you were learning it today?|21|identity-theft
+cy2-identity-theft-q2|What's something people commonly misunderstand about identity theft?|22|identity-theft
+cy2-identity-theft-q3|Have you ever changed your approach to identity theft after a bad experience?|23|identity-theft
+cy2-identity-theft-q4|Which warning signs should someone watch for when dealing with identity theft?|24|identity-theft
+cy2-identity-theft-q5|What does a sensible, low-cost approach to identity theft look like for an ordinary person?|25|identity-theft
+cy2-biometric-security-q1|Does anyone else feel that biometric security gets explained in a way that's too complicated? What's the simple version?|1|biometric-security
+cy2-biometric-security-q2|What's a real-world example that helped you understand biometric security?|2|biometric-security
+cy2-biometric-security-q3|Are there any common myths about biometric security that we should stop repeating?|3|biometric-security
+cy2-biometric-security-q4|What should you check before trusting a guide or tool related to biometric security?|4|biometric-security
+cy2-biometric-security-q5|How would you explain the risks around biometric security to a friend who isn't technical?|5|biometric-security
+cy2-session-hijacking-q1|I'm seeing a lot of conflicting advice on session hijacking prevention. What actually matters most?|6|session-hijacking
+cy2-session-hijacking-q2|Has anyone found a reliable way to learn about session hijacking prevention without falling for misinformation?|7|session-hijacking
+cy2-session-hijacking-q3|When does session hijacking prevention become a genuine concern rather than just a theoretical risk?|8|session-hijacking
+cy2-session-hijacking-q4|What should someone avoid doing when they're new to session hijacking prevention?|9|session-hijacking
+cy2-session-hijacking-q5|What questions would you ask an expert before relying on their advice about session hijacking prevention?|10|session-hijacking
+cy2-security-keys-q1|What's the most overlooked detail about security keys that deserves more discussion?|11|security-keys
+cy2-security-keys-q2|What are some signs that a claim about security keys isn't credible?|12|security-keys
+cy2-security-keys-q3|How has your understanding of security keys changed over the last few years?|13|security-keys
+cy2-security-keys-q4|What would you include in a beginner-friendly checklist for security keys?|14|security-keys
+cy2-security-keys-q5|Where do you draw the line between being cautious and overthinking security keys?|15|security-keys
+cy2-login-alerts-q1|I'm curious how experienced people approach login alerts differently from beginners. What changes?|16|login-alerts
+cy2-login-alerts-q2|What is one practical lesson you've learned about login alerts that you wish you'd known earlier?|17|login-alerts
+cy2-login-alerts-q3|Which assumptions about login alerts tend to cause the most problems?|18|login-alerts
+cy2-login-alerts-q4|If you're comparing two approaches to login alerts, what factors would you look at first?|19|login-alerts
+cy2-login-alerts-q5|What resources helped you understand login alerts without getting lost in jargon?|20|login-alerts
+cy2-responsible-disclosure-law-q1|Does anyone else feel that responsible disclosure gets explained in a way that's too complicated? What's the simple version?|1|responsible-disclosure-law
+cy2-responsible-disclosure-law-q2|What's a real-world example that helped you understand responsible disclosure?|2|responsible-disclosure-law
+cy2-responsible-disclosure-law-q3|Are there any common myths about responsible disclosure that we should stop repeating?|3|responsible-disclosure-law
+cy2-responsible-disclosure-law-q4|What should you check before trusting a guide or tool related to responsible disclosure?|4|responsible-disclosure-law
+cy2-responsible-disclosure-law-q5|How would you explain the risks around responsible disclosure to a friend who isn't technical?|5|responsible-disclosure-law
+cy2-data-protection-laws-q1|I'm seeing a lot of conflicting advice on data protection laws. What actually matters most?|6|data-protection-laws
+cy2-data-protection-laws-q2|Has anyone found a reliable way to learn about data protection laws without falling for misinformation?|7|data-protection-laws
+cy2-data-protection-laws-q3|When does data protection laws become a genuine concern rather than just a theoretical risk?|8|data-protection-laws
+cy2-data-protection-laws-q4|What should someone avoid doing when they're new to data protection laws?|9|data-protection-laws
+cy2-consent-for-testing-q1|What's the most overlooked detail about consent for testing that deserves more discussion?|11|consent-for-testing
+cy2-consent-for-testing-q2|What are some signs that a claim about consent for testing isn't credible?|12|consent-for-testing
+cy2-consent-for-testing-q3|How has your understanding of consent for testing changed over the last few years?|13|consent-for-testing
+cy2-consent-for-testing-q4|What would you include in a beginner-friendly checklist for consent for testing?|14|consent-for-testing
+cy2-consent-for-testing-q5|Where do you draw the line between being cautious and overthinking consent for testing?|15|consent-for-testing
+cy2-breach-notification-q1|I'm curious how experienced people approach breach notification differently from beginners. What changes?|16|breach-notification
+cy2-breach-notification-q2|What is one practical lesson you've learned about breach notification that you wish you'd known earlier?|17|breach-notification
+cy2-breach-notification-q3|Which assumptions about breach notification tend to cause the most problems?|18|breach-notification
+cy2-breach-notification-q4|If you're comparing two approaches to breach notification, what factors would you look at first?|19|breach-notification
+cy2-breach-notification-q5|What resources helped you understand breach notification without getting lost in jargon?|20|breach-notification
+cy2-digital-evidence-laws-q1|I'm trying to get better at digital evidence laws. Where would you start if you were learning it today?|21|digital-evidence-laws
+cy2-digital-evidence-laws-q2|What's something people commonly misunderstand about digital evidence laws?|22|digital-evidence-laws
+cy2-digital-evidence-laws-q3|Have you ever changed your approach to digital evidence laws after a bad experience?|23|digital-evidence-laws
+cy2-digital-evidence-laws-q4|Which warning signs should someone watch for when dealing with digital evidence laws?|24|digital-evidence-laws
+cy2-digital-evidence-laws-q5|What does a sensible, low-cost approach to digital evidence laws look like for an ordinary person?|25|digital-evidence-laws
+cy2-research-boundaries-q1|Does anyone else feel that research boundaries gets explained in a way that's too complicated? What's the simple version?|1|research-boundaries
+cy2-research-boundaries-q2|What's a real-world example that helped you understand research boundaries?|2|research-boundaries
+cy2-research-boundaries-q3|Are there any common myths about research boundaries that we should stop repeating?|3|research-boundaries
+cy2-research-boundaries-q4|What should you check before trusting a guide or tool related to research boundaries?|4|research-boundaries
+cy2-research-boundaries-q5|How would you explain the risks around research boundaries to a friend who isn't technical?|5|research-boundaries
+cy2-privacy-rights-q1|I'm seeing a lot of conflicting advice on privacy rights. What actually matters most?|6|privacy-rights
+cy2-privacy-rights-q2|Has anyone found a reliable way to learn about privacy rights without falling for misinformation?|7|privacy-rights
+cy2-privacy-rights-q3|When does privacy rights become a genuine concern rather than just a theoretical risk?|8|privacy-rights
+cy2-privacy-rights-q4|What should someone avoid doing when they're new to privacy rights?|9|privacy-rights
+cy2-privacy-rights-q5|What questions would you ask an expert before relying on their advice about privacy rights?|10|privacy-rights
+cy2-platform-moderation-q1|What's the most overlooked detail about platform moderation that deserves more discussion?|11|platform-moderation
+cy2-platform-moderation-q2|What are some signs that a claim about platform moderation isn't credible?|12|platform-moderation
+cy2-platform-moderation-q3|How has your understanding of platform moderation changed over the last few years?|13|platform-moderation
+cy2-platform-moderation-q4|What would you include in a beginner-friendly checklist for platform moderation?|14|platform-moderation
+cy2-platform-moderation-q5|Where do you draw the line between being cautious and overthinking platform moderation?|15|platform-moderation
+cy2-copyright-security-q1|I'm curious how experienced people approach copyright and security differently from beginners. What changes?|16|copyright-security
+cy2-copyright-security-q2|What is one practical lesson you've learned about copyright and security that you wish you'd known earlier?|17|copyright-security
+cy2-copyright-security-q3|Which assumptions about copyright and security tend to cause the most problems?|18|copyright-security
+cy2-copyright-security-q4|If you're comparing two approaches to copyright and security, what factors would you look at first?|19|copyright-security
+cy2-copyright-security-q5|What resources helped you understand copyright and security without getting lost in jargon?|20|copyright-security
+cy2-cross-border-investigations-q1|I'm trying to get better at cross-border investigations. Where would you start if you were learning it today?|21|cross-border-investigations
+cy2-cross-border-investigations-q2|What's something people commonly misunderstand about cross-border investigations?|22|cross-border-investigations
+cy2-cross-border-investigations-q3|Have you ever changed your approach to cross-border investigations after a bad experience?|23|cross-border-investigations
+cy2-cross-border-investigations-q4|Which warning signs should someone watch for when dealing with cross-border investigations?|24|cross-border-investigations
+cy2-wireshark-q1|I'm seeing a lot of conflicting advice on Wireshark basics. What actually matters most?|6|wireshark
+cy2-wireshark-q2|Has anyone found a reliable way to learn about Wireshark basics without falling for misinformation?|7|wireshark
+cy2-wireshark-q3|When does Wireshark basics become a genuine concern rather than just a theoretical risk?|8|wireshark
+cy2-wireshark-q4|What should someone avoid doing when they're new to Wireshark basics?|9|wireshark
+cy2-wireshark-q5|What questions would you ask an expert before relying on their advice about Wireshark basics?|10|wireshark
+cy2-nmap-scans-q1|What's the most overlooked detail about Nmap authorized scans that deserves more discussion?|11|nmap-scans
+cy2-nmap-scans-q2|What are some signs that a claim about Nmap authorized scans isn't credible?|12|nmap-scans
+cy2-nmap-scans-q3|How has your understanding of Nmap authorized scans changed over the last few years?|13|nmap-scans
+cy2-nmap-scans-q4|What would you include in a beginner-friendly checklist for Nmap authorized scans?|14|nmap-scans
+cy2-nmap-scans-q5|Where do you draw the line between being cautious and overthinking Nmap authorized scans?|15|nmap-scans
+cy2-burp-suite-q1|I'm curious how experienced people approach Burp Suite labs differently from beginners. What changes?|16|burp-suite
+cy2-burp-suite-q2|What is one practical lesson you've learned about Burp Suite labs that you wish you'd known earlier?|17|burp-suite
+cy2-burp-suite-q3|Which assumptions about Burp Suite labs tend to cause the most problems?|18|burp-suite
+cy2-burp-suite-q4|If you're comparing two approaches to Burp Suite labs, what factors would you look at first?|19|burp-suite
+cy2-burp-suite-q5|What resources helped you understand Burp Suite labs without getting lost in jargon?|20|burp-suite
+cy2-linux-hardening-q1|I'm trying to get better at Linux hardening. Where would you start if you were learning it today?|21|linux-hardening
+cy2-linux-hardening-q2|What's something people commonly misunderstand about Linux hardening?|22|linux-hardening
+cy2-linux-hardening-q3|Have you ever changed your approach to Linux hardening after a bad experience?|23|linux-hardening
+cy2-linux-hardening-q4|Which warning signs should someone watch for when dealing with Linux hardening?|24|linux-hardening
+cy2-linux-hardening-q5|What does a sensible, low-cost approach to Linux hardening look like for an ordinary person?|25|linux-hardening
+cy2-git-secret-scanning-q1|Does anyone else feel that Git secret scanning gets explained in a way that's too complicated? What's the simple version?|1|git-secret-scanning
+cy2-git-secret-scanning-q2|What's a real-world example that helped you understand Git secret scanning?|2|git-secret-scanning
+cy2-git-secret-scanning-q3|Are there any common myths about Git secret scanning that we should stop repeating?|3|git-secret-scanning
+cy2-git-secret-scanning-q4|What should you check before trusting a guide or tool related to Git secret scanning?|4|git-secret-scanning
+cy2-git-secret-scanning-q5|How would you explain the risks around Git secret scanning to a friend who isn't technical?|5|git-secret-scanning
+cy2-siem-dashboards-q1|I'm seeing a lot of conflicting advice on SIEM dashboards. What actually matters most?|6|siem-dashboards
+cy2-siem-dashboards-q2|Has anyone found a reliable way to learn about SIEM dashboards without falling for misinformation?|7|siem-dashboards
+cy2-siem-dashboards-q3|When does SIEM dashboards become a genuine concern rather than just a theoretical risk?|8|siem-dashboards
+cy2-siem-dashboards-q4|What should someone avoid doing when they're new to SIEM dashboards?|9|siem-dashboards
+cy2-siem-dashboards-q5|What questions would you ask an expert before relying on their advice about SIEM dashboards?|10|siem-dashboards
+cy2-vulnerability-scanners-q1|What's the most overlooked detail about vulnerability scanners that deserves more discussion?|11|vulnerability-scanners
+cy2-vulnerability-scanners-q2|What are some signs that a claim about vulnerability scanners isn't credible?|12|vulnerability-scanners
+cy2-vulnerability-scanners-q3|How has your understanding of vulnerability scanners changed over the last few years?|13|vulnerability-scanners
+cy2-vulnerability-scanners-q4|What would you include in a beginner-friendly checklist for vulnerability scanners?|14|vulnerability-scanners
+cy2-vulnerability-scanners-q5|Where do you draw the line between being cautious and overthinking vulnerability scanners?|15|vulnerability-scanners
+cy2-password-audits-q1|I'm curious how experienced people approach password audits differently from beginners. What changes?|16|password-audits
+cy2-password-audits-q2|What is one practical lesson you've learned about password audits that you wish you'd known earlier?|17|password-audits
+cy2-password-audits-q3|Which assumptions about password audits tend to cause the most problems?|18|password-audits
+cy2-password-audits-q4|If you're comparing two approaches to password audits, what factors would you look at first?|19|password-audits
+cy2-threat-modeling-q1|I'm trying to get better at threat modeling. Where would you start if you were learning it today?|21|threat-modeling
+cy2-threat-modeling-q2|What's something people commonly misunderstand about threat modeling?|22|threat-modeling
+cy2-threat-modeling-q3|Have you ever changed your approach to threat modeling after a bad experience?|23|threat-modeling
+cy2-threat-modeling-q4|Which warning signs should someone watch for when dealing with threat modeling?|24|threat-modeling
+cy2-threat-modeling-q5|What does a sensible, low-cost approach to threat modeling look like for an ordinary person?|25|threat-modeling
+cy2-security-checklists-q1|Does anyone else feel that security checklists gets explained in a way that's too complicated? What's the simple version?|1|security-checklists
+cy2-security-checklists-q2|What's a real-world example that helped you understand security checklists?|2|security-checklists
+cy2-security-checklists-q3|Are there any common myths about security checklists that we should stop repeating?|3|security-checklists
+cy2-security-checklists-q4|What should you check before trusting a guide or tool related to security checklists?|4|security-checklists
+cy2-security-checklists-q5|How would you explain the risks around security checklists to a friend who isn't technical?|5|security-checklists
+cy2-forum-moderation-q1|What's the most overlooked detail about forum moderation that deserves more discussion?|11|forum-moderation
+cy2-forum-moderation-q2|What are some signs that a claim about forum moderation isn't credible?|12|forum-moderation
+cy2-forum-moderation-q3|How has your understanding of forum moderation changed over the last few years?|13|forum-moderation
+cy2-forum-moderation-q4|What would you include in a beginner-friendly checklist for forum moderation?|14|forum-moderation
+cy2-forum-moderation-q5|Where do you draw the line between being cautious and overthinking forum moderation?|15|forum-moderation
+cy2-spam-detection-q1|I'm curious how experienced people approach spam detection differently from beginners. What changes?|16|spam-detection
+cy2-spam-detection-q2|What is one practical lesson you've learned about spam detection that you wish you'd known earlier?|17|spam-detection
+cy2-spam-detection-q3|Which assumptions about spam detection tend to cause the most problems?|18|spam-detection
+cy2-spam-detection-q4|If you're comparing two approaches to spam detection, what factors would you look at first?|19|spam-detection
+cy2-spam-detection-q5|What resources helped you understand spam detection without getting lost in jargon?|20|spam-detection
+cy2-fake-engagement-q1|I'm trying to get better at fake engagement. Where would you start if you were learning it today?|21|fake-engagement
+cy2-fake-engagement-q2|What's something people commonly misunderstand about fake engagement?|22|fake-engagement
+cy2-fake-engagement-q3|Have you ever changed your approach to fake engagement after a bad experience?|23|fake-engagement
+cy2-fake-engagement-q4|Which warning signs should someone watch for when dealing with fake engagement?|24|fake-engagement
+cy2-fake-engagement-q5|What does a sensible, low-cost approach to fake engagement look like for an ordinary person?|25|fake-engagement
+cy2-account-verification-q1|Does anyone else feel that account verification gets explained in a way that's too complicated? What's the simple version?|1|account-verification
+cy2-account-verification-q2|What's a real-world example that helped you understand account verification?|2|account-verification
+cy2-account-verification-q3|Are there any common myths about account verification that we should stop repeating?|3|account-verification
+cy2-account-verification-q4|What should you check before trusting a guide or tool related to account verification?|4|account-verification
+cy2-account-verification-q5|How would you explain the risks around account verification to a friend who isn't technical?|5|account-verification
+cy2-user-reporting-q1|I'm seeing a lot of conflicting advice on user reporting. What actually matters most?|6|user-reporting
+cy2-user-reporting-q2|Has anyone found a reliable way to learn about user reporting without falling for misinformation?|7|user-reporting
+cy2-user-reporting-q3|When does user reporting become a genuine concern rather than just a theoretical risk?|8|user-reporting
+cy2-user-reporting-q4|What should someone avoid doing when they're new to user reporting?|9|user-reporting
+cy2-user-reporting-q5|What questions would you ask an expert before relying on their advice about user reporting?|10|user-reporting
+cy2-reputation-systems-q1|What's the most overlooked detail about reputation systems that deserves more discussion?|11|reputation-systems
+cy2-reputation-systems-q2|What are some signs that a claim about reputation systems isn't credible?|12|reputation-systems
+cy2-reputation-systems-q3|How has your understanding of reputation systems changed over the last few years?|13|reputation-systems
+cy2-reputation-systems-q4|What would you include in a beginner-friendly checklist for reputation systems?|14|reputation-systems
+cy2-community-guidelines-q1|I'm curious how experienced people approach community guidelines differently from beginners. What changes?|16|community-guidelines
+cy2-community-guidelines-q2|What is one practical lesson you've learned about community guidelines that you wish you'd known earlier?|17|community-guidelines
+cy2-community-guidelines-q3|Which assumptions about community guidelines tend to cause the most problems?|18|community-guidelines
+cy2-community-guidelines-q4|If you're comparing two approaches to community guidelines, what factors would you look at first?|19|community-guidelines
+cy2-community-guidelines-q5|What resources helped you understand community guidelines without getting lost in jargon?|20|community-guidelines
+cy2-source-citations-q1|I'm trying to get better at source citations. Where would you start if you were learning it today?|21|source-citations
+cy2-source-citations-q2|What's something people commonly misunderstand about source citations?|22|source-citations
+cy2-source-citations-q3|Have you ever changed your approach to source citations after a bad experience?|23|source-citations
+cy2-source-citations-q4|Which warning signs should someone watch for when dealing with source citations?|24|source-citations
+cy2-source-citations-q5|What does a sensible, low-cost approach to source citations look like for an ordinary person?|25|source-citations
+cy2-historical-archives-q1|Does anyone else feel that historical archives gets explained in a way that's too complicated? What's the simple version?|1|historical-archives
+cy2-historical-archives-q2|What's a real-world example that helped you understand historical archives?|2|historical-archives
+cy2-historical-archives-q3|Are there any common myths about historical archives that we should stop repeating?|3|historical-archives
+cy2-historical-archives-q4|What should you check before trusting a guide or tool related to historical archives?|4|historical-archives
+cy2-historical-archives-q5|How would you explain the risks around historical archives to a friend who isn't technical?|5|historical-archives
+cy2-content-authenticity-q1|I'm seeing a lot of conflicting advice on content authenticity. What actually matters most?|6|content-authenticity
+cy2-content-authenticity-q2|Has anyone found a reliable way to learn about content authenticity without falling for misinformation?|7|content-authenticity
+cy2-content-authenticity-q3|When does content authenticity become a genuine concern rather than just a theoretical risk?|8|content-authenticity
+cy2-content-authenticity-q4|What should someone avoid doing when they're new to content authenticity?|9|content-authenticity
+cy2-content-authenticity-q5|What questions would you ask an expert before relying on their advice about content authenticity?|10|content-authenticity
+cy2-breach-response-q1|I'm curious how experienced people approach breach response differently from beginners. What changes?|16|breach-response
+cy2-breach-response-q2|What is one practical lesson you've learned about breach response that you wish you'd known earlier?|17|breach-response
+cy2-breach-response-q3|Which assumptions about breach response tend to cause the most problems?|18|breach-response
+cy2-breach-response-q4|If you're comparing two approaches to breach response, what factors would you look at first?|19|breach-response
+cy2-breach-response-q5|What resources helped you understand breach response without getting lost in jargon?|20|breach-response
+cy2-phishing-response-q1|I'm trying to get better at phishing response. Where would you start if you were learning it today?|21|phishing-response
+cy2-phishing-response-q2|What's something people commonly misunderstand about phishing response?|22|phishing-response
+cy2-phishing-response-q3|Have you ever changed your approach to phishing response after a bad experience?|23|phishing-response
+cy2-phishing-response-q4|Which warning signs should someone watch for when dealing with phishing response?|24|phishing-response
+cy2-phishing-response-q5|What does a sensible, low-cost approach to phishing response look like for an ordinary person?|25|phishing-response
+cy2-stolen-credentials-q1|Does anyone else feel that stolen credentials gets explained in a way that's too complicated? What's the simple version?|1|stolen-credentials
+cy2-stolen-credentials-q2|What's a real-world example that helped you understand stolen credentials?|2|stolen-credentials
+cy2-stolen-credentials-q3|Are there any common myths about stolen credentials that we should stop repeating?|3|stolen-credentials
+cy2-stolen-credentials-q4|What should you check before trusting a guide or tool related to stolen credentials?|4|stolen-credentials
+cy2-stolen-credentials-q5|How would you explain the risks around stolen credentials to a friend who isn't technical?|5|stolen-credentials
+cy2-ransomware-readiness-q1|I'm seeing a lot of conflicting advice on ransomware readiness. What actually matters most?|6|ransomware-readiness
+cy2-ransomware-readiness-q2|Has anyone found a reliable way to learn about ransomware readiness without falling for misinformation?|7|ransomware-readiness
+cy2-ransomware-readiness-q3|When does ransomware readiness become a genuine concern rather than just a theoretical risk?|8|ransomware-readiness
+cy2-ransomware-readiness-q4|What should someone avoid doing when they're new to ransomware readiness?|9|ransomware-readiness
+cy2-business-continuity-q1|What's the most overlooked detail about business continuity that deserves more discussion?|11|business-continuity
+cy2-business-continuity-q2|What are some signs that a claim about business continuity isn't credible?|12|business-continuity
+cy2-business-continuity-q3|How has your understanding of business continuity changed over the last few years?|13|business-continuity
+cy2-business-continuity-q4|What would you include in a beginner-friendly checklist for business continuity?|14|business-continuity
+cy2-business-continuity-q5|Where do you draw the line between being cautious and overthinking business continuity?|15|business-continuity
+cy2-incident-communications-q1|I'm curious how experienced people approach incident communications differently from beginners. What changes?|16|incident-communications
+cy2-incident-communications-q2|What is one practical lesson you've learned about incident communications that you wish you'd known earlier?|17|incident-communications
+cy2-incident-communications-q3|Which assumptions about incident communications tend to cause the most problems?|18|incident-communications
+cy2-incident-communications-q4|If you're comparing two approaches to incident communications, what factors would you look at first?|19|incident-communications
+cy2-incident-communications-q5|What resources helped you understand incident communications without getting lost in jargon?|20|incident-communications
+cy2-postmortems-q1|I'm trying to get better at postmortems. Where would you start if you were learning it today?|21|postmortems
+cy2-postmortems-q2|What's something people commonly misunderstand about postmortems?|22|postmortems
+cy2-postmortems-q3|Have you ever changed your approach to postmortems after a bad experience?|23|postmortems
+cy2-postmortems-q4|Which warning signs should someone watch for when dealing with postmortems?|24|postmortems
+cy2-postmortems-q5|What does a sensible, low-cost approach to postmortems look like for an ordinary person?|25|postmortems
+cy2-tabletop-exercises-q1|Does anyone else feel that security tabletop exercises gets explained in a way that's too complicated? What's the simple version?|1|tabletop-exercises
+cy2-tabletop-exercises-q2|What's a real-world example that helped you understand security tabletop exercises?|2|tabletop-exercises
+cy2-tabletop-exercises-q3|Are there any common myths about security tabletop exercises that we should stop repeating?|3|tabletop-exercises
+cy2-tabletop-exercises-q4|What should you check before trusting a guide or tool related to security tabletop exercises?|4|tabletop-exercises
+cy2-tabletop-exercises-q5|How would you explain the risks around security tabletop exercises to a friend who isn't technical?|5|tabletop-exercises
+cy2-vendor-incidents-q1|I'm seeing a lot of conflicting advice on vendor incidents. What actually matters most?|6|vendor-incidents
+cy2-vendor-incidents-q2|Has anyone found a reliable way to learn about vendor incidents without falling for misinformation?|7|vendor-incidents
+cy2-vendor-incidents-q3|When does vendor incidents become a genuine concern rather than just a theoretical risk?|8|vendor-incidents
+cy2-vendor-incidents-q4|What should someone avoid doing when they're new to vendor incidents?|9|vendor-incidents
+cy2-vendor-incidents-q5|What questions would you ask an expert before relying on their advice about vendor incidents?|10|vendor-incidents
+cy2-recovery-testing-q1|What's the most overlooked detail about recovery testing that deserves more discussion?|11|recovery-testing
+cy2-recovery-testing-q2|What are some signs that a claim about recovery testing isn't credible?|12|recovery-testing
+cy2-recovery-testing-q3|How has your understanding of recovery testing changed over the last few years?|13|recovery-testing
+cy2-recovery-testing-q4|What would you include in a beginner-friendly checklist for recovery testing?|14|recovery-testing
+cy2-recovery-testing-q5|Where do you draw the line between being cautious and overthinking recovery testing?|15|recovery-testing
+cy2-darkweb-ethics-q5|What questions would you ask an expert before relying on their advice about dark web research ethics?|10|darkweb-ethics
+cy2-investment-scams-q5|How would you explain the risks around investment scams to a friend who isn't technical?|5|investment-scams
+cy2-three-d-secure-q5|What does a sensible, low-cost approach to 3-D Secure look like for an ordinary person?|25|three-d-secure
+cy2-fraud-reporting-q5|Where do you draw the line between being cautious and overthinking fraud reporting?|15|fraud-reporting
+cy2-transaction-tracing-q5|What questions would you ask an expert before relying on their advice about transaction tracing?|10|transaction-tracing
+cy2-model-privacy-q5|How would you explain the risks around model privacy to a friend who isn't technical?|5|model-privacy
+cy2-security-certifications-q5|What does a sensible, low-cost approach to security certifications look like for an ordinary person?|25|security-certifications
+cy2-xss-q5|What resources helped you understand cross-site scripting without getting lost in jargon?|20|xss
+cy2-access-control-q5|What questions would you ask an expert before relying on their advice about access control?|10|access-control
+cy2-lost-phone-q5|How would you explain the risks around lost phone response to a friend who isn't technical?|5|lost-phone
+cy2-network-segmentation-q5|What does a sensible, low-cost approach to network segmentation look like for an ordinary person?|25|network-segmentation
+cy2-malicious-attachments-q5|What resources helped you understand malicious attachments without getting lost in jargon?|20|malicious-attachments
+cy2-disk-imaging-q5|Where do you draw the line between being cautious and overthinking disk imaging?|15|disk-imaging
+cy2-forensic-reporting-q5|How would you explain the risks around forensic reporting to a friend who isn't technical?|5|forensic-reporting
+cy2-fake-profiles-q5|What does a sensible, low-cost approach to fake profiles look like for an ordinary person?|25|fake-profiles
+cy2-cloud-logging-q5|What resources helped you understand cloud logging without getting lost in jargon?|20|cloud-logging
+cy2-oauth-consent-q5|Where do you draw the line between being cautious and overthinking OAuth consent?|15|oauth-consent
+cy2-data-protection-laws-q5|What questions would you ask an expert before relying on their advice about data protection laws?|10|data-protection-laws
+cy2-cross-border-investigations-q5|What does a sensible, low-cost approach to cross-border investigations look like for an ordinary person?|25|cross-border-investigations
+cy2-password-audits-q5|What resources helped you understand password audits without getting lost in jargon?|20|password-audits
+cy2-reputation-systems-q5|Where do you draw the line between being cautious and overthinking reputation systems?|15|reputation-systems
+cy2-ransomware-readiness-q5|What questions would you ask an expert before relying on their advice about ransomware readiness?|10|ransomware-readiness
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
