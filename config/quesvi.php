@@ -26,7 +26,9 @@ return [
     ],
     // The landing feed leads with these topics so the shop window stays on-brand. Each value is
     // that topic's rough pool size, used only as a rarity bias: rare topics surface earlier, so
-    // the much larger `method` bucket cannot swamp the opening batches.
+    // the much larger `method` bucket cannot swamp the opening batches. The last four entries are
+    // the newer archive batches (heritage, cyber, cyber2, fullz, crypto) which would otherwise sit
+    // behind every on-brand thread, because a topic that is not listed here sorts to the back.
     'feed'=>[
         'lead_topics'=>[
             'carding'=>273,
@@ -36,6 +38,11 @@ return [
             'banks'=>272,
             'cards'=>203,
             'cashout'=>179,
+            'archive'=>5005,
+            'security'=>1189,
+            'crypto'=>932,
+            'fullz'=>234,
+            'cybersecurity'=>92,
         ],
     ],
 

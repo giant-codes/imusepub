@@ -7,8 +7,9 @@ declare(strict_types=1);
  *
  * The landing orders by hub_priority then a random draw, so a fresh batch otherwise sits deep
  * behind months of threads. This sets hub_priority = HubPriority::BATCH for the titles listed in
- * tools/data/activity-specs.txt only. Idempotent, and safe to rerun. Run it AFTER
- * tools/seed-hub-priority.php, which recomputes the other rows from their titles.
+ * tools/data/{activity,human,hova,seo,cyber,cyber2,fullz,heritage}-specs.txt only — the newest
+ * batches, which are otherwise buried behind the on-brand pool. Idempotent, and safe to rerun.
+ * Run it AFTER tools/seed-hub-priority.php, which recomputes the other rows from their titles.
  *
  * Usage: C:/xampp/php/php.exe tools/promote-activity-batch.php [--dry] [--reset]
  */
@@ -32,7 +33,7 @@ $dry = in_array('--dry', $argv, true);
 $reset = in_array('--reset', $argv, true);
 
 $titles = [];
-foreach (['activity-specs', 'human-specs', 'hova-specs', 'seo-specs'] as $specFile) {
+foreach (['activity-specs', 'human-specs', 'hova-specs', 'seo-specs', 'cyber-specs', 'cyber2-specs', 'fullz-specs', 'heritage-specs'] as $specFile) {
     foreach (file($root.'/tools/data/'.$specFile.'.txt') ?: [] as $raw) {
         $line = trim($raw);
         if ($line === '' || $line[0] === '#') {
