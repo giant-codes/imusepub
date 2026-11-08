@@ -1,0 +1,30 @@
+4320,2020-01-14,Historical events and internet reactions,platform account security,Were there early warning signs before Twitter account takeover became widely discussed?,Twitter account takeover,Simulated editorial prompt
+4321,2024-04-07,Forum culture and moderation,new member onboarding,Has anyone here dealt with new member onboarding? What did you learn the hard way?,,Simulated editorial prompt
+4322,2018-10-18,Early digital payments,payment gateways,Is there a good way to check whether your approach to payment gateways is actually working?,,Simulated editorial prompt
+4323,2025-05-17,Internet cafés and shared PCs,public terminals,Has anyone here had to deal with public terminals? What did you learn from it?,,Simulated editorial prompt
+4324,2004-05-26,Consumer rights online,merchant disclosures,Is there a good way to check whether your approach to merchant disclosures is actually working?,,Simulated editorial prompt
+4325,2015-12-17,Ransomware and extortion defense,restore testing,What is the part of restore testing that nobody explains properly?,,Simulated editorial prompt
+4326,2017-09-30,Online misinformation and manipulation,algorithmic amplification,What would you tell someone who was worried about the risks of algorithmic amplification?,,Simulated editorial prompt
+4327,2004-05-06,Phishing through the years,phishing education,What is the part of phishing education that nobody explains properly?,,Simulated editorial prompt
+4328,2022-04-13,Historical events and internet reactions,AI safety,"If you were explaining GPT-4 release to someone who missed the news, where would you start?",GPT-4 release,Simulated editorial prompt
+4329,2022-12-20,Forum culture and moderation,volunteer moderators,What does volunteer moderators actually change in practice?,,Simulated editorial prompt
+4330,2003-06-04,Smartphone app ecosystems,mobile updates,"If you were documenting mobile updates for future readers, what details would you preserve?",,Simulated editorial prompt
+4331,2016-08-22,Peer-to-peer file sharing,eDonkey networks,Which common advice about eDonkey networks turned out to be misleading?,,Simulated editorial prompt
+4332,2023-07-08,Workplace IT history,shared drives,How do you tell good shared drives advice from bad?,,Simulated editorial prompt
+4333,2013-03-15,Classic computer viruses,infected attachments,Is there a simple way to describe infected attachments to someone new?,,Simulated editorial prompt
+4334,2012-02-18,Privacy of public records,property records,What are the biggest practical problems people run into with property records?,,Simulated editorial prompt
+4335,2003-03-18,iPhone security evolution,Apple ID recovery,What does Apple ID recovery actually change in practice?,,Simulated editorial prompt
+4336,2006-11-12,Historical events and internet reactions,microblogging,Which technical details about Twitter launch were being misunderstood?,Twitter launch,Simulated editorial prompt
+4337,2016-12-23,Online banking adoption,bank phishing,"Why do people disagree so much about bank phishing, and which arguments hold up?",,Simulated editorial prompt
+4338,2003-12-24,Podcasting origins,audio recording,What are the most common mistakes people make with audio recording?,,Simulated editorial prompt
+4339,2010-02-18,OSINT and open-source research,geolocation ethics,What changed your mind about geolocation ethics after you looked into it more closely?,,Simulated editorial prompt
+4340,2024-10-13,Early web design,framesets,What were the biggest practical problems with framesets at the time?,,Simulated editorial prompt
+4341,2010-05-28,Online harassment and safety,harassment reports,What are the most common mistakes people make with harassment reports?,,Simulated editorial prompt
+4342,2008-05-14,Wi-Fi adoption,public hotspots,What are the biggest practical problems people run into with public hotspots?,,Simulated editorial prompt
+4343,2019-01-08,Peer-to-peer file sharing,BitTorrent basics,"If you were documenting BitTorrent basics for future readers, what details would you preserve?",,Simulated editorial prompt
+4344,2020-05-29,Historical events and internet reactions,remote work security,What would have been the most responsible way for online forums to cover COVID-19 pandemic response?,COVID-19 pandemic response,Simulated editorial prompt
+4345,2019-03-10,ATM and payment terminal safety,merchant terminals,What are the biggest practical problems people run into with merchant terminals?,,Simulated editorial prompt
+4346,2010-12-10,MMORPG economies,virtual currencies,How could someone check claims about virtual currencies without trusting rumors?,,Simulated editorial prompt
+4347,2006-08-16,Public digital infrastructure,digital identity,"Why did digital identity become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+4348,2019-12-07,Internet cafés and shared PCs,USB infections,I'm new to USB infections. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+4349,2025-09-22,Online harassment and safety,threat escalation,What does threat escalation actually change in practice?,,Simulated editorial prompt

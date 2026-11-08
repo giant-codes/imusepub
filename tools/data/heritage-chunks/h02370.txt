@@ -1,0 +1,30 @@
+2370,2005-03-26,Digital photography and metadata,image editing,Which common advice about image editing turned out to be misleading?,,Simulated editorial prompt
+2371,2014-10-16,Programming community questions,documentation,What should a complete beginner understand about documentation before trying anything?,,Simulated editorial prompt
+2372,2012-11-16,Historical events and internet reactions,online emergency coordination,Did anyone else notice how Hurricane Sandy changed the conversation around online emergency coordination?,Hurricane Sandy,Simulated editorial prompt
+2373,2022-01-13,Linux desktop adoption,desktop migration,What would you tell someone who was worried about the risks of desktop migration?,,Simulated editorial prompt
+2374,2007-01-28,Computer repair and diagnostics,hardware replacement,Has anyone here had to deal with hardware replacement? What did you learn from it?,,Simulated editorial prompt
+2375,2018-06-24,RSS and syndication,Atom feeds,Did anyone find a reliable way to explain Atom feeds to nontechnical friends?,,Simulated editorial prompt
+2376,2011-03-31,Search engines before social media,search snippets,Which warning signs around search snippets should ordinary users pay attention to?,,Simulated editorial prompt
+2377,2004-02-11,Gaming communities online,voice chat,What's one practical improvement you'd recommend for someone worried about voice chat?,,Simulated editorial prompt
+2378,2019-08-06,Two-factor authentication history,recovery planning,If you were documenting recovery planning for future readers, what details would you preserve?,,Simulated editorial prompt
+2379,2016-05-02,Online marketplaces history,seller verification,Why did seller verification become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2380,2013-02-18,Data breaches and notifications,breach discovery,What were the biggest practical problems with breach discovery at the time?,,Simulated editorial prompt
+2381,2024-08-20,Historical events and internet reactions,endpoint resilience,Which sources were most useful for understanding CrowdStrike update outage at the time?,CrowdStrike update outage,Simulated editorial prompt
+2382,2006-12-10,Classic computer viruses,virus hoaxes,Which common advice about virus hoaxes turned out to be misleading?,,Simulated editorial prompt
+2383,2015-04-12,Website community growth,spam prevention,What should a complete beginner understand about spam prevention before trying anything?,,Simulated editorial prompt
+2384,2009-09-21,VoIP and internet calling,international calls,What would you tell someone who was worried about the risks of international calls?,,Simulated editorial prompt
+2385,2017-06-27,Shared hosting in the 2000s,host support,Has anyone here had to deal with host support? What did you learn from it?,,Simulated editorial prompt
+2386,2012-04-30,Online education beginnings,online exams,Did anyone find a reliable way to explain online exams to nontechnical friends?,,Simulated editorial prompt
+2387,2023-10-26,Windows XP everyday use,Windows Firewall,Which warning signs around Windows Firewall should ordinary users pay attention to?,,Simulated editorial prompt
+2388,2015-12-15,Historical events and internet reactions,online climate communication,What were the practical consequences of Paris climate agreement for everyday users?,Paris climate agreement,Simulated editorial prompt
+2389,2010-02-08,Remote work technology,time zones,What's one practical improvement you'd recommend for someone worried about time zones?,,Simulated editorial prompt
+2390,2019-01-15,Cloud computing adoption,shared responsibility,If you were documenting shared responsibility for future readers, what details would you preserve?,,Simulated editorial prompt
+2391,2014-12-29,Security operations teams,false positives,Why did false positives become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2392,2007-04-30,ATM and payment terminal safety,cash withdrawal alerts,What were the biggest practical problems with cash withdrawal alerts at the time?,,Simulated editorial prompt
+2393,2021-01-18,Internet censorship history,content filters,Which common advice about content filters turned out to be misleading?,,Simulated editorial prompt
+2394,2008-02-22,Online identity and pseudonyms,identity verification,What should a complete beginner understand about identity verification before trying anything?,,Simulated editorial prompt
+2395,2016-03-29,Bug bounty programs,reward disputes,What would you tell someone who was worried about the risks of reward disputes?,,Simulated editorial prompt
+2396,2011-10-30,Digital evidence preservation,case documentation,Has anyone here had to deal with case documentation? What did you learn from it?,,Simulated editorial prompt
+2397,2022-12-20,Historical events and internet reactions,crypto custody,Did FTX collapse expose any weaknesses in the way people share news online?,FTX collapse,Simulated editorial prompt
+2398,2013-07-29,Podcasting origins,hosting audio,Did anyone find a reliable way to explain hosting audio to nontechnical friends?,,Simulated editorial prompt
+2399,2003-06-19,Blogging in the 2000s,Blogger,Which warning signs around Blogger should ordinary users pay attention to?,,Simulated editorial prompt

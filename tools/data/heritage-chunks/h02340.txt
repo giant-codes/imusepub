@@ -1,0 +1,30 @@
+2340,2006-11-02,Social networks emerging,Friendster,Did anyone find a reliable way to explain Friendster to nontechnical friends?,,Simulated editorial prompt
+2341,2015-01-13,Digital evidence preservation,log retention,Which warning signs around log retention should ordinary users pay attention to?,,Simulated editorial prompt
+2342,2010-08-30,Online news verification,archived articles,What's one practical improvement you'd recommend for someone worried about archived articles?,,Simulated editorial prompt
+2343,2017-09-28,Historical events and internet reactions,identity protection,What lessons should website administrators take from Equifax breach disclosure?,Equifax breach disclosure,Simulated editorial prompt
+2344,2013-06-04,Bug bounty programs,vulnerability severity,If you were documenting vulnerability severity for future readers, what details would you preserve?,,Simulated editorial prompt
+2345,2004-11-27,IRC and chat history,channel moderation,Why did channel moderation become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2346,2018-08-23,Email in the early web,email forwarding,What were the biggest practical problems with email forwarding at the time?,,Simulated editorial prompt
+2347,2012-05-31,Android security evolution,device fragmentation,Which common advice about device fragmentation turned out to be misleading?,,Simulated editorial prompt
+2348,2020-03-11,Podcasting origins,show discovery,What should a complete beginner understand about show discovery before trying anything?,,Simulated editorial prompt
+2349,2008-09-08,Firewall and home network basics,application rules,What would you tell someone who was worried about the risks of application rules?,,Simulated editorial prompt
+2350,2016-02-16,Cryptocurrency beginnings,exchange custody,Has anyone here had to deal with exchange custody? What did you learn from it?,,Simulated editorial prompt
+2351,2011-09-30,Online news verification,source corrections,Did anyone find a reliable way to explain source corrections to nontechnical friends?,,Simulated editorial prompt
+2352,2005-06-21,Digital legacy and preservation,archived forums,Which warning signs around archived forums should ordinary users pay attention to?,,Simulated editorial prompt
+2353,2004-11-03,Historical events and internet reactions,browser competition,What would have been the most responsible way for online forums to cover Firefox 1.0 release?,Firefox 1.0 release,Simulated editorial prompt
+2354,2007-10-20,Early web design,page loading,What's one practical improvement you'd recommend for someone worried about page loading?,,Simulated editorial prompt
+2355,2017-12-21,MMORPG economies,auction houses,If you were documenting auction houses for future readers, what details would you preserve?,,Simulated editorial prompt
+2356,2014-07-14,PHP and MySQL history,legacy code,Why did legacy code become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2357,2009-02-20,Online identity and pseudonyms,reputation systems,What were the biggest practical problems with reputation systems at the time?,,Simulated editorial prompt
+2358,2024-05-24,Feature phone internet,mobile downloads,Which common advice about mobile downloads turned out to be misleading?,,Simulated editorial prompt
+2359,2012-12-07,Wi-Fi adoption,router passwords,What should a complete beginner understand about router passwords before trying anything?,,Simulated editorial prompt
+2360,2003-10-01,Historical events and internet reactions,email attachments,How could ordinary internet users verify the claims circulating about Sobie email worm outbreak?,Sobie email worm outbreak,Simulated editorial prompt
+2361,2018-02-28,Consumer rights online,hidden fees,What would you tell someone who was worried about the risks of hidden fees?,,Simulated editorial prompt
+2362,2010-05-12,Website community growth,community guidelines,Has anyone here had to deal with community guidelines? What did you learn from it?,,Simulated editorial prompt
+2363,2015-11-19,Technology and disability access,subtitles,Did anyone find a reliable way to explain subtitles to nontechnical friends?,,Simulated editorial prompt
+2364,2006-08-05,ATM and payment terminal safety,contactless payments,Which warning signs around contactless payments should ordinary users pay attention to?,,Simulated editorial prompt
+2365,2021-03-25,Certificate authorities and HTTPS,secure cookies,What's one practical improvement you'd recommend for someone worried about secure cookies?,,Simulated editorial prompt
+2366,2013-09-12,Smartphone app ecosystems,mobile authentication,If you were documenting mobile authentication for future readers, what details would you preserve?,,Simulated editorial prompt
+2367,2016-11-15,Historical events and internet reactions,internet infrastructure,How much of the initial reporting about Dyn DNS DDoS outage was actually confirmed?,Dyn DNS DDoS outage,Simulated editorial prompt
+2368,2008-06-30,Online advertising evolution,click fraud,Why did click fraud become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2369,2016-06-20,Internet governance,net neutrality,What were the biggest practical problems with net neutrality at the time?,,Simulated editorial prompt

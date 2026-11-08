@@ -1,0 +1,30 @@
+3060,2015-07-11,E-commerce logistics,seller reputation,What's one practical improvement you'd recommend for someone worried about seller reputation?,,Simulated editorial prompt
+3061,2007-03-15,Digital legacy and preservation,abandoned websites,If you were documenting abandoned websites for future readers, what details would you preserve?,,Simulated editorial prompt
+3062,2017-06-26,Historical events and internet reactions,ransomware preparedness,Why did WannaCry ransomware outbreak become such a big topic, and what were people getting wrong?,,WannaCry ransomware outbreak,Simulated editorial prompt
+3063,2022-10-22,Security operations teams,shift handoffs,What were the biggest practical problems with shift handoffs at the time?,,Simulated editorial prompt
+3064,2009-02-05,Smartphone app ecosystems,mobile authentication,Which common advice about mobile authentication turned out to be misleading?,,Simulated editorial prompt
+3065,2017-12-20,Online marketplaces history,payment disputes,What should a complete beginner understand about payment disputes before trying anything?,,Simulated editorial prompt
+3066,2004-04-28,Instant messaging history,AIM,What would you tell someone who was worried about the risks of AIM?,,Simulated editorial prompt
+3067,2011-11-16,Cybersecurity career paths,home labs,Has anyone here had to deal with home labs? What did you learn from it?,,Simulated editorial prompt
+3068,2018-06-12,Historical events and internet reactions,data protection,What lessons should website administrators take from GDPR enforcement begins?,GDPR enforcement begins,Simulated editorial prompt
+3069,2020-09-29,Browser security developments,site isolation,Did anyone find a reliable way to explain site isolation to nontechnical friends?,,Simulated editorial prompt
+3070,2010-06-05,Certificate authorities and HTTPS,self-signed certificates,Which warning signs around self-signed certificates should ordinary users pay attention to?,,Simulated editorial prompt
+3071,2018-11-30,Darknet myths and realities,fraudulent listings,What's one practical improvement you'd recommend for someone worried about fraudulent listings?,,Simulated editorial prompt
+3072,2012-08-06,Blogging in the 2000s,post archives,If you were documenting post archives for future readers, what details would you preserve?,,Simulated editorial prompt
+3073,2004-12-02,Historical events and internet reactions,browser competition,Why did Firefox 1.0 release become such a big topic, and what were people getting wrong?,,Firefox 1.0 release,Simulated editorial prompt
+3074,2021-09-18,Privacy of public records,business registries,What were the biggest practical problems with business registries at the time?,,Simulated editorial prompt
+3075,2008-08-31,Classic computer viruses,boot-sector viruses,Which common advice about boot-sector viruses turned out to be misleading?,,Simulated editorial prompt
+3076,2014-08-30,PHP and MySQL history,application upgrades,What should a complete beginner understand about application upgrades before trying anything?,,Simulated editorial prompt
+3077,2023-11-10,Historical events and internet reactions,passwordless login,What would you tell someone who was worried about the risks of passkeys wider consumer adoption?,,passkeys wider consumer adoption,Simulated editorial prompt
+3078,2019-02-06,Online news verification,archived articles,What would you tell someone who was worried about the risks of archived articles?,,Simulated editorial prompt
+3079,2011-05-30,Browser wars,Netscape,Has anyone here had to deal with Netscape? What did you learn from it?,,Simulated editorial prompt
+3080,2016-12-14,Cloud computing adoption,shared responsibility,Did anyone find a reliable way to explain shared responsibility to nontechnical friends?,,Simulated editorial prompt
+3081,2006-01-13,MMORPG economies,auction houses,Which warning signs around auction houses should ordinary users pay attention to?,,Simulated editorial prompt
+3082,2020-08-11,Remote work technology,remote onboarding,What's one practical improvement you'd recommend for someone worried about remote onboarding?,,Simulated editorial prompt
+3083,2016-10-21,Historical events and internet reactions,internet infrastructure,If you were documenting internet infrastructure for future readers, what details would you preserve?,Dyn DNS DDoS outage,Simulated editorial prompt
+3084,2007-07-15,Windows XP everyday use,startup programs,Why did startup programs become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+3085,2022-05-07,ATM and payment terminal safety,cash withdrawal alerts,What were the biggest practical problems with cash withdrawal alerts at the time?,,Simulated editorial prompt
+3086,2009-03-31,Data breaches and notifications,customer notices,Which common advice about customer notices turned out to be misleading?,,Simulated editorial prompt
+3087,2017-06-24,Digital evidence preservation,evidence storage,What should a complete beginner understand about evidence storage before trying anything?,,Simulated editorial prompt
+3088,2020-02-10,Historical events and internet reactions,health information online,How could ordinary internet users verify the claims circulating about first reports of novel coronavirus?,first reports of novel coronavirus,Simulated editorial prompt
+3089,2014-06-23,Programming community questions,dependency updates,What would you tell someone who was worried about the risks of dependency updates?,,Simulated editorial prompt

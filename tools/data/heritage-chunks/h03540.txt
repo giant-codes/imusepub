@@ -1,0 +1,30 @@
+3540,2004-10-11,Online banking adoption,online statements,What are the biggest practical problems people run into with online statements?,,Simulated editorial prompt
+3541,2014-01-11,Ransomware and extortion defense,restore testing,Is there a simple way to describe restore testing to someone new?,,Simulated editorial prompt
+3542,2009-09-10,Mac computing evolution,Mac malware,What does Mac malware actually change in practice?,,Simulated editorial prompt
+3543,2022-07-11,Forum culture and moderation,ban appeals,What is the part of ban appeals that nobody explains properly?,,Simulated editorial prompt
+3544,2007-04-02,Internet governance,internet shutdowns,Has anyone here had to deal with internet shutdowns? What did you learn from it?,,Simulated editorial prompt
+3545,2018-10-24,Cryptocurrency beginnings,transaction fees,I'm new to transaction fees. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+3546,2011-01-04,Supply chain security,package registries,What are the most common mistakes people make with package registries?,,Simulated editorial prompt
+3547,2021-08-27,Tor and anonymity research,network censorship,Is there a good way to check whether your approach to network censorship is actually working?,,Simulated editorial prompt
+3548,2006-07-13,Privacy law developments,data access requests,"Why do people disagree so much about data access requests, and which arguments hold up?",,Simulated editorial prompt
+3549,2016-01-15,Open web standards,URL design,What changed your mind about URL design after you looked into it more closely?,,Simulated editorial prompt
+3550,2012-07-04,IRC and chat history,IRC operators,"If you had to explain IRC operators to a friend, where would you start?",,Simulated editorial prompt
+3551,2005-03-21,Future internet debates,decentralized web,Which warning signs around decentralized web should ordinary users pay attention to?,,Simulated editorial prompt
+3552,2020-12-04,Browser wars,browser cookies,Are there any reliable resources for understanding browser cookies without all the hype?,,Simulated editorial prompt
+3553,2014-07-17,Technology and disability access,screen magnifiers,What's one practical improvement you'd recommend for someone worried about screen magnifiers?,,Simulated editorial prompt
+3554,2009-04-16,Card security awareness,merchant security,What were the biggest practical problems with merchant security at the time?,,Simulated editorial prompt
+3555,2019-10-13,Online advertising evolution,banner ads,What did people disagree about most when it came to banner ads?,,Simulated editorial prompt
+3556,2004-05-07,Consumer rights online,hidden fees,How could someone check claims about hidden fees without trusting rumors?,,Simulated editorial prompt
+3557,2023-03-26,Programming community questions,version control,Which common advice about version control turned out to be misleading?,,Simulated editorial prompt
+3558,2010-11-19,VoIP and internet calling,call recording,Why did call recording become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+3559,2017-12-19,Backup and storage history,tape backups,"If you were documenting tape backups for future readers, what details would you preserve?",,Simulated editorial prompt
+3560,2013-02-21,Mobile phones before smartphones,contact transfers,Did anyone find a reliable way to explain contact transfers to nontechnical friends?,,Simulated editorial prompt
+3561,2022-05-03,Early digital payments,chargebacks,What would you tell someone who was worried about the risks of chargebacks?,,Simulated editorial prompt
+3562,2008-01-08,Usenet and newsgroups,newsgroup etiquette,What should a complete beginner understand about newsgroup etiquette before trying anything?,,Simulated editorial prompt
+3563,2018-04-03,Privacy of public records,voter lists,Has anyone here dealt with voter lists? What did you learn the hard way?,,Simulated editorial prompt
+3564,2006-03-02,Identity theft recovery,bank reporting,What are the biggest practical problems people run into with bank reporting?,,Simulated editorial prompt
+3565,2021-11-30,Classic computer viruses,antivirus signatures,Is there a simple way to describe antivirus signatures to someone new?,,Simulated editorial prompt
+3566,2015-09-24,Internet resilience,undersea cables,What does undersea cables actually change in practice?,,Simulated editorial prompt
+3567,2005-10-26,Shared hosting in the 2000s,file permissions,What is the part of file permissions that nobody explains properly?,,Simulated editorial prompt
+3568,2024-08-31,Smart contracts and DeFi,DeFi insurance,Has anyone here had to deal with DeFi insurance? What did you learn from it?,,Simulated editorial prompt
+3569,2009-12-21,Online identity and pseudonyms,screen names,I'm new to screen names. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt

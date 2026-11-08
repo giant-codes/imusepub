@@ -1,0 +1,30 @@
+4590,2023-09-15,Android security evolution,backup options,What did people disagree about most when it came to backup options?,,Simulated editorial prompt
+4591,2013-01-05,Digital photography and metadata,photo ownership,"If you were documenting photo ownership for future readers, what details would you preserve?",,Simulated editorial prompt
+4592,2011-12-06,Historical events and internet reactions,account security,Which sources were most useful for understanding PlayStation Network breach at the time?,PlayStation Network breach,Simulated editorial prompt
+4593,2013-01-28,VoIP and internet calling,headset security,What were the biggest practical problems with headset security at the time?,,Simulated editorial prompt
+4594,2024-10-01,Smartphone app ecosystems,mobile backups,Did anyone find a reliable way to explain mobile backups to nontechnical friends?,,Simulated editorial prompt
+4595,2020-07-14,Online education beginnings,digital libraries,What are the most common mistakes people make with digital libraries?,,Simulated editorial prompt
+4596,2010-09-25,Online advertising evolution,click fraud,What were the biggest practical problems with click fraud at the time?,,Simulated editorial prompt
+4597,2003-06-28,Digital legacy and preservation,abandoned websites,What are the most common mistakes people make with abandoned websites?,,Simulated editorial prompt
+4598,2025-10-09,Cybercrime history and prevention,ransomware evolution,What are the most common mistakes people make with ransomware evolution?,,Simulated editorial prompt
+4599,2004-02-11,Email in the early web,email attachments,I'm new to email attachments. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+4600,2004-06-11,Historical events and internet reactions,digital privacy,Which technical details about Snowden surveillance disclosures were being misunderstood?,Snowden surveillance disclosures,Simulated editorial prompt
+4601,2013-09-22,Programming community questions,collaboration,Are there any reliable resources for understanding collaboration without all the hype?,,Simulated editorial prompt
+4602,2014-12-16,Bug bounty programs,scope rules,Is there a good way to check whether your approach to scope rules is actually working?,,Simulated editorial prompt
+4603,2020-04-13,Online advertising evolution,affiliate links,"If you had to explain affiliate links to a friend, where would you start?",,Simulated editorial prompt
+4604,2023-12-07,Online education beginnings,peer feedback,What's one practical improvement you'd recommend for someone worried about peer feedback?,,Simulated editorial prompt
+4605,2007-09-24,Firewall and home network basics,open ports,What does open ports actually change in practice?,,Simulated editorial prompt
+4606,2021-06-08,Online education beginnings,forum tutorials,Which common advice about forum tutorials turned out to be misleading?,,Simulated editorial prompt
+4607,2020-05-06,Digital photography and metadata,photo ownership,What did people disagree about most when it came to photo ownership?,,Simulated editorial prompt
+4608,2015-03-18,Historical events and internet reactions,server patching,What did Shellshock disclosure teach us about server patching?,Shellshock disclosure,Simulated editorial prompt
+4609,2005-10-28,Blogging in the 2000s,editorial calendars,What should a complete beginner understand about editorial calendars before trying anything?,,Simulated editorial prompt
+4610,2008-08-17,Technology and disability access,device affordability,"If you had to explain device affordability to a friend, where would you start?",,Simulated editorial prompt
+4611,2023-03-01,NFTs and digital ownership,NFT provenance,"If you had to explain NFT provenance to a friend, where would you start?",,Simulated editorial prompt
+4612,2015-05-04,NFTs and digital ownership,NFT provenance,What were the biggest practical problems with NFT provenance at the time?,,Simulated editorial prompt
+4613,2019-09-15,Online identity and pseudonyms,online personas,Is there a simple way to describe online personas to someone new?,,Simulated editorial prompt
+4614,2004-02-11,Internet cafés and shared PCs,browser history,I'm new to browser history. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+4615,2003-01-18,Digital photography and metadata,camera phones,"If you were documenting camera phones for future readers, what details would you preserve?",,Simulated editorial prompt
+4616,2010-11-17,Historical events and internet reactions,source verification,What would have been the most responsible way for online forums to cover WikiLeaks diplomatic cables publication?,WikiLeaks diplomatic cables publication,Simulated editorial prompt
+4617,2019-08-25,Identity theft recovery,bank reporting,What's one practical improvement you'd recommend for someone worried about bank reporting?,,Simulated editorial prompt
+4618,2022-05-29,Web accessibility history,screen readers,What should a complete beginner understand about screen readers before trying anything?,,Simulated editorial prompt
+4619,2008-06-09,Digital photography and metadata,EXIF data,What did people disagree about most when it came to EXIF data?,,Simulated editorial prompt

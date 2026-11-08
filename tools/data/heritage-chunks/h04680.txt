@@ -1,0 +1,30 @@
+4680,2007-04-02,Historical events and internet reactions,connected gaming,How should moderators handle rumors when an event like Wii launch is still unfolding?,Wii launch,Simulated editorial prompt
+4681,2024-05-08,Public digital infrastructure,government websites,"Why did government websites become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+4682,2023-12-24,Two-factor authentication history,phishing-resistant login,What would you tell someone who was worried about the risks of phishing-resistant login?,,Simulated editorial prompt
+4683,2017-03-16,Password practices over time,password education,Which warning signs around password education should ordinary users pay attention to?,,Simulated editorial prompt
+4684,2004-11-16,Workplace IT history,shared drives,"Why do people disagree so much about shared drives, and which arguments hold up?",,Simulated editorial prompt
+4685,2025-04-19,Instant messaging history,AIM,What should a complete beginner understand about AIM before trying anything?,,Simulated editorial prompt
+4686,2020-07-14,Bug bounty programs,responsible disclosure,How do you tell good responsible disclosure advice from bad?,,Simulated editorial prompt
+4687,2018-12-20,Open source communities,documentation,"If you were documenting documentation for future readers, what details would you preserve?",,Simulated editorial prompt
+4688,2023-05-14,Historical events and internet reactions,third-party data security,How should moderators handle rumors when an event like MOVEit Transfer vulnerability disclosures is still unfolding?,MOVEit Transfer vulnerability disclosures,Simulated editorial prompt
+4689,2008-03-23,Website community growth,spam prevention,Which common advice about spam prevention turned out to be misleading?,,Simulated editorial prompt
+4690,2012-05-07,Open web standards,HTML standards,What changed your mind about HTML standards after you looked into it more closely?,,Simulated editorial prompt
+4691,2005-11-25,Computer repair and diagnostics,driver conflicts,I'm new to driver conflicts. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+4692,2011-08-28,Usenet and newsgroups,spam in newsgroups,What did people disagree about most when it came to spam in newsgroups?,,Simulated editorial prompt
+4693,2003-03-14,Mac computing evolution,backup options,"Why did backup options become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+4694,2006-02-27,OSINT and open-source research,source credibility,What are the biggest practical problems people run into with source credibility?,,Simulated editorial prompt
+4695,2015-10-24,Security education and CTFs,team competitions,Has anyone here had to deal with team competitions? What did you learn from it?,,Simulated editorial prompt
+4696,2021-06-11,Historical events and internet reactions,software supply-chain security,What were people getting wrong about SolarWinds compromise disclosure when the news first broke?,SolarWinds compromise disclosure,Simulated editorial prompt
+4697,2022-12-01,Podcasting origins,hosting audio,Are there any reliable resources for understanding hosting audio without all the hype?,,Simulated editorial prompt
+4698,2012-12-04,Digital legacy and preservation,long-term citations,What are the biggest practical problems people run into with long-term citations?,,Simulated editorial prompt
+4699,2008-04-23,Privacy of public records,court databases,"Why do people disagree so much about court databases, and which arguments hold up?",,Simulated editorial prompt
+4700,2009-10-15,Cybercrime history and prevention,spam economies,Has anyone here had to deal with spam economies? What did you learn from it?,,Simulated editorial prompt
+4701,2004-04-11,Web accessibility history,captioned media,What is the part of captioned media that nobody explains properly?,,Simulated editorial prompt
+4702,2024-10-11,Digital legacy and preservation,software emulation,What is the part of software emulation that nobody explains properly?,,Simulated editorial prompt
+4703,2022-10-29,Open web standards,character encoding,"Why do people disagree so much about character encoding, and which arguments hold up?",,Simulated editorial prompt
+4704,2016-07-22,Historical events and internet reactions,device encryption,"Was the public reaction to Apple FBI encryption dispute justified, or was something important being overlooked?",Apple FBI encryption dispute,Simulated editorial prompt
+4705,2005-06-11,Mac computing evolution,software updates,What are the biggest practical problems people run into with software updates?,,Simulated editorial prompt
+4706,2010-03-07,Mac computing evolution,software updates,What were the biggest practical problems with software updates at the time?,,Simulated editorial prompt
+4707,2013-06-15,Forum culture and moderation,archived threads,Are there any reliable resources for understanding archived threads without all the hype?,,Simulated editorial prompt
+4708,2020-03-17,Online banking adoption,account recovery,What does account recovery actually change in practice?,,Simulated editorial prompt
+4709,2010-01-20,OSINT and open-source research,source credibility,What are the most common mistakes people make with source credibility?,,Simulated editorial prompt

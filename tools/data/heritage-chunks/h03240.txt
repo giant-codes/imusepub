@@ -1,0 +1,30 @@
+3240,2005-06-11,Online identity and pseudonyms,screen names,What are the most common mistakes people make with screen names?,,Simulated editorial prompt
+3241,2011-09-08,Email in the early web,address books,Is there a good way to check whether your approach to address books is actually working?,,Simulated editorial prompt
+3242,2018-02-26,MMORPG economies,virtual currencies,"Why do people disagree so much about virtual currencies, and which arguments hold up?",,Simulated editorial prompt
+3243,2010-08-12,Online news verification,headline accuracy,What changed your mind about headline accuracy after you looked into it more closely?,,Simulated editorial prompt
+3244,2021-01-10,Cybersecurity career paths,portfolio projects,"If you had to explain portfolio projects to a friend, where would you start?",,Simulated editorial prompt
+3245,2006-09-05,Online misinformation and manipulation,edited videos,Which warning signs around edited videos should ordinary users pay attention to?,,Simulated editorial prompt
+3246,2015-06-17,Browser security developments,browser exploits,Are there any reliable resources for understanding browser exploits without all the hype?,,Simulated editorial prompt
+3247,2009-03-28,AI before the deep learning boom,AI limitations,What's one practical improvement you'd recommend for someone worried about AI limitations?,,Simulated editorial prompt
+3248,2020-09-23,Certificate authorities and HTTPS,certificate expiration,What were the biggest practical problems with certificate expiration at the time?,,Simulated editorial prompt
+3249,2004-11-02,Domain names and websites,domain disputes,What did people disagree about most when it came to domain disputes?,,Simulated editorial prompt
+3250,2013-05-09,Security operations teams,log monitoring,How could someone check claims about log monitoring without trusting rumors?,,Simulated editorial prompt
+3251,2019-02-14,E-commerce logistics,return policies,Which common advice about return policies turned out to be misleading?,,Simulated editorial prompt
+3252,2007-07-26,Darknet myths and realities,law enforcement research,Why did law enforcement research become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+3253,2017-01-15,Virtualization and containers,VM snapshots,"If you were documenting VM snapshots for future readers, what details would you preserve?",,Simulated editorial prompt
+3254,2012-06-19,Cloud computing adoption,cloud storage,Did anyone find a reliable way to explain cloud storage to nontechnical friends?,,Simulated editorial prompt
+3255,2024-05-24,iPhone security evolution,Face ID,What would you tell someone who was worried about the risks of Face ID?,,Simulated editorial prompt
+3256,2010-03-31,Linux desktop adoption,package managers,What should a complete beginner understand about package managers before trying anything?,,Simulated editorial prompt
+3257,2016-06-21,Online harassment and safety,digital boundaries,Has anyone here had to deal with digital boundaries? What did you learn from it?,,Simulated editorial prompt
+3258,2005-12-13,Wi-Fi adoption,wireless range,I'm new to wireless range. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+3259,2021-08-20,RSS and syndication,Atom feeds,What are the most common mistakes people make with Atom feeds?,,Simulated editorial prompt
+3260,2014-02-18,Digital photography and metadata,photo sharing,Is there a good way to check whether your approach to photo sharing is actually working?,,Simulated editorial prompt
+3261,2009-06-24,Public digital infrastructure,public trust,"Why do people disagree so much about public trust, and which arguments hold up?",,Simulated editorial prompt
+3262,2019-07-11,Cryptography for ordinary users,file encryption,What changed your mind about file encryption after you looked into it more closely?,,Simulated editorial prompt
+3263,2004-03-19,Windows XP everyday use,device drivers,"If you had to explain device drivers to a friend, where would you start?",,Simulated editorial prompt
+3264,2018-04-28,Website community growth,member onboarding,Which warning signs around member onboarding should ordinary users pay attention to?,,Simulated editorial prompt
+3265,2011-11-05,Android security evolution,Android permissions,Are there any reliable resources for understanding Android permissions without all the hype?,,Simulated editorial prompt
+3266,2023-09-14,Software licensing and piracy,trial software,What's one practical improvement you'd recommend for someone worried about trial software?,,Simulated editorial prompt
+3267,2008-01-19,Gaming communities online,guild moderation,What were the biggest practical problems with guild moderation at the time?,,Simulated editorial prompt
+3268,2020-12-01,Home routers and broadband,router configuration,What did people disagree about most when it came to router configuration?,,Simulated editorial prompt
+3269,2006-02-22,Internet censorship history,press freedom,How could someone check claims about press freedom without trusting rumors?,,Simulated editorial prompt

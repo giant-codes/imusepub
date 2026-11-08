@@ -1,0 +1,30 @@
+2790,2009-11-30,Online marketplaces history,payment disputes,What were the biggest practical problems with payment disputes at the time?,,Simulated editorial prompt
+2791,2015-08-24,Two-factor authentication history,backup codes,Which common advice about backup codes turned out to be misleading?,,Simulated editorial prompt
+2792,2004-06-27,Domain names and websites,domain renewals,What should a complete beginner understand about domain renewals before trying anything?,,Simulated editorial prompt
+2793,2020-09-06,Browser wars,Internet Explorer,What would you tell someone who was worried about the risks of Internet Explorer?,,Simulated editorial prompt
+2794,2013-07-05,Historical events and internet reactions,digital privacy,Were there early warning signs before Snowden surveillance disclosures became widely discussed?,Snowden surveillance disclosures,Simulated editorial prompt
+2795,2006-02-02,Digital photography and metadata,image editing,Has anyone here had to deal with image editing? What did you learn from it?,,Simulated editorial prompt
+2796,2022-07-08,Shared hosting in the 2000s,PHP versions,Did anyone find a reliable way to explain PHP versions to nontechnical friends?,,Simulated editorial prompt
+2797,2011-01-31,Online advertising evolution,ad blockers,Which warning signs around ad blockers should ordinary users pay attention to?,,Simulated editorial prompt
+2798,2018-09-11,Linux desktop adoption,printer support,What's one practical improvement you'd recommend for someone worried about printer support?,,Simulated editorial prompt
+2799,2007-11-29,Cloud computing adoption,cloud migration,If you were documenting cloud migration for future readers, what details would you preserve?,,Simulated editorial prompt
+2800,2007-07-13,Historical events and internet reactions,national cyber resilience,How could ordinary internet users verify the claims circulating about Estonia cyberattacks?,Estonia cyberattacks,Simulated editorial prompt
+2801,2019-11-16,Online identity and pseudonyms,reputation systems,Why did reputation systems become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2802,2005-04-19,Computer hardware history,hard drives,What were the biggest practical problems with hard drives at the time?,,Simulated editorial prompt
+2803,2012-11-08,Website community growth,member onboarding,Which common advice about member onboarding turned out to be misleading?,,Simulated editorial prompt
+2804,2024-03-28,Smart contracts and DeFi,liquidity pools,What should a complete beginner understand about liquidity pools before trying anything?,,Simulated editorial prompt
+2805,2008-09-19,ATM and payment terminal safety,fraud awareness,What would you tell someone who was worried about the risks of fraud awareness?,,Simulated editorial prompt
+2806,2018-06-11,Historical events and internet reactions,data protection,What could researchers preserve from the first online discussions of GDPR enforcement begins?,GDPR enforcement begins,Simulated editorial prompt
+2807,2014-07-09,Firewall and home network basics,personal firewalls,Has anyone here had to deal with personal firewalls? What did you learn from it?,,Simulated editorial prompt
+2808,2006-05-30,Programming community questions,unit tests,Did anyone find a reliable way to explain unit tests to nontechnical friends?,,Simulated editorial prompt
+2809,2016-10-19,Online news verification,source corrections,Which warning signs around source corrections should ordinary users pay attention to?,,Simulated editorial prompt
+2810,2010-08-04,Darknet myths and realities,darknet terminology,What's one practical improvement you'd recommend for someone worried about darknet terminology?,,Simulated editorial prompt
+2811,2023-11-07,Digital legacy and preservation,dead links,If you were documenting dead links for future readers, what details would you preserve?,,Simulated editorial prompt
+2812,2008-10-13,Historical events and internet reactions,browser security,Was the public reaction to Google Chrome launch justified, or was something important being overlooked?,Google Chrome launch,Simulated editorial prompt
+2813,2018-06-04,Certificate authorities and HTTPS,key management,Why did key management become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2814,2011-08-11,Classic computer viruses,email worms,What were the biggest practical problems with email worms at the time?,,Simulated editorial prompt
+2815,2020-07-24,Consumer rights online,cross-border disputes,Which common advice about cross-border disputes turned out to be misleading?,,Simulated editorial prompt
+2816,2013-10-04,Smartphone app ecosystems,in-app purchases,What should a complete beginner understand about in-app purchases before trying anything?,,Simulated editorial prompt
+2817,2007-03-04,VoIP and internet calling,NAT traversal,What would you tell someone who was worried about the risks of NAT traversal?,,Simulated editorial prompt
+2818,2011-06-10,Historical events and internet reactions,account security,Did anyone else notice how PlayStation Network breach changed the conversation around account security?,PlayStation Network breach,Simulated editorial prompt
+2819,2009-06-09,Usenet and newsgroups,news servers,Has anyone here had to deal with news servers? What did you learn from it?,,Simulated editorial prompt

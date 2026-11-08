@@ -1,0 +1,30 @@
+2610,2007-07-08,MMORPG economies,in-game scams,What should a complete beginner understand about in-game scams before trying anything?,,Simulated editorial prompt
+2611,2012-12-22,Data breaches and notifications,breach transparency,What would you tell someone who was worried about the risks of breach transparency?,,Simulated editorial prompt
+2612,2020-07-08,Software licensing and piracy,license keys,Has anyone here had to deal with license keys? What did you learn from it?,,Simulated editorial prompt
+2613,2006-02-13,Online education beginnings,peer feedback,Did anyone find a reliable way to explain peer feedback to nontechnical friends?,,Simulated editorial prompt
+2614,2021-11-02,Historical events and internet reactions,metaverse privacy,How should moderators handle rumors when an event like Facebook rebrands as Meta is still unfolding?,Facebook rebrands as Meta,Simulated editorial prompt
+2615,2010-09-27,Certificate authorities and HTTPS,TLS upgrades,Which warning signs around TLS upgrades should ordinary users pay attention to?,,Simulated editorial prompt
+2616,2014-11-23,Computer hardware history,power supplies,What's one practical improvement you'd recommend for someone worried about power supplies?,,Simulated editorial prompt
+2617,2005-07-03,Search engines before social media,duplicate pages,If you were documenting duplicate pages for future readers, what details would you preserve?,,Simulated editorial prompt
+2618,2022-08-22,Darknet myths and realities,media portrayals,Why did media portrayals become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2619,2009-06-25,Email in the early web,webmail,What were the biggest practical problems with webmail at the time?,,Simulated editorial prompt
+2620,2017-09-19,Website community growth,answer moderation,Which common advice about answer moderation turned out to be misleading?,,Simulated editorial prompt
+2621,2013-06-22,Git and version control,open-source workflows,What should a complete beginner understand about open-source workflows before trying anything?,,Simulated editorial prompt
+2622,2011-05-18,Historical events and internet reactions,account security,How did different online communities react to PlayStation Network breach?,PlayStation Network breach,Simulated editorial prompt
+2623,2011-08-05,Firewall and home network basics,connection logs,What would you tell someone who was worried about the risks of connection logs?,,Simulated editorial prompt
+2624,2004-12-23,Internet resilience,regional outages,Has anyone here had to deal with regional outages? What did you learn from it?,,Simulated editorial prompt
+2625,2019-06-16,Android security evolution,side-loaded apps,Did anyone find a reliable way to explain side-loaded apps to nontechnical friends?,,Simulated editorial prompt
+2626,2015-04-04,Cryptography for ordinary users,trust models,Which warning signs around trust models should ordinary users pay attention to?,,Simulated editorial prompt
+2627,2008-02-26,Blogging in the 2000s,RSS feeds,What's one practical improvement you'd recommend for someone worried about RSS feeds?,,Simulated editorial prompt
+2628,2023-09-27,Bug bounty programs,scope rules,If you were documenting scope rules for future readers, what details would you preserve?,,Simulated editorial prompt
+2629,2010-12-09,Online identity and pseudonyms,impersonation,Why did impersonation become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2630,2023-08-10,Historical events and internet reactions,third-party data security,What follow-up developments should people watch after MOVEit Transfer vulnerability disclosures?,MOVEit Transfer vulnerability disclosures,Simulated editorial prompt
+2631,2012-05-14,Social networks emerging,community groups,What were the biggest practical problems with community groups at the time?,,Simulated editorial prompt
+2632,2020-11-16,Dial-up and broadband transition,connection drops,Which common advice about connection drops turned out to be misleading?,,Simulated editorial prompt
+2633,2006-10-16,Feature phone internet,phone browsers,What should a complete beginner understand about phone browsers before trying anything?,,Simulated editorial prompt
+2634,2017-03-22,Computer repair and diagnostics,driver conflicts,What would you tell someone who was worried about the risks of driver conflicts?,,Simulated editorial prompt
+2635,2013-02-20,Online marketplaces history,refund policies,Has anyone here had to deal with refund policies? What did you learn from it?,,Simulated editorial prompt
+2636,2013-06-10,Historical events and internet reactions,digital privacy,Did Snowden surveillance disclosures expose any weaknesses in the way people share news online?,Snowden surveillance disclosures,Simulated editorial prompt
+2637,2009-11-06,Podcasting origins,podcast directories,Did anyone find a reliable way to explain podcast directories to nontechnical friends?,,Simulated editorial prompt
+2638,2005-01-21,Wi-Fi adoption,firmware updates,Which warning signs around firmware updates should ordinary users pay attention to?,,Simulated editorial prompt
+2639,2018-09-20,Linux desktop adoption,community support,What's one practical improvement you'd recommend for someone worried about community support?,,Simulated editorial prompt

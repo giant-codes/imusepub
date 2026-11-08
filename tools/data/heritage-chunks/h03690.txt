@@ -1,0 +1,30 @@
+3690,2025-06-14,Internet cafés and shared PCs,user account isolation,Did anyone find a reliable way to explain user account isolation to nontechnical friends?,,Simulated editorial prompt
+3691,2023-05-04,Darknet myths and realities,fraudulent listings,What is the part of fraudulent listings that nobody explains properly?,,Simulated editorial prompt
+3692,2024-12-11,Tor and anonymity research,onion routing,Is there a simple way to describe onion routing to someone new?,,Simulated editorial prompt
+3693,2004-09-11,Internet cafés and shared PCs,privacy screens,What are the biggest practical problems people run into with privacy screens?,,Simulated editorial prompt
+3694,2007-08-30,Consumer rights online,merchant disclosures,"Why do people disagree so much about merchant disclosures, and which arguments hold up?",,Simulated editorial prompt
+3695,2015-11-25,Social networks emerging,Friendster,"Why do people disagree so much about Friendster, and which arguments hold up?",,Simulated editorial prompt
+3696,2004-06-30,Historical events and internet reactions,video sharing,What questions about video sharing did YouTube launch leave unanswered?,YouTube launch,Simulated editorial prompt
+3697,2012-11-09,Security operations teams,incident triage,Are there any reliable resources for understanding incident triage without all the hype?,,Simulated editorial prompt
+3698,2004-07-10,Digital photography and metadata,photo ownership,What changed your mind about photo ownership after you looked into it more closely?,,Simulated editorial prompt
+3699,2014-04-11,Online identity and pseudonyms,identity theft,Are there any reliable resources for understanding identity theft without all the hype?,,Simulated editorial prompt
+3700,2017-03-08,Computer repair and diagnostics,hardware replacement,What did people disagree about most when it came to hardware replacement?,,Simulated editorial prompt
+3701,2013-07-06,Certificate authorities and HTTPS,key management,Is there a simple way to describe key management to someone new?,,Simulated editorial prompt
+3702,2023-04-01,RSS and syndication,content attribution,What are the most common mistakes people make with content attribution?,,Simulated editorial prompt
+3703,2023-11-16,Workplace IT history,software updates,How do you tell good software updates advice from bad?,,Simulated editorial prompt
+3704,2013-12-29,Historical events and internet reactions,digital privacy,What did Snowden surveillance disclosures teach us about digital privacy?,Snowden surveillance disclosures,Simulated editorial prompt
+3705,2021-12-19,Software licensing and piracy,open-source licenses,Is there a simple way to describe open-source licenses to someone new?,,Simulated editorial prompt
+3706,2016-12-16,Wi-Fi adoption,WPA upgrades,How could someone check claims about WPA upgrades without trusting rumors?,,Simulated editorial prompt
+3707,2024-03-18,Podcasting origins,hosting audio,What are the most common mistakes people make with hosting audio?,,Simulated editorial prompt
+3708,2016-04-13,Open source communities,project governance,"If you had to explain project governance to a friend, where would you start?",,Simulated editorial prompt
+3709,2008-06-23,Security education and CTFs,ethical boundaries,Is there a simple way to describe ethical boundaries to someone new?,,Simulated editorial prompt
+3710,2022-11-07,Privacy law developments,privacy-by-design,How do you tell good privacy-by-design advice from bad?,,Simulated editorial prompt
+3711,2006-09-24,Bug bounty programs,scope rules,I'm new to scope rules. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+3712,2011-09-03,Historical events and internet reactions,account security,Did PlayStation Network breach expose any weaknesses in the way people share news online?,PlayStation Network breach,Simulated editorial prompt
+3713,2013-12-13,Online advertising evolution,pop-up ads,Are there any reliable resources for understanding pop-up ads without all the hype?,,Simulated editorial prompt
+3714,2020-08-11,Cryptocurrency beginnings,block confirmations,Is there a good way to check whether your approach to block confirmations is actually working?,,Simulated editorial prompt
+3715,2021-10-16,Online news verification,source corrections,Which common advice about source corrections turned out to be misleading?,,Simulated editorial prompt
+3716,2014-02-27,Digital evidence preservation,forensic tools,Has anyone here dealt with forensic tools? What did you learn the hard way?,,Simulated editorial prompt
+3717,2010-07-09,Children and the early internet,privacy education,Which common advice about privacy education turned out to be misleading?,,Simulated editorial prompt
+3718,2011-05-19,Git and version control,branching,What are the biggest practical problems people run into with branching?,,Simulated editorial prompt
+3719,2024-11-22,Bug bounty programs,report writing,What's one practical improvement you'd recommend for someone worried about report writing?,,Simulated editorial prompt

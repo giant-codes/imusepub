@@ -1,0 +1,30 @@
+1680,2016-01-28,Search engines before social media,search snippets,What did people disagree about most when it came to search snippets?,,Simulated editorial prompt
+1681,2014-02-05,Consumer rights online,consumer education,Which common advice about consumer education turned out to be misleading?,,Simulated editorial prompt
+1682,2024-06-09,Modern AI and LLM safety,deepfake detection,What were the biggest practical problems with deepfake detection at the time?,,Simulated editorial prompt
+1683,2011-09-19,Internet cafés and shared PCs,public printing,What did people disagree about most when it came to public printing?,,Simulated editorial prompt
+1684,2009-07-22,Card security awareness,card replacement,How could someone check claims about card replacement without trusting rumors?,,Simulated editorial prompt
+1685,2006-05-06,Historical events and internet reactions,social networking privacy,What were the practical consequences of Facebook launch for everyday users?,Facebook launch,Simulated editorial prompt
+1686,2005-11-27,Dial-up and broadband transition,busy phone lines,What should a complete beginner understand about busy phone lines before trying anything?,,Simulated editorial prompt
+1687,2022-05-01,PHP and MySQL history,legacy code,Did anyone find a reliable way to explain legacy code to nontechnical friends?,,Simulated editorial prompt
+1688,2013-03-22,Privacy law developments,retention policies,What did people disagree about most when it came to retention policies?,,Simulated editorial prompt
+1689,2017-09-04,Computer hardware history,RAM upgrades,How could someone check claims about RAM upgrades without trusting rumors?,,Simulated editorial prompt
+1690,2020-08-26,Online education beginnings,distance learning,What were the biggest practical problems with distance learning at the time?,,Simulated editorial prompt
+1691,2003-11-12,Web accessibility history,font sizing,Which common advice about font sizing turned out to be misleading?,,Simulated editorial prompt
+1692,2021-11-01,IRC and chat history,channel bans,"If you were documenting channel bans for future readers, what details would you preserve?",,Simulated editorial prompt
+1693,2012-04-19,Certificate authorities and HTTPS,secure cookies,Has anyone here had to deal with secure cookies? What did you learn from it?,,Simulated editorial prompt
+1694,2008-06-24,Online identity and pseudonyms,reputation systems,What would you tell someone who was worried about the risks of reputation systems?,,Simulated editorial prompt
+1695,2016-01-07,Historical events and internet reactions,online climate communication,What could researchers preserve from the first online discussions of Paris climate agreement?,Paris climate agreement,Simulated editorial prompt
+1696,2019-05-25,Smart contracts and DeFi,liquidity pools,What should a complete beginner understand about liquidity pools before trying anything?,,Simulated editorial prompt
+1697,2010-02-17,Technology and disability access,accessible chat,What would you tell someone who was worried about the risks of accessible chat?,,Simulated editorial prompt
+1698,2007-03-02,Historical events and internet reactions,mobile computing,Did anyone else notice how iPhone announcement changed the conversation around mobile computing?,iPhone announcement,Simulated editorial prompt
+1699,2015-05-20,Early digital payments,merchant fraud prevention,How could someone check claims about merchant fraud prevention without trusting rumors?,,Simulated editorial prompt
+1700,2018-12-30,OSINT and open-source research,research documentation,"Why did research documentation become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+1701,2009-09-03,Peer-to-peer file sharing,malicious downloads,What were the biggest practical problems with malicious downloads at the time?,,Simulated editorial prompt
+1702,2023-02-08,Early internet culture,guestbooks,"If you were documenting guestbooks for future readers, what details would you preserve?",,Simulated editorial prompt
+1703,2006-02-27,Cybersecurity career paths,mentorship,Has anyone here had to deal with mentorship? What did you learn from it?,,Simulated editorial prompt
+1704,2011-05-18,Historical events and internet reactions,account security,How should moderators handle rumors when an event like PlayStation Network breach is still unfolding?,PlayStation Network breach,Simulated editorial prompt
+1705,2013-09-25,Linux desktop adoption,package managers,Which common advice about package managers turned out to be misleading?,,Simulated editorial prompt
+1706,2020-05-19,Digital photography and metadata,image authenticity,What should a complete beginner understand about image authenticity before trying anything?,,Simulated editorial prompt
+1707,2004-10-24,Online advertising evolution,ad measurement,Has anyone here had to deal with ad measurement? What did you learn from it?,,Simulated editorial prompt
+1708,2017-02-11,Supply chain security,patch management,How could someone check claims about patch management without trusting rumors?,,Simulated editorial prompt
+1709,2010-03-28,RSS and syndication,subscription management,"Why did subscription management become such a big topic, and what were people getting wrong?",,Simulated editorial prompt

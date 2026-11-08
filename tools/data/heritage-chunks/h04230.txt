@@ -1,0 +1,30 @@
+4230,2004-06-19,Security operations teams,security metrics,"If you were documenting security metrics for future readers, what details would you preserve?",,Simulated editorial prompt
+4231,2020-01-24,Open source communities,mailing list debates,Which common advice about mailing list debates turned out to be misleading?,,Simulated editorial prompt
+4232,2019-08-14,Historical events and internet reactions,data protection,Were there early warning signs before GDPR enforcement begins became widely discussed?,GDPR enforcement begins,Simulated editorial prompt
+4233,2017-10-06,Feature phone internet,mobile privacy,How do you tell good mobile privacy advice from bad?,,Simulated editorial prompt
+4234,2020-02-20,Ransomware and extortion defense,incident isolation,Are there any reliable resources for understanding incident isolation without all the hype?,,Simulated editorial prompt
+4235,2008-12-14,Privacy tools before smartphones,pseudonymous accounts,What are the most common mistakes people make with pseudonymous accounts?,,Simulated editorial prompt
+4236,2021-11-20,Git and version control,pull requests,What are the biggest practical problems people run into with pull requests?,,Simulated editorial prompt
+4237,2006-10-10,Modern AI and LLM safety,AI hallucinations,Which warning signs around AI hallucinations should ordinary users pay attention to?,,Simulated editorial prompt
+4238,2005-05-09,Open web standards,web compatibility,What did people disagree about most when it came to web compatibility?,,Simulated editorial prompt
+4239,2017-08-29,Modern AI and LLM safety,prompt injection,What does prompt injection actually change in practice?,,Simulated editorial prompt
+4240,2006-08-21,Historical events and internet reactions,breaking news and online misinformation,What follow-up developments should people watch after London bombings?,London bombings,Simulated editorial prompt
+4241,2014-04-29,Identity theft recovery,police reports,Is there a good way to check whether your approach to police reports is actually working?,,Simulated editorial prompt
+4242,2023-06-06,Public digital infrastructure,digital identity,What's one practical improvement you'd recommend for someone worried about digital identity?,,Simulated editorial prompt
+4243,2007-02-19,Classic computer viruses,system cleanup,Has anyone here dealt with system cleanup? What did you learn the hard way?,,Simulated editorial prompt
+4244,2012-07-28,NFTs and digital ownership,copyright claims,Has anyone here dealt with copyright claims? What did you learn the hard way?,,Simulated editorial prompt
+4245,2017-10-25,Android security evolution,side-loaded apps,"If you had to explain side-loaded apps to a friend, where would you start?",,Simulated editorial prompt
+4246,2022-03-29,Internet censorship history,platform removals,Has anyone here dealt with platform removals? What did you learn the hard way?,,Simulated editorial prompt
+4247,2005-07-30,Online harassment and safety,account blocking,"Why do people disagree so much about account blocking, and which arguments hold up?",,Simulated editorial prompt
+4248,2007-10-12,Historical events and internet reactions,national cyber resilience,Were there early warning signs before Estonia cyberattacks became widely discussed?,Estonia cyberattacks,Simulated editorial prompt
+4249,2016-06-20,OSINT and open-source research,public records,"If you had to explain public records to a friend, where would you start?",,Simulated editorial prompt
+4250,2018-07-28,Identity theft recovery,fraud prevention,What would you tell someone who was worried about the risks of fraud prevention?,,Simulated editorial prompt
+4251,2008-04-02,Cybercrime history and prevention,early phishing,"If you were documenting early phishing for future readers, what details would you preserve?",,Simulated editorial prompt
+4252,2018-04-11,Blogging in the 2000s,trackbacks,Has anyone here had to deal with trackbacks? What did you learn from it?,,Simulated editorial prompt
+4253,2008-05-05,iPhone security evolution,iPhone phishing,Did anyone find a reliable way to explain iPhone phishing to nontechnical friends?,,Simulated editorial prompt
+4254,2018-12-18,NFTs and digital ownership,marketplace fees,What are the biggest practical problems people run into with marketplace fees?,,Simulated editorial prompt
+4255,2016-02-26,Online banking adoption,account recovery,What would you tell someone who was worried about the risks of account recovery?,,Simulated editorial prompt
+4256,2004-09-08,Historical events and internet reactions,browser competition,How did different online communities react to Firefox 1.0 release?,Firefox 1.0 release,Simulated editorial prompt
+4257,2018-10-31,Identity theft recovery,password resets,What changed your mind about password resets after you looked into it more closely?,,Simulated editorial prompt
+4258,2007-01-23,Virtualization and containers,virtual networks,Is there a good way to check whether your approach to virtual networks is actually working?,,Simulated editorial prompt
+4259,2010-04-16,Cryptography for ordinary users,encryption myths,What are the most common mistakes people make with encryption myths?,,Simulated editorial prompt

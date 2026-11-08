@@ -1,0 +1,21 @@
+4980,2006-04-21,Browser security developments,browser exploits,"Why do people disagree so much about browser exploits, and which arguments hold up?",,Simulated editorial prompt
+4981,2010-04-08,ATM and payment terminal safety,card capture,"Why do people disagree so much about card capture, and which arguments hold up?",,Simulated editorial prompt
+4982,2024-10-11,Home routers and broadband,DHCP leases,Has anyone here dealt with DHCP leases? What did you learn the hard way?,,Simulated editorial prompt
+4983,2010-11-13,Public digital infrastructure,online tax portals,What's one practical improvement you'd recommend for someone worried about online tax portals?,,Simulated editorial prompt
+4984,2003-03-12,Historical events and internet reactions,Windows XP security,What would have been the most responsible way for online forums to cover Blaster worm outbreak?,Blaster worm outbreak,Simulated editorial prompt
+4985,2016-03-01,Card security awareness,payment disputes,How do you tell good payment disputes advice from bad?,,Simulated editorial prompt
+4986,2008-07-14,Git and version control,code history,What is the part of code history that nobody explains properly?,,Simulated editorial prompt
+4987,2011-09-03,Git and version control,merge conflicts,Is there a good way to check whether your approach to merge conflicts is actually working?,,Simulated editorial prompt
+4988,2022-05-22,Dial-up and broadband transition,modem configuration,What does modem configuration actually change in practice?,,Simulated editorial prompt
+4989,2012-11-29,Future internet debates,human control of technology,"If you had to explain human control of technology to a friend, where would you start?",,Simulated editorial prompt
+4990,2008-02-15,Cybersecurity career paths,specializations,"If you were documenting specializations for future readers, what details would you preserve?",,Simulated editorial prompt
+4991,2003-11-26,Podcasting origins,episode transcripts,Is there a simple way to describe episode transcripts to someone new?,,Simulated editorial prompt
+4992,2019-04-16,Historical events and internet reactions,viral misinformation,What lessons should website administrators take from Notre-Dame cathedral fire?,Notre-Dame cathedral fire,Simulated editorial prompt
+4993,2021-10-30,AI before the deep learning boom,automation ethics,Which common advice about automation ethics turned out to be misleading?,,Simulated editorial prompt
+4994,2021-02-13,Security education and CTFs,beginner challenges,What changed your mind about beginner challenges after you looked into it more closely?,,Simulated editorial prompt
+4995,2016-10-17,Workplace IT history,email policies,What is the part of email policies that nobody explains properly?,,Simulated editorial prompt
+4996,2020-10-11,Browser security developments,extension permissions,What changed your mind about extension permissions after you looked into it more closely?,,Simulated editorial prompt
+4997,2003-01-31,Early digital payments,online card checkout,What are the most common mistakes people make with online card checkout?,,Simulated editorial prompt
+4998,2005-05-12,Early digital payments,payment gateways,"If you were documenting payment gateways for future readers, what details would you preserve?",,Simulated editorial prompt
+4999,2022-04-08,Gaming communities online,account theft,What changed your mind about account theft after you looked into it more closely?,,Simulated editorial prompt
+5000,2025-11-15,Historical events and internet reactions,platform dependence,"If you were explaining TikTok US service disruption to someone who missed the news, where would you start?",TikTok US service disruption,Simulated editorial prompt

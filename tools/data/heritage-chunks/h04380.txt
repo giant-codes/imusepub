@@ -1,0 +1,30 @@
+4380,2023-07-31,Podcasting origins,hosting audio,"If you had to explain hosting audio to a friend, where would you start?",,Simulated editorial prompt
+4381,2020-06-22,Smart contracts and DeFi,governance votes,What changed your mind about governance votes after you looked into it more closely?,,Simulated editorial prompt
+4382,2006-09-25,Security education and CTFs,network labs,What changed your mind about network labs after you looked into it more closely?,,Simulated editorial prompt
+4383,2011-09-27,Tor and anonymity research,research ethics,What did people disagree about most when it came to research ethics?,,Simulated editorial prompt
+4384,2024-03-27,Historical events and internet reactions,endpoint resilience,Did CrowdStrike update outage expose any weaknesses in the way people share news online?,CrowdStrike update outage,Simulated editorial prompt
+4385,2012-08-15,Cybersecurity career paths,career changes,How do you tell good career changes advice from bad?,,Simulated editorial prompt
+4386,2016-10-12,Certificate authorities and HTTPS,TLS upgrades,What does TLS upgrades actually change in practice?,,Simulated editorial prompt
+4387,2024-08-15,Online education beginnings,forum tutorials,Is there a simple way to describe forum tutorials to someone new?,,Simulated editorial prompt
+4388,2024-01-17,Phishing through the years,browser warnings,Did anyone find a reliable way to explain browser warnings to nontechnical friends?,,Simulated editorial prompt
+4389,2010-04-23,Digital evidence preservation,disk imaging,Is there a good way to check whether your approach to disk imaging is actually working?,,Simulated editorial prompt
+4390,2021-12-12,Digital evidence preservation,case documentation,What does case documentation actually change in practice?,,Simulated editorial prompt
+4391,2020-10-25,Smart contracts and DeFi,liquidity pools,"Why do people disagree so much about liquidity pools, and which arguments hold up?",,Simulated editorial prompt
+4392,2004-06-23,Historical events and internet reactions,video sharing,Did YouTube launch expose any weaknesses in the way people share news online?,YouTube launch,Simulated editorial prompt
+4393,2008-07-19,Computer repair and diagnostics,disk errors,Is there a simple way to describe disk errors to someone new?,,Simulated editorial prompt
+4394,2023-08-09,Smart contracts and DeFi,token scams,What would you tell someone who was worried about the risks of token scams?,,Simulated editorial prompt
+4395,2019-07-29,Programming community questions,collaboration,Which warning signs around collaboration should ordinary users pay attention to?,,Simulated editorial prompt
+4396,2015-05-10,Backup and storage history,external drives,What is the part of external drives that nobody explains properly?,,Simulated editorial prompt
+4397,2006-09-21,Two-factor authentication history,hardware tokens,Is there a good way to check whether your approach to hardware tokens is actually working?,,Simulated editorial prompt
+4398,2007-08-29,Online advertising evolution,banner ads,Are there any reliable resources for understanding banner ads without all the hype?,,Simulated editorial prompt
+4399,2003-06-13,Classic computer viruses,antivirus signatures,"Why do people disagree so much about antivirus signatures, and which arguments hold up?",,Simulated editorial prompt
+4400,2010-04-15,Historical events and internet reactions,decentralized payments,What lessons should website administrators take from Bitcoin network launch?,Bitcoin network launch,Simulated editorial prompt
+4401,2009-09-09,Programming community questions,collaboration,What does collaboration actually change in practice?,,Simulated editorial prompt
+4402,2010-05-31,Social networks emerging,community groups,What are the biggest practical problems people run into with community groups?,,Simulated editorial prompt
+4403,2004-08-08,Supply chain security,patch management,"If you had to explain patch management to a friend, where would you start?",,Simulated editorial prompt
+4404,2005-08-25,Firewall and home network basics,application rules,What changed your mind about application rules after you looked into it more closely?,,Simulated editorial prompt
+4405,2007-12-29,Online misinformation and manipulation,bot accounts,What were the biggest practical problems with bot accounts at the time?,,Simulated editorial prompt
+4406,2012-09-13,Future internet debates,human control of technology,What did people disagree about most when it came to human control of technology?,,Simulated editorial prompt
+4407,2008-11-18,Digital photography and metadata,image editing,What would you tell someone who was worried about the risks of image editing?,,Simulated editorial prompt
+4408,2019-06-03,Historical events and internet reactions,health information online,How much of the initial reporting about first reports of novel coronavirus was actually confirmed?,first reports of novel coronavirus,Simulated editorial prompt
+4409,2018-12-19,Social networks emerging,social media moderation,Is there a simple way to describe social media moderation to someone new?,,Simulated editorial prompt

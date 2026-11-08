@@ -1,0 +1,30 @@
+3960,2011-07-11,Historical events and internet reactions,online crisis information,How could ordinary internet users verify the claims circulating about Deepwater Horizon oil spill?,Deepwater Horizon oil spill,Simulated editorial prompt
+3961,2013-06-01,Two-factor authentication history,recovery planning,What are the most common mistakes people make with recovery planning?,,Simulated editorial prompt
+3962,2007-10-13,Internet governance,digital rights,"Why did digital rights become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+3963,2019-08-02,Crypto exchange security,account recovery,What should a complete beginner understand about account recovery before trying anything?,,Simulated editorial prompt
+3964,2024-12-31,Public digital infrastructure,data breaches,What changed your mind about data breaches after you looked into it more closely?,,Simulated editorial prompt
+3965,2014-06-05,Home routers and broadband,router replacement,I'm new to router replacement. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+3966,2018-10-15,Two-factor authentication history,device changes,"If you had to explain device changes to a friend, where would you start?",,Simulated editorial prompt
+3967,2013-08-11,Shared hosting in the 2000s,error logs,What did people disagree about most when it came to error logs?,,Simulated editorial prompt
+3968,2012-01-14,Historical events and internet reactions,internet regulation,What were the practical consequences of SOPA and PIPA protests for everyday users?,SOPA and PIPA protests,Simulated editorial prompt
+3969,2003-04-13,Internet governance,content moderation,Which warning signs around content moderation should ordinary users pay attention to?,,Simulated editorial prompt
+3970,2008-12-12,Email in the early web,SMTP relays,What should a complete beginner understand about SMTP relays before trying anything?,,Simulated editorial prompt
+3971,2011-06-17,OSINT and open-source research,misinformation checks,Has anyone here had to deal with misinformation checks? What did you learn from it?,,Simulated editorial prompt
+3972,2013-04-02,Digital legacy and preservation,archived forums,What were the biggest practical problems with archived forums at the time?,,Simulated editorial prompt
+3973,2016-06-18,Tor and anonymity research,network censorship,I'm new to network censorship. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+3974,2004-06-26,Peer-to-peer file sharing,bandwidth limits,How could someone check claims about bandwidth limits without trusting rumors?,,Simulated editorial prompt
+3975,2011-07-24,Online marketplaces history,auction websites,How could someone check claims about auction websites without trusting rumors?,,Simulated editorial prompt
+3976,2012-10-09,Historical events and internet reactions,dark-web marketplace history,"Was the public reaction to Silk Road takedown justified, or was something important being overlooked?",Silk Road takedown,Simulated editorial prompt
+3977,2020-02-22,Online harassment and safety,harassment reports,How do you tell good harassment reports advice from bad?,,Simulated editorial prompt
+3978,2025-12-03,Podcasting origins,music licensing,What's one practical improvement you'd recommend for someone worried about music licensing?,,Simulated editorial prompt
+3979,2009-06-09,IRC and chat history,channel takeovers,"Why do people disagree so much about channel takeovers, and which arguments hold up?",,Simulated editorial prompt
+3980,2005-02-16,Digital photography and metadata,image authenticity,"If you had to explain image authenticity to a friend, where would you start?",,Simulated editorial prompt
+3981,2025-05-09,Privacy of public records,voter lists,"If you had to explain voter lists to a friend, where would you start?",,Simulated editorial prompt
+3982,2015-10-18,OSINT and open-source research,archived websites,What changed your mind about archived websites after you looked into it more closely?,,Simulated editorial prompt
+3983,2006-02-22,Programming community questions,release planning,What does release planning actually change in practice?,,Simulated editorial prompt
+3984,2007-01-22,Historical events and internet reactions,connected gaming,Did Wii launch change how you thought about connected gaming?,Wii launch,Simulated editorial prompt
+3985,2012-12-06,Instant messaging history,chat privacy,I'm new to chat privacy. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+3986,2021-07-26,Ransomware and extortion defense,reporting channels,Has anyone here dealt with reporting channels? What did you learn the hard way?,,Simulated editorial prompt
+3987,2024-05-05,Children and the early internet,family computers,Did anyone find a reliable way to explain family computers to nontechnical friends?,,Simulated editorial prompt
+3988,2015-12-28,Data breaches and notifications,affected users,What changed your mind about affected users after you looked into it more closely?,,Simulated editorial prompt
+3989,2004-07-25,Programming community questions,unit tests,"If you had to explain unit tests to a friend, where would you start?",,Simulated editorial prompt

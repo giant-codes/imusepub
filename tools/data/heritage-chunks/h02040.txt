@@ -1,0 +1,30 @@
+2040,2004-03-06,Data breaches and notifications,incident timelines,What should a complete beginner understand about incident timelines before trying anything?,,Simulated editorial prompt
+2041,2019-09-25,Online banking adoption,fraud disputes,Which common advice about fraud disputes turned out to be misleading?,,Simulated editorial prompt
+2042,2011-05-29,Ransomware and extortion defense,reporting channels,"If you were documenting reporting channels for future readers, what details would you preserve?",,Simulated editorial prompt
+2043,2023-02-19,Mac computing evolution,Mac browsers,What did people disagree about most when it came to Mac browsers?,,Simulated editorial prompt
+2044,2008-07-13,Forum culture and moderation,thread locking,How could someone check claims about thread locking without trusting rumors?,,Simulated editorial prompt
+2045,2015-11-06,Internet governance,internet shutdowns,What would you tell someone who was worried about the risks of internet shutdowns?,,Simulated editorial prompt
+2046,2006-06-14,Cryptocurrency beginnings,early exchanges,Has anyone here had to deal with early exchanges? What did you learn from it?,,Simulated editorial prompt
+2047,2013-04-27,Supply chain security,incident coordination,Did anyone find a reliable way to explain incident coordination to nontechnical friends?,,Simulated editorial prompt
+2048,2020-10-11,Tor and anonymity research,hidden services,Which warning signs around hidden services should ordinary users pay attention to?,,Simulated editorial prompt
+2049,2009-02-27,Privacy law developments,regulatory changes,Are there any reliable resources for understanding regulatory changes without all the hype?,,Simulated editorial prompt
+2050,2017-08-16,JavaScript on old websites,page performance,What's one practical improvement you'd recommend for someone worried about page performance?,,Simulated editorial prompt
+2051,2005-01-19,Historical events and internet reactions,microblogging,Did anyone else notice how Twitter launch changed the conversation around microblogging?,Twitter launch,Simulated editorial prompt
+2052,2012-11-23,Open web standards,URL design,What were the biggest practical problems with URL design at the time?,,Simulated editorial prompt
+2053,2003-12-17,IRC and chat history,private messages,Why did private messages become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2054,2024-05-11,Future internet debates,digital inclusion,Which common advice about digital inclusion turned out to be misleading?,,Simulated editorial prompt
+2055,2007-04-22,Browser wars,Mozilla Firefox,What should a complete beginner understand about Mozilla Firefox before trying anything?,,Simulated editorial prompt
+2056,2016-02-09,Technology and disability access,screen magnifiers,What would you tell someone who was worried about the risks of screen magnifiers?,,Simulated editorial prompt
+2057,2010-09-03,Card security awareness,card skimming awareness,Has anyone here had to deal with card skimming awareness? What did you learn from it?,,Simulated editorial prompt
+2058,2022-06-21,Online advertising evolution,sponsored posts,Did anyone find a reliable way to explain sponsored posts to nontechnical friends?,,Simulated editorial prompt
+2059,2008-11-08,Consumer rights online,refund requests,Which warning signs around refund requests should ordinary users pay attention to?,,Simulated editorial prompt
+2060,2010-12-08,Historical events and internet reactions,source verification,How could ordinary internet users verify the claims circulating about WikiLeaks diplomatic cables publication?,WikiLeaks diplomatic cables publication,Simulated editorial prompt
+2061,2013-10-08,Programming community questions,debugging habits,Are there any reliable resources for understanding debugging habits without all the hype?,,Simulated editorial prompt
+2062,2006-03-30,VoIP and internet calling,network latency,What's one practical improvement you'd recommend for someone worried about network latency?,,Simulated editorial prompt
+2063,2015-05-09,Backup and storage history,CD backups,"If you were documenting CD backups for future readers, what details would you preserve?",,Simulated editorial prompt
+2064,2004-07-27,Mobile phones before smartphones,phone backups,Why did phone backups become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2065,2019-06-11,Early digital payments,online card checkout,What were the biggest practical problems with online card checkout at the time?,,Simulated editorial prompt
+2066,2011-12-04,Usenet and newsgroups,newsreaders,Which common advice about newsreaders turned out to be misleading?,,Simulated editorial prompt
+2067,2020-07-19,Privacy of public records,record corrections,What should a complete beginner understand about record corrections before trying anything?,,Simulated editorial prompt
+2068,2007-09-28,Identity theft recovery,document exposure,What would you tell someone who was worried about the risks of document exposure?,,Simulated editorial prompt
+2069,2018-03-05,Classic computer viruses,system cleanup,Has anyone here had to deal with system cleanup? What did you learn from it?,,Simulated editorial prompt

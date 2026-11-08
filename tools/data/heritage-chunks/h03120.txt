@@ -1,0 +1,30 @@
+3120,2020-05-02,Usenet and newsgroups,newsreaders,What were the biggest practical problems with newsreaders at the time?,,Simulated editorial prompt
+3121,2006-12-27,Mobile phones before smartphones,mobile browsing,Which common advice about mobile browsing turned out to be misleading?,,Simulated editorial prompt
+3122,2015-09-02,Historical events and internet reactions,privacy and breaches,Did anyone else notice how Ashley Madison data breach changed the conversation around privacy and breaches?,Ashley Madison data breach,Simulated editorial prompt
+3123,2010-03-20,Instant messaging history,message archives,What should a complete beginner understand about message archives before trying anything?,,Simulated editorial prompt
+3124,2023-01-21,Digital evidence preservation,timestamp accuracy,What would you tell someone who was worried about the risks of timestamp accuracy?,,Simulated editorial prompt
+3125,2018-05-30,Cloud computing adoption,cloud migration,Has anyone here had to deal with cloud migration? What did you learn from it?,,Simulated editorial prompt
+3126,2011-08-27,Browser security developments,extension permissions,Did anyone find a reliable way to explain extension permissions to nontechnical friends?,,Simulated editorial prompt
+3127,2007-11-24,Website community growth,feedback loops,Which warning signs around feedback loops should ordinary users pay attention to?,,Simulated editorial prompt
+3128,2019-11-10,E-commerce logistics,payment holds,What's one practical improvement you'd recommend for someone worried about payment holds?,,Simulated editorial prompt
+3129,2011-06-12,Historical events and internet reactions,account security,If you were documenting account security for future readers, what details would you preserve?,PlayStation Network breach,Simulated editorial prompt
+3130,2004-08-21,Security operations teams,security metrics,Why did security metrics become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+3131,2016-09-16,Search engines before social media,Yahoo Search,What were the biggest practical problems with Yahoo Search at the time?,,Simulated editorial prompt
+3132,2022-03-03,Online harassment and safety,account blocking,Which common advice about account blocking turned out to be misleading?,,Simulated editorial prompt
+3133,2009-06-02,Certificate authorities and HTTPS,browser trust,What should a complete beginner understand about browser trust before trying anything?,,Simulated editorial prompt
+3134,2021-10-25,Historical events and internet reactions,metaverse privacy,What would you tell someone who was worried about the risks of Facebook rebrands as Meta?,Facebook rebrands as Meta,Simulated editorial prompt
+3135,2012-02-27,Linux desktop adoption,filesystem permissions,What would you tell someone who was worried about the risks of filesystem permissions?,,Simulated editorial prompt
+3136,2020-12-22,Early web design,web fonts,Has anyone here had to deal with web fonts? What did you learn from it?,,Simulated editorial prompt
+3137,2006-02-15,Privacy law developments,children’s privacy,Did anyone find a reliable way to explain children’s privacy to nontechnical friends?,,Simulated editorial prompt
+3138,2014-01-27,Computer repair and diagnostics,slow boot,Which warning signs around slow boot should ordinary users pay attention to?,,Simulated editorial prompt
+3139,2016-03-15,Historical events and internet reactions,device encryption,If you were documenting device encryption for future readers, what details would you preserve?,Apple FBI encryption dispute,Simulated editorial prompt
+3140,2010-05-30,Online marketplaces history,refund policies,Why did refund policies become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+3141,2023-10-22,Feature phone internet,mobile portals,What were the biggest practical problems with mobile portals at the time?,,Simulated editorial prompt
+3142,2011-04-02,Two-factor authentication history,hardware tokens,Which common advice about hardware tokens turned out to be misleading?,,Simulated editorial prompt
+3143,2018-01-11,Digital photography and metadata,metadata removal,What should a complete beginner understand about metadata removal before trying anything?,,Simulated editorial prompt
+3144,2024-07-26,Historical events and internet reactions,endpoint resilience,What would you tell someone who was worried about the risks of CrowdStrike update outage?,CrowdStrike update outage,Simulated editorial prompt
+3145,2016-06-22,Password practices over time,password expiration,What would you tell someone who was worried about the risks of password expiration?,,Simulated editorial prompt
+3146,2013-11-05,Home routers and broadband,remote management,Has anyone here had to deal with remote management? What did you learn from it?,,Simulated editorial prompt
+3147,2021-08-26,PHP and MySQL history,legacy code,Did anyone find a reliable way to explain legacy code to nontechnical friends?,,Simulated editorial prompt
+3148,2009-10-11,Online advertising evolution,privacy notices,Which warning signs around privacy notices should ordinary users pay attention to?,,Simulated editorial prompt
+3149,2025-02-23,Historical events and internet reactions,platform dependence,If you were documenting platform dependence for future readers, what details would you preserve?,TikTok US service disruption,Simulated editorial prompt

@@ -1,0 +1,30 @@
+2820,2022-11-21,Password practices over time,credential leaks,Did anyone find a reliable way to explain credential leaks to nontechnical friends?,,Simulated editorial prompt
+2821,2010-01-21,Search engines before social media,search snippets,Which warning signs around search snippets should ordinary users pay attention to?,,Simulated editorial prompt
+2822,2019-05-31,Computer repair and diagnostics,hardware replacement,What's one practical improvement you'd recommend for someone worried about hardware replacement?,,Simulated editorial prompt
+2823,2006-09-26,Internet censorship history,school filtering,If you were documenting school filtering for future readers, what details would you preserve?,,Simulated editorial prompt
+2824,2020-02-14,Historical events and internet reactions,health information online,How did different online communities react to first reports of novel coronavirus?,first reports of novel coronavirus,Simulated editorial prompt
+2825,2017-09-26,Home routers and broadband,DNS settings,Why did DNS settings become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2826,2011-02-19,Gaming communities online,LAN parties,What were the biggest practical problems with LAN parties at the time?,,Simulated editorial prompt
+2827,2023-03-06,Public digital infrastructure,online tax portals,Which common advice about online tax portals turned out to be misleading?,,Simulated editorial prompt
+2828,2005-07-22,Digital evidence preservation,disk imaging,What should a complete beginner understand about disk imaging before trying anything?,,Simulated editorial prompt
+2829,2020-11-13,Technology and disability access,voice dictation,What would you tell someone who was worried about the risks of voice dictation?,,Simulated editorial prompt
+2830,2015-12-22,Historical events and internet reactions,online climate communication,Were there early warning signs before Paris climate agreement became widely discussed?,Paris climate agreement,Simulated editorial prompt
+2831,2016-04-22,Software licensing and piracy,software activation,Has anyone here had to deal with software activation? What did you learn from it?,,Simulated editorial prompt
+2832,2012-07-12,Smartphone app ecosystems,app permissions,Did anyone find a reliable way to explain app permissions to nontechnical friends?,,Simulated editorial prompt
+2833,2019-10-20,Open web standards,HTML standards,Which warning signs around HTML standards should ordinary users pay attention to?,,Simulated editorial prompt
+2834,2007-01-25,Web accessibility history,captioned media,What's one practical improvement you'd recommend for someone worried about captioned media?,,Simulated editorial prompt
+2835,2024-01-18,Crypto exchange security,exchange insolvency,If you were documenting exchange insolvency for future readers, what details would you preserve?,,Simulated editorial prompt
+2836,2022-12-22,Historical events and internet reactions,crypto custody,What were people getting wrong about FTX collapse when the news first broke?,FTX collapse,Simulated editorial prompt
+2837,2010-04-11,Data breaches and notifications,regulatory reporting,Why did regulatory reporting become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2838,2018-01-27,Remote work technology,VPN access,What were the biggest practical problems with VPN access at the time?,,Simulated editorial prompt
+2839,2005-10-23,Instant messaging history,MSN Messenger,Which common advice about MSN Messenger turned out to be misleading?,,Simulated editorial prompt
+2840,2021-05-25,Online marketplaces history,seller verification,What should a complete beginner understand about seller verification before trying anything?,,Simulated editorial prompt
+2841,2025-01-10,Historical events and internet reactions,platform dependence,What would have been the most responsible way for online forums to cover TikTok US service disruption?,TikTok US service disruption,Simulated editorial prompt
+2842,2009-09-28,Early web design,animated GIFs,What would you tell someone who was worried about the risks of animated GIFs?,,Simulated editorial prompt
+2843,2017-01-24,Internet resilience,network monitoring,Has anyone here had to deal with network monitoring? What did you learn from it?,,Simulated editorial prompt
+2844,2012-05-02,Blogging in the 2000s,blogrolls,Did anyone find a reliable way to explain blogrolls to nontechnical friends?,,Simulated editorial prompt
+2845,2022-08-14,Bug bounty programs,responsible disclosure,Which warning signs around responsible disclosure should ordinary users pay attention to?,,Simulated editorial prompt
+2846,2006-12-16,Mac computing evolution,Mac browsers,What's one practical improvement you'd recommend for someone worried about Mac browsers?,,Simulated editorial prompt
+2847,2010-12-21,Historical events and internet reactions,source verification,How did different online communities react to WikiLeaks diplomatic cables publication?,WikiLeaks diplomatic cables publication,Simulated editorial prompt
+2848,2019-06-23,Cloud computing adoption,vendor lock-in,If you were documenting vendor lock-in for future readers, what details would you preserve?,,Simulated editorial prompt
+2849,2004-11-19,Online banking adoption,bank websites,Why did bank websites become such a big topic, and what were people getting wrong?,,Simulated editorial prompt

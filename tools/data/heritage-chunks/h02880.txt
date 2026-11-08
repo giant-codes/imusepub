@@ -1,0 +1,30 @@
+2880,2005-06-16,Internet resilience,ISP disruptions,Which warning signs around ISP disruptions should ordinary users pay attention to?,,Simulated editorial prompt
+2881,2021-01-28,Remote work technology,remote desktops,What's one practical improvement you'd recommend for someone worried about remote desktops?,,Simulated editorial prompt
+2882,2014-08-13,Cryptography for ordinary users,key fingerprints,If you were documenting key fingerprints for future readers, what details would you preserve?,,Simulated editorial prompt
+2883,2008-01-30,Instant messaging history,Yahoo Messenger,Why did Yahoo Messenger become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2884,2014-09-10,Historical events and internet reactions,viral campaigns,How much of the initial reporting about Ice Bucket Challenge was actually confirmed?,Ice Bucket Challenge,Simulated editorial prompt
+2885,2010-09-17,Cybersecurity career paths,mentorship,What were the biggest practical problems with mentorship at the time?,,Simulated editorial prompt
+2886,2019-09-09,VoIP and internet calling,contact verification,Which common advice about contact verification turned out to be misleading?,,Simulated editorial prompt
+2887,2006-05-06,Digital evidence preservation,log retention,What should a complete beginner understand about log retention before trying anything?,,Simulated editorial prompt
+2888,2023-01-31,Online marketplaces history,shipping scams,What would you tell someone who was worried about the risks of shipping scams?,,Simulated editorial prompt
+2889,2013-06-05,Online identity and pseudonyms,forum aliases,Has anyone here had to deal with forum aliases? What did you learn from it?,,Simulated editorial prompt
+2890,2023-10-28,Historical events and internet reactions,passwordless login,What were the practical consequences of passkeys wider consumer adoption for everyday users?,passkeys wider consumer adoption,Simulated editorial prompt
+2891,2012-02-16,Linux desktop adoption,shell commands,Did anyone find a reliable way to explain shell commands to nontechnical friends?,,Simulated editorial prompt
+2892,2004-12-13,Software licensing and piracy,shareware,Which warning signs around shareware should ordinary users pay attention to?,,Simulated editorial prompt
+2893,2018-08-05,Home routers and broadband,firmware upgrades,What's one practical improvement you'd recommend for someone worried about firmware upgrades?,,Simulated editorial prompt
+2894,2011-06-01,RSS and syndication,feed validation,If you were documenting feed validation for future readers, what details would you preserve?,,Simulated editorial prompt
+2895,2022-04-30,Website community growth,spam prevention,Why did spam prevention become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2896,2016-03-17,Historical events and internet reactions,device encryption,What would have been the most responsible way for online forums to cover Apple FBI encryption dispute?,Apple FBI encryption dispute,Simulated editorial prompt
+2897,2015-05-12,Early web design,page loading,What were the biggest practical problems with page loading at the time?,,Simulated editorial prompt
+2898,2019-12-15,Gaming communities online,game servers,Which common advice about game servers turned out to be misleading?,,Simulated editorial prompt
+2899,2009-04-24,Computer repair and diagnostics,power problems,What should a complete beginner understand about power problems before trying anything?,,Simulated editorial prompt
+2900,2021-09-01,Cloud computing adoption,cloud storage,What would you tell someone who was worried about the risks of cloud storage?,,Simulated editorial prompt
+2901,2010-10-27,Historical events and internet reactions,industrial cybersecurity,What were the practical consequences of Stuxnet discovery for everyday users?,Stuxnet discovery,Simulated editorial prompt
+2902,2006-11-26,Android security evolution,Play Protect,Has anyone here had to deal with Play Protect? What did you learn from it?,,Simulated editorial prompt
+2903,2017-03-07,Blogging in the 2000s,RSS feeds,Did anyone find a reliable way to explain RSS feeds to nontechnical friends?,,Simulated editorial prompt
+2904,2010-06-29,Security operations teams,false positives,Which warning signs around false positives should ordinary users pay attention to?,,Simulated editorial prompt
+2905,2024-02-13,Digital legacy and preservation,account inheritance,What's one practical improvement you'd recommend for someone worried about account inheritance?,,Simulated editorial prompt
+2906,2011-12-23,Email in the early web,address books,If you were documenting address books for future readers, what details would you preserve?,,Simulated editorial prompt
+2907,2018-12-03,Historical events and internet reactions,election information integrity,Did US presidential election expose any weaknesses in the way people share news online?,US presidential election,Simulated editorial prompt
+2908,2014-11-06,Certificate authorities and HTTPS,HTTPS redirects,Why did HTTPS redirects become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2909,2005-09-30,Online education beginnings,distance learning,What were the biggest practical problems with distance learning at the time?,,Simulated editorial prompt

@@ -1,0 +1,30 @@
+1770,2017-06-01,ATM and payment terminal safety,PIN privacy,What were the biggest practical problems with PIN privacy at the time?,,Simulated editorial prompt
+1771,2024-09-12,Future internet debates,post-quantum security,Has anyone here had to deal with post-quantum security? What did you learn from it?,,Simulated editorial prompt
+1772,2003-07-19,Historical events and internet reactions,video sharing,What were the practical consequences of YouTube launch for everyday users?,YouTube launch,Simulated editorial prompt
+1773,2015-05-04,Digital photography and metadata,EXIF data,What would you tell someone who was worried about the risks of EXIF data?,,Simulated editorial prompt
+1774,2011-12-20,Mobile phones before smartphones,SMS scams,Did anyone find a reliable way to explain SMS scams to nontechnical friends?,,Simulated editorial prompt
+1775,2019-03-30,Blogging in the 2000s,blog migration,What did people disagree about most when it came to blog migration?,,Simulated editorial prompt
+1776,2007-08-25,Internet resilience,DNS outages,"If you were documenting DNS outages for future readers, what details would you preserve?",,Simulated editorial prompt
+1777,2013-05-27,Ransomware and extortion defense,endpoint protection,Which common advice about endpoint protection turned out to be misleading?,,Simulated editorial prompt
+1778,2021-01-14,Peer-to-peer file sharing,sharing etiquette,What should a complete beginner understand about sharing etiquette before trying anything?,,Simulated editorial prompt
+1779,2010-03-05,Historical events and internet reactions,online political information,How much of the initial reporting about Brexit referendum was actually confirmed?,Brexit referendum,Simulated editorial prompt
+1780,2018-11-07,Home routers and broadband,guest networks,What were the biggest practical problems with guest networks at the time?,,Simulated editorial prompt
+1781,2006-04-27,Early internet culture,personal homepages,Has anyone here had to deal with personal homepages? What did you learn from it?,,Simulated editorial prompt
+1782,2023-08-14,Online news verification,eyewitness reports,What would you tell someone who was worried about the risks of eyewitness reports?,,Simulated editorial prompt
+1783,2012-05-22,Browser security developments,tracking prevention,Did anyone find a reliable way to explain tracking prevention to nontechnical friends?,,Simulated editorial prompt
+1784,2005-12-27,Software licensing and piracy,license keys,What did people disagree about most when it came to license keys?,,Simulated editorial prompt
+1785,2016-06-29,Historical events and internet reactions,device encryption,"If you were explaining Apple FBI encryption dispute to someone who missed the news, where would you start?",Apple FBI encryption dispute,Simulated editorial prompt
+1786,2020-09-17,Data breaches and notifications,breach discovery,Which common advice about breach discovery turned out to be misleading?,,Simulated editorial prompt
+1787,2009-11-11,Gaming communities online,game mods,What should a complete beginner understand about game mods before trying anything?,,Simulated editorial prompt
+1788,2014-03-22,Privacy law developments,consent notices,What were the biggest practical problems with consent notices at the time?,,Simulated editorial prompt
+1789,2024-02-02,Modern AI and LLM safety,AI governance,Has anyone here had to deal with AI governance? What did you learn from it?,,Simulated editorial prompt
+1790,2004-02-14,Website community growth,topic organization,What would you tell someone who was worried about the risks of topic organization?,,Simulated editorial prompt
+1791,2018-04-02,Historical events and internet reactions,data protection,How could ordinary internet users verify the claims circulating about GDPR enforcement begins?,GDPR enforcement begins,Simulated editorial prompt
+1792,2011-07-16,Classic computer viruses,email worms,Did anyone find a reliable way to explain email worms to nontechnical friends?,,Simulated editorial prompt
+1793,2008-10-04,Search engines before social media,ranking changes,What did people disagree about most when it came to ranking changes?,,Simulated editorial prompt
+1794,2022-02-26,Online harassment and safety,victim support,"If you were documenting victim support for future readers, what details would you preserve?",,Simulated editorial prompt
+1795,2015-09-20,Windows XP everyday use,device drivers,Which common advice about device drivers turned out to be misleading?,,Simulated editorial prompt
+1796,2019-08-08,Dial-up and broadband transition,connection sharing,What should a complete beginner understand about connection sharing before trying anything?,,Simulated editorial prompt
+1797,2005-08-03,Historical events and internet reactions,dark-web marketplace history,Were there early warning signs before Silk Road takedown became widely discussed?,Silk Road takedown,Simulated editorial prompt
+1798,2013-02-13,VoIP and internet calling,international calls,What were the biggest practical problems with international calls at the time?,,Simulated editorial prompt
+1799,2023-04-30,OSINT and open-source research,investigation workflows,Did anyone find a reliable way to explain investigation workflows to nontechnical friends?,,Simulated editorial prompt

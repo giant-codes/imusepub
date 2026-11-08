@@ -1,0 +1,30 @@
+4500,2003-05-03,Cryptocurrency beginnings,Bitcoin misconceptions,What would you tell someone who was worried about the risks of Bitcoin misconceptions?,,Simulated editorial prompt
+4501,2013-03-07,ATM and payment terminal safety,contactless payments,Has anyone here dealt with contactless payments? What did you learn the hard way?,,Simulated editorial prompt
+4502,2004-05-19,Online identity and pseudonyms,impersonation,Is there a simple way to describe impersonation to someone new?,,Simulated editorial prompt
+4503,2004-03-12,Open source communities,project governance,What were the biggest practical problems with project governance at the time?,,Simulated editorial prompt
+4504,2021-07-27,Historical events and internet reactions,software supply-chain security,"Was the public reaction to SolarWinds compromise disclosure justified, or was something important being overlooked?",SolarWinds compromise disclosure,Simulated editorial prompt
+4505,2016-06-25,Software licensing and piracy,abandonware,What should a complete beginner understand about abandonware before trying anything?,,Simulated editorial prompt
+4506,2023-08-31,Shared hosting in the 2000s,host support,What were the biggest practical problems with host support at the time?,,Simulated editorial prompt
+4507,2021-12-29,Privacy of public records,court databases,"Why did court databases become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+4508,2022-06-13,Peer-to-peer file sharing,peer discovery,What's one practical improvement you'd recommend for someone worried about peer discovery?,,Simulated editorial prompt
+4509,2012-03-20,Windows XP everyday use,startup programs,Is there a simple way to describe startup programs to someone new?,,Simulated editorial prompt
+4510,2008-08-19,VoIP and internet calling,network latency,What were the biggest practical problems with network latency at the time?,,Simulated editorial prompt
+4511,2018-07-01,Open web standards,character encoding,What is the part of character encoding that nobody explains properly?,,Simulated editorial prompt
+4512,2021-05-26,Historical events and internet reactions,software supply-chain security,Did SolarWinds compromise disclosure expose any weaknesses in the way people share news online?,SolarWinds compromise disclosure,Simulated editorial prompt
+4513,2021-02-03,Computer repair and diagnostics,memory tests,What are the most common mistakes people make with memory tests?,,Simulated editorial prompt
+4514,2015-07-18,Usenet and newsgroups,spam in newsgroups,What is the part of spam in newsgroups that nobody explains properly?,,Simulated editorial prompt
+4515,2014-01-29,Dial-up and broadband transition,dial-up modems,"If you were documenting dial-up modems for future readers, what details would you preserve?",,Simulated editorial prompt
+4516,2010-07-30,Smartphone app ecosystems,device encryption,Has anyone here had to deal with device encryption? What did you learn from it?,,Simulated editorial prompt
+4517,2006-09-10,Technology and disability access,inclusive design,What changed your mind about inclusive design after you looked into it more closely?,,Simulated editorial prompt
+4518,2020-10-08,Computer hardware history,hard drives,How could someone check claims about hard drives without trusting rumors?,,Simulated editorial prompt
+4519,2005-12-31,ATM and payment terminal safety,fraud awareness,Is there a good way to check whether your approach to fraud awareness is actually working?,,Simulated editorial prompt
+4520,2020-08-24,Historical events and internet reactions,health information online,Did first reports of novel coronavirus expose any weaknesses in the way people share news online?,first reports of novel coronavirus,Simulated editorial prompt
+4521,2015-11-29,MMORPG economies,account security,What would you tell someone who was worried about the risks of account security?,,Simulated editorial prompt
+4522,2008-07-03,Smart contracts and DeFi,DeFi insurance,What's one practical improvement you'd recommend for someone worried about DeFi insurance?,,Simulated editorial prompt
+4523,2010-10-24,Blogging in the 2000s,post archives,I'm new to post archives. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+4524,2012-04-11,Future internet debates,passwordless authentication,What does passwordless authentication actually change in practice?,,Simulated editorial prompt
+4525,2017-01-20,Bug bounty programs,researcher communication,What would you tell someone who was worried about the risks of researcher communication?,,Simulated editorial prompt
+4526,2004-11-06,MMORPG economies,virtual property,Is there a simple way to describe virtual property to someone new?,,Simulated editorial prompt
+4527,2004-06-11,Security education and CTFs,ethical boundaries,What were the biggest practical problems with ethical boundaries at the time?,,Simulated editorial prompt
+4528,2004-01-02,Historical events and internet reactions,Windows XP security,What did Blaster worm outbreak teach us about Windows XP security?,Blaster worm outbreak,Simulated editorial prompt
+4529,2019-05-24,Web accessibility history,color contrast,What is the part of color contrast that nobody explains properly?,,Simulated editorial prompt

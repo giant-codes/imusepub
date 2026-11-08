@@ -1,0 +1,30 @@
+3750,2005-06-07,Darknet myths and realities,marketplace shutdowns,What's one practical improvement you'd recommend for someone worried about marketplace shutdowns?,,Simulated editorial prompt
+3751,2007-09-29,Programming community questions,release planning,Is there a good way to check whether your approach to release planning is actually working?,,Simulated editorial prompt
+3752,2007-07-09,Historical events and internet reactions,connected gaming,Did anyone else notice how Wii launch changed the conversation around connected gaming?,Wii launch,Simulated editorial prompt
+3753,2004-08-20,Online education beginnings,open courseware,Has anyone here had to deal with open courseware? What did you learn from it?,,Simulated editorial prompt
+3754,2017-12-28,Social networks emerging,friend requests,Has anyone here dealt with friend requests? What did you learn the hard way?,,Simulated editorial prompt
+3755,2020-02-21,Security operations teams,security metrics,I'm new to security metrics. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+3756,2019-09-11,Internet governance,ICANN,"If you had to explain ICANN to a friend, where would you start?",,Simulated editorial prompt
+3757,2018-12-12,Search engines before social media,keyword stuffing,What does keyword stuffing actually change in practice?,,Simulated editorial prompt
+3758,2019-06-13,Cybercrime history and prevention,fraud reporting,How could someone check claims about fraud reporting without trusting rumors?,,Simulated editorial prompt
+3759,2014-05-10,Online misinformation and manipulation,fake screenshots,What are the most common mistakes people make with fake screenshots?,,Simulated editorial prompt
+3760,2011-11-12,Historical events and internet reactions,source verification,What were people getting wrong about WikiLeaks diplomatic cables publication when the news first broke?,WikiLeaks diplomatic cables publication,Simulated editorial prompt
+3761,2011-09-06,Online harassment and safety,evidence collection,What's one practical improvement you'd recommend for someone worried about evidence collection?,,Simulated editorial prompt
+3762,2020-08-17,Wi-Fi adoption,WEP risks,What were the biggest practical problems with WEP risks at the time?,,Simulated editorial prompt
+3763,2014-03-09,Online education beginnings,learning platforms,What is the part of learning platforms that nobody explains properly?,,Simulated editorial prompt
+3764,2007-02-07,OSINT and open-source research,reverse image search,Which warning signs around reverse image search should ordinary users pay attention to?,,Simulated editorial prompt
+3765,2018-02-25,Cryptography for ordinary users,encryption myths,Is there a simple way to describe encryption myths to someone new?,,Simulated editorial prompt
+3766,2015-07-05,Smartphone app ecosystems,app tracking,"If you were documenting app tracking for future readers, what details would you preserve?",,Simulated editorial prompt
+3767,2025-04-04,Blogging in the 2000s,editorial calendars,"Why do people disagree so much about editorial calendars, and which arguments hold up?",,Simulated editorial prompt
+3768,2008-02-18,Historical events and internet reactions,online banking trust,What follow-up developments should people watch after global financial crisis?,global financial crisis,Simulated editorial prompt
+3769,2015-06-24,Instant messaging history,MSN Messenger,Has anyone here had to deal with MSN Messenger? What did you learn from it?,,Simulated editorial prompt
+3770,2022-05-06,Internet resilience,backup connectivity,Is there a good way to check whether your approach to backup connectivity is actually working?,,Simulated editorial prompt
+3771,2016-04-13,MMORPG economies,guild banks,"Why did guild banks become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+3772,2014-11-16,Digital legacy and preservation,web preservation,What does web preservation actually change in practice?,,Simulated editorial prompt
+3773,2018-08-04,Internet cafés and shared PCs,public printing,What does public printing actually change in practice?,,Simulated editorial prompt
+3774,2022-05-15,JavaScript on old websites,DOM scripting,"Why did DOM scripting become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+3775,2014-10-23,Ransomware and extortion defense,incident isolation,Which warning signs around incident isolation should ordinary users pay attention to?,,Simulated editorial prompt
+3776,2009-08-27,Historical events and internet reactions,decentralized payments,Which technical details about Bitcoin network launch were being misunderstood?,Bitcoin network launch,Simulated editorial prompt
+3777,2007-03-13,Workplace IT history,remote access,Which common advice about remote access turned out to be misleading?,,Simulated editorial prompt
+3778,2006-07-02,IRC and chat history,chat logs,What are the most common mistakes people make with chat logs?,,Simulated editorial prompt
+3779,2008-03-23,Mobile phones before smartphones,SIM cards,"If you had to explain SIM cards to a friend, where would you start?",,Simulated editorial prompt

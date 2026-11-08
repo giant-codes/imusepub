@@ -1,0 +1,30 @@
+2970,2004-07-01,Historical events and internet reactions,email privacy,What follow-up developments should people watch after Gmail launch?,Gmail launch,Simulated editorial prompt
+2971,2011-07-26,Certificate authorities and HTTPS,secure cookies,What would you tell someone who was worried about the risks of secure cookies?,,Simulated editorial prompt
+2972,2005-07-08,Usenet and newsgroups,cross-posting,Has anyone here had to deal with cross-posting? What did you learn from it?,,Simulated editorial prompt
+2973,2023-02-27,Cloud computing adoption,cloud logging,Did anyone find a reliable way to explain cloud logging to nontechnical friends?,,Simulated editorial prompt
+2974,2014-10-22,Online identity and pseudonyms,online personas,Which warning signs around online personas should ordinary users pay attention to?,,Simulated editorial prompt
+2975,2013-11-14,Historical events and internet reactions,dark-web marketplace history,What were people getting wrong about Silk Road takedown when the news first broke?,Silk Road takedown,Simulated editorial prompt
+2976,2012-03-15,Search engines before social media,ranking changes,What's one practical improvement you'd recommend for someone worried about ranking changes?,,Simulated editorial prompt
+2977,2019-08-22,Tor and anonymity research,traffic correlation,If you were documenting traffic correlation for future readers, what details would you preserve?,,Simulated editorial prompt
+2978,2006-04-05,Programming community questions,release planning,Why did release planning become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2979,2021-02-11,Git and version control,secret leaks,What were the biggest practical problems with secret leaks at the time?,,Simulated editorial prompt
+2980,2010-08-27,Card security awareness,chip-and-PIN adoption,Which common advice about chip-and-PIN adoption turned out to be misleading?,,Simulated editorial prompt
+2981,2014-04-19,Historical events and internet reactions,TLS security,If you were explaining Heartbleed disclosure to someone who missed the news, where would you start?,Heartbleed disclosure,Simulated editorial prompt
+2982,2004-09-12,RSS and syndication,podcast feeds,What should a complete beginner understand about podcast feeds before trying anything?,,Simulated editorial prompt
+2983,2022-06-04,Online news verification,archived articles,What would you tell someone who was worried about the risks of archived articles?,,Simulated editorial prompt
+2984,2013-11-08,Mobile phones before smartphones,contact transfers,Has anyone here had to deal with contact transfers? What did you learn from it?,,Simulated editorial prompt
+2985,2018-01-13,Instant messaging history,status messages,Did anyone find a reliable way to explain status messages to nontechnical friends?,,Simulated editorial prompt
+2986,2019-05-17,Historical events and internet reactions,viral misinformation,Which sources were most useful for understanding Notre-Dame cathedral fire at the time?,Notre-Dame cathedral fire,Simulated editorial prompt
+2987,2015-09-18,Consumer rights online,hidden fees,Which warning signs around hidden fees should ordinary users pay attention to?,,Simulated editorial prompt
+2988,2020-11-08,Computer hardware history,power supplies,What's one practical improvement you'd recommend for someone worried about power supplies?,,Simulated editorial prompt
+2989,2009-07-19,Internet governance,content moderation,If you were documenting content moderation for future readers, what details would you preserve?,,Simulated editorial prompt
+2990,2023-06-22,Digital evidence preservation,file hashes,Why did file hashes become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2991,2011-09-13,Forum culture and moderation,reputation points,What were the biggest practical problems with reputation points at the time?,,Simulated editorial prompt
+2992,2014-10-20,Historical events and internet reactions,server patching,Which technical details about Shellshock disclosure were being misunderstood?,Shellshock disclosure,Simulated editorial prompt
+2993,2005-12-15,Online education beginnings,online certificates,Which common advice about online certificates turned out to be misleading?,,Simulated editorial prompt
+2994,2014-06-05,Home routers and broadband,DHCP leases,What should a complete beginner understand about DHCP leases before trying anything?,,Simulated editorial prompt
+2995,2021-04-12,Software licensing and piracy,digital ownership,What would you tell someone who was worried about the risks of digital ownership?,,Simulated editorial prompt
+2996,2008-07-19,Classic computer viruses,infected attachments,Has anyone here had to deal with infected attachments? What did you learn from it?,,Simulated editorial prompt
+2997,2019-05-02,Search engines before social media,search result quality,Did anyone find a reliable way to explain search result quality to nontechnical friends?,,Simulated editorial prompt
+2998,2021-02-27,Historical events and internet reactions,online investment communities,What lessons should website administrators take from GameStop trading surge?,GameStop trading surge,Simulated editorial prompt
+2999,2016-08-11,Cybercrime history and prevention,ransomware evolution,Which warning signs around ransomware evolution should ordinary users pay attention to?,,Simulated editorial prompt

@@ -1,0 +1,30 @@
+1860,2006-08-12,Historical events and internet reactions,online banking trust,What lessons should website administrators take from global financial crisis?,global financial crisis,Simulated editorial prompt
+1861,2011-02-20,Software licensing and piracy,open-source licenses,Has anyone here had to deal with open-source licenses? What did you learn from it?,,Simulated editorial prompt
+1862,2018-03-25,VoIP and internet calling,call quality,What would you tell someone who was worried about the risks of call quality?,,Simulated editorial prompt
+1863,2008-11-30,Mobile phones before smartphones,Bluetooth sharing,Did anyone find a reliable way to explain Bluetooth sharing to nontechnical friends?,,Simulated editorial prompt
+1864,2016-07-08,Linux desktop adoption,desktop environments,What did people disagree about most when it came to desktop environments?,,Simulated editorial prompt
+1865,2024-04-22,Online harassment and safety,doxxing prevention,"If you were documenting doxxing prevention for future readers, what details would you preserve?",,Simulated editorial prompt
+1866,2012-12-10,Search engines before social media,link directories,Which common advice about link directories turned out to be misleading?,,Simulated editorial prompt
+1867,2005-01-28,Historical events and internet reactions,digital privacy,Did Snowden surveillance disclosures change how you thought about digital privacy?,Snowden surveillance disclosures,Simulated editorial prompt
+1868,2019-10-05,Security operations teams,shift handoffs,What should a complete beginner understand about shift handoffs before trying anything?,,Simulated editorial prompt
+1869,2007-03-24,E-commerce logistics,international deliveries,What were the biggest practical problems with international deliveries at the time?,,Simulated editorial prompt
+1870,2021-07-09,Classic computer viruses,quarantine tools,Has anyone here had to deal with quarantine tools? What did you learn from it?,,Simulated editorial prompt
+1871,2010-04-16,Historical events and internet reactions,industrial cybersecurity,Which sources were most useful for understanding Stuxnet discovery at the time?,Stuxnet discovery,Simulated editorial prompt
+1872,2014-08-06,Digital evidence preservation,disk imaging,What would you tell someone who was worried about the risks of disk imaging?,,Simulated editorial prompt
+1873,2009-09-19,RSS and syndication,feed validation,Did anyone find a reliable way to explain feed validation to nontechnical friends?,,Simulated editorial prompt
+1874,2018-01-14,Online identity and pseudonyms,forum aliases,What did people disagree about most when it came to forum aliases?,,Simulated editorial prompt
+1875,2005-05-12,Domain names and websites,domain renewals,"If you were documenting domain renewals for future readers, what details would you preserve?",,Simulated editorial prompt
+1876,2022-04-04,Historical events and internet reactions,open-source supply-chain security,What lessons should website administrators take from XZ Utils backdoor discovery?,XZ Utils backdoor discovery,Simulated editorial prompt
+1877,2011-11-24,Card security awareness,card-not-present fraud,Which common advice about card-not-present fraud turned out to be misleading?,,Simulated editorial prompt
+1878,2017-09-16,Browser security developments,site isolation,What should a complete beginner understand about site isolation before trying anything?,,Simulated editorial prompt
+1879,2004-11-16,Children and the early internet,school networks,What were the biggest practical problems with school networks at the time?,,Simulated editorial prompt
+1880,2020-08-12,Cybercrime history and prevention,victim support,Has anyone here had to deal with victim support? What did you learn from it?,,Simulated editorial prompt
+1881,2013-05-14,Historical events and internet reactions,viral campaigns,How much of the initial reporting about Ice Bucket Challenge was actually confirmed?,Ice Bucket Challenge,Simulated editorial prompt
+1882,2006-02-08,Shared hosting in the 2000s,website migration,What would you tell someone who was worried about the risks of website migration?,,Simulated editorial prompt
+1883,2015-09-03,Password practices over time,account lockouts,Did anyone find a reliable way to explain account lockouts to nontechnical friends?,,Simulated editorial prompt
+1884,2023-11-18,Digital legacy and preservation,web preservation,What did people disagree about most when it came to web preservation?,,Simulated editorial prompt
+1885,2010-07-27,Future internet debates,satellite internet,"If you were documenting satellite internet for future readers, what details would you preserve?",,Simulated editorial prompt
+1886,2008-02-05,Historical events and internet reactions,crypto custody,What did FTX collapse teach us about crypto custody?,FTX collapse,Simulated editorial prompt
+1887,2016-11-21,Home routers and broadband,DHCP leases,Which common advice about DHCP leases turned out to be misleading?,,Simulated editorial prompt
+1888,2005-10-19,Online advertising evolution,publisher trust,What should a complete beginner understand about publisher trust before trying anything?,,Simulated editorial prompt
+1889,2021-05-02,ATM and payment terminal safety,terminal tampering,What were the biggest practical problems with terminal tampering at the time?,,Simulated editorial prompt

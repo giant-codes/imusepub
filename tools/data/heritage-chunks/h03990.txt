@@ -1,0 +1,30 @@
+3990,2004-08-01,Online banking adoption,account recovery,"If you were documenting account recovery for future readers, what details would you preserve?",,Simulated editorial prompt
+3991,2014-06-03,PHP and MySQL history,application upgrades,Are there any reliable resources for understanding application upgrades without all the hype?,,Simulated editorial prompt
+3992,2004-04-06,Historical events and internet reactions,email privacy,Did Gmail launch change how you thought about email privacy?,Gmail launch,Simulated editorial prompt
+3993,2023-06-19,Computer repair and diagnostics,power problems,What changed your mind about power problems after you looked into it more closely?,,Simulated editorial prompt
+3994,2015-09-09,Cybersecurity career paths,security certifications,Has anyone here had to deal with security certifications? What did you learn from it?,,Simulated editorial prompt
+3995,2006-12-06,NFTs and digital ownership,NFT scams,What are the most common mistakes people make with NFT scams?,,Simulated editorial prompt
+3996,2022-05-19,Email in the early web,POP3 accounts,Is there a good way to check whether your approach to POP3 accounts is actually working?,,Simulated editorial prompt
+3997,2003-05-22,Modern AI and LLM safety,deepfake detection,Which common advice about deepfake detection turned out to be misleading?,,Simulated editorial prompt
+3998,2007-08-30,Internet cafés and shared PCs,computer maintenance,"If you had to explain computer maintenance to a friend, where would you start?",,Simulated editorial prompt
+3999,2014-12-18,Forum culture and moderation,new member onboarding,What would you tell someone who was worried about the risks of new member onboarding?,,Simulated editorial prompt
+4000,2010-02-25,Historical events and internet reactions,decentralized payments,"If you were explaining Bitcoin network launch to someone who missed the news, where would you start?",Bitcoin network launch,Simulated editorial prompt
+4001,2024-04-28,Public digital infrastructure,digital identity,What should a complete beginner understand about digital identity before trying anything?,,Simulated editorial prompt
+4002,2013-07-04,Security operations teams,false positives,What are the biggest practical problems people run into with false positives?,,Simulated editorial prompt
+4003,2007-06-04,Bug bounty programs,safe testing,Which warning signs around safe testing should ordinary users pay attention to?,,Simulated editorial prompt
+4004,2011-06-28,Online banking adoption,online statements,Which common advice about online statements turned out to be misleading?,,Simulated editorial prompt
+4005,2004-01-20,Smart contracts and DeFi,bridge risks,What changed your mind about bridge risks after you looked into it more closely?,,Simulated editorial prompt
+4006,2017-06-07,Privacy law developments,children’s privacy,What are the biggest practical problems people run into with children’s privacy?,,Simulated editorial prompt
+4007,2009-12-30,Identity theft recovery,password resets,How could someone check claims about password resets without trusting rumors?,,Simulated editorial prompt
+4008,2025-05-04,Historical events and internet reactions,identity verification,What were the practical consequences of AI-generated impersonation scams for everyday users?,AI-generated impersonation scams,Simulated editorial prompt
+4009,2014-02-10,Tor and anonymity research,anonymity misconceptions,What is the part of anonymity misconceptions that nobody explains properly?,,Simulated editorial prompt
+4010,2019-04-14,Open web standards,character encoding,"Why did character encoding become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+4011,2008-10-25,Two-factor authentication history,authenticator apps,What's one practical improvement you'd recommend for someone worried about authenticator apps?,,Simulated editorial prompt
+4012,2010-10-22,Cloud computing adoption,cloud migration,How do you tell good cloud migration advice from bad?,,Simulated editorial prompt
+4013,2015-12-21,Computer repair and diagnostics,hardware replacement,Has anyone here dealt with hardware replacement? What did you learn the hard way?,,Simulated editorial prompt
+4014,2010-05-01,Blogging in the 2000s,post archives,"Why did post archives become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+4015,2019-04-09,Privacy tools before smartphones,anonymous proxies,What's one practical improvement you'd recommend for someone worried about anonymous proxies?,,Simulated editorial prompt
+4016,2005-03-29,Historical events and internet reactions,social networking privacy,Did anyone else notice how Facebook launch changed the conversation around social networking privacy?,Facebook launch,Simulated editorial prompt
+4017,2021-05-08,Privacy law developments,breach notification,What are the most common mistakes people make with breach notification?,,Simulated editorial prompt
+4018,2021-04-08,Security operations teams,shift handoffs,Is there a simple way to describe shift handoffs to someone new?,,Simulated editorial prompt
+4019,2007-10-26,Internet governance,digital rights,What would you tell someone who was worried about the risks of digital rights?,,Simulated editorial prompt

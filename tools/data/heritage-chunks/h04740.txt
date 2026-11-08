@@ -1,0 +1,30 @@
+4740,2014-09-29,Gaming communities online,voice chat,What does voice chat actually change in practice?,,Simulated editorial prompt
+4741,2017-11-17,Darknet myths and realities,source verification,Did anyone find a reliable way to explain source verification to nontechnical friends?,,Simulated editorial prompt
+4742,2021-12-17,Modern AI and LLM safety,AI coding assistants,How could someone check claims about AI coding assistants without trusting rumors?,,Simulated editorial prompt
+4743,2017-02-14,Early web design,table layouts,Did anyone find a reliable way to explain table layouts to nontechnical friends?,,Simulated editorial prompt
+4744,2005-12-10,Historical events and internet reactions,microblogging,Were there early warning signs before Twitter launch became widely discussed?,Twitter launch,Simulated editorial prompt
+4745,2005-11-19,Android security evolution,Android privacy,What would you tell someone who was worried about the risks of Android privacy?,,Simulated editorial prompt
+4746,2004-11-15,Mobile phones before smartphones,phone backups,What does phone backups actually change in practice?,,Simulated editorial prompt
+4747,2004-04-03,Windows XP everyday use,registry backups,What's one practical improvement you'd recommend for someone worried about registry backups?,,Simulated editorial prompt
+4748,2024-05-18,AI before the deep learning boom,human oversight,Is there a simple way to describe human oversight to someone new?,,Simulated editorial prompt
+4749,2008-05-14,Certificate authorities and HTTPS,HTTPS redirects,What were the biggest practical problems with HTTPS redirects at the time?,,Simulated editorial prompt
+4750,2021-10-03,Forum culture and moderation,community disputes,What changed your mind about community disputes after you looked into it more closely?,,Simulated editorial prompt
+4751,2017-04-01,Future internet debates,passwordless authentication,What are the most common mistakes people make with passwordless authentication?,,Simulated editorial prompt
+4752,2017-02-13,Historical events and internet reactions,device encryption,How could ordinary internet users verify the claims circulating about Apple FBI encryption dispute?,Apple FBI encryption dispute,Simulated editorial prompt
+4753,2024-07-12,PHP and MySQL history,database indexes,What should a complete beginner understand about database indexes before trying anything?,,Simulated editorial prompt
+4754,2022-04-09,Web accessibility history,captioned media,What does captioned media actually change in practice?,,Simulated editorial prompt
+4755,2004-01-20,Privacy of public records,public contact details,What were the biggest practical problems with public contact details at the time?,,Simulated editorial prompt
+4756,2025-09-04,Consumer rights online,cross-border disputes,Has anyone here had to deal with cross-border disputes? What did you learn from it?,,Simulated editorial prompt
+4757,2020-02-17,Domain names and websites,expired domains,What is the part of expired domains that nobody explains properly?,,Simulated editorial prompt
+4758,2010-09-06,ATM and payment terminal safety,merchant terminals,"Why do people disagree so much about merchant terminals, and which arguments hold up?",,Simulated editorial prompt
+4759,2015-06-23,Android security evolution,app sandboxing,Is there a simple way to describe app sandboxing to someone new?,,Simulated editorial prompt
+4760,2023-09-19,Historical events and internet reactions,passwordless login,Did passkeys wider consumer adoption expose any weaknesses in the way people share news online?,passkeys wider consumer adoption,Simulated editorial prompt
+4761,2021-04-08,Video sharing and streaming,video authenticity,What were the biggest practical problems with video authenticity at the time?,,Simulated editorial prompt
+4762,2018-06-30,Cryptography for ordinary users,PGP email,What does PGP email actually change in practice?,,Simulated editorial prompt
+4763,2015-01-08,Password practices over time,passphrases,Is there a simple way to describe passphrases to someone new?,,Simulated editorial prompt
+4764,2014-12-26,Online banking adoption,bank websites,What is the part of bank websites that nobody explains properly?,,Simulated editorial prompt
+4765,2005-02-05,NFTs and digital ownership,wallet security,"If you had to explain wallet security to a friend, where would you start?",,Simulated editorial prompt
+4766,2010-03-20,Computer repair and diagnostics,power problems,What does power problems actually change in practice?,,Simulated editorial prompt
+4767,2022-06-26,Internet censorship history,regional censorship,Has anyone here dealt with regional censorship? What did you learn the hard way?,,Simulated editorial prompt
+4768,2007-06-03,Historical events and internet reactions,connected gaming,How could ordinary internet users verify the claims circulating about Wii launch?,Wii launch,Simulated editorial prompt
+4769,2013-11-17,Cryptography for ordinary users,trust models,Has anyone here had to deal with trust models? What did you learn from it?,,Simulated editorial prompt

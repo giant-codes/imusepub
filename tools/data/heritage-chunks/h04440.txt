@@ -1,0 +1,30 @@
+4440,2008-12-05,Historical events and internet reactions,online banking trust,What were the practical consequences of global financial crisis for everyday users?,global financial crisis,Simulated editorial prompt
+4441,2006-02-02,Internet censorship history,DNS blocking,How do you tell good DNS blocking advice from bad?,,Simulated editorial prompt
+4442,2019-03-31,Usenet and newsgroups,cross-posting,I'm new to cross-posting. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+4443,2018-09-15,Wi-Fi adoption,router passwords,What are the most common mistakes people make with router passwords?,,Simulated editorial prompt
+4444,2003-06-27,Online marketplaces history,payment disputes,What is the part of payment disputes that nobody explains properly?,,Simulated editorial prompt
+4445,2007-09-11,Supply chain security,build pipelines,Is there a good way to check whether your approach to build pipelines is actually working?,,Simulated editorial prompt
+4446,2017-05-20,Open source communities,community forks,Is there a simple way to describe community forks to someone new?,,Simulated editorial prompt
+4447,2022-07-02,Ransomware and extortion defense,reporting channels,Are there any reliable resources for understanding reporting channels without all the hype?,,Simulated editorial prompt
+4448,2004-07-13,Historical events and internet reactions,Windows XP security,Did Blaster worm outbreak change how you thought about Windows XP security?,Blaster worm outbreak,Simulated editorial prompt
+4449,2018-08-07,Social networks emerging,online identity,What's one practical improvement you'd recommend for someone worried about online identity?,,Simulated editorial prompt
+4450,2022-07-25,Cryptography for ordinary users,file encryption,What does file encryption actually change in practice?,,Simulated editorial prompt
+4451,2024-10-14,E-commerce logistics,purchase receipts,Has anyone here had to deal with purchase receipts? What did you learn from it?,,Simulated editorial prompt
+4452,2010-05-07,Card security awareness,card skimming awareness,What would you tell someone who was worried about the risks of card skimming awareness?,,Simulated editorial prompt
+4453,2003-01-06,Domain names and websites,registrar security,Has anyone here dealt with registrar security? What did you learn the hard way?,,Simulated editorial prompt
+4454,2022-09-24,Internet resilience,ISP disruptions,What would you tell someone who was worried about the risks of ISP disruptions?,,Simulated editorial prompt
+4455,2013-05-11,Cryptography for ordinary users,encryption software,What is the part of encryption software that nobody explains properly?,,Simulated editorial prompt
+4456,2008-02-29,Historical events and internet reactions,online banking trust,What could researchers preserve from the first online discussions of global financial crisis?,global financial crisis,Simulated editorial prompt
+4457,2019-10-03,PHP and MySQL history,session handling,Which warning signs around session handling should ordinary users pay attention to?,,Simulated editorial prompt
+4458,2020-06-25,Cryptography for ordinary users,key fingerprints,What does key fingerprints actually change in practice?,,Simulated editorial prompt
+4459,2014-05-11,Shared hosting in the 2000s,hosting limits,Which warning signs around hosting limits should ordinary users pay attention to?,,Simulated editorial prompt
+4460,2022-07-14,MMORPG economies,virtual property,Which warning signs around virtual property should ordinary users pay attention to?,,Simulated editorial prompt
+4461,2022-01-11,Software licensing and piracy,license keys,Is there a simple way to describe license keys to someone new?,,Simulated editorial prompt
+4462,2013-04-16,Early internet culture,web directories,"If you had to explain web directories to a friend, where would you start?",,Simulated editorial prompt
+4463,2017-12-05,Privacy tools before smartphones,tracking pixels,Are there any reliable resources for understanding tracking pixels without all the hype?,,Simulated editorial prompt
+4464,2022-08-17,Historical events and internet reactions,metaverse privacy,Were there early warning signs before Facebook rebrands as Meta became widely discussed?,Facebook rebrands as Meta,Simulated editorial prompt
+4465,2005-06-17,Tor and anonymity research,anonymity misconceptions,What were the biggest practical problems with anonymity misconceptions at the time?,,Simulated editorial prompt
+4466,2009-01-31,Online education beginnings,study groups,What is the part of study groups that nobody explains properly?,,Simulated editorial prompt
+4467,2017-12-24,Social networks emerging,social media moderation,What does social media moderation actually change in practice?,,Simulated editorial prompt
+4468,2015-05-22,Forum culture and moderation,forum rules,What are the most common mistakes people make with forum rules?,,Simulated editorial prompt
+4469,2007-12-28,Certificate authorities and HTTPS,certificate transparency,Is there a good way to check whether your approach to certificate transparency is actually working?,,Simulated editorial prompt

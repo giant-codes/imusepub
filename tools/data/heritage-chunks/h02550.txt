@@ -1,0 +1,30 @@
+2550,2007-11-17,Shared hosting in the 2000s,email hosting,What were the biggest practical problems with email hosting at the time?,,Simulated editorial prompt
+2551,2019-03-19,Software licensing and piracy,freeware,Which common advice about freeware turned out to be misleading?,,Simulated editorial prompt
+2552,2011-11-11,Internet resilience,ISP disruptions,What should a complete beginner understand about ISP disruptions before trying anything?,,Simulated editorial prompt
+2553,2010-12-27,Historical events and internet reactions,source verification,What were the practical consequences of WikiLeaks diplomatic cables publication for everyday users?,WikiLeaks diplomatic cables publication,Simulated editorial prompt
+2554,2023-03-30,Certificate authorities and HTTPS,certificate transparency,What would you tell someone who was worried about the risks of certificate transparency?,,Simulated editorial prompt
+2555,2010-05-15,Children and the early internet,online homework,Has anyone here had to deal with online homework? What did you learn from it?,,Simulated editorial prompt
+2556,2020-10-24,Password practices over time,password education,Did anyone find a reliable way to explain password education to nontechnical friends?,,Simulated editorial prompt
+2557,2014-06-12,Home routers and broadband,DNS settings,Which warning signs around DNS settings should ordinary users pay attention to?,,Simulated editorial prompt
+2558,2008-04-13,Online news verification,media bias,What's one practical improvement you'd recommend for someone worried about media bias?,,Simulated editorial prompt
+2559,2017-12-13,RSS and syndication,content attribution,If you were documenting content attribution for future readers, what details would you preserve?,,Simulated editorial prompt
+2560,2004-10-03,Digital legacy and preservation,data export,Why did data export become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2561,2021-07-16,Online harassment and safety,threat escalation,What were the biggest practical problems with threat escalation at the time?,,Simulated editorial prompt
+2562,2016-03-11,Historical events and internet reactions,device encryption,Were there early warning signs before Apple FBI encryption dispute became widely discussed?,Apple FBI encryption dispute,Simulated editorial prompt
+2563,2019-11-21,Linux desktop adoption,filesystem permissions,Which common advice about filesystem permissions turned out to be misleading?,,Simulated editorial prompt
+2564,2005-08-12,Early internet culture,guestbooks,What should a complete beginner understand about guestbooks before trying anything?,,Simulated editorial prompt
+2565,2016-02-25,Video sharing and streaming,buffering,What would you tell someone who was worried about the risks of buffering?,,Simulated editorial prompt
+2566,2013-08-25,Blogging in the 2000s,editorial calendars,Has anyone here had to deal with editorial calendars? What did you learn from it?,,Simulated editorial prompt
+2567,2022-12-02,Computer hardware history,floppy disks,Did anyone find a reliable way to explain floppy disks to nontechnical friends?,,Simulated editorial prompt
+2568,2024-04-19,Open web standards,character encoding,Which warning signs around character encoding should ordinary users pay attention to?,,Simulated editorial prompt
+2569,2011-05-05,Cybercrime history and prevention,internet auction scams,What's one practical improvement you'd recommend for someone worried about internet auction scams?,,Simulated editorial prompt
+2570,2008-12-07,Historical events and internet reactions,browser security,What could researchers preserve from the first online discussions of Google Chrome launch?,Google Chrome launch,Simulated editorial prompt
+2571,2018-05-27,Cloud computing adoption,cloud migration,If you were documenting cloud migration for future readers, what details would you preserve?,,Simulated editorial prompt
+2572,2007-01-08,ATM and payment terminal safety,ATM inspections,Why did ATM inspections become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2573,2015-12-24,Mobile phones before smartphones,SIM cards,What were the biggest practical problems with SIM cards at the time?,,Simulated editorial prompt
+2574,2020-06-17,Smartphone app ecosystems,mobile updates,Which common advice about mobile updates turned out to be misleading?,,Simulated editorial prompt
+2575,2009-04-18,Online marketplaces history,seller ratings,What should a complete beginner understand about seller ratings before trying anything?,,Simulated editorial prompt
+2576,2024-04-16,Historical events and internet reactions,open-source supply-chain security,How did different online communities react to XZ Utils backdoor discovery?,XZ Utils backdoor discovery,Simulated editorial prompt
+2577,2012-09-10,Programming community questions,version control,What would you tell someone who was worried about the risks of version control?,,Simulated editorial prompt
+2578,2006-01-07,Search engines before social media,search result quality,Has anyone here had to deal with search result quality? What did you learn from it?,,Simulated editorial prompt
+2579,2017-07-05,Wi-Fi adoption,wireless interference,Did anyone find a reliable way to explain wireless interference to nontechnical friends?,,Simulated editorial prompt

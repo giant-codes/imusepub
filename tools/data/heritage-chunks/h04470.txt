@@ -1,0 +1,30 @@
+4470,2017-10-19,Peer-to-peer file sharing,copyright questions,Is there a simple way to describe copyright questions to someone new?,,Simulated editorial prompt
+4471,2010-03-17,Wi-Fi adoption,router passwords,Is there a good way to check whether your approach to router passwords is actually working?,,Simulated editorial prompt
+4472,2020-06-02,Historical events and internet reactions,remote work security,What were people getting wrong about COVID-19 pandemic response when the news first broke?,COVID-19 pandemic response,Simulated editorial prompt
+4473,2010-01-14,Smart contracts and DeFi,oracle failures,How could someone check claims about oracle failures without trusting rumors?,,Simulated editorial prompt
+4474,2003-09-21,Remote work technology,VPN access,"If you were documenting VPN access for future readers, what details would you preserve?",,Simulated editorial prompt
+4475,2007-11-27,Internet censorship history,content filters,How do you tell good content filters advice from bad?,,Simulated editorial prompt
+4476,2016-03-06,Children and the early internet,stranger contact,I'm new to stranger contact. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+4477,2003-03-01,Remote work technology,remote desktops,What changed your mind about remote desktops after you looked into it more closely?,,Simulated editorial prompt
+4478,2003-03-04,Cryptocurrency beginnings,Bitcoin whitepaper,How could someone check claims about Bitcoin whitepaper without trusting rumors?,,Simulated editorial prompt
+4479,2017-12-19,Phishing through the years,spoofed login pages,What would you tell someone who was worried about the risks of spoofed login pages?,,Simulated editorial prompt
+4480,2014-08-22,Historical events and internet reactions,server patching,Did Shellshock disclosure change how you thought about server patching?,Shellshock disclosure,Simulated editorial prompt
+4481,2016-07-03,Cybersecurity career paths,career changes,"If you had to explain career changes to a friend, where would you start?",,Simulated editorial prompt
+4482,2005-04-27,Cybersecurity career paths,career changes,What should a complete beginner understand about career changes before trying anything?,,Simulated editorial prompt
+4483,2020-04-29,Digital photography and metadata,photo ownership,"If you had to explain photo ownership to a friend, where would you start?",,Simulated editorial prompt
+4484,2011-01-05,Browser wars,browser updates,What is the part of browser updates that nobody explains properly?,,Simulated editorial prompt
+4485,2011-04-22,Virtualization and containers,VM backups,Did anyone find a reliable way to explain VM backups to nontechnical friends?,,Simulated editorial prompt
+4486,2015-05-17,Online advertising evolution,ad blockers,What does ad blockers actually change in practice?,,Simulated editorial prompt
+4487,2018-07-14,Software licensing and piracy,shareware,What are the biggest practical problems people run into with shareware?,,Simulated editorial prompt
+4488,2020-03-05,Historical events and internet reactions,online investment communities,How did different online communities react to GameStop trading surge?,GameStop trading surge,Simulated editorial prompt
+4489,2014-07-18,Security education and CTFs,writeups,How do you tell good writeups advice from bad?,,Simulated editorial prompt
+4490,2006-07-08,Mac computing evolution,file permissions,What are the most common mistakes people make with file permissions?,,Simulated editorial prompt
+4491,2008-07-18,Internet censorship history,content filters,Is there a good way to check whether your approach to content filters is actually working?,,Simulated editorial prompt
+4492,2006-03-18,Virtualization and containers,image updates,"If you had to explain image updates to a friend, where would you start?",,Simulated editorial prompt
+4493,2012-11-28,Gaming communities online,account theft,What are the biggest practical problems people run into with account theft?,,Simulated editorial prompt
+4494,2020-09-04,VoIP and internet calling,international calls,How could someone check claims about international calls without trusting rumors?,,Simulated editorial prompt
+4495,2017-01-03,AI before the deep learning boom,speech recognition,How do you tell good speech recognition advice from bad?,,Simulated editorial prompt
+4496,2017-02-10,Historical events and internet reactions,identity protection,What did Equifax breach disclosure teach us about identity protection?,Equifax breach disclosure,Simulated editorial prompt
+4497,2009-09-27,Shared hosting in the 2000s,control panels,Is there a simple way to describe control panels to someone new?,,Simulated editorial prompt
+4498,2014-02-14,IRC and chat history,private messages,What would you tell someone who was worried about the risks of private messages?,,Simulated editorial prompt
+4499,2003-05-19,OSINT and open-source research,public records,Has anyone here had to deal with public records? What did you learn from it?,,Simulated editorial prompt

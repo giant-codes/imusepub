@@ -1,0 +1,30 @@
+4950,2023-04-26,Browser wars,Internet Explorer,Is there a simple way to describe Internet Explorer to someone new?,,Simulated editorial prompt
+4951,2012-03-30,Mac computing evolution,software updates,What changed your mind about software updates after you looked into it more closely?,,Simulated editorial prompt
+4952,2017-05-11,Historical events and internet reactions,data protection,How should moderators handle rumors when an event like GDPR enforcement begins is still unfolding?,GDPR enforcement begins,Simulated editorial prompt
+4953,2006-12-25,Search engines before social media,search operators,How could someone check claims about search operators without trusting rumors?,,Simulated editorial prompt
+4954,2014-01-22,Wi-Fi adoption,guest access,What are the most common mistakes people make with guest access?,,Simulated editorial prompt
+4955,2016-09-06,Online marketplaces history,classified ads,Has anyone here had to deal with classified ads? What did you learn from it?,,Simulated editorial prompt
+4956,2010-12-09,Phishing through the years,browser warnings,Which common advice about browser warnings turned out to be misleading?,,Simulated editorial prompt
+4957,2004-04-02,Cryptography for ordinary users,encryption software,What were the biggest practical problems with encryption software at the time?,,Simulated editorial prompt
+4958,2023-05-08,Internet cafés and shared PCs,time-based billing,How do you tell good time-based billing advice from bad?,,Simulated editorial prompt
+4959,2018-03-07,Cloud computing adoption,shared responsibility,Which warning signs around shared responsibility should ordinary users pay attention to?,,Simulated editorial prompt
+4960,2010-06-09,Historical events and internet reactions,account security,What could researchers preserve from the first online discussions of PlayStation Network breach?,PlayStation Network breach,Simulated editorial prompt
+4961,2006-11-10,Cloud computing adoption,shared responsibility,How could someone check claims about shared responsibility without trusting rumors?,,Simulated editorial prompt
+4962,2019-07-19,Digital evidence preservation,timestamp accuracy,Is there a good way to check whether your approach to timestamp accuracy is actually working?,,Simulated editorial prompt
+4963,2007-02-05,iPhone security evolution,iPhone phishing,"If you were documenting iPhone phishing for future readers, what details would you preserve?",,Simulated editorial prompt
+4964,2020-08-14,Supply chain security,third-party access,What are the most common mistakes people make with third-party access?,,Simulated editorial prompt
+4965,2015-07-22,Web accessibility history,color contrast,What are the most common mistakes people make with color contrast?,,Simulated editorial prompt
+4966,2017-12-05,Gaming communities online,account theft,What would you tell someone who was worried about the risks of account theft?,,Simulated editorial prompt
+4967,2025-02-17,Computer repair and diagnostics,hardware replacement,What are the biggest practical problems people run into with hardware replacement?,,Simulated editorial prompt
+4968,2009-04-02,Historical events and internet reactions,digital currency,What did Bitcoin white paper teach us about digital currency?,Bitcoin white paper,Simulated editorial prompt
+4969,2024-10-23,Shared hosting in the 2000s,host support,What are the most common mistakes people make with host support?,,Simulated editorial prompt
+4970,2009-10-30,Modern AI and LLM safety,AI governance,What does AI governance actually change in practice?,,Simulated editorial prompt
+4971,2007-11-28,Identity theft recovery,password resets,What did people disagree about most when it came to password resets?,,Simulated editorial prompt
+4972,2008-01-16,Online harassment and safety,threat escalation,I'm new to threat escalation. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+4973,2017-10-29,Security education and CTFs,web security labs,What should a complete beginner understand about web security labs before trying anything?,,Simulated editorial prompt
+4974,2003-11-29,Online marketplaces history,refund policies,What were the biggest practical problems with refund policies at the time?,,Simulated editorial prompt
+4975,2015-11-30,MMORPG economies,virtual property,Is there a good way to check whether your approach to virtual property is actually working?,,Simulated editorial prompt
+4976,2005-03-02,Historical events and internet reactions,browser competition,What could researchers preserve from the first online discussions of Firefox 1.0 release?,Firefox 1.0 release,Simulated editorial prompt
+4977,2015-11-12,Two-factor authentication history,SMS codes,Are there any reliable resources for understanding SMS codes without all the hype?,,Simulated editorial prompt
+4978,2005-08-10,Card security awareness,payment disputes,What's one practical improvement you'd recommend for someone worried about payment disputes?,,Simulated editorial prompt
+4979,2012-04-25,Public digital infrastructure,procurement security,What did people disagree about most when it came to procurement security?,,Simulated editorial prompt

@@ -1,0 +1,30 @@
+2490,2004-06-05,Cryptography for ordinary users,encryption software,Has anyone here had to deal with encryption software? What did you learn from it?,,Simulated editorial prompt
+2491,2017-06-04,PHP and MySQL history,database indexes,Did anyone find a reliable way to explain database indexes to nontechnical friends?,,Simulated editorial prompt
+2492,2011-11-07,Computer repair and diagnostics,disk errors,Which warning signs around disk errors should ordinary users pay attention to?,,Simulated editorial prompt
+2493,2019-12-18,Remote work technology,remote desktops,What's one practical improvement you'd recommend for someone worried about remote desktops?,,Simulated editorial prompt
+2494,2006-09-13,Peer-to-peer file sharing,Napster alternatives,If you were documenting Napster alternatives for future readers, what details would you preserve?,,Simulated editorial prompt
+2495,2015-01-06,Online marketplaces history,auction websites,Why did auction websites become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2496,2011-01-11,Historical events and internet reactions,source verification,What follow-up developments should people watch after WikiLeaks diplomatic cables publication?,WikiLeaks diplomatic cables publication,Simulated editorial prompt
+2497,2022-04-26,Social networks emerging,friend requests,What were the biggest practical problems with friend requests at the time?,,Simulated editorial prompt
+2498,2008-03-18,Software licensing and piracy,open-source licenses,Which common advice about open-source licenses turned out to be misleading?,,Simulated editorial prompt
+2499,2016-05-19,Smartphone app ecosystems,mobile backups,What should a complete beginner understand about mobile backups before trying anything?,,Simulated editorial prompt
+2500,2024-11-25,Historical events and internet reactions,election information integrity,What would have been the most responsible way for online forums to cover US presidential election?,US presidential election,Simulated editorial prompt
+2501,2023-05-30,Digital photography and metadata,geotagging,What would you tell someone who was worried about the risks of geotagging?,,Simulated editorial prompt
+2502,2005-04-04,Open source communities,maintainer burnout,Has anyone here had to deal with maintainer burnout? What did you learn from it?,,Simulated editorial prompt
+2503,2018-01-19,Online identity and pseudonyms,online personas,Did anyone find a reliable way to explain online personas to nontechnical friends?,,Simulated editorial prompt
+2504,2013-07-15,Firewall and home network basics,rule maintenance,Which warning signs around rule maintenance should ordinary users pay attention to?,,Simulated editorial prompt
+2505,2021-09-29,RSS and syndication,full-text feeds,What's one practical improvement you'd recommend for someone worried about full-text feeds?,,Simulated editorial prompt
+2506,2009-11-28,Cybercrime history and prevention,victim support,If you were documenting victim support for future readers, what details would you preserve?,,Simulated editorial prompt
+2507,2017-10-22,Historical events and internet reactions,identity protection,Did Equifax breach disclosure change how you thought about identity protection?,Equifax breach disclosure,Simulated editorial prompt
+2508,2011-04-08,Gaming communities online,guild moderation,Why did guild moderation become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2509,2020-06-03,Internet resilience,service status pages,What were the biggest practical problems with service status pages at the time?,,Simulated editorial prompt
+2510,2006-12-03,Browser security developments,HTTPS adoption,Which common advice about HTTPS adoption turned out to be misleading?,,Simulated editorial prompt
+2511,2014-03-25,Children and the early internet,family computers,What should a complete beginner understand about family computers before trying anything?,,Simulated editorial prompt
+2512,2019-10-16,Digital legacy and preservation,abandoned websites,What would you tell someone who was worried about the risks of abandoned websites?,,Simulated editorial prompt
+2513,2008-11-12,Historical events and internet reactions,online banking trust,Which sources were most useful for understanding global financial crisis at the time?,global financial crisis,Simulated editorial prompt
+2514,2022-11-13,Password practices over time,credential leaks,Has anyone here had to deal with credential leaks? What did you learn from it?,,Simulated editorial prompt
+2515,2012-06-06,Search engines before social media,ranking changes,Did anyone find a reliable way to explain ranking changes to nontechnical friends?,,Simulated editorial prompt
+2516,2016-09-25,Online advertising evolution,banner ads,Which warning signs around banner ads should ordinary users pay attention to?,,Simulated editorial prompt
+2517,2010-02-16,Bug bounty programs,responsible disclosure,What's one practical improvement you'd recommend for someone worried about responsible disclosure?,,Simulated editorial prompt
+2518,2018-11-06,Certificate authorities and HTTPS,SSL certificates,If you were documenting SSL certificates for future readers, what details would you preserve?,,Simulated editorial prompt
+2519,2023-02-12,Online news verification,fact checking,Why did fact checking become such a big topic, and what were people getting wrong?,,Simulated editorial prompt

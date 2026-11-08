@@ -1,0 +1,30 @@
+1800,2008-04-05,Computer repair and diagnostics,disk errors,Which common advice about disk errors turned out to be misleading?,,Simulated editorial prompt
+1801,2016-02-07,Consumer rights online,warranty claims,What should a complete beginner understand about warranty claims before trying anything?,,Simulated editorial prompt
+1802,2020-06-25,Historical events and internet reactions,online investment communities,What would have been the most responsible way for online forums to cover GameStop trading surge?,GameStop trading surge,Simulated editorial prompt
+1803,2011-04-21,Early web design,table layouts,What were the biggest practical problems with table layouts at the time?,,Simulated editorial prompt
+1804,2006-09-15,IRC and chat history,IRC bots,Has anyone here had to deal with IRC bots? What did you learn from it?,,Simulated editorial prompt
+1805,2024-10-06,Crypto exchange security,asset custody,What would you tell someone who was worried about the risks of asset custody?,,Simulated editorial prompt
+1806,2013-08-25,Technology and disability access,subtitles,Did anyone find a reliable way to explain subtitles to nontechnical friends?,,Simulated editorial prompt
+1807,2009-01-30,Online education beginnings,open courseware,What did people disagree about most when it came to open courseware?,,Simulated editorial prompt
+1808,2017-12-16,Historical events and internet reactions,identity protection,"If you were explaining Equifax breach disclosure to someone who missed the news, where would you start?",Equifax breach disclosure,Simulated editorial prompt
+1809,2012-11-13,Shared hosting in the 2000s,error logs,Which common advice about error logs turned out to be misleading?,,Simulated editorial prompt
+1810,2005-02-25,Digital evidence preservation,file hashes,What should a complete beginner understand about file hashes before trying anything?,,Simulated editorial prompt
+1811,2019-06-29,Remote work technology,VPN access,What were the biggest practical problems with VPN access at the time?,,Simulated editorial prompt
+1812,2007-05-27,Cryptography for ordinary users,file encryption,Has anyone here had to deal with file encryption? What did you learn from it?,,Simulated editorial prompt
+1813,2021-03-11,Social networks emerging,friend requests,What would you tell someone who was worried about the risks of friend requests?,,Simulated editorial prompt
+1814,2010-11-24,Security operations teams,log monitoring,Did anyone find a reliable way to explain log monitoring to nontechnical friends?,,Simulated editorial prompt
+1815,2015-12-28,Historical events and internet reactions,ransomware preparedness,What questions about ransomware preparedness did WannaCry ransomware outbreak leave unanswered?,WannaCry ransomware outbreak,Simulated editorial prompt
+1816,2003-05-16,Mobile phones before smartphones,SIM cards,What did people disagree about most when it came to SIM cards?,,Simulated editorial prompt
+1817,2018-08-19,Website community growth,member retention,"If you were documenting member retention for future readers, what details would you preserve?",,Simulated editorial prompt
+1818,2008-12-22,Future internet debates,open protocols,Which common advice about open protocols turned out to be misleading?,,Simulated editorial prompt
+1819,2014-10-15,Card security awareness,transaction monitoring,What should a complete beginner understand about transaction monitoring before trying anything?,,Simulated editorial prompt
+1820,2022-01-29,Identity theft recovery,police reports,What were the biggest practical problems with police reports at the time?,,Simulated editorial prompt
+1821,2006-06-19,Historical events and internet reactions,national cyber resilience,What could researchers preserve from the first online discussions of Estonia cyberattacks?,Estonia cyberattacks,Simulated editorial prompt
+1822,2011-09-07,Online marketplaces history,escrow warnings,Has anyone here had to deal with escrow warnings? What did you learn from it?,,Simulated editorial prompt
+1823,2023-09-21,Domain names and websites,subdomains,What would you tell someone who was worried about the risks of subdomains?,,Simulated editorial prompt
+1824,2016-05-14,Password practices over time,password education,Did anyone find a reliable way to explain password education to nontechnical friends?,,Simulated editorial prompt
+1825,2009-03-26,Digital legacy and preservation,long-term citations,What did people disagree about most when it came to long-term citations?,,Simulated editorial prompt
+1826,2017-03-08,Home routers and broadband,router configuration,"If you were documenting router configuration for future readers, what details would you preserve?",,Simulated editorial prompt
+1827,2004-08-28,Historical events and internet reactions,browser competition,Which technical details about Firefox 1.0 release were being misunderstood?,Firefox 1.0 release,Simulated editorial prompt
+1828,2013-12-02,Online advertising evolution,click fraud,Which common advice about click fraud turned out to be misleading?,,Simulated editorial prompt
+1829,2020-11-21,Computer hardware history,power supplies,What should a complete beginner understand about power supplies before trying anything?,,Simulated editorial prompt

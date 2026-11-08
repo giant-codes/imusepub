@@ -1,0 +1,30 @@
+2190,2019-10-04,Certificate authorities and HTTPS,HTTPS redirects,Has anyone here had to deal with HTTPS redirects? What did you learn from it?,,Simulated editorial prompt
+2191,2005-04-24,Domain names and websites,domain transfers,Did anyone find a reliable way to explain domain transfers to nontechnical friends?,,Simulated editorial prompt
+2192,2011-08-22,Security operations teams,log monitoring,Which warning signs around log monitoring should ordinary users pay attention to?,,Simulated editorial prompt
+2193,2022-02-12,E-commerce logistics,delivery disputes,What's one practical improvement you'd recommend for someone worried about delivery disputes?,,Simulated editorial prompt
+2194,2007-06-22,Darknet myths and realities,law enforcement research,"If you were documenting law enforcement research for future readers, what details would you preserve?",,Simulated editorial prompt
+2195,2014-06-26,Virtualization and containers,image updates,Why did image updates become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2196,2020-11-03,Cloud computing adoption,vendor lock-in,What were the biggest practical problems with vendor lock-in at the time?,,Simulated editorial prompt
+2197,2009-01-20,iPhone security evolution,device passcodes,Which common advice about device passcodes turned out to be misleading?,,Simulated editorial prompt
+2198,2023-08-18,Linux desktop adoption,Linux drivers,What should a complete beginner understand about Linux drivers before trying anything?,,Simulated editorial prompt
+2199,2006-10-30,Online harassment and safety,account blocking,What would you tell someone who was worried about the risks of account blocking?,,Simulated editorial prompt
+2200,2021-06-20,Historical events and internet reactions,critical infrastructure,Which technical details about Colonial Pipeline ransomware attack were being misunderstood?,Colonial Pipeline ransomware attack,Simulated editorial prompt
+2201,2012-05-27,Wi-Fi adoption,public hotspots,Has anyone here had to deal with public hotspots? What did you learn from it?,,Simulated editorial prompt
+2202,2018-02-15,RSS and syndication,feed spam,Did anyone find a reliable way to explain feed spam to nontechnical friends?,,Simulated editorial prompt
+2203,2010-09-11,Digital photography and metadata,metadata removal,Which warning signs around metadata removal should ordinary users pay attention to?,,Simulated editorial prompt
+2204,2004-09-21,Public digital infrastructure,government websites,What's one practical improvement you'd recommend for someone worried about government websites?,,Simulated editorial prompt
+2205,2021-06-27,Cryptography for ordinary users,encryption myths,"If you were documenting encryption myths for future readers, what details would you preserve?",,Simulated editorial prompt
+2206,2008-05-15,Windows XP everyday use,registry backups,Why did registry backups become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2207,2017-12-07,Website community growth,search discoverability,What were the biggest practical problems with search discoverability at the time?,,Simulated editorial prompt
+2208,2013-03-27,Android security evolution,security patches,Which common advice about security patches turned out to be misleading?,,Simulated editorial prompt
+2209,2005-09-22,Software licensing and piracy,freeware,What should a complete beginner understand about freeware before trying anything?,,Simulated editorial prompt
+2210,2019-05-22,Gaming communities online,game patches,What would you tell someone who was worried about the risks of game patches?,,Simulated editorial prompt
+2211,2010-12-10,Historical events and internet reactions,source verification,How should moderators handle rumors when an event like WikiLeaks diplomatic cables publication is still unfolding?,WikiLeaks diplomatic cables publication,Simulated editorial prompt
+2212,2007-03-19,Home routers and broadband,router resets,Has anyone here had to deal with router resets? What did you learn from it?,,Simulated editorial prompt
+2213,2024-04-02,Internet censorship history,regional censorship,Did anyone find a reliable way to explain regional censorship to nontechnical friends?,,Simulated editorial prompt
+2214,2011-04-12,Digital evidence preservation,metadata analysis,Which warning signs around metadata analysis should ordinary users pay attention to?,,Simulated editorial prompt
+2215,2020-08-20,Children and the early internet,digital literacy,What's one practical improvement you'd recommend for someone worried about digital literacy?,,Simulated editorial prompt
+2216,2009-09-27,Online marketplaces history,refund policies,"If you were documenting refund policies for future readers, what details would you preserve?",,Simulated editorial prompt
+2217,2016-10-30,Computer repair and diagnostics,memory tests,Why did memory tests become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2218,2022-09-23,Social networks emerging,Facebook beginnings,What were the biggest practical problems with Facebook beginnings at the time?,,Simulated editorial prompt
+2219,2013-01-12,Two-factor authentication history,login alerts,Which common advice about login alerts turned out to be misleading?,,Simulated editorial prompt

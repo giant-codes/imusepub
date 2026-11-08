@@ -1,0 +1,30 @@
+2070,2005-10-24,Internet resilience,backup connectivity,Did anyone find a reliable way to explain backup connectivity to nontechnical friends?,,Simulated editorial prompt
+2071,2014-06-29,Shared hosting in the 2000s,control panels,Which warning signs around control panels should ordinary users pay attention to?,,Simulated editorial prompt
+2072,2023-11-25,Smart contracts and DeFi,token scams,What's one practical improvement you'd recommend for someone worried about token scams?,,Simulated editorial prompt
+2073,2009-08-20,Online identity and pseudonyms,screen names,"If you were documenting screen names for future readers, what details would you preserve?",,Simulated editorial prompt
+2074,2016-10-05,Email in the early web,email signatures,Why did email signatures become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2075,2004-02-20,MMORPG economies,guild banks,What were the biggest practical problems with guild banks at the time?,,Simulated editorial prompt
+2076,2016-07-12,Historical events and internet reactions,online political information,What lessons should website administrators take from Brexit referendum?,Brexit referendum,Simulated editorial prompt
+2077,2012-08-08,Online news verification,headline accuracy,Which common advice about headline accuracy turned out to be misleading?,,Simulated editorial prompt
+2078,2019-03-26,Cybersecurity career paths,home labs,What should a complete beginner understand about home labs before trying anything?,,Simulated editorial prompt
+2079,2006-12-30,Online misinformation and manipulation,rumor verification,What would you tell someone who was worried about the risks of rumor verification?,,Simulated editorial prompt
+2080,2021-05-05,Browser security developments,download warnings,Has anyone here had to deal with download warnings? What did you learn from it?,,Simulated editorial prompt
+2081,2008-04-19,AI before the deep learning boom,machine translation,Did anyone find a reliable way to explain machine translation to nontechnical friends?,,Simulated editorial prompt
+2082,2015-08-02,Certificate authorities and HTTPS,certificate transparency,Which warning signs around certificate transparency should ordinary users pay attention to?,,Simulated editorial prompt
+2083,2024-03-15,Domain names and websites,DNS propagation,What's one practical improvement you'd recommend for someone worried about DNS propagation?,,Simulated editorial prompt
+2084,2010-02-13,Security operations teams,SOC workflows,"If you were documenting SOC workflows for future readers, what details would you preserve?",,Simulated editorial prompt
+2085,2013-09-29,E-commerce logistics,shipping tracking,Why did shipping tracking become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2086,2005-06-04,Darknet myths and realities,hidden-service discovery,What were the biggest practical problems with hidden-service discovery at the time?,,Simulated editorial prompt
+2087,2020-04-03,Virtualization and containers,resource limits,Which common advice about resource limits turned out to be misleading?,,Simulated editorial prompt
+2088,2017-11-24,Cloud computing adoption,cloud billing,What should a complete beginner understand about cloud billing before trying anything?,,Simulated editorial prompt
+2089,2007-01-21,iPhone security evolution,iCloud backups,What would you tell someone who was worried about the risks of iCloud backups?,,Simulated editorial prompt
+2090,2018-05-16,Historical events and internet reactions,social media data,Was the public reaction to Cambridge Analytica reporting justified, or was something important being overlooked?,Cambridge Analytica reporting,Simulated editorial prompt
+2091,2019-12-13,Linux desktop adoption,shell commands,Has anyone here had to deal with shell commands? What did you learn from it?,,Simulated editorial prompt
+2092,2004-10-17,Online harassment and safety,victim support,Did anyone find a reliable way to explain victim support to nontechnical friends?,,Simulated editorial prompt
+2093,2021-09-27,Wi-Fi adoption,WPA upgrades,Which warning signs around WPA upgrades should ordinary users pay attention to?,,Simulated editorial prompt
+2094,2009-05-30,RSS and syndication,feed discovery,What's one practical improvement you'd recommend for someone worried about feed discovery?,,Simulated editorial prompt
+2095,2014-12-06,Digital photography and metadata,EXIF data,"If you were documenting EXIF data for future readers, what details would you preserve?",,Simulated editorial prompt
+2096,2023-06-08,Public digital infrastructure,e-government security,Why did e-government security become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2097,2011-03-25,Cryptography for ordinary users,key backups,What were the biggest practical problems with key backups at the time?,,Simulated editorial prompt
+2098,2006-09-24,Windows XP everyday use,device drivers,Which common advice about device drivers turned out to be misleading?,,Simulated editorial prompt
+2099,2018-08-12,Website community growth,member onboarding,What should a complete beginner understand about member onboarding before trying anything?,,Simulated editorial prompt

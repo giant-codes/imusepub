@@ -1,0 +1,30 @@
+2430,2005-12-19,Computer repair and diagnostics,overheating,What would you tell someone who was worried about the risks of overheating?,,Simulated editorial prompt
+2431,2016-01-27,Digital legacy and preservation,software emulation,Has anyone here had to deal with software emulation? What did you learn from it?,,Simulated editorial prompt
+2432,2010-04-07,Open web standards,CSS evolution,Did anyone find a reliable way to explain CSS evolution to nontechnical friends?,,Simulated editorial prompt
+2433,2021-06-05,Internet resilience,disaster recovery,Which warning signs around disaster recovery should ordinary users pay attention to?,,Simulated editorial prompt
+2434,2007-02-05,Smartphone app ecosystems,push notifications,What's one practical improvement you'd recommend for someone worried about push notifications?,,Simulated editorial prompt
+2435,2018-04-27,Privacy tools before smartphones,private browsing,If you were documenting private browsing for future readers, what details would you preserve?,,Simulated editorial prompt
+2436,2014-10-20,Historical events and internet reactions,viral campaigns,How did different online communities react to Ice Bucket Challenge?,Ice Bucket Challenge,Simulated editorial prompt
+2437,2004-07-21,Usenet and newsgroups,newsgroup etiquette,Why did newsgroup etiquette become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2438,2019-07-08,Mac computing evolution,Mac malware,What were the biggest practical problems with Mac malware at the time?,,Simulated editorial prompt
+2439,2011-02-14,Online identity and pseudonyms,forum aliases,Which common advice about forum aliases turned out to be misleading?,,Simulated editorial prompt
+2440,2020-10-13,Cryptocurrency beginnings,private keys,What should a complete beginner understand about private keys before trying anything?,,Simulated editorial prompt
+2441,2006-03-14,ATM and payment terminal safety,PIN privacy,What would you tell someone who was worried about the risks of PIN privacy?,,Simulated editorial prompt
+2442,2015-09-01,Historical events and internet reactions,privacy and breaches,What could researchers preserve from the first online discussions of Ashley Madison data breach?,Ashley Madison data breach,Simulated editorial prompt
+2443,2009-01-14,Data breaches and notifications,credit monitoring,Has anyone here had to deal with credit monitoring? What did you learn from it?,,Simulated editorial prompt
+2444,2022-10-02,Search engines before social media,link directories,Did anyone find a reliable way to explain link directories to nontechnical friends?,,Simulated editorial prompt
+2445,2008-11-25,E-commerce logistics,seller reputation,Which warning signs around seller reputation should ordinary users pay attention to?,,Simulated editorial prompt
+2446,2017-04-27,Gaming communities online,game servers,What's one practical improvement you'd recommend for someone worried about game servers?,,Simulated editorial prompt
+2447,2012-08-28,RSS and syndication,feed validation,If you were documenting feed validation for future readers, what details would you preserve?,,Simulated editorial prompt
+2448,2024-01-25,Android security evolution,Play Protect,Why did Play Protect become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2449,2010-06-30,Online marketplaces history,shipping scams,What were the biggest practical problems with shipping scams at the time?,,Simulated editorial prompt
+2450,2023-06-26,Historical events and internet reactions,third-party data security,How much of the initial reporting about MOVEit Transfer vulnerability disclosures was actually confirmed?,MOVEit Transfer vulnerability disclosures,Simulated editorial prompt
+2451,2005-05-25,Online education beginnings,study groups,Which common advice about study groups turned out to be misleading?,,Simulated editorial prompt
+2452,2018-09-03,Podcasting origins,episode transcripts,What should a complete beginner understand about episode transcripts before trying anything?,,Simulated editorial prompt
+2453,2013-05-30,Online news verification,rumor chains,What would you tell someone who was worried about the risks of rumor chains?,,Simulated editorial prompt
+2454,2021-11-22,Password practices over time,password reuse,Has anyone here had to deal with password reuse? What did you learn from it?,,Simulated editorial prompt
+2455,2007-09-06,Security education and CTFs,beginner challenges,Did anyone find a reliable way to explain beginner challenges to nontechnical friends?,,Simulated editorial prompt
+2456,2013-10-12,Historical events and internet reactions,dark-web marketplace history,Were there early warning signs before Silk Road takedown became widely discussed?,Silk Road takedown,Simulated editorial prompt
+2457,2011-07-04,Tor and anonymity research,onion routing,Which warning signs around onion routing should ordinary users pay attention to?,,Simulated editorial prompt
+2458,2023-04-11,Home routers and broadband,router configuration,What's one practical improvement you'd recommend for someone worried about router configuration?,,Simulated editorial prompt
+2459,2004-11-18,Consumer rights online,platform appeals,If you were documenting platform appeals for future readers, what details would you preserve?,,Simulated editorial prompt

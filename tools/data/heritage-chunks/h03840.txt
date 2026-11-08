@@ -1,0 +1,30 @@
+3840,2015-08-31,Historical events and internet reactions,privacy and breaches,What would have been the most responsible way for online forums to cover Ashley Madison data breach?,Ashley Madison data breach,Simulated editorial prompt
+3841,2020-03-01,Git and version control,release tags,What does release tags actually change in practice?,,Simulated editorial prompt
+3842,2015-07-23,Two-factor authentication history,recovery planning,Has anyone here dealt with recovery planning? What did you learn the hard way?,,Simulated editorial prompt
+3843,2009-07-10,Wi-Fi adoption,public hotspots,"Why did public hotspots become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+3844,2013-07-13,Digital evidence preservation,metadata analysis,What are the biggest practical problems people run into with metadata analysis?,,Simulated editorial prompt
+3845,2016-08-06,Android security evolution,backup options,Is there a simple way to describe backup options to someone new?,,Simulated editorial prompt
+3846,2006-01-29,Cybersecurity career paths,remote work,What is the part of remote work that nobody explains properly?,,Simulated editorial prompt
+3847,2008-05-21,Forum culture and moderation,sticky threads,What does sticky threads actually change in practice?,,Simulated editorial prompt
+3848,2025-02-21,Historical events and internet reactions,open-source supply-chain security,What were the practical consequences of XZ Utils backdoor discovery for everyday users?,XZ Utils backdoor discovery,Simulated editorial prompt
+3849,2023-05-05,AI before the deep learning boom,automation ethics,"If you had to explain automation ethics to a friend, where would you start?",,Simulated editorial prompt
+3850,2015-03-23,Web accessibility history,alt text,Is there a simple way to describe alt text to someone new?,,Simulated editorial prompt
+3851,2005-11-26,Firewall and home network basics,personal firewalls,How could someone check claims about personal firewalls without trusting rumors?,,Simulated editorial prompt
+3852,2022-06-26,Tor and anonymity research,exit nodes,Is there a good way to check whether your approach to exit nodes is actually working?,,Simulated editorial prompt
+3853,2014-07-23,Web accessibility history,alt text,How could someone check claims about alt text without trusting rumors?,,Simulated editorial prompt
+3854,2011-10-20,Technology and disability access,alternative text,Is there a good way to check whether your approach to alternative text is actually working?,,Simulated editorial prompt
+3855,2017-05-05,Cybersecurity career paths,remote work,What are the biggest practical problems people run into with remote work?,,Simulated editorial prompt
+3856,2016-02-25,Historical events and internet reactions,privacy and breaches,"Was the public reaction to Ashley Madison data breach justified, or was something important being overlooked?",Ashley Madison data breach,Simulated editorial prompt
+3857,2022-07-20,Online banking adoption,fraud disputes,What changed your mind about fraud disputes after you looked into it more closely?,,Simulated editorial prompt
+3858,2008-10-18,Security operations teams,detection engineering,Which common advice about detection engineering turned out to be misleading?,,Simulated editorial prompt
+3859,2015-03-09,Forum culture and moderation,reputation points,What are the biggest practical problems people run into with reputation points?,,Simulated editorial prompt
+3860,2024-08-20,E-commerce logistics,online ordering,"Why do people disagree so much about online ordering, and which arguments hold up?",,Simulated editorial prompt
+3861,2009-10-11,Video sharing and streaming,live streaming,"Why do people disagree so much about live streaming, and which arguments hold up?",,Simulated editorial prompt
+3862,2008-06-03,Podcasting origins,audience feedback,Is there a simple way to describe audience feedback to someone new?,,Simulated editorial prompt
+3863,2010-05-31,Identity theft recovery,credit monitoring,What's one practical improvement you'd recommend for someone worried about credit monitoring?,,Simulated editorial prompt
+3864,2015-02-11,Historical events and internet reactions,server patching,What follow-up developments should people watch after Shellshock disclosure?,Shellshock disclosure,Simulated editorial prompt
+3865,2009-08-17,Computer hardware history,hardware diagnostics,Is there a simple way to describe hardware diagnostics to someone new?,,Simulated editorial prompt
+3866,2020-01-27,Search engines before social media,duplicate pages,What did people disagree about most when it came to duplicate pages?,,Simulated editorial prompt
+3867,2003-03-19,Web accessibility history,link labels,What would you tell someone who was worried about the risks of link labels?,,Simulated editorial prompt
+3868,2015-12-16,Darknet myths and realities,darknet terminology,Is there a simple way to describe darknet terminology to someone new?,,Simulated editorial prompt
+3869,2024-06-05,Open source communities,mailing list debates,What should a complete beginner understand about mailing list debates before trying anything?,,Simulated editorial prompt

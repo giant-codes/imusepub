@@ -1,0 +1,30 @@
+4110,2019-08-19,IRC and chat history,channel takeovers,What are the most common mistakes people make with channel takeovers?,,Simulated editorial prompt
+4111,2025-04-05,Cryptocurrency beginnings,block confirmations,What's one practical improvement you'd recommend for someone worried about block confirmations?,,Simulated editorial prompt
+4112,2020-01-21,Historical events and internet reactions,health information online,What questions about health information online did first reports of novel coronavirus leave unanswered?,first reports of novel coronavirus,Simulated editorial prompt
+4113,2012-04-24,Online education beginnings,distance learning,Is there a simple way to describe distance learning to someone new?,,Simulated editorial prompt
+4114,2005-07-03,Cybercrime history and prevention,research ethics,What are the biggest practical problems people run into with research ethics?,,Simulated editorial prompt
+4115,2022-11-06,Open source communities,maintainer burnout,"Why did maintainer burnout become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+4116,2008-05-08,Gaming communities online,digital purchases,What did people disagree about most when it came to digital purchases?,,Simulated editorial prompt
+4117,2023-03-10,Virtualization and containers,resource limits,How do you tell good resource limits advice from bad?,,Simulated editorial prompt
+4118,2022-09-18,Video sharing and streaming,upload limits,What is the part of upload limits that nobody explains properly?,,Simulated editorial prompt
+4119,2003-07-18,Online education beginnings,study groups,Did anyone find a reliable way to explain study groups to nontechnical friends?,,Simulated editorial prompt
+4120,2016-12-27,Historical events and internet reactions,identity protection,How should moderators handle rumors when an event like Equifax breach disclosure is still unfolding?,Equifax breach disclosure,Simulated editorial prompt
+4121,2024-08-22,Online marketplaces history,classified ads,What were the biggest practical problems with classified ads at the time?,,Simulated editorial prompt
+4122,2006-08-25,Privacy of public records,property records,Has anyone here dealt with property records? What did you learn the hard way?,,Simulated editorial prompt
+4123,2015-10-28,Firewall and home network basics,rule maintenance,How could someone check claims about rule maintenance without trusting rumors?,,Simulated editorial prompt
+4124,2009-08-05,Early web design,Java applets,What are the most common mistakes people make with Java applets?,,Simulated editorial prompt
+4125,2013-10-18,Online news verification,image provenance,Which warning signs around image provenance should ordinary users pay attention to?,,Simulated editorial prompt
+4126,2010-12-24,Future internet debates,post-quantum security,What should a complete beginner understand about post-quantum security before trying anything?,,Simulated editorial prompt
+4127,2004-04-10,Open web standards,accessibility standards,What is the part of accessibility standards that nobody explains properly?,,Simulated editorial prompt
+4128,2021-03-13,Historical events and internet reactions,platform account security,What lessons should website administrators take from Twitter account takeover?,Twitter account takeover,Simulated editorial prompt
+4129,2022-08-12,Peer-to-peer file sharing,Napster alternatives,What's one practical improvement you'd recommend for someone worried about Napster alternatives?,,Simulated editorial prompt
+4130,2010-05-12,Online education beginnings,digital libraries,Did anyone find a reliable way to explain digital libraries to nontechnical friends?,,Simulated editorial prompt
+4131,2014-11-25,Shared hosting in the 2000s,hosting limits,"If you had to explain hosting limits to a friend, where would you start?",,Simulated editorial prompt
+4132,2003-01-15,Cryptography for ordinary users,key backups,Which warning signs around key backups should ordinary users pay attention to?,,Simulated editorial prompt
+4133,2012-10-11,Online education beginnings,peer feedback,What are the most common mistakes people make with peer feedback?,,Simulated editorial prompt
+4134,2018-07-16,Early digital payments,PayPal adoption,I'm new to PayPal adoption. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+4135,2025-03-24,Data breaches and notifications,regulatory reporting,What were the biggest practical problems with regulatory reporting at the time?,,Simulated editorial prompt
+4136,2005-11-22,Historical events and internet reactions,video sharing,How did different online communities react to YouTube launch?,YouTube launch,Simulated editorial prompt
+4137,2003-10-03,RSS and syndication,Atom feeds,Which warning signs around Atom feeds should ordinary users pay attention to?,,Simulated editorial prompt
+4138,2020-12-29,Early digital payments,merchant fraud prevention,"Why did merchant fraud prevention become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+4139,2023-11-28,Virtualization and containers,VM backups,I'm new to VM backups. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt

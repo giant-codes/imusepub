@@ -1,0 +1,30 @@
+3030,2014-09-22,Instant messaging history,buddy lists,Which common advice about buddy lists turned out to be misleading?,,Simulated editorial prompt
+3031,2020-11-04,Consumer rights online,warranty claims,What should a complete beginner understand about warranty claims before trying anything?,,Simulated editorial prompt
+3032,2006-03-24,Wi-Fi adoption,network names,What would you tell someone who was worried about the risks of network names?,,Simulated editorial prompt
+3033,2016-03-11,Historical events and internet reactions,device encryption,How much of the initial reporting about Apple FBI encryption dispute was actually confirmed?,Apple FBI encryption dispute,Simulated editorial prompt
+3034,2010-07-15,Video sharing and streaming,video codecs,Has anyone here had to deal with video codecs? What did you learn from it?,,Simulated editorial prompt
+3035,2023-04-07,Domain names and websites,registrar security,Did anyone find a reliable way to explain registrar security to nontechnical friends?,,Simulated editorial prompt
+3036,2009-05-27,Crypto exchange security,exchange insolvency,Which warning signs around exchange insolvency should ordinary users pay attention to?,,Simulated editorial prompt
+3037,2017-08-12,Website community growth,community guidelines,What's one practical improvement you'd recommend for someone worried about community guidelines?,,Simulated editorial prompt
+3038,2012-01-03,Digital evidence preservation,metadata analysis,If you were documenting metadata analysis for future readers, what details would you preserve?,,Simulated editorial prompt
+3039,2005-11-02,Card security awareness,transaction monitoring,Why did transaction monitoring become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+3040,2013-10-22,Historical events and internet reactions,dark-web marketplace history,What questions about dark-web marketplace history did Silk Road takedown leave unanswered?,Silk Road takedown,Simulated editorial prompt
+3041,2013-06-28,Email in the early web,email viruses,What were the biggest practical problems with email viruses at the time?,,Simulated editorial prompt
+3042,2022-02-09,Firewall and home network basics,inbound traffic,Which common advice about inbound traffic turned out to be misleading?,,Simulated editorial prompt
+3043,2007-08-22,Password practices over time,shared passwords,What should a complete beginner understand about shared passwords before trying anything?,,Simulated editorial prompt
+3044,2015-12-02,Online education beginnings,study groups,What would you tell someone who was worried about the risks of study groups?,,Simulated editorial prompt
+3045,2010-12-07,Historical events and internet reactions,source verification,What were the practical consequences of WikiLeaks diplomatic cables publication for everyday users?,WikiLeaks diplomatic cables publication,Simulated editorial prompt
+3046,2016-10-27,RSS and syndication,content attribution,Has anyone here had to deal with content attribution? What did you learn from it?,,Simulated editorial prompt
+3047,2004-12-06,Public digital infrastructure,digital identity,Did anyone find a reliable way to explain digital identity to nontechnical friends?,,Simulated editorial prompt
+3048,2021-01-13,Software licensing and piracy,open-source licenses,Which warning signs around open-source licenses should ordinary users pay attention to?,,Simulated editorial prompt
+3049,2010-02-16,Open web standards,web APIs,What's one practical improvement you'd recommend for someone worried about web APIs?,,Simulated editorial prompt
+3050,2018-07-25,Gaming communities online,voice chat,If you were documenting voice chat for future readers, what details would you preserve?,,Simulated editorial prompt
+3051,2011-05-28,Historical events and internet reactions,account security,Why did PlayStation Network breach become such a big topic, and what were people getting wrong?,,PlayStation Network breach,Simulated editorial prompt
+3052,2008-01-17,Early internet culture,web rings,What were the biggest practical problems with web rings at the time?,,Simulated editorial prompt
+3053,2023-09-09,Online harassment and safety,cyberbullying,Which common advice about cyberbullying turned out to be misleading?,,Simulated editorial prompt
+3054,2017-04-15,Computer hardware history,hard drives,What should a complete beginner understand about hard drives before trying anything?,,Simulated editorial prompt
+3055,2014-02-25,Mobile phones before smartphones,SMS scams,What would you tell someone who was worried about the risks of SMS scams?,,Simulated editorial prompt
+3056,2019-04-19,Historical events and internet reactions,viral misinformation,What could researchers preserve from the first online discussions of Notre-Dame cathedral fire?,Notre-Dame cathedral fire,Simulated editorial prompt
+3057,2020-06-06,Cloud computing adoption,data regions,Has anyone here had to deal with data regions? What did you learn from it?,,Simulated editorial prompt
+3058,2011-08-18,Search engines before social media,search operators,Did anyone find a reliable way to explain search operators to nontechnical friends?,,Simulated editorial prompt
+3059,2019-04-09,Web accessibility history,captioned media,Which warning signs around captioned media should ordinary users pay attention to?,,Simulated editorial prompt

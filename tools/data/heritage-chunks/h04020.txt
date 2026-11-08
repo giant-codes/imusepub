@@ -1,0 +1,30 @@
+4020,2014-01-12,Wi-Fi adoption,wireless range,What should a complete beginner understand about wireless range before trying anything?,,Simulated editorial prompt
+4021,2003-07-27,Backup and storage history,external drives,Has anyone here dealt with external drives? What did you learn the hard way?,,Simulated editorial prompt
+4022,2016-11-03,Dial-up and broadband transition,DSL upgrades,What would you tell someone who was worried about the risks of DSL upgrades?,,Simulated editorial prompt
+4023,2009-05-27,Computer repair and diagnostics,diagnostic logs,What changed your mind about diagnostic logs after you looked into it more closely?,,Simulated editorial prompt
+4024,2023-05-22,Historical events and internet reactions,open-source supply-chain security,What could researchers preserve from the first online discussions of XZ Utils backdoor discovery?,XZ Utils backdoor discovery,Simulated editorial prompt
+4025,2016-03-31,Feature phone internet,data charges,"Why do people disagree so much about data charges, and which arguments hold up?",,Simulated editorial prompt
+4026,2008-04-28,Forum culture and moderation,ban appeals,What's one practical improvement you'd recommend for someone worried about ban appeals?,,Simulated editorial prompt
+4027,2005-11-05,Feature phone internet,small-screen design,How do you tell good small-screen design advice from bad?,,Simulated editorial prompt
+4028,2012-05-21,Dial-up and broadband transition,connection drops,How do you tell good connection drops advice from bad?,,Simulated editorial prompt
+4029,2004-04-24,Online marketplaces history,seller verification,What does seller verification actually change in practice?,,Simulated editorial prompt
+4030,2017-06-13,Certificate authorities and HTTPS,key management,How do you tell good key management advice from bad?,,Simulated editorial prompt
+4031,2011-10-07,Internet cafés and shared PCs,computer maintenance,"If you were documenting computer maintenance for future readers, what details would you preserve?",,Simulated editorial prompt
+4032,2006-07-24,Historical events and internet reactions,connected gaming,Did Wii launch expose any weaknesses in the way people share news online?,Wii launch,Simulated editorial prompt
+4033,2014-03-09,Cybersecurity career paths,interviews,Has anyone here dealt with interviews? What did you learn the hard way?,,Simulated editorial prompt
+4034,2016-05-10,Smart contracts and DeFi,token scams,"If you had to explain token scams to a friend, where would you start?",,Simulated editorial prompt
+4035,2009-05-01,Public digital infrastructure,procurement security,How could someone check claims about procurement security without trusting rumors?,,Simulated editorial prompt
+4036,2009-03-24,Internet governance,platform regulation,Has anyone here dealt with platform regulation? What did you learn the hard way?,,Simulated editorial prompt
+4037,2021-10-27,Cloud computing adoption,cloud storage,Has anyone here had to deal with cloud storage? What did you learn from it?,,Simulated editorial prompt
+4038,2013-10-19,Darknet myths and realities,research archives,"If you had to explain research archives to a friend, where would you start?",,Simulated editorial prompt
+4039,2010-07-14,Ransomware and extortion defense,victim support,Is there a good way to check whether your approach to victim support is actually working?,,Simulated editorial prompt
+4040,2008-04-17,Historical events and internet reactions,digital currency,What would have been the most responsible way for online forums to cover Bitcoin white paper?,Bitcoin white paper,Simulated editorial prompt
+4041,2016-06-21,Early web design,framesets,What did people disagree about most when it came to framesets?,,Simulated editorial prompt
+4042,2008-12-16,VoIP and internet calling,network latency,I'm new to network latency. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+4043,2010-05-25,Social networks emerging,community groups,How do you tell good community groups advice from bad?,,Simulated editorial prompt
+4044,2010-05-22,Future internet debates,decentralized web,"Why do people disagree so much about decentralized web, and which arguments hold up?",,Simulated editorial prompt
+4045,2016-03-17,RSS and syndication,Atom feeds,"If you had to explain Atom feeds to a friend, where would you start?",,Simulated editorial prompt
+4046,2007-03-08,Online misinformation and manipulation,community corrections,What's one practical improvement you'd recommend for someone worried about community corrections?,,Simulated editorial prompt
+4047,2011-09-28,Firewall and home network basics,open ports,How do you tell good open ports advice from bad?,,Simulated editorial prompt
+4048,2003-10-25,Historical events and internet reactions,email attachments,"Was the public reaction to Sobie email worm outbreak justified, or was something important being overlooked?",Sobie email worm outbreak,Simulated editorial prompt
+4049,2016-01-10,Forum culture and moderation,volunteer moderators,Which common advice about volunteer moderators turned out to be misleading?,,Simulated editorial prompt

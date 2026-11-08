@@ -1,0 +1,30 @@
+1980,2008-11-20,Historical events and internet reactions,online banking trust,Which technical details about global financial crisis were being misunderstood?,global financial crisis,Simulated editorial prompt
+1981,2015-08-19,Tor and anonymity research,browser fingerprinting,What would you tell someone who was worried about the risks of browser fingerprinting?,,Simulated editorial prompt
+1982,2006-01-11,Digital evidence preservation,forensic tools,Did anyone find a reliable way to explain forensic tools to nontechnical friends?,,Simulated editorial prompt
+1983,2021-02-15,Online news verification,fact checking,What did people disagree about most when it came to fact checking?,,Simulated editorial prompt
+1984,2004-11-04,Firewall and home network basics,outbound traffic,"If you were documenting outbound traffic for future readers, what details would you preserve?",,Simulated editorial prompt
+1985,2018-10-13,Data breaches and notifications,breach transparency,Which common advice about breach transparency turned out to be misleading?,,Simulated editorial prompt
+1986,2010-05-29,Usenet and newsgroups,binary groups,What should a complete beginner understand about binary groups before trying anything?,,Simulated editorial prompt
+1987,2004-07-12,Historical events and internet reactions,email privacy,What questions about email privacy did Gmail launch leave unanswered?,Gmail launch,Simulated editorial prompt
+1988,2013-06-18,Mobile phones before smartphones,contact transfers,What were the biggest practical problems with contact transfers at the time?,,Simulated editorial prompt
+1989,2022-10-08,Video sharing and streaming,copyright claims,Has anyone here had to deal with copyright claims? What did you learn from it?,,Simulated editorial prompt
+1990,2007-10-16,Workplace IT history,remote access,What would you tell someone who was worried about the risks of remote access?,,Simulated editorial prompt
+1991,2019-11-12,E-commerce logistics,shipping tracking,Did anyone find a reliable way to explain shipping tracking to nontechnical friends?,,Simulated editorial prompt
+1992,2005-06-29,Internet resilience,network monitoring,What did people disagree about most when it came to network monitoring?,,Simulated editorial prompt
+1993,2011-05-10,Historical events and internet reactions,account security,"If you were explaining PlayStation Network breach to someone who missed the news, where would you start?",PlayStation Network breach,Simulated editorial prompt
+1994,2009-03-14,Windows XP everyday use,Windows Firewall,Which common advice about Windows Firewall turned out to be misleading?,,Simulated editorial prompt
+1995,2020-07-22,Open source communities,project governance,What should a complete beginner understand about project governance before trying anything?,,Simulated editorial prompt
+1996,2006-08-06,Gaming communities online,LAN parties,What were the biggest practical problems with LAN parties at the time?,,Simulated editorial prompt
+1997,2023-12-11,Digital photography and metadata,camera phones,Has anyone here had to deal with camera phones? What did you learn from it?,,Simulated editorial prompt
+1998,2008-10-15,Historical events and internet reactions,browser security,How should moderators handle rumors when an event like Google Chrome launch is still unfolding?,Google Chrome launch,Simulated editorial prompt
+1999,2017-02-24,Online education beginnings,academic integrity,What would you tell someone who was worried about the risks of academic integrity?,,Simulated editorial prompt
+2000,2004-06-01,Cybersecurity career paths,career changes,Did anyone find a reliable way to explain career changes to nontechnical friends?,,Simulated editorial prompt
+2001,2015-12-19,Privacy of public records,property records,What did people disagree about most when it came to property records?,,Simulated editorial prompt
+2002,2021-04-26,Smart contracts and DeFi,governance votes,"If you were documenting governance votes for future readers, what details would you preserve?",,Simulated editorial prompt
+2003,2008-02-27,Search engines before social media,search result quality,Which common advice about search result quality turned out to be misleading?,,Simulated editorial prompt
+2004,2019-05-19,Cloud computing adoption,data regions,What should a complete beginner understand about data regions before trying anything?,,Simulated editorial prompt
+2005,2012-11-05,Classic computer viruses,antivirus signatures,What were the biggest practical problems with antivirus signatures at the time?,,Simulated editorial prompt
+2006,2024-12-20,Historical events and internet reactions,passwordless login,How could ordinary internet users verify the claims circulating about passkeys wider consumer adoption?,passkeys wider consumer adoption,Simulated editorial prompt
+2007,2010-01-29,Online advertising evolution,sponsored posts,Has anyone here had to deal with sponsored posts? What did you learn from it?,,Simulated editorial prompt
+2008,2003-09-28,Mobile phones before smartphones,mobile malware,What would you tell someone who was worried about the risks of mobile malware?,,Simulated editorial prompt
+2009,2016-06-24,RSS and syndication,RSS readers,Did anyone find a reliable way to explain RSS readers to nontechnical friends?,,Simulated editorial prompt

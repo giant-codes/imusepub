@@ -1,0 +1,30 @@
+3090,2011-01-05,Early internet culture,web directories,Has anyone here had to deal with web directories? What did you learn from it?,,Simulated editorial prompt
+3091,2018-02-21,Software licensing and piracy,abandonware,Did anyone find a reliable way to explain abandonware to nontechnical friends?,,Simulated editorial prompt
+3092,2010-09-12,iPhone security evolution,iCloud backups,Which warning signs around iCloud backups should ordinary users pay attention to?,,Simulated editorial prompt
+3093,2019-08-30,Computer repair and diagnostics,driver conflicts,What's one practical improvement you'd recommend for someone worried about driver conflicts?,,Simulated editorial prompt
+3094,2016-07-19,Historical events and internet reactions,online political information,If you were documenting online political information for future readers, what details would you preserve?,Brexit referendum,Simulated editorial prompt
+3095,2023-07-08,Website community growth,quality discussions,Why did quality discussions become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+3096,2004-10-14,Linux desktop adoption,community support,What were the biggest practical problems with community support at the time?,,Simulated editorial prompt
+3097,2015-05-23,Cybercrime history and prevention,victim support,Which common advice about victim support turned out to be misleading?,,Simulated editorial prompt
+3098,2012-07-21,Search engines before social media,early Google,What should a complete beginner understand about early Google before trying anything?,,Simulated editorial prompt
+3099,2021-03-29,Consumer rights online,platform appeals,What would you tell someone who was worried about the risks of platform appeals?,,Simulated editorial prompt
+3100,2025-01-07,Historical events and internet reactions,election information integrity,"If you were explaining US presidential election to someone who missed the news, where would you start?",US presidential election,Simulated editorial prompt
+3101,2017-03-28,Digital photography and metadata,geotagging,Has anyone here had to deal with geotagging? What did you learn from it?,,Simulated editorial prompt
+3102,2013-04-07,Public digital infrastructure,service accessibility,Did anyone find a reliable way to explain service accessibility to nontechnical friends?,,Simulated editorial prompt
+3103,2020-11-26,Open source communities,bug reports,Which warning signs around bug reports should ordinary users pay attention to?,,Simulated editorial prompt
+3104,2007-09-22,Tor and anonymity research,hidden services,What's one practical improvement you'd recommend for someone worried about hidden services?,,Simulated editorial prompt
+3105,2008-11-20,Historical events and internet reactions,online banking trust,If you were documenting online banking trust for future readers, what details would you preserve?,global financial crisis,Simulated editorial prompt
+3106,2010-01-08,Email in the early web,email forwarding,Why did email forwarding become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+3107,2018-10-11,Online identity and pseudonyms,reputation systems,What were the biggest practical problems with reputation systems at the time?,,Simulated editorial prompt
+3108,2004-07-24,RSS and syndication,RSS readers,Which common advice about RSS readers turned out to be misleading?,,Simulated editorial prompt
+3109,2023-01-06,Historical events and internet reactions,crypto custody,What lessons should website administrators take from FTX collapse?,FTX collapse,Simulated editorial prompt
+3110,2022-07-19,Smart contracts and DeFi,risk disclosures,What should a complete beginner understand about risk disclosures before trying anything?,,Simulated editorial prompt
+3111,2009-08-08,Podcasting origins,music licensing,What would you tell someone who was worried about the risks of music licensing?,,Simulated editorial prompt
+3112,2019-06-28,Online marketplaces history,seller ratings,Has anyone here had to deal with seller ratings? What did you learn from it?,,Simulated editorial prompt
+3113,2011-10-03,Forum culture and moderation,new member onboarding,Did anyone find a reliable way to explain new member onboarding to nontechnical friends?,,Simulated editorial prompt
+3114,2013-11-25,Historical events and internet reactions,dark-web marketplace history,How much of the initial reporting about Silk Road takedown was actually confirmed?,Silk Road takedown,Simulated editorial prompt
+3115,2023-06-05,Gaming communities online,game patches,Which warning signs around game patches should ordinary users pay attention to?,,Simulated editorial prompt
+3116,2005-06-05,Wi-Fi adoption,public hotspots,What's one practical improvement you'd recommend for someone worried about public hotspots?,,Simulated editorial prompt
+3117,2012-09-04,Computer hardware history,floppy disks,If you were documenting floppy disks for future readers, what details would you preserve?,,Simulated editorial prompt
+3118,2021-12-19,Privacy tools before smartphones,cookie controls,Why did cookie controls become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+3119,2010-12-27,Historical events and internet reactions,source verification,Which technical details about WikiLeaks diplomatic cables publication were being misunderstood?,WikiLeaks diplomatic cables publication,Simulated editorial prompt

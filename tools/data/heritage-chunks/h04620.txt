@@ -1,0 +1,30 @@
+4620,2007-06-16,Certificate authorities and HTTPS,self-signed certificates,What did people disagree about most when it came to self-signed certificates?,,Simulated editorial prompt
+4621,2019-09-27,Privacy law developments,data access requests,What are the biggest practical problems people run into with data access requests?,,Simulated editorial prompt
+4622,2025-04-21,Internet resilience,disaster recovery,What are the most common mistakes people make with disaster recovery?,,Simulated editorial prompt
+4623,2014-09-10,Web accessibility history,alt text,What are the biggest practical problems people run into with alt text?,,Simulated editorial prompt
+4624,2022-06-27,Historical events and internet reactions,crypto custody,How much of the initial reporting about FTX collapse was actually confirmed?,FTX collapse,Simulated editorial prompt
+4625,2020-07-15,Website community growth,spam prevention,"If you had to explain spam prevention to a friend, where would you start?",,Simulated editorial prompt
+4626,2014-06-24,Supply chain security,build pipelines,"Why do people disagree so much about build pipelines, and which arguments hold up?",,Simulated editorial prompt
+4627,2022-11-12,Smartphone app ecosystems,push notifications,"Why did push notifications become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+4628,2004-07-06,Crypto exchange security,asset custody,What should a complete beginner understand about asset custody before trying anything?,,Simulated editorial prompt
+4629,2009-10-17,Cryptography for ordinary users,key backups,What did people disagree about most when it came to key backups?,,Simulated editorial prompt
+4630,2003-06-28,Early internet culture,guestbooks,Is there a good way to check whether your approach to guestbooks is actually working?,,Simulated editorial prompt
+4631,2010-07-15,Classic computer viruses,quarantine tools,I'm new to quarantine tools. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+4632,2007-08-17,Historical events and internet reactions,connected gaming,Which technical details about Wii launch were being misunderstood?,Wii launch,Simulated editorial prompt
+4633,2022-06-15,iPhone security evolution,device passcodes,"If you were documenting device passcodes for future readers, what details would you preserve?",,Simulated editorial prompt
+4634,2022-07-23,Peer-to-peer file sharing,BitTorrent basics,What are the biggest practical problems people run into with BitTorrent basics?,,Simulated editorial prompt
+4635,2012-11-26,RSS and syndication,podcast feeds,What were the biggest practical problems with podcast feeds at the time?,,Simulated editorial prompt
+4636,2023-05-19,Programming community questions,unit tests,What were the biggest practical problems with unit tests at the time?,,Simulated editorial prompt
+4637,2024-03-03,Android security evolution,app sandboxing,What's one practical improvement you'd recommend for someone worried about app sandboxing?,,Simulated editorial prompt
+4638,2017-01-04,Smartphone app ecosystems,app permissions,How do you tell good app permissions advice from bad?,,Simulated editorial prompt
+4639,2012-02-20,Early digital payments,payment gateways,Are there any reliable resources for understanding payment gateways without all the hype?,,Simulated editorial prompt
+4640,2016-12-04,Historical events and internet reactions,identity protection,What would have been the most responsible way for online forums to cover Equifax breach disclosure?,Equifax breach disclosure,Simulated editorial prompt
+4641,2013-12-11,Technology and disability access,assistive keyboards,Are there any reliable resources for understanding assistive keyboards without all the hype?,,Simulated editorial prompt
+4642,2023-11-03,Internet cafés and shared PCs,privacy screens,"If you were documenting privacy screens for future readers, what details would you preserve?",,Simulated editorial prompt
+4643,2023-07-08,Computer hardware history,CRT monitors,How do you tell good CRT monitors advice from bad?,,Simulated editorial prompt
+4644,2013-04-07,Gaming communities online,voice chat,Is there a good way to check whether your approach to voice chat is actually working?,,Simulated editorial prompt
+4645,2009-04-18,Ransomware and extortion defense,business continuity,Is there a simple way to describe business continuity to someone new?,,Simulated editorial prompt
+4646,2020-05-02,AI before the deep learning boom,human oversight,How could someone check claims about human oversight without trusting rumors?,,Simulated editorial prompt
+4647,2010-03-05,Future internet debates,human control of technology,What were the biggest practical problems with human control of technology at the time?,,Simulated editorial prompt
+4648,2011-07-17,Historical events and internet reactions,account security,What follow-up developments should people watch after PlayStation Network breach?,PlayStation Network breach,Simulated editorial prompt
+4649,2008-02-18,Security education and CTFs,web security labs,Are there any reliable resources for understanding web security labs without all the hype?,,Simulated editorial prompt

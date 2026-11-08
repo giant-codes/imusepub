@@ -1,0 +1,30 @@
+4140,2019-06-02,Darknet myths and realities,hidden-service discovery,Which common advice about hidden-service discovery turned out to be misleading?,,Simulated editorial prompt
+4141,2008-09-20,Supply chain security,incident coordination,Is there a good way to check whether your approach to incident coordination is actually working?,,Simulated editorial prompt
+4142,2024-03-13,Future internet debates,satellite internet,What are the biggest practical problems people run into with satellite internet?,,Simulated editorial prompt
+4143,2011-05-30,Website community growth,feedback loops,What's one practical improvement you'd recommend for someone worried about feedback loops?,,Simulated editorial prompt
+4144,2022-10-08,Historical events and internet reactions,generative AI,Which sources were most useful for understanding ChatGPT public launch at the time?,ChatGPT public launch,Simulated editorial prompt
+4145,2023-08-28,Consumer rights online,privacy complaints,How could someone check claims about privacy complaints without trusting rumors?,,Simulated editorial prompt
+4146,2009-03-09,OSINT and open-source research,misinformation checks,What were the biggest practical problems with misinformation checks at the time?,,Simulated editorial prompt
+4147,2014-04-04,Computer hardware history,RAM upgrades,What would you tell someone who was worried about the risks of RAM upgrades?,,Simulated editorial prompt
+4148,2012-11-11,OSINT and open-source research,source credibility,Which warning signs around source credibility should ordinary users pay attention to?,,Simulated editorial prompt
+4149,2005-02-20,Firewall and home network basics,personal firewalls,What are the most common mistakes people make with personal firewalls?,,Simulated editorial prompt
+4150,2013-04-20,Cybercrime history and prevention,botnet history,What are the most common mistakes people make with botnet history?,,Simulated editorial prompt
+4151,2004-05-10,ATM and payment terminal safety,cash withdrawal alerts,"If you were documenting cash withdrawal alerts for future readers, what details would you preserve?",,Simulated editorial prompt
+4152,2023-09-11,Historical events and internet reactions,endpoint resilience,What could researchers preserve from the first online discussions of CrowdStrike update outage?,CrowdStrike update outage,Simulated editorial prompt
+4153,2014-02-15,Children and the early internet,digital literacy,Has anyone here dealt with digital literacy? What did you learn the hard way?,,Simulated editorial prompt
+4154,2019-07-31,Classic computer viruses,malware backups,Did anyone find a reliable way to explain malware backups to nontechnical friends?,,Simulated editorial prompt
+4155,2020-05-30,Online harassment and safety,threat escalation,Is there a simple way to describe threat escalation to someone new?,,Simulated editorial prompt
+4156,2012-01-25,Data breaches and notifications,affected users,Is there a good way to check whether your approach to affected users is actually working?,,Simulated editorial prompt
+4157,2020-12-01,Domain names and websites,DNS troubleshooting,What does DNS troubleshooting actually change in practice?,,Simulated editorial prompt
+4158,2009-08-08,Technology and disability access,alternative text,What are the biggest practical problems people run into with alternative text?,,Simulated editorial prompt
+4159,2007-12-27,Identity theft recovery,document exposure,"Why did document exposure become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+4160,2015-07-22,Historical events and internet reactions,device encryption,What did Apple FBI encryption dispute teach us about device encryption?,Apple FBI encryption dispute,Simulated editorial prompt
+4161,2011-03-17,Podcasting origins,RSS enclosures,"Why do people disagree so much about RSS enclosures, and which arguments hold up?",,Simulated editorial prompt
+4162,2022-11-20,Consumer rights online,privacy complaints,"If you had to explain privacy complaints to a friend, where would you start?",,Simulated editorial prompt
+4163,2013-08-16,Programming community questions,version control,Has anyone here dealt with version control? What did you learn the hard way?,,Simulated editorial prompt
+4164,2023-04-24,Browser security developments,automatic updates,"Why did automatic updates become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+4165,2025-05-02,Privacy tools before smartphones,private browsing,What should a complete beginner understand about private browsing before trying anything?,,Simulated editorial prompt
+4166,2005-05-10,Video sharing and streaming,early YouTube,I'm new to early YouTube. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+4167,2015-08-13,Crypto exchange security,phishing emails,What is the part of phishing emails that nobody explains properly?,,Simulated editorial prompt
+4168,2015-07-08,Historical events and internet reactions,device encryption,How did different online communities react to Apple FBI encryption dispute?,Apple FBI encryption dispute,Simulated editorial prompt
+4169,2022-11-03,Early web design,CSS adoption,What's one practical improvement you'd recommend for someone worried about CSS adoption?,,Simulated editorial prompt

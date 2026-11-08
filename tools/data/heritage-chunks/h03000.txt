@@ -1,0 +1,30 @@
+3000,2010-03-05,Online marketplaces history,refund policies,Has anyone here had to deal with refund policies? What did you learn from it?,,Simulated editorial prompt
+3001,2016-06-19,Instant messaging history,chat privacy,Did anyone find a reliable way to explain chat privacy to nontechnical friends?,,Simulated editorial prompt
+3002,2005-09-14,Computer hardware history,graphics cards,Which warning signs around graphics cards should ordinary users pay attention to?,,Simulated editorial prompt
+3003,2014-11-11,Historical events and internet reactions,source verification,How much of the initial reporting about WikiLeaks diplomatic cables publication was actually confirmed?,WikiLeaks diplomatic cables publication,Simulated editorial prompt
+3004,2021-12-04,Data breaches and notifications,breach discovery,What's one practical improvement you'd recommend for someone worried about breach discovery?,,Simulated editorial prompt
+3005,2008-04-24,Website community growth,member retention,If you were documenting member retention for future readers, what details would you preserve?,,Simulated editorial prompt
+3006,2013-07-09,Certificate authorities and HTTPS,secure cookies,Why did secure cookies become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+3007,2017-02-03,Early web design,image compression,What were the biggest practical problems with image compression at the time?,,Simulated editorial prompt
+3008,2011-10-26,Android security evolution,phone theft,Which common advice about phone theft turned out to be misleading?,,Simulated editorial prompt
+3009,2024-05-07,Internet governance,digital rights,What should a complete beginner understand about digital rights before trying anything?,,Simulated editorial prompt
+3010,2010-09-01,Historical events and internet reactions,industrial cybersecurity,Did anyone else notice how Stuxnet discovery changed the conversation around industrial cybersecurity?,Stuxnet discovery,Simulated editorial prompt
+3011,2014-11-27,Privacy law developments,retention policies,What would you tell someone who was worried about the risks of retention policies?,,Simulated editorial prompt
+3012,2022-03-23,Podcasting origins,audio recording,Has anyone here had to deal with audio recording? What did you learn from it?,,Simulated editorial prompt
+3013,2009-10-28,Computer repair and diagnostics,blue screens,Did anyone find a reliable way to explain blue screens to nontechnical friends?,,Simulated editorial prompt
+3014,2018-09-27,Cloud computing adoption,access policies,Which warning signs around access policies should ordinary users pay attention to?,,Simulated editorial prompt
+3015,2004-06-30,Smart contracts and DeFi,contract audits,What's one practical improvement you'd recommend for someone worried about contract audits?,,Simulated editorial prompt
+3016,2015-04-18,Forum culture and moderation,archived threads,If you were documenting archived threads for future readers, what details would you preserve?,,Simulated editorial prompt
+3017,2015-08-19,Historical events and internet reactions,privacy and breaches,Why did Ashley Madison data breach become such a big topic, and what were people getting wrong?,,Ashley Madison data breach,Simulated editorial prompt
+3018,2010-11-30,Feature phone internet,phone browsers,What were the biggest practical problems with phone browsers at the time?,,Simulated editorial prompt
+3019,2020-04-29,Digital photography and metadata,image authenticity,Which common advice about image authenticity turned out to be misleading?,,Simulated editorial prompt
+3020,2012-05-25,Mac computing evolution,Mac browsers,What should a complete beginner understand about Mac browsers before trying anything?,,Simulated editorial prompt
+3021,2021-01-29,Historical events and internet reactions,online investment communities,How could ordinary internet users verify the claims circulating about GameStop trading surge?,GameStop trading surge,Simulated editorial prompt
+3022,2019-07-20,Social networks emerging,friend requests,What would you tell someone who was worried about the risks of friend requests?,,Simulated editorial prompt
+3023,2013-02-15,Search engines before social media,duplicate pages,Has anyone here had to deal with duplicate pages? What did you learn from it?,,Simulated editorial prompt
+3024,2021-06-11,MMORPG economies,guild banks,Did anyone find a reliable way to explain guild banks to nontechnical friends?,,Simulated editorial prompt
+3025,2005-05-31,Security operations teams,threat intelligence,Which warning signs around threat intelligence should ordinary users pay attention to?,,Simulated editorial prompt
+3026,2016-03-30,Online identity and pseudonyms,public profiles,What's one practical improvement you'd recommend for someone worried about public profiles?,,Simulated editorial prompt
+3027,2023-07-27,Historical events and internet reactions,third-party data security,If you were documenting third-party data security for future readers, what details would you preserve?,MOVEit Transfer vulnerability disclosures,Simulated editorial prompt
+3028,2022-08-24,Linux desktop adoption,printer support,Why did printer support become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+3029,2011-04-30,Bug bounty programs,reward disputes,What were the biggest practical problems with reward disputes at the time?,,Simulated editorial prompt

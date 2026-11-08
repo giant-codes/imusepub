@@ -1,0 +1,30 @@
+4170,2013-09-03,Incident response,post-incident reviews,What did people disagree about most when it came to post-incident reviews?,,Simulated editorial prompt
+4171,2007-09-10,Digital legacy and preservation,file formats,How do you tell good file formats advice from bad?,,Simulated editorial prompt
+4172,2025-03-22,Software licensing and piracy,software activation,How do you tell good software activation advice from bad?,,Simulated editorial prompt
+4173,2012-05-19,Certificate authorities and HTTPS,self-signed certificates,How do you tell good self-signed certificates advice from bad?,,Simulated editorial prompt
+4174,2022-07-31,Wi-Fi adoption,wireless interference,Is there a good way to check whether your approach to wireless interference is actually working?,,Simulated editorial prompt
+4175,2013-12-07,Technology and disability access,device affordability,Are there any reliable resources for understanding device affordability without all the hype?,,Simulated editorial prompt
+4176,2025-02-17,Historical events and internet reactions,endpoint resilience,How could ordinary internet users verify the claims circulating about CrowdStrike update outage?,CrowdStrike update outage,Simulated editorial prompt
+4177,2014-01-10,Usenet and newsgroups,newsreaders,What does newsreaders actually change in practice?,,Simulated editorial prompt
+4178,2025-03-05,Website community growth,answer moderation,What are the most common mistakes people make with answer moderation?,,Simulated editorial prompt
+4179,2025-11-04,Remote work technology,security training,What would you tell someone who was worried about the risks of security training?,,Simulated editorial prompt
+4180,2020-07-08,Computer hardware history,hardware diagnostics,Are there any reliable resources for understanding hardware diagnostics without all the hype?,,Simulated editorial prompt
+4181,2016-06-01,AI before the deep learning boom,expert systems,What should a complete beginner understand about expert systems before trying anything?,,Simulated editorial prompt
+4182,2014-02-25,Online identity and pseudonyms,online personas,How could someone check claims about online personas without trusting rumors?,,Simulated editorial prompt
+4183,2017-08-02,Linux desktop adoption,printer support,Which warning signs around printer support should ordinary users pay attention to?,,Simulated editorial prompt
+4184,2005-05-09,Historical events and internet reactions,video sharing,Which technical details about YouTube launch were being misunderstood?,YouTube launch,Simulated editorial prompt
+4185,2017-07-07,Social networks emerging,profile privacy,"If you had to explain profile privacy to a friend, where would you start?",,Simulated editorial prompt
+4186,2005-08-17,Internet censorship history,platform removals,What are the most common mistakes people make with platform removals?,,Simulated editorial prompt
+4187,2018-05-07,Cloud computing adoption,backup strategies,Are there any reliable resources for understanding backup strategies without all the hype?,,Simulated editorial prompt
+4188,2005-01-16,Card security awareness,transaction monitoring,"If you were documenting transaction monitoring for future readers, what details would you preserve?",,Simulated editorial prompt
+4189,2004-02-02,NFTs and digital ownership,ownership rights,Which common advice about ownership rights turned out to be misleading?,,Simulated editorial prompt
+4190,2020-10-14,Early web design,image compression,"Why did image compression become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+4191,2003-05-01,Android security evolution,app sandboxing,Are there any reliable resources for understanding app sandboxing without all the hype?,,Simulated editorial prompt
+4192,2020-07-14,Historical events and internet reactions,remote work security,How could ordinary internet users verify the claims circulating about COVID-19 pandemic response?,COVID-19 pandemic response,Simulated editorial prompt
+4193,2010-04-06,Supply chain security,third-party access,What were the biggest practical problems with third-party access at the time?,,Simulated editorial prompt
+4194,2006-06-08,Mobile phones before smartphones,contact transfers,Are there any reliable resources for understanding contact transfers without all the hype?,,Simulated editorial prompt
+4195,2017-05-30,Forum culture and moderation,signature spam,What are the most common mistakes people make with signature spam?,,Simulated editorial prompt
+4196,2007-05-22,Information integrity,source attribution,Has anyone here dealt with source attribution? What did you learn the hard way?,,Simulated editorial prompt
+4197,2003-02-24,Cloud computing adoption,vendor lock-in,Has anyone here dealt with vendor lock-in? What did you learn the hard way?,,Simulated editorial prompt
+4198,2018-06-16,Remote work technology,video meetings,Is there a good way to check whether your approach to video meetings is actually working?,,Simulated editorial prompt
+4199,2021-09-12,VoIP and internet calling,contact verification,What were the biggest practical problems with contact verification at the time?,,Simulated editorial prompt

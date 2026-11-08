@@ -1,0 +1,30 @@
+1890,2012-01-05,Open source communities,contributor onboarding,Has anyone here had to deal with contributor onboarding? What did you learn from it?,,Simulated editorial prompt
+1891,2020-01-08,Historical events and internet reactions,health information online,Which technical details about first reports of novel coronavirus were being misunderstood?,first reports of novel coronavirus,Simulated editorial prompt
+1892,2007-06-14,Instant messaging history,file transfers,What would you tell someone who was worried about the risks of file transfers?,,Simulated editorial prompt
+1893,2014-12-21,Git and version control,merge conflicts,Did anyone find a reliable way to explain merge conflicts to nontechnical friends?,,Simulated editorial prompt
+1894,2022-09-07,Privacy law developments,data access requests,What did people disagree about most when it came to data access requests?,,Simulated editorial prompt
+1895,2011-03-31,Online education beginnings,peer feedback,"If you were documenting peer feedback for future readers, what details would you preserve?",,Simulated editorial prompt
+1896,2008-12-04,Historical events and internet reactions,browser security,What would have been the most responsible way for online forums to cover Google Chrome launch?,Google Chrome launch,Simulated editorial prompt
+1897,2017-07-27,Website community growth,quality discussions,Which common advice about quality discussions turned out to be misleading?,,Simulated editorial prompt
+1898,2009-04-30,Computer hardware history,USB devices,What should a complete beginner understand about USB devices before trying anything?,,Simulated editorial prompt
+1899,2020-10-16,Email in the early web,POP3 accounts,What were the biggest practical problems with POP3 accounts at the time?,,Simulated editorial prompt
+1900,2006-12-28,Public digital infrastructure,public trust,Has anyone here had to deal with public trust? What did you learn from it?,,Simulated editorial prompt
+1901,2010-10-12,Historical events and internet reactions,online crisis information,Did anyone else notice how Deepwater Horizon oil spill changed the conversation around online crisis information?,Deepwater Horizon oil spill,Simulated editorial prompt
+1902,2018-11-27,Smart contracts and DeFi,bridge risks,What would you tell someone who was worried about the risks of bridge risks?,,Simulated editorial prompt
+1903,2005-07-30,Linux desktop adoption,distribution choices,Did anyone find a reliable way to explain distribution choices to nontechnical friends?,,Simulated editorial prompt
+1904,2024-01-30,Modern AI and LLM safety,AI coding assistants,What did people disagree about most when it came to AI coding assistants?,,Simulated editorial prompt
+1905,2016-04-14,Digital photography and metadata,geotagging,"If you were documenting geotagging for future readers, what details would you preserve?",,Simulated editorial prompt
+1906,2010-12-08,Historical events and internet reactions,source verification,Were there early warning signs before WikiLeaks diplomatic cables publication became widely discussed?,WikiLeaks diplomatic cables publication,Simulated editorial prompt
+1907,2012-06-26,Wi-Fi adoption,WPA upgrades,Which common advice about WPA upgrades turned out to be misleading?,,Simulated editorial prompt
+1908,2019-12-24,Peer-to-peer file sharing,Kazaa downloads,What should a complete beginner understand about Kazaa downloads before trying anything?,,Simulated editorial prompt
+1909,2011-08-15,Data breaches and notifications,affected users,What were the biggest practical problems with affected users at the time?,,Simulated editorial prompt
+1910,2004-03-19,Blogging in the 2000s,RSS feeds,Has anyone here had to deal with RSS feeds? What did you learn from it?,,Simulated editorial prompt
+1911,2024-12-03,Historical events and internet reactions,election information integrity,What follow-up developments should people watch after US presidential election?,US presidential election,Simulated editorial prompt
+1912,2010-02-27,Certificate authorities and HTTPS,certificate expiration,What would you tell someone who was worried about the risks of certificate expiration?,,Simulated editorial prompt
+1913,2017-11-08,Online marketplaces history,buyer protection,Did anyone find a reliable way to explain buyer protection to nontechnical friends?,,Simulated editorial prompt
+1914,2006-09-03,Usenet and newsgroups,newsgroup moderation,What did people disagree about most when it came to newsgroup moderation?,,Simulated editorial prompt
+1915,2014-05-29,Windows XP everyday use,user accounts,"If you were documenting user accounts for future readers, what details would you preserve?",,Simulated editorial prompt
+1916,2021-12-02,Browser wars,browser cookies,Which common advice about browser cookies turned out to be misleading?,,Simulated editorial prompt
+1917,2009-10-09,Computer repair and diagnostics,hardware replacement,What should a complete beginner understand about hardware replacement before trying anything?,,Simulated editorial prompt
+1918,2019-05-30,Historical events and internet reactions,platform account security,How could ordinary internet users verify the claims circulating about Twitter account takeover?,Twitter account takeover,Simulated editorial prompt
+1919,2022-05-23,Internet governance,platform regulation,What were the biggest practical problems with platform regulation at the time?,,Simulated editorial prompt

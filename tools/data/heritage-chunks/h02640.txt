@@ -1,0 +1,30 @@
+2640,2007-09-14,Consumer rights online,merchant disclosures,If you were documenting merchant disclosures for future readers, what details would you preserve?,,Simulated editorial prompt
+2641,2015-08-13,Digital legacy and preservation,file formats,Why did file formats become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2642,2010-04-20,Instant messaging history,status messages,What were the biggest practical problems with status messages at the time?,,Simulated editorial prompt
+2643,2014-09-02,Historical events and internet reactions,viral campaigns,"If you were explaining Ice Bucket Challenge to someone who missed the news, where would you start?",Ice Bucket Challenge,Simulated editorial prompt
+2644,2004-05-20,Home routers and broadband,router resets,Which common advice about router resets turned out to be misleading?,,Simulated editorial prompt
+2645,2019-01-07,Mobile phones before smartphones,Bluetooth sharing,What should a complete beginner understand about Bluetooth sharing before trying anything?,,Simulated editorial prompt
+2646,2012-07-24,Website community growth,quality discussions,What would you tell someone who was worried about the risks of quality discussions?,,Simulated editorial prompt
+2647,2016-12-17,Peer-to-peer file sharing,eDonkey networks,Has anyone here had to deal with eDonkey networks? What did you learn from it?,,Simulated editorial prompt
+2648,2011-03-17,Online advertising evolution,affiliate links,Did anyone find a reliable way to explain affiliate links to nontechnical friends?,,Simulated editorial prompt
+2649,2008-05-28,Computer hardware history,RAM upgrades,Which warning signs around RAM upgrades should ordinary users pay attention to?,,Simulated editorial prompt
+2650,2023-06-12,Virtualization and containers,deployment portability,What's one practical improvement you'd recommend for someone worried about deployment portability?,,Simulated editorial prompt
+2651,2011-05-28,Historical events and internet reactions,source verification,What lessons should website administrators take from WikiLeaks diplomatic cables publication?,WikiLeaks diplomatic cables publication,Simulated editorial prompt
+2652,2020-09-30,Open web standards,URL design,If you were documenting URL design for future readers, what details would you preserve?,,Simulated editorial prompt
+2653,2006-06-23,Online identity and pseudonyms,public profiles,Why did public profiles become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2654,2017-11-09,Digital photography and metadata,EXIF data,What were the biggest practical problems with EXIF data at the time?,,Simulated editorial prompt
+2655,2005-12-28,Internet censorship history,blocked websites,Which common advice about blocked websites turned out to be misleading?,,Simulated editorial prompt
+2656,2012-11-12,Historical events and internet reactions,online emergency coordination,Did anyone else notice how Hurricane Sandy changed the conversation around online emergency coordination?,Hurricane Sandy,Simulated editorial prompt
+2657,2014-05-30,Security operations teams,security metrics,What should a complete beginner understand about security metrics before trying anything?,,Simulated editorial prompt
+2658,2009-02-24,Dial-up and broadband transition,modem configuration,What would you tell someone who was worried about the risks of modem configuration?,,Simulated editorial prompt
+2659,2018-07-14,Smartphone app ecosystems,app reviews,Has anyone here had to deal with app reviews? What did you learn from it?,,Simulated editorial prompt
+2660,2012-02-22,PHP and MySQL history,PHP forms,Did anyone find a reliable way to explain PHP forms to nontechnical friends?,,Simulated editorial prompt
+2661,2024-03-22,Remote work technology,remote onboarding,Which warning signs around remote onboarding should ordinary users pay attention to?,,Simulated editorial prompt
+2662,2010-10-14,Social networks emerging,photo sharing,What's one practical improvement you'd recommend for someone worried about photo sharing?,,Simulated editorial prompt
+2663,2007-04-27,Classic computer viruses,quarantine tools,If you were documenting quarantine tools for future readers, what details would you preserve?,,Simulated editorial prompt
+2664,2016-04-08,Search engines before social media,search operators,Why did search operators become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2665,2023-01-03,Crypto exchange security,withdrawal limits,What were the biggest practical problems with withdrawal limits at the time?,,Simulated editorial prompt
+2666,2019-10-10,ATM and payment terminal safety,dispute processes,Which common advice about dispute processes turned out to be misleading?,,Simulated editorial prompt
+2667,2023-11-22,Historical events and internet reactions,passwordless login,How much of the initial reporting about passkeys wider consumer adoption was actually confirmed?,passkeys wider consumer adoption,Simulated editorial prompt
+2668,2011-06-30,Web accessibility history,color contrast,What should a complete beginner understand about color contrast before trying anything?,,Simulated editorial prompt
+2669,2004-09-30,Browser wars,Opera browser,What would you tell someone who was worried about the risks of Opera browser?,,Simulated editorial prompt

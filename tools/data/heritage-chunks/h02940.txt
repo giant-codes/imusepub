@@ -1,0 +1,30 @@
+2940,2019-06-13,Domain names and websites,domain transfers,Which warning signs around domain transfers should ordinary users pay attention to?,,Simulated editorial prompt
+2941,2007-02-14,Remote work technology,time zones,What's one practical improvement you'd recommend for someone worried about time zones?,,Simulated editorial prompt
+2942,2015-01-18,Browser security developments,download warnings,If you were documenting download warnings for future readers, what details would you preserve?,,Simulated editorial prompt
+2943,2009-02-15,Historical events and internet reactions,online banking trust,Was the public reaction to global financial crisis justified, or was something important being overlooked?,global financial crisis,Simulated editorial prompt
+2944,2009-12-24,Password practices over time,account lockouts,Why did account lockouts become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2945,2004-08-15,Podcasting origins,audience feedback,What were the biggest practical problems with audience feedback at the time?,,Simulated editorial prompt
+2946,2018-05-13,Computer hardware history,motherboards,Which common advice about motherboards turned out to be misleading?,,Simulated editorial prompt
+2947,2011-01-22,Social networks emerging,community groups,What should a complete beginner understand about community groups before trying anything?,,Simulated editorial prompt
+2948,2020-08-06,Online advertising evolution,contextual ads,What would you tell someone who was worried about the risks of contextual ads?,,Simulated editorial prompt
+2949,2016-10-21,Historical events and internet reactions,internet infrastructure,Did anyone else notice how Dyn DNS DDoS outage changed the conversation around internet infrastructure?,Dyn DNS DDoS outage,Simulated editorial prompt
+2950,2016-11-08,Linux desktop adoption,dual booting,Has anyone here had to deal with dual booting? What did you learn from it?,,Simulated editorial prompt
+2951,2006-09-08,Smartphone app ecosystems,app reviews,Did anyone find a reliable way to explain app reviews to nontechnical friends?,,Simulated editorial prompt
+2952,2023-06-16,Online marketplaces history,classified ads,Which warning signs around classified ads should ordinary users pay attention to?,,Simulated editorial prompt
+2953,2010-07-10,Digital photography and metadata,photo backups,What's one practical improvement you'd recommend for someone worried about photo backups?,,Simulated editorial prompt
+2954,2016-09-01,Historical events and internet reactions,data protection,If you were documenting data protection for future readers, what details would you preserve?,GDPR enforcement begins,Simulated editorial prompt
+2955,2005-03-03,Computer repair and diagnostics,diagnostic logs,Why did diagnostic logs become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2956,2014-03-30,Internet censorship history,circumvention ethics,What were the biggest practical problems with circumvention ethics at the time?,,Simulated editorial prompt
+2957,2021-06-29,Security education and CTFs,writeups,Which common advice about writeups turned out to be misleading?,,Simulated editorial prompt
+2958,2008-08-13,Certificate authorities and HTTPS,browser trust,What should a complete beginner understand about browser trust before trying anything?,,Simulated editorial prompt
+2959,2019-02-24,Cybercrime history and prevention,spam economies,What would you tell someone who was worried about the risks of spam economies?,,Simulated editorial prompt
+2960,2021-10-20,Historical events and internet reactions,metaverse privacy,Did anyone else notice how Facebook rebrands as Meta changed the conversation around metaverse privacy?,Facebook rebrands as Meta,Simulated editorial prompt
+2961,2022-12-26,Internet resilience,backup connectivity,Has anyone here had to deal with backup connectivity? What did you learn from it?,,Simulated editorial prompt
+2962,2007-05-08,Online education beginnings,open courseware,Did anyone find a reliable way to explain open courseware to nontechnical friends?,,Simulated editorial prompt
+2963,2015-10-09,Email in the early web,email signatures,Which warning signs around email signatures should ordinary users pay attention to?,,Simulated editorial prompt
+2964,2010-02-11,Digital legacy and preservation,file formats,What's one practical improvement you'd recommend for someone worried about file formats?,,Simulated editorial prompt
+2965,2011-05-21,Historical events and internet reactions,account security,If you were documenting account security for future readers, what details would you preserve?,PlayStation Network breach,Simulated editorial prompt
+2966,2004-11-08,Open web standards,CSS evolution,Why did CSS evolution become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2967,2013-01-05,iPhone security evolution,device passcodes,What were the biggest practical problems with device passcodes at the time?,,Simulated editorial prompt
+2968,2020-12-02,Smart contracts and DeFi,token scams,Which common advice about token scams turned out to be misleading?,,Simulated editorial prompt
+2969,2009-03-28,Website community growth,archival quality,What should a complete beginner understand about archival quality before trying anything?,,Simulated editorial prompt

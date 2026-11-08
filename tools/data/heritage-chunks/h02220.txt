@@ -1,0 +1,30 @@
+2220,2006-01-16,Search engines before social media,web directories,What should a complete beginner understand about web directories before trying anything?,,Simulated editorial prompt
+2221,2018-11-14,ATM and payment terminal safety,fraud awareness,What would you tell someone who was worried about the risks of fraud awareness?,,Simulated editorial prompt
+2222,2010-11-05,Bug bounty programs,report writing,Has anyone here had to deal with report writing? What did you learn from it?,,Simulated editorial prompt
+2223,2023-03-12,Peer-to-peer file sharing,copyright questions,Did anyone find a reliable way to explain copyright questions to nontechnical friends?,,Simulated editorial prompt
+2224,2005-11-28,Remote work technology,home Wi-Fi,Which warning signs around home Wi-Fi should ordinary users pay attention to?,,Simulated editorial prompt
+2225,2014-08-27,Git and version control,secret leaks,What's one practical improvement you'd recommend for someone worried about secret leaks?,,Simulated editorial prompt
+2226,2017-06-22,Historical events and internet reactions,ransomware preparedness,What would have been the most responsible way for online forums to cover WannaCry ransomware outbreak?,WannaCry ransomware outbreak,Simulated editorial prompt
+2227,2012-10-20,Podcasting origins,music licensing,"If you were documenting music licensing for future readers, what details would you preserve?",,Simulated editorial prompt
+2228,2008-03-09,Digital legacy and preservation,dead links,Why did dead links become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2229,2017-02-17,Smartphone app ecosystems,app reviews,What were the biggest practical problems with app reviews at the time?,,Simulated editorial prompt
+2230,2004-11-28,Blogging in the 2000s,blog comments,Which common advice about blog comments turned out to be misleading?,,Simulated editorial prompt
+2231,2021-02-24,Web accessibility history,semantic markup,What should a complete beginner understand about semantic markup before trying anything?,,Simulated editorial prompt
+2232,2007-08-14,Early web design,web fonts,What would you tell someone who was worried about the risks of web fonts?,,Simulated editorial prompt
+2233,2015-07-20,Feature phone internet,operator settings,Has anyone here had to deal with operator settings? What did you learn from it?,,Simulated editorial prompt
+2234,2020-12-14,Dial-up and broadband transition,DSL upgrades,Did anyone find a reliable way to explain DSL upgrades to nontechnical friends?,,Simulated editorial prompt
+2235,2009-05-05,Internet cafés and shared PCs,shared logins,Which warning signs around shared logins should ordinary users pay attention to?,,Simulated editorial prompt
+2236,2013-06-24,Computer hardware history,mice and keyboards,What's one practical improvement you'd recommend for someone worried about mice and keyboards?,,Simulated editorial prompt
+2237,2010-06-20,Historical events and internet reactions,online crisis information,What could researchers preserve from the first online discussions of Deepwater Horizon oil spill?,Deepwater Horizon oil spill,Simulated editorial prompt
+2238,2018-06-30,Online education beginnings,learning platforms,"If you were documenting learning platforms for future readers, what details would you preserve?",,Simulated editorial prompt
+2239,2011-09-15,Password practices over time,shared passwords,Why did shared passwords become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2240,2022-11-28,PHP and MySQL history,error reporting,What were the biggest practical problems with error reporting at the time?,,Simulated editorial prompt
+2241,2005-06-13,Incident response,breach containment,Which common advice about breach containment turned out to be misleading?,,Simulated editorial prompt
+2242,2016-05-25,Information integrity,archived corrections,What should a complete beginner understand about archived corrections before trying anything?,,Simulated editorial prompt
+2243,2010-02-24,Public digital infrastructure,public records,What would you tell someone who was worried about the risks of public records?,,Simulated editorial prompt
+2244,2019-08-28,Mobile phones before smartphones,contact transfers,Has anyone here had to deal with contact transfers? What did you learn from it?,,Simulated editorial prompt
+2245,2014-01-08,Modern AI and LLM safety,data leakage,Did anyone find a reliable way to explain data leakage to nontechnical friends?,,Simulated editorial prompt
+2246,2023-10-05,Data breaches and notifications,regulatory reporting,Which warning signs around regulatory reporting should ordinary users pay attention to?,,Simulated editorial prompt
+2247,2008-11-03,Historical events and internet reactions,online banking trust,What questions about online banking trust did global financial crisis leave unanswered?,global financial crisis,Simulated editorial prompt
+2248,2012-08-24,Online advertising evolution,ad measurement,What's one practical improvement you'd recommend for someone worried about ad measurement?,,Simulated editorial prompt
+2249,2017-06-19,Website community growth,topic organization,"If you were documenting topic organization for future readers, what details would you preserve?",,Simulated editorial prompt

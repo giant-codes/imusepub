@@ -1,0 +1,30 @@
+4080,2015-01-05,Historical events and internet reactions,privacy and breaches,Which technical details about Ashley Madison data breach were being misunderstood?,Ashley Madison data breach,Simulated editorial prompt
+4081,2023-02-20,Open web standards,HTML standards,I'm new to HTML standards. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+4082,2021-11-08,Open web standards,web APIs,Has anyone here had to deal with web APIs? What did you learn from it?,,Simulated editorial prompt
+4083,2022-05-08,Early web design,page loading,What is the part of page loading that nobody explains properly?,,Simulated editorial prompt
+4084,2016-10-28,Privacy tools before smartphones,privacy policies,"If you were documenting privacy policies for future readers, what details would you preserve?",,Simulated editorial prompt
+4085,2019-08-05,Darknet myths and realities,research archives,Has anyone here had to deal with research archives? What did you learn from it?,,Simulated editorial prompt
+4086,2025-01-30,Mac computing evolution,software updates,What's one practical improvement you'd recommend for someone worried about software updates?,,Simulated editorial prompt
+4087,2009-04-21,Online marketplaces history,listing authenticity,Has anyone here dealt with listing authenticity? What did you learn the hard way?,,Simulated editorial prompt
+4088,2022-04-23,Historical events and internet reactions,cyberwarfare and information verification,What follow-up developments should people watch after Russia invasion of Ukraine?,Russia invasion of Ukraine,Simulated editorial prompt
+4089,2021-03-27,IRC and chat history,channel moderation,Is there a simple way to describe channel moderation to someone new?,,Simulated editorial prompt
+4090,2016-07-24,Browser wars,Netscape,What did people disagree about most when it came to Netscape?,,Simulated editorial prompt
+4091,2019-02-03,NFTs and digital ownership,fake collections,I'm new to fake collections. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+4092,2014-04-12,Open source communities,documentation,"Why did documentation become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+4093,2008-01-18,Two-factor authentication history,hardware tokens,Has anyone here had to deal with hardware tokens? What did you learn from it?,,Simulated editorial prompt
+4094,2003-12-20,Forum culture and moderation,sticky threads,Is there a good way to check whether your approach to sticky threads is actually working?,,Simulated editorial prompt
+4095,2015-04-16,Dial-up and broadband transition,modem configuration,Did anyone find a reliable way to explain modem configuration to nontechnical friends?,,Simulated editorial prompt
+4096,2023-12-15,Historical events and internet reactions,AI safety,Did GPT-4 release change how you thought about AI safety?,GPT-4 release,Simulated editorial prompt
+4097,2009-09-15,Privacy law developments,privacy-by-design,What's one practical improvement you'd recommend for someone worried about privacy-by-design?,,Simulated editorial prompt
+4098,2018-12-05,Phishing through the years,link inspection,What did people disagree about most when it came to link inspection?,,Simulated editorial prompt
+4099,2011-05-30,Web accessibility history,semantic markup,What did people disagree about most when it came to semantic markup?,,Simulated editorial prompt
+4100,2012-08-21,Data breaches and notifications,breach discovery,Is there a simple way to describe breach discovery to someone new?,,Simulated editorial prompt
+4101,2015-04-11,Mobile phones before smartphones,phone backups,Has anyone here dealt with phone backups? What did you learn the hard way?,,Simulated editorial prompt
+4102,2024-07-14,Video sharing and streaming,copyright claims,What did people disagree about most when it came to copyright claims?,,Simulated editorial prompt
+4103,2003-07-02,E-commerce logistics,counterfeit warnings,What are the biggest practical problems people run into with counterfeit warnings?,,Simulated editorial prompt
+4104,2004-10-20,Historical events and internet reactions,video sharing,What follow-up developments should people watch after YouTube launch?,YouTube launch,Simulated editorial prompt
+4105,2018-10-21,Usenet and newsgroups,newsreaders,Which warning signs around newsreaders should ordinary users pay attention to?,,Simulated editorial prompt
+4106,2013-02-25,Privacy law developments,data protection rules,What are the biggest practical problems people run into with data protection rules?,,Simulated editorial prompt
+4107,2009-10-17,Modern AI and LLM safety,AI hallucinations,"Why do people disagree so much about AI hallucinations, and which arguments hold up?",,Simulated editorial prompt
+4108,2015-07-30,Privacy tools before smartphones,pseudonymous accounts,Is there a good way to check whether your approach to pseudonymous accounts is actually working?,,Simulated editorial prompt
+4109,2019-02-01,Domain names and websites,domain registration,Has anyone here had to deal with domain registration? What did you learn from it?,,Simulated editorial prompt

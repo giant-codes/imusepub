@@ -1,0 +1,30 @@
+2850,2020-05-20,Internet governance,cross-border access,What were the biggest practical problems with cross-border access at the time?,,Simulated editorial prompt
+2851,2013-03-26,Computer hardware history,floppy disks,Which common advice about floppy disks turned out to be misleading?,,Simulated editorial prompt
+2852,2006-08-29,Digital legacy and preservation,web preservation,What should a complete beginner understand about web preservation before trying anything?,,Simulated editorial prompt
+2853,2015-02-06,Remote work technology,video meetings,What would you tell someone who was worried about the risks of video meetings?,,Simulated editorial prompt
+2854,2014-10-28,Historical events and internet reactions,server patching,What would have been the most responsible way for online forums to cover Shellshock disclosure?,Shellshock disclosure,Simulated editorial prompt
+2855,2009-01-29,Firewall and home network basics,NAT routers,Has anyone here had to deal with NAT routers? What did you learn from it?,,Simulated editorial prompt
+2856,2018-10-26,Digital photography and metadata,metadata removal,Did anyone find a reliable way to explain metadata removal to nontechnical friends?,,Simulated editorial prompt
+2857,2011-11-02,Online education beginnings,online exams,Which warning signs around online exams should ordinary users pay attention to?,,Simulated editorial prompt
+2858,2023-07-15,Internet censorship history,platform removals,What's one practical improvement you'd recommend for someone worried about platform removals?,,Simulated editorial prompt
+2859,2005-01-03,Online advertising evolution,sponsored posts,If you were documenting sponsored posts for future readers, what details would you preserve?,,Simulated editorial prompt
+2860,2012-03-12,Historical events and internet reactions,internet regulation,Why did SOPA and PIPA protests become such a big topic, and what were people getting wrong?,,SOPA and PIPA protests,Simulated editorial prompt
+2861,2010-03-13,Social networks emerging,social media moderation,What were the biggest practical problems with social media moderation at the time?,,Simulated editorial prompt
+2862,2014-09-29,PHP and MySQL history,error reporting,Which common advice about error reporting turned out to be misleading?,,Simulated editorial prompt
+2863,2019-04-24,Website community growth,topic organization,What should a complete beginner understand about topic organization before trying anything?,,Simulated editorial prompt
+2864,2007-02-21,Certificate authorities and HTTPS,certificate errors,What would you tell someone who was worried about the risks of certificate errors?,,Simulated editorial prompt
+2865,2017-10-19,Historical events and internet reactions,identity protection,What could researchers preserve from the first online discussions of Equifax breach disclosure?,Equifax breach disclosure,Simulated editorial prompt
+2866,2008-05-07,Windows XP everyday use,device drivers,Has anyone here had to deal with device drivers? What did you learn from it?,,Simulated editorial prompt
+2867,2017-08-01,Data breaches and notifications,affected users,Did anyone find a reliable way to explain affected users to nontechnical friends?,,Simulated editorial prompt
+2868,2012-12-30,Search engines before social media,web directories,Which warning signs around web directories should ordinary users pay attention to?,,Simulated editorial prompt
+2869,2024-06-03,Classic computer viruses,macro viruses,What's one practical improvement you'd recommend for someone worried about macro viruses?,,Simulated editorial prompt
+2870,2006-11-09,Historical events and internet reactions,connected gaming,What did Wii launch teach us about connected gaming?,Wii launch,Simulated editorial prompt
+2871,2020-01-03,ATM and payment terminal safety,PIN privacy,If you were documenting PIN privacy for future readers, what details would you preserve?,,Simulated editorial prompt
+2872,2013-11-20,Smart contracts and DeFi,wallet approvals,Why did wallet approvals become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2873,2006-03-07,Computer hardware history,CD burners,What were the biggest practical problems with CD burners at the time?,,Simulated editorial prompt
+2874,2015-07-28,Open source communities,project governance,Which common advice about project governance turned out to be misleading?,,Simulated editorial prompt
+2875,2022-10-13,Online harassment and safety,victim support,What should a complete beginner understand about victim support before trying anything?,,Simulated editorial prompt
+2876,2009-11-20,Software licensing and piracy,copyright notices,What would you tell someone who was worried about the risks of copyright notices?,,Simulated editorial prompt
+2877,2013-10-14,Historical events and internet reactions,dark-web marketplace history,What lessons should website administrators take from Silk Road takedown?,Silk Road takedown,Simulated editorial prompt
+2878,2011-08-15,Forum culture and moderation,community disputes,Has anyone here had to deal with community disputes? What did you learn from it?,,Simulated editorial prompt
+2879,2017-06-06,Mobile phones before smartphones,handset locking,Did anyone find a reliable way to explain handset locking to nontechnical friends?,,Simulated editorial prompt

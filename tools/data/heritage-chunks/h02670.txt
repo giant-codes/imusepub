@@ -1,0 +1,30 @@
+2670,2017-08-04,Data breaches and notifications,post-breach lessons,Has anyone here had to deal with post-breach lessons? What did you learn from it?,,Simulated editorial prompt
+2671,2012-11-20,Software licensing and piracy,abandonware,Did anyone find a reliable way to explain abandonware to nontechnical friends?,,Simulated editorial prompt
+2672,2020-05-08,Online marketplaces history,buyer protection,Which warning signs around buyer protection should ordinary users pay attention to?,,Simulated editorial prompt
+2673,2005-04-02,Cloud computing adoption,cloud billing,What's one practical improvement you'd recommend for someone worried about cloud billing?,,Simulated editorial prompt
+2674,2018-07-20,Historical events and internet reactions,data protection,What were the practical consequences of GDPR enforcement begins for everyday users?,GDPR enforcement begins,Simulated editorial prompt
+2675,2009-07-31,Programming community questions,collaboration,If you were documenting collaboration for future readers, what details would you preserve?,,Simulated editorial prompt
+2676,2014-12-03,Digital evidence preservation,timestamp accuracy,Why did timestamp accuracy become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2677,2006-12-21,Internet governance,public participation,What were the biggest practical problems with public participation at the time?,,Simulated editorial prompt
+2678,2021-03-13,Computer repair and diagnostics,repair documentation,Which common advice about repair documentation turned out to be misleading?,,Simulated editorial prompt
+2679,2010-03-22,Children and the early internet,digital literacy,What should a complete beginner understand about digital literacy before trying anything?,,Simulated editorial prompt
+2680,2024-07-30,Historical events and internet reactions,endpoint resilience,What did CrowdStrike update outage teach us about endpoint resilience?,CrowdStrike update outage,Simulated editorial prompt
+2681,2016-03-05,Online news verification,image provenance,What would you tell someone who was worried about the risks of image provenance?,,Simulated editorial prompt
+2682,2008-09-12,Website community growth,community guidelines,Has anyone here had to deal with community guidelines? What did you learn from it?,,Simulated editorial prompt
+2683,2019-04-16,Two-factor authentication history,recovery planning,Did anyone find a reliable way to explain recovery planning to nontechnical friends?,,Simulated editorial prompt
+2684,2011-09-21,Feature phone internet,mobile email,Which warning signs around mobile email should ordinary users pay attention to?,,Simulated editorial prompt
+2685,2004-02-26,E-commerce logistics,customer support,What's one practical improvement you'd recommend for someone worried about customer support?,,Simulated editorial prompt
+2686,2022-06-13,Password practices over time,security questions,If you were documenting security questions for future readers, what details would you preserve?,,Simulated editorial prompt
+2687,2013-03-11,Search engines before social media,Yahoo Search,Why did Yahoo Search become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2688,2004-12-21,Historical events and internet reactions,browser competition,How much of the initial reporting about Firefox 1.0 release was actually confirmed?,Firefox 1.0 release,Simulated editorial prompt
+2689,2015-11-15,Tor and anonymity research,browser fingerprinting,What were the biggest practical problems with browser fingerprinting at the time?,,Simulated editorial prompt
+2690,2020-01-31,Online education beginnings,academic integrity,Which common advice about academic integrity turned out to be misleading?,,Simulated editorial prompt
+2691,2010-07-18,Certificate authorities and HTTPS,certificate expiration,What should a complete beginner understand about certificate expiration before trying anything?,,Simulated editorial prompt
+2692,2017-02-28,Crypto exchange security,exchange hacks,What would you tell someone who was worried about the risks of exchange hacks?,,Simulated editorial prompt
+2693,2005-10-30,Forum culture and moderation,thread locking,Has anyone here had to deal with thread locking? What did you learn from it?,,Simulated editorial prompt
+2694,2023-04-19,Gaming communities online,player privacy,Did anyone find a reliable way to explain player privacy to nontechnical friends?,,Simulated editorial prompt
+2695,2012-01-23,Wi-Fi adoption,guest access,Which warning signs around guest access should ordinary users pay attention to?,,Simulated editorial prompt
+2696,2019-12-26,RSS and syndication,feed outages,What's one practical improvement you'd recommend for someone worried about feed outages?,,Simulated editorial prompt
+2697,2018-10-05,Historical events and internet reactions,identity protection,How did different online communities react to Equifax breach disclosure?,Equifax breach disclosure,Simulated editorial prompt
+2698,2014-06-16,Internet censorship history,regional censorship,If you were documenting regional censorship for future readers, what details would you preserve?,,Simulated editorial prompt
+2699,2009-01-04,Security education and CTFs,safe lab setup,Why did safe lab setup become such a big topic, and what were people getting wrong?,,Simulated editorial prompt

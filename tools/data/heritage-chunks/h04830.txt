@@ -1,0 +1,30 @@
+4830,2004-10-03,Early internet culture,online pen pals,Which warning signs around online pen pals should ordinary users pay attention to?,,Simulated editorial prompt
+4831,2004-09-30,RSS and syndication,feed discovery,"Why do people disagree so much about feed discovery, and which arguments hold up?",,Simulated editorial prompt
+4832,2010-11-29,Historical events and internet reactions,online climate communication,Did Paris climate agreement expose any weaknesses in the way people share news online?,Paris climate agreement,Simulated editorial prompt
+4833,2005-07-07,Supply chain security,build pipelines,What does build pipelines actually change in practice?,,Simulated editorial prompt
+4834,2018-01-19,Internet cafés and shared PCs,privacy screens,What's one practical improvement you'd recommend for someone worried about privacy screens?,,Simulated editorial prompt
+4835,2012-01-25,OSINT and open-source research,investigation workflows,"If you had to explain investigation workflows to a friend, where would you start?",,Simulated editorial prompt
+4836,2017-03-28,Consumer rights online,privacy complaints,What changed your mind about privacy complaints after you looked into it more closely?,,Simulated editorial prompt
+4837,2005-08-12,Incident response,post-incident reviews,What are the biggest practical problems people run into with post-incident reviews?,,Simulated editorial prompt
+4838,2023-10-07,Card security awareness,transaction monitoring,How could someone check claims about transaction monitoring without trusting rumors?,,Simulated editorial prompt
+4839,2015-11-24,JavaScript on old websites,script errors,What are the most common mistakes people make with script errors?,,Simulated editorial prompt
+4840,2023-08-21,Historical events and internet reactions,crypto custody,Which sources were most useful for understanding FTX collapse at the time?,FTX collapse,Simulated editorial prompt
+4841,2018-12-25,RSS and syndication,feed outages,What is the part of feed outages that nobody explains properly?,,Simulated editorial prompt
+4842,2013-01-28,Peer-to-peer file sharing,copyright questions,What are the biggest practical problems people run into with copyright questions?,,Simulated editorial prompt
+4843,2021-07-02,Software licensing and piracy,trial software,Has anyone here dealt with trial software? What did you learn the hard way?,,Simulated editorial prompt
+4844,2013-10-10,Virtualization and containers,container isolation,What changed your mind about container isolation after you looked into it more closely?,,Simulated editorial prompt
+4845,2021-08-13,E-commerce logistics,seller reputation,Is there a good way to check whether your approach to seller reputation is actually working?,,Simulated editorial prompt
+4846,2006-07-13,Social networks emerging,online identity,What are the most common mistakes people make with online identity?,,Simulated editorial prompt
+4847,2023-08-06,Internet cafés and shared PCs,shared logins,What is the part of shared logins that nobody explains properly?,,Simulated editorial prompt
+4848,2011-01-07,Historical events and internet reactions,account security,What did PlayStation Network breach teach us about account security?,PlayStation Network breach,Simulated editorial prompt
+4849,2023-07-09,Online news verification,image provenance,How could someone check claims about image provenance without trusting rumors?,,Simulated editorial prompt
+4850,2021-05-26,Online harassment and safety,account blocking,Is there a good way to check whether your approach to account blocking is actually working?,,Simulated editorial prompt
+4851,2009-07-03,Online misinformation and manipulation,fake screenshots,"If you had to explain fake screenshots to a friend, where would you start?",,Simulated editorial prompt
+4852,2003-02-20,RSS and syndication,RSS readers,What does RSS readers actually change in practice?,,Simulated editorial prompt
+4853,2018-05-06,Tor and anonymity research,network censorship,Are there any reliable resources for understanding network censorship without all the hype?,,Simulated editorial prompt
+4854,2015-06-23,Phishing through the years,spoofed login pages,"Why did spoofed login pages become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+4855,2003-11-14,Online banking adoption,bank websites,What should a complete beginner understand about bank websites before trying anything?,,Simulated editorial prompt
+4856,2021-12-12,Historical events and internet reactions,crypto custody,What were the practical consequences of FTX collapse for everyday users?,FTX collapse,Simulated editorial prompt
+4857,2016-09-23,Early digital payments,PayPal adoption,What's one practical improvement you'd recommend for someone worried about PayPal adoption?,,Simulated editorial prompt
+4858,2005-05-07,NFTs and digital ownership,copyright claims,How do you tell good copyright claims advice from bad?,,Simulated editorial prompt
+4859,2006-03-06,Computer repair and diagnostics,hardware replacement,"Why did hardware replacement become such a big topic, and what were people getting wrong?",,Simulated editorial prompt

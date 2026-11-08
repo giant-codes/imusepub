@@ -1,0 +1,30 @@
+4350,2011-04-02,Internet governance,public participation,What are the biggest practical problems people run into with public participation?,,Simulated editorial prompt
+4351,2025-09-21,Modern AI and LLM safety,AI-generated phishing,"Why did AI-generated phishing become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+4352,2019-11-07,Historical events and internet reactions,platform account security,What questions about platform account security did Twitter account takeover leave unanswered?,Twitter account takeover,Simulated editorial prompt
+4353,2023-02-09,Website community growth,spam prevention,Did anyone find a reliable way to explain spam prevention to nontechnical friends?,,Simulated editorial prompt
+4354,2004-10-09,Programming community questions,dependency updates,Which warning signs around dependency updates should ordinary users pay attention to?,,Simulated editorial prompt
+4355,2024-11-20,Email in the early web,email viruses,Which common advice about email viruses turned out to be misleading?,,Simulated editorial prompt
+4356,2021-05-21,Computer hardware history,graphics cards,What's one practical improvement you'd recommend for someone worried about graphics cards?,,Simulated editorial prompt
+4357,2007-11-09,Online education beginnings,learning platforms,What would you tell someone who was worried about the risks of learning platforms?,,Simulated editorial prompt
+4358,2005-10-26,Wi-Fi adoption,wireless range,What is the part of wireless range that nobody explains properly?,,Simulated editorial prompt
+4359,2024-11-12,RSS and syndication,feed discovery,What did people disagree about most when it came to feed discovery?,,Simulated editorial prompt
+4360,2019-01-27,Historical events and internet reactions,viral misinformation,What did Notre-Dame cathedral fire teach us about viral misinformation?,Notre-Dame cathedral fire,Simulated editorial prompt
+4361,2012-10-08,Early web design,web fonts,Is there a good way to check whether your approach to web fonts is actually working?,,Simulated editorial prompt
+4362,2016-08-03,Privacy tools before smartphones,privacy policies,What would you tell someone who was worried about the risks of privacy policies?,,Simulated editorial prompt
+4363,2012-11-04,Backup and storage history,offsite copies,"If you were documenting offsite copies for future readers, what details would you preserve?",,Simulated editorial prompt
+4364,2004-10-29,Darknet myths and realities,fraudulent listings,Is there a simple way to describe fraudulent listings to someone new?,,Simulated editorial prompt
+4365,2025-06-18,Computer hardware history,power supplies,"Why did power supplies become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+4366,2019-06-29,Linux desktop adoption,shell commands,What changed your mind about shell commands after you looked into it more closely?,,Simulated editorial prompt
+4367,2021-02-24,Usenet and newsgroups,spam in newsgroups,"Why did spam in newsgroups become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+4368,2025-05-09,Historical events and internet reactions,identity verification,Which technical details about AI-generated impersonation scams were being misunderstood?,AI-generated impersonation scams,Simulated editorial prompt
+4369,2021-10-20,Cybercrime history and prevention,research ethics,How do you tell good research ethics advice from bad?,,Simulated editorial prompt
+4370,2010-11-19,IRC and chat history,chat logs,Is there a good way to check whether your approach to chat logs is actually working?,,Simulated editorial prompt
+4371,2018-10-25,Workplace IT history,email policies,What are the biggest practical problems people run into with email policies?,,Simulated editorial prompt
+4372,2019-08-07,Online banking adoption,fraud disputes,Are there any reliable resources for understanding fraud disputes without all the hype?,,Simulated editorial prompt
+4373,2003-09-04,Smart contracts and DeFi,oracle failures,Did anyone find a reliable way to explain oracle failures to nontechnical friends?,,Simulated editorial prompt
+4374,2006-10-02,Domain names and websites,DNS propagation,Has anyone here had to deal with DNS propagation? What did you learn from it?,,Simulated editorial prompt
+4375,2019-07-27,Future internet debates,digital inclusion,What's one practical improvement you'd recommend for someone worried about digital inclusion?,,Simulated editorial prompt
+4376,2023-06-28,Historical events and internet reactions,AI safety,How much of the initial reporting about GPT-4 release was actually confirmed?,GPT-4 release,Simulated editorial prompt
+4377,2009-06-01,Linux desktop adoption,printer support,Are there any reliable resources for understanding printer support without all the hype?,,Simulated editorial prompt
+4378,2025-12-16,Shared hosting in the 2000s,hosting limits,How could someone check claims about hosting limits without trusting rumors?,,Simulated editorial prompt
+4379,2005-10-19,Early internet culture,personal homepages,What did people disagree about most when it came to personal homepages?,,Simulated editorial prompt

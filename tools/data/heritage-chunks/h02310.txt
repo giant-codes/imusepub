@@ -1,0 +1,30 @@
+2310,2005-04-08,Data breaches and notifications,affected users,If you were documenting affected users for future readers, what details would you preserve?,,Simulated editorial prompt
+2311,2016-11-17,Identity theft recovery,account alerts,Why did account alerts become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2312,2012-09-13,Ransomware and extortion defense,business continuity,What were the biggest practical problems with business continuity at the time?,,Simulated editorial prompt
+2313,2021-02-06,Git and version control,pull requests,Which common advice about pull requests turned out to be misleading?,,Simulated editorial prompt
+2314,2008-03-27,Open source communities,release cycles,What should a complete beginner understand about release cycles before trying anything?,,Simulated editorial prompt
+2315,2019-06-26,Early digital payments,merchant accounts,What would you tell someone who was worried about the risks of merchant accounts?,,Simulated editorial prompt
+2316,2014-10-30,Historical events and internet reactions,server patching,What could researchers preserve from the first online discussions of Shellshock disclosure?,Shellshock disclosure,Simulated editorial prompt
+2317,2004-10-11,Computer repair and diagnostics,diagnostic logs,Has anyone here had to deal with diagnostic logs? What did you learn from it?,,Simulated editorial prompt
+2318,2017-09-21,E-commerce logistics,payment holds,Did anyone find a reliable way to explain payment holds to nontechnical friends?,,Simulated editorial prompt
+2319,2011-01-24,Internet censorship history,circumvention ethics,Which warning signs around circumvention ethics should ordinary users pay attention to?,,Simulated editorial prompt
+2320,2022-05-19,Usenet and newsgroups,cross-posting,What's one practical improvement you'd recommend for someone worried about cross-posting?,,Simulated editorial prompt
+2321,2007-07-13,Firewall and home network basics,personal firewalls,If you were documenting personal firewalls for future readers, what details would you preserve?,,Simulated editorial prompt
+2322,2015-06-07,Digital legacy and preservation,web preservation,Why did web preservation become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2323,2010-12-16,Web accessibility history,accessible forms,What were the biggest practical problems with accessible forms at the time?,,Simulated editorial prompt
+2324,2011-01-11,Historical events and internet reactions,source verification,Were there early warning signs before WikiLeaks diplomatic cables publication became widely discussed?,WikiLeaks diplomatic cables publication,Simulated editorial prompt
+2325,2006-05-25,Security operations teams,incident triage,Which common advice about incident triage turned out to be misleading?,,Simulated editorial prompt
+2326,2018-04-14,Online education beginnings,academic integrity,What should a complete beginner understand about academic integrity before trying anything?,,Simulated editorial prompt
+2327,2012-02-28,Children and the early internet,privacy education,What would you tell someone who was worried about the risks of privacy education?,,Simulated editorial prompt
+2328,2023-09-05,Password practices over time,password expiration,Has anyone here had to deal with password expiration? What did you learn from it?,,Simulated editorial prompt
+2329,2009-11-16,Cloud computing adoption,service outages,Did anyone find a reliable way to explain service outages to nontechnical friends?,,Simulated editorial prompt
+2330,2016-07-30,PHP and MySQL history,SQL queries,Which warning signs around SQL queries should ordinary users pay attention to?,,Simulated editorial prompt
+2331,2005-08-27,Online marketplaces history,listing authenticity,What's one practical improvement you'd recommend for someone worried about listing authenticity?,,Simulated editorial prompt
+2332,2011-06-22,Historical events and internet reactions,account security,What questions about account security did PlayStation Network breach leave unanswered?,PlayStation Network breach,Simulated editorial prompt
+2333,2014-05-20,Open web standards,protocol changes,If you were documenting protocol changes for future readers, what details would you preserve?,,Simulated editorial prompt
+2334,2008-01-13,Smart contracts and DeFi,wallet approvals,Why did wallet approvals become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2335,2019-10-22,Remote work technology,collaboration tools,What were the biggest practical problems with collaboration tools at the time?,,Simulated editorial prompt
+2336,2011-07-28,Computer hardware history,motherboards,Which common advice about motherboards turned out to be misleading?,,Simulated editorial prompt
+2337,2024-09-02,Online misinformation and manipulation,edited videos,What should a complete beginner understand about edited videos before trying anything?,,Simulated editorial prompt
+2338,2007-03-29,Search engines before social media,Yahoo Search,What would you tell someone who was worried about the risks of Yahoo Search?,,Simulated editorial prompt
+2339,2022-11-06,Internet resilience,undersea cables,Has anyone here had to deal with undersea cables? What did you learn from it?,,Simulated editorial prompt

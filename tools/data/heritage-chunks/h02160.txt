@@ -1,0 +1,30 @@
+2160,2018-12-02,IRC and chat history,chat etiquette,What's one practical improvement you'd recommend for someone worried about chat etiquette?,,Simulated editorial prompt
+2161,2006-02-11,Future internet debates,open protocols,"If you were documenting open protocols for future readers, what details would you preserve?",,Simulated editorial prompt
+2162,2013-08-16,Browser wars,Internet Explorer,Why did Internet Explorer become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2163,2021-01-09,Technology and disability access,assistive keyboards,What were the biggest practical problems with assistive keyboards at the time?,,Simulated editorial prompt
+2164,2009-06-19,Card security awareness,magnetic stripe cards,Which common advice about magnetic stripe cards turned out to be misleading?,,Simulated editorial prompt
+2165,2015-10-12,Online advertising evolution,publisher trust,What should a complete beginner understand about publisher trust before trying anything?,,Simulated editorial prompt
+2166,2003-09-16,Historical events and internet reactions,email attachments,What did Sobie email worm outbreak teach us about email attachments?,Sobie email worm outbreak,Simulated editorial prompt
+2167,2022-05-12,Consumer rights online,warranty claims,What would you tell someone who was worried about the risks of warranty claims?,,Simulated editorial prompt
+2168,2007-12-05,Programming community questions,unit tests,Has anyone here had to deal with unit tests? What did you learn from it?,,Simulated editorial prompt
+2169,2019-04-13,VoIP and internet calling,Skype calls,Did anyone find a reliable way to explain Skype calls to nontechnical friends?,,Simulated editorial prompt
+2170,2011-06-05,Backup and storage history,external drives,Which warning signs around external drives should ordinary users pay attention to?,,Simulated editorial prompt
+2171,2024-07-05,Mobile phones before smartphones,handset locking,What's one practical improvement you'd recommend for someone worried about handset locking?,,Simulated editorial prompt
+2172,2010-10-28,Early digital payments,payment receipts,"If you were documenting payment receipts for future readers, what details would you preserve?",,Simulated editorial prompt
+2173,2017-07-23,Usenet and newsgroups,news servers,Why did news servers become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2174,2005-03-13,Privacy of public records,court databases,What were the biggest practical problems with court databases at the time?,,Simulated editorial prompt
+2175,2014-11-11,Identity theft recovery,police reports,Which common advice about police reports turned out to be misleading?,,Simulated editorial prompt
+2176,2020-02-07,Classic computer viruses,infected attachments,What should a complete beginner understand about infected attachments before trying anything?,,Simulated editorial prompt
+2177,2011-05-19,Historical events and internet reactions,account security,How much of the initial reporting about PlayStation Network breach was actually confirmed?,PlayStation Network breach,Simulated editorial prompt
+2178,2016-01-31,Internet resilience,DNS outages,What would you tell someone who was worried about the risks of DNS outages?,,Simulated editorial prompt
+2179,2023-01-24,Shared hosting in the 2000s,PHP versions,Has anyone here had to deal with PHP versions? What did you learn from it?,,Simulated editorial prompt
+2180,2009-12-29,Smart contracts and DeFi,liquidity pools,Did anyone find a reliable way to explain liquidity pools to nontechnical friends?,,Simulated editorial prompt
+2181,2013-02-26,Online identity and pseudonyms,impersonation,Which warning signs around impersonation should ordinary users pay attention to?,,Simulated editorial prompt
+2182,2006-05-12,Email in the early web,webmail,What's one practical improvement you'd recommend for someone worried about webmail?,,Simulated editorial prompt
+2183,2021-08-29,MMORPG economies,item trading,"If you were documenting item trading for future readers, what details would you preserve?",,Simulated editorial prompt
+2184,2004-06-14,Online news verification,archived articles,Why did archived articles become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2185,2018-04-21,Cybersecurity career paths,interviews,What were the biggest practical problems with interviews at the time?,,Simulated editorial prompt
+2186,2012-07-17,Online misinformation and manipulation,media literacy,Which common advice about media literacy turned out to be misleading?,,Simulated editorial prompt
+2187,2014-11-03,Historical events and internet reactions,viral campaigns,What lessons should website administrators take from Ice Bucket Challenge?,Ice Bucket Challenge,Simulated editorial prompt
+2188,2010-03-09,Browser security developments,extension permissions,What should a complete beginner understand about extension permissions before trying anything?,,Simulated editorial prompt
+2189,2017-09-11,AI before the deep learning boom,computer vision,What would you tell someone who was worried about the risks of computer vision?,,Simulated editorial prompt

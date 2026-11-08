@@ -1,0 +1,30 @@
+2100,2010-12-20,Historical events and internet reactions,industrial cybersecurity,Which sources were most useful for understanding Stuxnet discovery at the time?,Stuxnet discovery,Simulated editorial prompt
+2101,2013-07-02,Android security evolution,Android permissions,What would you tell someone who was worried about the risks of Android permissions?,,Simulated editorial prompt
+2102,2022-11-08,Software licensing and piracy,license keys,Has anyone here had to deal with license keys? What did you learn from it?,,Simulated editorial prompt
+2103,2008-02-01,Gaming communities online,guild moderation,Did anyone find a reliable way to explain guild moderation to nontechnical friends?,,Simulated editorial prompt
+2104,2016-04-26,Home routers and broadband,guest networks,Which warning signs around guest networks should ordinary users pay attention to?,,Simulated editorial prompt
+2105,2004-05-30,Internet censorship history,platform removals,What's one practical improvement you'd recommend for someone worried about platform removals?,,Simulated editorial prompt
+2106,2020-11-27,Digital evidence preservation,chain of custody,"If you were documenting chain of custody for future readers, what details would you preserve?",,Simulated editorial prompt
+2107,2010-12-31,Children and the early internet,screen time,Why did screen time become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2108,2019-01-20,Online marketplaces history,seller ratings,What were the biggest practical problems with seller ratings at the time?,,Simulated editorial prompt
+2109,2007-07-06,Computer repair and diagnostics,blue screens,Which common advice about blue screens turned out to be misleading?,,Simulated editorial prompt
+2110,2015-03-20,Social networks emerging,photo sharing,What should a complete beginner understand about photo sharing before trying anything?,,Simulated editorial prompt
+2111,2024-01-21,Historical events and internet reactions,passwordless login,Did anyone else notice how passkeys wider consumer adoption changed the conversation around passwordless login?,passkeys wider consumer adoption,Simulated editorial prompt
+2112,2012-02-24,Two-factor authentication history,authenticator apps,What would you tell someone who was worried about the risks of authenticator apps?,,Simulated editorial prompt
+2113,2006-07-30,Search engines before social media,search operators,Has anyone here had to deal with search operators? What did you learn from it?,,Simulated editorial prompt
+2114,2021-04-08,ATM and payment terminal safety,terminal tampering,Did anyone find a reliable way to explain terminal tampering to nontechnical friends?,,Simulated editorial prompt
+2115,2009-10-22,Bug bounty programs,triage timelines,Which warning signs around triage timelines should ordinary users pay attention to?,,Simulated editorial prompt
+2116,2017-05-27,Peer-to-peer file sharing,bandwidth limits,What's one practical improvement you'd recommend for someone worried about bandwidth limits?,,Simulated editorial prompt
+2117,2005-11-11,Remote work technology,video meetings,"If you were documenting video meetings for future readers, what details would you preserve?",,Simulated editorial prompt
+2118,2014-02-07,Git and version control,release tags,Why did release tags become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2119,2023-09-17,Podcasting origins,audio recording,What were the biggest practical problems with audio recording at the time?,,Simulated editorial prompt
+2120,2008-08-26,Digital legacy and preservation,account inheritance,Which common advice about account inheritance turned out to be misleading?,,Simulated editorial prompt
+2121,2016-08-24,Smartphone app ecosystems,in-app purchases,What should a complete beginner understand about in-app purchases before trying anything?,,Simulated editorial prompt
+2122,2011-11-19,Blogging in the 2000s,blogrolls,What would you tell someone who was worried about the risks of blogrolls?,,Simulated editorial prompt
+2123,2024-11-20,Historical events and internet reactions,election information integrity,What were the practical consequences of US presidential election for everyday users?,US presidential election,Simulated editorial prompt
+2124,2010-06-01,Web accessibility history,link labels,Has anyone here had to deal with link labels? What did you learn from it?,,Simulated editorial prompt
+2125,2022-08-03,Early web design,framesets,Did anyone find a reliable way to explain framesets to nontechnical friends?,,Simulated editorial prompt
+2126,2004-12-30,Feature phone internet,small-screen design,Which warning signs around small-screen design should ordinary users pay attention to?,,Simulated editorial prompt
+2127,2013-05-19,Dial-up and broadband transition,cable internet,What's one practical improvement you'd recommend for someone worried about cable internet?,,Simulated editorial prompt
+2128,2006-10-17,Internet cafés and shared PCs,public terminals,"If you were documenting public terminals for future readers, what details would you preserve?",,Simulated editorial prompt
+2129,2021-12-30,Computer hardware history,graphics cards,Why did graphics cards become such a big topic, and what were people getting wrong?,,Simulated editorial prompt

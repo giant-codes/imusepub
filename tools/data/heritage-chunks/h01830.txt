@@ -1,0 +1,30 @@
+1830,2007-02-13,Backup and storage history,restore testing,What were the biggest practical problems with restore testing at the time?,,Simulated editorial prompt
+1831,2015-07-05,Blogging in the 2000s,blog spam,Has anyone here had to deal with blog spam? What did you learn from it?,,Simulated editorial prompt
+1832,2024-05-27,Modern AI and LLM safety,AI hallucinations,What would you tell someone who was worried about the risks of AI hallucinations?,,Simulated editorial prompt
+1833,2010-06-06,Historical events and internet reactions,online climate communication,Did anyone else notice how Paris climate agreement changed the conversation around online climate communication?,Paris climate agreement,Simulated editorial prompt
+1834,2012-03-11,Internet cafés and shared PCs,browser history,Did anyone find a reliable way to explain browser history to nontechnical friends?,,Simulated editorial prompt
+1835,2005-11-18,Internet censorship history,DNS blocking,What did people disagree about most when it came to DNS blocking?,,Simulated editorial prompt
+1836,2018-06-27,Smartphone app ecosystems,push notifications,"If you were documenting push notifications for future readers, what details would you preserve?",,Simulated editorial prompt
+1837,2009-11-02,Programming community questions,unit tests,Which common advice about unit tests turned out to be misleading?,,Simulated editorial prompt
+1838,2022-08-16,PHP and MySQL history,error reporting,What should a complete beginner understand about error reporting before trying anything?,,Simulated editorial prompt
+1839,2006-01-19,Historical events and internet reactions,decentralized payments,Which sources were most useful for understanding Bitcoin network launch at the time?,Bitcoin network launch,Simulated editorial prompt
+1840,2014-07-23,Online education beginnings,online exams,What were the biggest practical problems with online exams at the time?,,Simulated editorial prompt
+1841,2021-10-30,AI before the deep learning boom,automation ethics,Has anyone here had to deal with automation ethics? What did you learn from it?,,Simulated editorial prompt
+1842,2008-09-12,Web accessibility history,color contrast,What would you tell someone who was worried about the risks of color contrast?,,Simulated editorial prompt
+1843,2016-02-27,Data breaches and notifications,root cause analysis,Did anyone find a reliable way to explain root cause analysis to nontechnical friends?,,Simulated editorial prompt
+1844,2004-06-24,Historical events and internet reactions,online crisis information,What did Deepwater Horizon oil spill teach us about online crisis information?,Deepwater Horizon oil spill,Simulated editorial prompt
+1845,2013-07-30,Cloud computing adoption,backup strategies,What did people disagree about most when it came to backup strategies?,,Simulated editorial prompt
+1846,2019-04-15,Future internet debates,human control of technology,"If you were documenting human control of technology for future readers, what details would you preserve?",,Simulated editorial prompt
+1847,2011-06-09,Computer repair and diagnostics,slow boot,Which common advice about slow boot turned out to be misleading?,,Simulated editorial prompt
+1848,2007-09-30,Early digital payments,payment gateways,What should a complete beginner understand about payment gateways before trying anything?,,Simulated editorial prompt
+1849,2023-03-14,Tor and anonymity research,exit nodes,What were the biggest practical problems with exit nodes at the time?,,Simulated editorial prompt
+1850,2010-10-21,Historical events and internet reactions,dark-web marketplace history,What were people getting wrong about Silk Road takedown when the news first broke?,Silk Road takedown,Simulated editorial prompt
+1851,2015-03-27,Online marketplaces history,listing authenticity,Has anyone here had to deal with listing authenticity? What did you learn from it?,,Simulated editorial prompt
+1852,2005-06-08,Browser wars,browser crashes,What would you tell someone who was worried about the risks of browser crashes?,,Simulated editorial prompt
+1853,2020-05-30,Privacy of public records,voter lists,Did anyone find a reliable way to explain voter lists to nontechnical friends?,,Simulated editorial prompt
+1854,2012-09-01,Cryptography for ordinary users,trust models,What did people disagree about most when it came to trust models?,,Simulated editorial prompt
+1855,2017-01-12,Website community growth,spam prevention,"If you were documenting spam prevention for future readers, what details would you preserve?",,Simulated editorial prompt
+1856,2009-05-26,Historical events and internet reactions,account security,Were there early warning signs before PlayStation Network breach became widely discussed?,PlayStation Network breach,Simulated editorial prompt
+1857,2022-11-25,Online news verification,media bias,Which common advice about media bias turned out to be misleading?,,Simulated editorial prompt
+1858,2004-10-07,Digital photography and metadata,photo backups,What should a complete beginner understand about photo backups before trying anything?,,Simulated editorial prompt
+1859,2014-01-19,IRC and chat history,chat etiquette,What were the biggest practical problems with chat etiquette at the time?,,Simulated editorial prompt

@@ -1,0 +1,30 @@
+4710,2020-10-22,Linux desktop adoption,desktop environments,Has anyone here had to deal with desktop environments? What did you learn from it?,,Simulated editorial prompt
+4711,2012-11-22,MMORPG economies,account recovery,Are there any reliable resources for understanding account recovery without all the hype?,,Simulated editorial prompt
+4712,2007-11-29,Historical events and internet reactions,national cyber resilience,Did Estonia cyberattacks change how you thought about national cyber resilience?,Estonia cyberattacks,Simulated editorial prompt
+4713,2013-11-26,Security education and CTFs,safe lab setup,Did anyone find a reliable way to explain safe lab setup to nontechnical friends?,,Simulated editorial prompt
+4714,2016-12-11,Cryptography for ordinary users,encryption software,What does encryption software actually change in practice?,,Simulated editorial prompt
+4715,2019-12-06,Mac computing evolution,application installs,How do you tell good application installs advice from bad?,,Simulated editorial prompt
+4716,2005-06-29,Video sharing and streaming,video moderation,What does video moderation actually change in practice?,,Simulated editorial prompt
+4717,2013-05-12,RSS and syndication,Atom feeds,What is the part of Atom feeds that nobody explains properly?,,Simulated editorial prompt
+4718,2008-08-04,Bug bounty programs,reproduction evidence,What are the most common mistakes people make with reproduction evidence?,,Simulated editorial prompt
+4719,2005-03-27,Firewall and home network basics,application rules,"Why do people disagree so much about application rules, and which arguments hold up?",,Simulated editorial prompt
+4720,2008-06-24,Historical events and internet reactions,internet censorship,What were people getting wrong about Iran election protests when the news first broke?,Iran election protests,Simulated editorial prompt
+4721,2019-03-20,Card security awareness,card-not-present fraud,Is there a simple way to describe card-not-present fraud to someone new?,,Simulated editorial prompt
+4722,2021-04-16,Modern AI and LLM safety,AI coding assistants,What does AI coding assistants actually change in practice?,,Simulated editorial prompt
+4723,2004-04-19,Cloud computing adoption,backup strategies,Which common advice about backup strategies turned out to be misleading?,,Simulated editorial prompt
+4724,2019-06-16,Internet governance,ICANN,I'm new to ICANN. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+4725,2008-03-18,Remote work technology,shared documents,"Why do people disagree so much about shared documents, and which arguments hold up?",,Simulated editorial prompt
+4726,2024-05-15,Website community growth,community guidelines,What should a complete beginner understand about community guidelines before trying anything?,,Simulated editorial prompt
+4727,2009-05-29,Cybersecurity career paths,remote work,Has anyone here dealt with remote work? What did you learn the hard way?,,Simulated editorial prompt
+4728,2020-03-28,Historical events and internet reactions,online investment communities,Did GameStop trading surge change how you thought about online investment communities?,GameStop trading surge,Simulated editorial prompt
+4729,2011-10-26,Bug bounty programs,researcher communication,Is there a simple way to describe researcher communication to someone new?,,Simulated editorial prompt
+4730,2010-10-03,ATM and payment terminal safety,terminal tampering,Has anyone here dealt with terminal tampering? What did you learn the hard way?,,Simulated editorial prompt
+4731,2020-08-21,Wi-Fi adoption,wireless interference,Has anyone here dealt with wireless interference? What did you learn the hard way?,,Simulated editorial prompt
+4732,2012-01-03,JavaScript on old websites,script errors,Has anyone here dealt with script errors? What did you learn the hard way?,,Simulated editorial prompt
+4733,2009-04-21,Internet governance,platform regulation,"If you were documenting platform regulation for future readers, what details would you preserve?",,Simulated editorial prompt
+4734,2006-08-20,Usenet and newsgroups,news servers,I'm new to news servers. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+4735,2020-03-30,Software licensing and piracy,software activation,What's one practical improvement you'd recommend for someone worried about software activation?,,Simulated editorial prompt
+4736,2003-04-23,Historical events and internet reactions,email attachments,What were the practical consequences of Sobie email worm outbreak for everyday users?,Sobie email worm outbreak,Simulated editorial prompt
+4737,2005-10-12,Browser security developments,browser exploits,What would you tell someone who was worried about the risks of browser exploits?,,Simulated editorial prompt
+4738,2025-01-15,Online harassment and safety,threat escalation,How do you tell good threat escalation advice from bad?,,Simulated editorial prompt
+4739,2005-06-25,Home routers and broadband,remote management,What are the most common mistakes people make with remote management?,,Simulated editorial prompt

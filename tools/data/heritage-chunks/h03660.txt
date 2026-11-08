@@ -1,0 +1,30 @@
+3660,2007-04-07,Consumer rights online,consumer education,Has anyone here had to deal with consumer education? What did you learn from it?,,Simulated editorial prompt
+3661,2015-06-17,Phishing through the years,spoofed login pages,How do you tell good spoofed login pages advice from bad?,,Simulated editorial prompt
+3662,2016-02-19,Internet governance,public participation,How do you tell good public participation advice from bad?,,Simulated editorial prompt
+3663,2022-04-05,Classic computer viruses,antivirus signatures,"If you were documenting antivirus signatures for future readers, what details would you preserve?",,Simulated editorial prompt
+3664,2009-02-15,Historical events and internet reactions,browser security,How much of the initial reporting about Google Chrome launch was actually confirmed?,Google Chrome launch,Simulated editorial prompt
+3665,2024-09-22,Web accessibility history,accessible forms,What should a complete beginner understand about accessible forms before trying anything?,,Simulated editorial prompt
+3666,2021-11-11,Workplace IT history,incident reporting,What were the biggest practical problems with incident reporting at the time?,,Simulated editorial prompt
+3667,2010-11-12,Computer hardware history,CRT monitors,Is there a simple way to describe CRT monitors to someone new?,,Simulated editorial prompt
+3668,2021-01-19,Internet cafés and shared PCs,user account isolation,What are the biggest practical problems people run into with user account isolation?,,Simulated editorial prompt
+3669,2012-01-22,Identity theft recovery,police reports,What should a complete beginner understand about police reports before trying anything?,,Simulated editorial prompt
+3670,2011-09-21,Software licensing and piracy,open-source licenses,Are there any reliable resources for understanding open-source licenses without all the hype?,,Simulated editorial prompt
+3671,2025-08-18,VoIP and internet calling,call quality,"Why do people disagree so much about call quality, and which arguments hold up?",,Simulated editorial prompt
+3672,2009-03-18,Historical events and internet reactions,decentralized payments,How should moderators handle rumors when an event like Bitcoin network launch is still unfolding?,Bitcoin network launch,Simulated editorial prompt
+3673,2020-01-10,MMORPG economies,account recovery,"Why do people disagree so much about account recovery, and which arguments hold up?",,Simulated editorial prompt
+3674,2025-07-09,Browser wars,browser crashes,"If you had to explain browser crashes to a friend, where would you start?",,Simulated editorial prompt
+3675,2014-10-31,Domain names and websites,domain disputes,Which warning signs around domain disputes should ordinary users pay attention to?,,Simulated editorial prompt
+3676,2014-02-23,Firewall and home network basics,firewall testing,Are there any reliable resources for understanding firewall testing without all the hype?,,Simulated editorial prompt
+3677,2015-02-13,Open source communities,documentation,What does documentation actually change in practice?,,Simulated editorial prompt
+3678,2014-09-20,Computer hardware history,CD burners,I'm new to CD burners. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+3679,2017-06-13,Mobile phones before smartphones,Java mobile apps,What changed your mind about Java mobile apps after you looked into it more closely?,,Simulated editorial prompt
+3680,2011-05-13,Historical events and internet reactions,internet regulation,Which technical details about SOPA and PIPA protests were being misunderstood?,SOPA and PIPA protests,Simulated editorial prompt
+3681,2010-02-08,Incident response,post-incident reviews,What are the most common mistakes people make with post-incident reviews?,,Simulated editorial prompt
+3682,2003-11-30,Domain names and websites,WHOIS records,How could someone check claims about WHOIS records without trusting rumors?,,Simulated editorial prompt
+3683,2019-09-12,Mac computing evolution,PowerPC hardware,"Why did PowerPC hardware become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+3684,2007-12-29,Password practices over time,security questions,"Why did security questions become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+3685,2015-08-30,Early internet culture,fan sites,"Why do people disagree so much about fan sites, and which arguments hold up?",,Simulated editorial prompt
+3686,2012-06-02,Bug bounty programs,report writing,What should a complete beginner understand about report writing before trying anything?,,Simulated editorial prompt
+3687,2007-02-14,Computer hardware history,hard drives,How do you tell good hard drives advice from bad?,,Simulated editorial prompt
+3688,2008-12-15,Historical events and internet reactions,internet censorship,What follow-up developments should people watch after Iran election protests?,Iran election protests,Simulated editorial prompt
+3689,2021-06-25,Mac computing evolution,Mac networking,"If you were documenting Mac networking for future readers, what details would you preserve?",,Simulated editorial prompt

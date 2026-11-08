@@ -1,0 +1,30 @@
+4770,2023-06-27,Tor and anonymity research,research ethics,What does research ethics actually change in practice?,,Simulated editorial prompt
+4771,2013-12-25,Blogging in the 2000s,blog migration,How do you tell good blog migration advice from bad?,,Simulated editorial prompt
+4772,2014-09-08,Software licensing and piracy,software activation,What did people disagree about most when it came to software activation?,,Simulated editorial prompt
+4773,2008-06-23,Internet censorship history,DNS blocking,What should a complete beginner understand about DNS blocking before trying anything?,,Simulated editorial prompt
+4774,2017-11-04,Smartphone app ecosystems,app tracking,Did anyone find a reliable way to explain app tracking to nontechnical friends?,,Simulated editorial prompt
+4775,2020-06-18,Virtualization and containers,test environments,What were the biggest practical problems with test environments at the time?,,Simulated editorial prompt
+4776,2019-12-14,Historical events and internet reactions,software supply-chain security,What did SolarWinds compromise disclosure teach us about software supply-chain security?,SolarWinds compromise disclosure,Simulated editorial prompt
+4777,2016-02-26,Remote work technology,time zones,Is there a good way to check whether your approach to time zones is actually working?,,Simulated editorial prompt
+4778,2004-12-14,Early digital payments,chargebacks,Has anyone here had to deal with chargebacks? What did you learn from it?,,Simulated editorial prompt
+4779,2024-10-09,Identity theft recovery,credit monitoring,What does credit monitoring actually change in practice?,,Simulated editorial prompt
+4780,2011-08-23,Web accessibility history,semantic markup,"If you were documenting semantic markup for future readers, what details would you preserve?",,Simulated editorial prompt
+4781,2003-04-02,Certificate authorities and HTTPS,certificate transparency,What is the part of certificate transparency that nobody explains properly?,,Simulated editorial prompt
+4782,2020-05-01,ATM and payment terminal safety,terminal tampering,What changed your mind about terminal tampering after you looked into it more closely?,,Simulated editorial prompt
+4783,2024-10-11,Future internet debates,post-quantum security,What's one practical improvement you'd recommend for someone worried about post-quantum security?,,Simulated editorial prompt
+4784,2023-10-08,Historical events and internet reactions,crypto custody,What follow-up developments should people watch after FTX collapse?,FTX collapse,Simulated editorial prompt
+4785,2012-02-12,Darknet myths and realities,source verification,What would you tell someone who was worried about the risks of source verification?,,Simulated editorial prompt
+4786,2023-02-16,Android security evolution,device fragmentation,What should a complete beginner understand about device fragmentation before trying anything?,,Simulated editorial prompt
+4787,2003-05-17,Computer hardware history,graphics cards,What are the most common mistakes people make with graphics cards?,,Simulated editorial prompt
+4788,2022-09-09,Domain names and websites,DNS troubleshooting,Are there any reliable resources for understanding DNS troubleshooting without all the hype?,,Simulated editorial prompt
+4789,2018-09-02,Wi-Fi adoption,wireless interference,What would you tell someone who was worried about the risks of wireless interference?,,Simulated editorial prompt
+4790,2023-12-25,Password practices over time,account lockouts,What are the biggest practical problems people run into with account lockouts?,,Simulated editorial prompt
+4791,2006-06-28,Digital photography and metadata,image authenticity,Is there a good way to check whether your approach to image authenticity is actually working?,,Simulated editorial prompt
+4792,2009-11-12,Historical events and internet reactions,online crisis information,What follow-up developments should people watch after Deepwater Horizon oil spill?,Deepwater Horizon oil spill,Simulated editorial prompt
+4793,2022-06-10,Online misinformation and manipulation,media literacy,Is there a good way to check whether your approach to media literacy is actually working?,,Simulated editorial prompt
+4794,2007-06-15,Browser wars,standards support,What does standards support actually change in practice?,,Simulated editorial prompt
+4795,2023-06-01,Certificate authorities and HTTPS,SSL certificates,What should a complete beginner understand about SSL certificates before trying anything?,,Simulated editorial prompt
+4796,2007-02-10,Podcasting origins,RSS enclosures,Has anyone here dealt with RSS enclosures? What did you learn the hard way?,,Simulated editorial prompt
+4797,2015-04-26,Android security evolution,Play Protect,Which warning signs around Play Protect should ordinary users pay attention to?,,Simulated editorial prompt
+4798,2016-07-15,Cloud computing adoption,shared responsibility,What are the most common mistakes people make with shared responsibility?,,Simulated editorial prompt
+4799,2018-12-04,Android security evolution,Android permissions,"Why did Android permissions become such a big topic, and what were people getting wrong?",,Simulated editorial prompt

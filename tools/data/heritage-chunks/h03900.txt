@@ -1,0 +1,30 @@
+3900,2025-08-04,Phishing through the years,spoofed login pages,What did people disagree about most when it came to spoofed login pages?,,Simulated editorial prompt
+3901,2021-03-25,PHP and MySQL history,PHP forms,Has anyone here had to deal with PHP forms? What did you learn from it?,,Simulated editorial prompt
+3902,2022-09-26,Security operations teams,SOC workflows,Is there a good way to check whether your approach to SOC workflows is actually working?,,Simulated editorial prompt
+3903,2006-04-21,Early digital payments,payment receipts,What changed your mind about payment receipts after you looked into it more closely?,,Simulated editorial prompt
+3904,2005-06-16,Historical events and internet reactions,browser competition,What lessons should website administrators take from Firefox 1.0 release?,Firefox 1.0 release,Simulated editorial prompt
+3905,2012-07-21,RSS and syndication,podcast feeds,I'm new to podcast feeds. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+3906,2024-03-31,Two-factor authentication history,device changes,"Why did device changes become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+3907,2003-06-14,Children and the early internet,age-appropriate sites,I'm new to age-appropriate sites. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+3908,2016-01-18,Computer hardware history,motherboards,What's one practical improvement you'd recommend for someone worried about motherboards?,,Simulated editorial prompt
+3909,2008-12-19,Open source communities,contributor onboarding,Which warning signs around contributor onboarding should ordinary users pay attention to?,,Simulated editorial prompt
+3910,2019-07-16,Cryptography for ordinary users,PGP email,Are there any reliable resources for understanding PGP email without all the hype?,,Simulated editorial prompt
+3911,2014-11-17,Internet censorship history,accessibility barriers,"If you were documenting accessibility barriers for future readers, what details would you preserve?",,Simulated editorial prompt
+3912,2020-07-26,Historical events and internet reactions,remote work security,How much of the initial reporting about COVID-19 pandemic response was actually confirmed?,COVID-19 pandemic response,Simulated editorial prompt
+3913,2008-02-08,Early internet culture,web counters,"If you were documenting web counters for future readers, what details would you preserve?",,Simulated editorial prompt
+3914,2016-07-26,Internet cafés and shared PCs,time-based billing,What is the part of time-based billing that nobody explains properly?,,Simulated editorial prompt
+3915,2011-06-23,Search engines before social media,ranking changes,What are the biggest practical problems people run into with ranking changes?,,Simulated editorial prompt
+3916,2014-06-23,Instant messaging history,account takeovers,Which warning signs around account takeovers should ordinary users pay attention to?,,Simulated editorial prompt
+3917,2008-02-01,Technology and disability access,inclusive design,What did people disagree about most when it came to inclusive design?,,Simulated editorial prompt
+3918,2020-02-09,Instant messaging history,account takeovers,How do you tell good account takeovers advice from bad?,,Simulated editorial prompt
+3919,2009-09-17,Browser wars,browser updates,I'm new to browser updates. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+3920,2004-08-02,Historical events and internet reactions,breaking news and online misinformation,What lessons should website administrators take from London bombings?,London bombings,Simulated editorial prompt
+3921,2009-12-30,Software licensing and piracy,abandonware,Which warning signs around abandonware should ordinary users pay attention to?,,Simulated editorial prompt
+3922,2014-07-08,Privacy tools before smartphones,encrypted email,Which warning signs around encrypted email should ordinary users pay attention to?,,Simulated editorial prompt
+3923,2016-05-31,Email in the early web,POP3 accounts,What are the most common mistakes people make with POP3 accounts?,,Simulated editorial prompt
+3924,2005-03-01,Children and the early internet,digital literacy,Is there a good way to check whether your approach to digital literacy is actually working?,,Simulated editorial prompt
+3925,2014-10-10,Phishing through the years,browser warnings,What changed your mind about browser warnings after you looked into it more closely?,,Simulated editorial prompt
+3926,2021-01-09,PHP and MySQL history,input validation,What changed your mind about input validation after you looked into it more closely?,,Simulated editorial prompt
+3927,2008-04-26,Early internet culture,chat rooms,What are the most common mistakes people make with chat rooms?,,Simulated editorial prompt
+3928,2025-02-15,Historical events and internet reactions,endpoint resilience,How much of the initial reporting about CrowdStrike update outage was actually confirmed?,CrowdStrike update outage,Simulated editorial prompt
+3929,2017-01-08,Security operations teams,security metrics,How do you tell good security metrics advice from bad?,,Simulated editorial prompt

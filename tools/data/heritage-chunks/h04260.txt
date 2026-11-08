@@ -1,0 +1,30 @@
+4260,2013-02-08,Online misinformation and manipulation,community corrections,What are the biggest practical problems people run into with community corrections?,,Simulated editorial prompt
+4261,2005-03-05,Two-factor authentication history,authenticator apps,"If you had to explain authenticator apps to a friend, where would you start?",,Simulated editorial prompt
+4262,2008-05-20,Early internet culture,personal homepages,What were the biggest practical problems with personal homepages at the time?,,Simulated editorial prompt
+4263,2020-08-08,Linux desktop adoption,package managers,How do you tell good package managers advice from bad?,,Simulated editorial prompt
+4264,2022-08-21,Historical events and internet reactions,crypto custody,What would have been the most responsible way for online forums to cover FTX collapse?,FTX collapse,Simulated editorial prompt
+4265,2008-09-24,Blogging in the 2000s,blog spam,"Why do people disagree so much about blog spam, and which arguments hold up?",,Simulated editorial prompt
+4266,2017-02-24,Cybercrime history and prevention,early phishing,Has anyone here dealt with early phishing? What did you learn the hard way?,,Simulated editorial prompt
+4267,2004-09-17,Classic computer viruses,infected attachments,What would you tell someone who was worried about the risks of infected attachments?,,Simulated editorial prompt
+4268,2024-06-05,Two-factor authentication history,SMS codes,Has anyone here dealt with SMS codes? What did you learn the hard way?,,Simulated editorial prompt
+4269,2007-03-20,Future internet debates,post-quantum security,Is there a simple way to describe post-quantum security to someone new?,,Simulated editorial prompt
+4270,2018-08-12,Early internet culture,online pen pals,Did anyone find a reliable way to explain online pen pals to nontechnical friends?,,Simulated editorial prompt
+4271,2006-09-03,VoIP and internet calling,microphone setup,What are the biggest practical problems people run into with microphone setup?,,Simulated editorial prompt
+4272,2011-02-04,Historical events and internet reactions,industrial cybersecurity,"If you were explaining Stuxnet discovery to someone who missed the news, where would you start?",Stuxnet discovery,Simulated editorial prompt
+4273,2016-11-24,Smartphone app ecosystems,mobile updates,Which warning signs around mobile updates should ordinary users pay attention to?,,Simulated editorial prompt
+4274,2014-04-21,Security operations teams,false positives,What did people disagree about most when it came to false positives?,,Simulated editorial prompt
+4275,2015-08-16,Internet resilience,ISP disruptions,"If you had to explain ISP disruptions to a friend, where would you start?",,Simulated editorial prompt
+4276,2024-09-26,Domain names and websites,domain renewals,Has anyone here dealt with domain renewals? What did you learn the hard way?,,Simulated editorial prompt
+4277,2017-04-03,Supply chain security,incident coordination,Are there any reliable resources for understanding incident coordination without all the hype?,,Simulated editorial prompt
+4278,2019-11-11,PHP and MySQL history,database indexes,How could someone check claims about database indexes without trusting rumors?,,Simulated editorial prompt
+4279,2018-06-13,Web accessibility history,link labels,What does link labels actually change in practice?,,Simulated editorial prompt
+4280,2005-06-28,Historical events and internet reactions,email privacy,Which sources were most useful for understanding Gmail launch at the time?,Gmail launch,Simulated editorial prompt
+4281,2016-02-18,Backup and storage history,CD backups,What changed your mind about CD backups after you looked into it more closely?,,Simulated editorial prompt
+4282,2022-12-23,AI before the deep learning boom,speech recognition,Is there a simple way to describe speech recognition to someone new?,,Simulated editorial prompt
+4283,2022-08-18,Ransomware and extortion defense,endpoint protection,What changed your mind about endpoint protection after you looked into it more closely?,,Simulated editorial prompt
+4284,2021-03-03,Cybercrime history and prevention,fraud reporting,Has anyone here dealt with fraud reporting? What did you learn the hard way?,,Simulated editorial prompt
+4285,2013-10-08,Peer-to-peer file sharing,peer discovery,Which common advice about peer discovery turned out to be misleading?,,Simulated editorial prompt
+4286,2015-04-10,Computer repair and diagnostics,power problems,Is there a simple way to describe power problems to someone new?,,Simulated editorial prompt
+4287,2017-01-11,Open web standards,protocol changes,Has anyone here dealt with protocol changes? What did you learn the hard way?,,Simulated editorial prompt
+4288,2009-02-24,Historical events and internet reactions,crypto custody,Did FTX collapse change how you thought about crypto custody?,FTX collapse,Simulated editorial prompt
+4289,2004-08-21,Feature phone internet,small-screen design,Did anyone find a reliable way to explain small-screen design to nontechnical friends?,,Simulated editorial prompt

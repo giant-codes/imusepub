@@ -1,0 +1,30 @@
+4410,2005-02-20,Digital photography and metadata,photo backups,Has anyone here had to deal with photo backups? What did you learn from it?,,Simulated editorial prompt
+4411,2020-11-30,iPhone security evolution,privacy labels,What did people disagree about most when it came to privacy labels?,,Simulated editorial prompt
+4412,2010-09-02,Security operations teams,log monitoring,What should a complete beginner understand about log monitoring before trying anything?,,Simulated editorial prompt
+4413,2011-06-23,Android security evolution,Play Protect,What is the part of Play Protect that nobody explains properly?,,Simulated editorial prompt
+4414,2024-09-03,Online banking adoption,mobile banking,I'm new to mobile banking. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+4415,2014-05-13,AI before the deep learning boom,search algorithms,What does search algorithms actually change in practice?,,Simulated editorial prompt
+4416,2006-04-09,Historical events and internet reactions,national cyber resilience,What would have been the most responsible way for online forums to cover Estonia cyberattacks?,Estonia cyberattacks,Simulated editorial prompt
+4417,2018-12-07,Cloud computing adoption,cloud migration,What is the part of cloud migration that nobody explains properly?,,Simulated editorial prompt
+4418,2023-12-29,Usenet and newsgroups,newsreaders,I'm new to newsreaders. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+4419,2019-12-28,Dial-up and broadband transition,connection drops,What were the biggest practical problems with connection drops at the time?,,Simulated editorial prompt
+4420,2009-11-09,Online news verification,fact checking,Are there any reliable resources for understanding fact checking without all the hype?,,Simulated editorial prompt
+4421,2004-11-13,Forum culture and moderation,signature spam,Is there a good way to check whether your approach to signature spam is actually working?,,Simulated editorial prompt
+4422,2008-12-22,Home routers and broadband,network troubleshooting,How do you tell good network troubleshooting advice from bad?,,Simulated editorial prompt
+4423,2017-03-21,Virtualization and containers,test environments,What did people disagree about most when it came to test environments?,,Simulated editorial prompt
+4424,2012-03-14,Historical events and internet reactions,online emergency coordination,Did Hurricane Sandy change how you thought about online emergency coordination?,Hurricane Sandy,Simulated editorial prompt
+4425,2019-08-03,Remote work technology,device policies,"Why did device policies become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+4426,2016-03-13,Gaming communities online,game patches,What were the biggest practical problems with game patches at the time?,,Simulated editorial prompt
+4427,2024-08-12,Podcasting origins,audio editing,Which common advice about audio editing turned out to be misleading?,,Simulated editorial prompt
+4428,2008-09-25,Early digital payments,PayPal adoption,What are the most common mistakes people make with PayPal adoption?,,Simulated editorial prompt
+4429,2003-10-07,Cybersecurity career paths,remote work,I'm new to remote work. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+4430,2011-10-05,Two-factor authentication history,2FA usability,What are the biggest practical problems people run into with 2FA usability?,,Simulated editorial prompt
+4431,2007-08-07,Future internet debates,open protocols,Is there a simple way to describe open protocols to someone new?,,Simulated editorial prompt
+4432,2022-09-20,Historical events and internet reactions,AI safety,How did different online communities react to GPT-4 release?,GPT-4 release,Simulated editorial prompt
+4433,2018-11-03,Certificate authorities and HTTPS,certificate errors,Has anyone here dealt with certificate errors? What did you learn the hard way?,,Simulated editorial prompt
+4434,2008-05-11,Windows XP everyday use,system restore,Has anyone here had to deal with system restore? What did you learn from it?,,Simulated editorial prompt
+4435,2011-03-14,Early digital payments,online card checkout,What changed your mind about online card checkout after you looked into it more closely?,,Simulated editorial prompt
+4436,2006-04-30,Open source communities,maintainer burnout,What did people disagree about most when it came to maintainer burnout?,,Simulated editorial prompt
+4437,2014-08-23,Internet governance,standards bodies,What would you tell someone who was worried about the risks of standards bodies?,,Simulated editorial prompt
+4438,2023-10-20,Digital photography and metadata,image editing,What's one practical improvement you'd recommend for someone worried about image editing?,,Simulated editorial prompt
+4439,2004-07-01,Git and version control,secret leaks,Did anyone find a reliable way to explain secret leaks to nontechnical friends?,,Simulated editorial prompt

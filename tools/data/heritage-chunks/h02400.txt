@@ -1,0 +1,30 @@
+2400,2015-02-25,Online banking adoption,two-factor tokens,What's one practical improvement you'd recommend for someone worried about two-factor tokens?,,Simulated editorial prompt
+2401,2009-07-08,Password practices over time,password managers,If you were documenting password managers for future readers, what details would you preserve?,,Simulated editorial prompt
+2402,2018-03-21,Software licensing and piracy,shareware,Why did shareware become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2403,2006-04-23,Computer hardware history,USB devices,What were the biggest practical problems with USB devices at the time?,,Simulated editorial prompt
+2404,2022-07-15,Web accessibility history,keyboard navigation,Which common advice about keyboard navigation turned out to be misleading?,,Simulated editorial prompt
+2405,2010-08-22,Historical events and internet reactions,industrial cybersecurity,How should moderators handle rumors when an event like Stuxnet discovery is still unfolding?,Stuxnet discovery,Simulated editorial prompt
+2406,2017-02-08,Mobile phones before smartphones,mobile browsing,What should a complete beginner understand about mobile browsing before trying anything?,,Simulated editorial prompt
+2407,2012-06-20,Social networks emerging,MySpace,What would you tell someone who was worried about the risks of MySpace?,,Simulated editorial prompt
+2408,2020-05-25,Dial-up and broadband transition,busy phone lines,Has anyone here had to deal with busy phone lines? What did you learn from it?,,Simulated editorial prompt
+2409,2005-10-28,Smart contracts and DeFi,contract audits,Did anyone find a reliable way to explain contract audits to nontechnical friends?,,Simulated editorial prompt
+2410,2014-06-22,Online harassment and safety,privacy settings,Which warning signs around privacy settings should ordinary users pay attention to?,,Simulated editorial prompt
+2411,2010-06-10,Historical events and internet reactions,online crisis information,What were people getting wrong about Deepwater Horizon oil spill when the news first broke?,Deepwater Horizon oil spill,Simulated editorial prompt
+2412,2008-08-04,Search engines before social media,search operators,What's one practical improvement you'd recommend for someone worried about search operators?,,Simulated editorial prompt
+2413,2023-02-26,Certificate authorities and HTTPS,certificate errors,If you were documenting certificate errors for future readers, what details would you preserve?,,Simulated editorial prompt
+2414,2011-12-19,Open source communities,license choices,Why did license choices become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2415,2007-06-08,Online marketplaces history,buyer protection,What were the biggest practical problems with buyer protection at the time?,,Simulated editorial prompt
+2416,2018-11-22,Identity theft recovery,recovery timelines,Which common advice about recovery timelines turned out to be misleading?,,Simulated editorial prompt
+2417,2013-03-19,Crypto exchange security,withdrawal delays,What should a complete beginner understand about withdrawal delays before trying anything?,,Simulated editorial prompt
+2418,2021-09-08,Online education beginnings,digital libraries,What would you tell someone who was worried about the risks of digital libraries?,,Simulated editorial prompt
+2419,2006-05-17,Early web design,table layouts,Has anyone here had to deal with table layouts? What did you learn from it?,,Simulated editorial prompt
+2420,2014-04-21,Historical events and internet reactions,TLS security,Which technical details about Heartbleed disclosure were being misunderstood?,Heartbleed disclosure,Simulated editorial prompt
+2421,2010-11-14,Internet cafés and shared PCs,USB infections,Did anyone find a reliable way to explain USB infections to nontechnical friends?,,Simulated editorial prompt
+2422,2022-05-05,Website community growth,archival quality,Which warning signs around archival quality should ordinary users pay attention to?,,Simulated editorial prompt
+2423,2004-09-04,Email in the early web,address books,What's one practical improvement you'd recommend for someone worried about address books?,,Simulated editorial prompt
+2424,2017-08-08,Firewall and home network basics,outbound traffic,If you were documenting outbound traffic for future readers, what details would you preserve?,,Simulated editorial prompt
+2425,2009-03-30,VoIP and internet calling,NAT traversal,Why did NAT traversal become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2426,2015-07-02,Online advertising evolution,contextual ads,What were the biggest practical problems with contextual ads at the time?,,Simulated editorial prompt
+2427,2019-05-13,Children and the early internet,age-appropriate sites,Which common advice about age-appropriate sites turned out to be misleading?,,Simulated editorial prompt
+2428,2018-07-23,Historical events and internet reactions,data protection,Did anyone else notice how GDPR enforcement begins changed the conversation around data protection?,GDPR enforcement begins,Simulated editorial prompt
+2429,2023-11-11,Cybercrime history and prevention,fraud reporting,What should a complete beginner understand about fraud reporting before trying anything?,,Simulated editorial prompt

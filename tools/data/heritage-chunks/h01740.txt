@@ -1,0 +1,30 @@
+1740,2016-09-14,PHP and MySQL history,input validation,What did people disagree about most when it came to input validation?,,Simulated editorial prompt
+1741,2011-03-05,Privacy of public records,court databases,Did anyone find a reliable way to explain court databases to nontechnical friends?,,Simulated editorial prompt
+1742,2008-05-14,Historical events and internet reactions,server patching,What lessons should website administrators take from Shellshock disclosure?,Shellshock disclosure,Simulated editorial prompt
+1743,2020-01-22,Video sharing and streaming,comment communities,What were the biggest practical problems with comment communities at the time?,,Simulated editorial prompt
+1744,2004-04-18,Browser wars,Netscape,Which common advice about Netscape turned out to be misleading?,,Simulated editorial prompt
+1745,2014-11-16,Early digital payments,checkout trust,What should a complete beginner understand about checkout trust before trying anything?,,Simulated editorial prompt
+1746,2019-02-26,Children and the early internet,parental controls,What would you tell someone who was worried about the risks of parental controls?,,Simulated editorial prompt
+1747,2012-07-08,Internet governance,standards bodies,"If you were documenting standards bodies for future readers, what details would you preserve?",,Simulated editorial prompt
+1748,2023-06-02,Cybercrime history and prevention,botnet history,Has anyone here had to deal with botnet history? What did you learn from it?,,Simulated editorial prompt
+1749,2005-03-09,Historical events and internet reactions,breaking news and online misinformation,Which technical details about London bombings were being misunderstood?,London bombings,Simulated editorial prompt
+1750,2017-04-11,Workplace IT history,incident reporting,What did people disagree about most when it came to incident reporting?,,Simulated editorial prompt
+1751,2010-09-30,Firewall and home network basics,NAT routers,Did anyone find a reliable way to explain NAT routers to nontechnical friends?,,Simulated editorial prompt
+1752,2007-11-02,Digital legacy and preservation,file formats,Which common advice about file formats turned out to be misleading?,,Simulated editorial prompt
+1753,2015-06-12,Online identity and pseudonyms,screen names,What should a complete beginner understand about screen names before trying anything?,,Simulated editorial prompt
+1754,2021-08-30,Certificate authorities and HTTPS,key management,Has anyone here had to deal with key management? What did you learn from it?,,Simulated editorial prompt
+1755,2006-07-14,Historical events and internet reactions,email privacy,What could researchers preserve from the first online discussions of Gmail launch?,Gmail launch,Simulated editorial prompt
+1756,2019-12-09,Smartphone app ecosystems,app permissions,What would you tell someone who was worried about the risks of app permissions?,,Simulated editorial prompt
+1757,2013-11-29,Open source communities,license choices,What did people disagree about most when it came to license choices?,,Simulated editorial prompt
+1758,2004-09-30,Computer hardware history,hard drives,"If you were documenting hard drives for future readers, what details would you preserve?",,Simulated editorial prompt
+1759,2011-02-06,Instant messaging history,status messages,Which common advice about status messages turned out to be misleading?,,Simulated editorial prompt
+1760,2022-06-18,Historical events and internet reactions,critical infrastructure,Did anyone else notice how Colonial Pipeline ransomware attack changed the conversation around critical infrastructure?,Colonial Pipeline ransomware attack,Simulated editorial prompt
+1761,2008-03-13,Email in the early web,address books,What should a complete beginner understand about address books before trying anything?,,Simulated editorial prompt
+1762,2016-10-17,Digital evidence preservation,timestamp accuracy,What were the biggest practical problems with timestamp accuracy at the time?,,Simulated editorial prompt
+1763,2010-01-08,Search engines before social media,Yahoo Search,Has anyone here had to deal with Yahoo Search? What did you learn from it?,,Simulated editorial prompt
+1764,2018-02-24,Privacy tools before smartphones,anonymous proxies,What would you tell someone who was worried about the risks of anonymous proxies?,,Simulated editorial prompt
+1765,2005-05-21,Domain names and websites,WHOIS records,What did people disagree about most when it came to WHOIS records?,,Simulated editorial prompt
+1766,2014-04-11,Historical events and internet reactions,TLS security,Which sources were most useful for understanding Heartbleed disclosure at the time?,Heartbleed disclosure,Simulated editorial prompt
+1767,2020-07-03,Internet governance,content moderation,"If you were documenting content moderation for future readers, what details would you preserve?",,Simulated editorial prompt
+1768,2012-09-27,Backup and storage history,external drives,Which common advice about external drives turned out to be misleading?,,Simulated editorial prompt
+1769,2009-06-06,Linux desktop adoption,shell commands,What should a complete beginner understand about shell commands before trying anything?,,Simulated editorial prompt

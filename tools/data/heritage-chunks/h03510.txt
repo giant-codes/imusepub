@@ -1,0 +1,30 @@
+3510,2005-06-09,Digital evidence preservation,log retention,I'm new to log retention. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+3511,2014-09-26,Children and the early internet,screen time,What are the most common mistakes people make with screen time?,,Simulated editorial prompt
+3512,2022-08-25,Online marketplaces history,seller verification,Is there a good way to check whether your approach to seller verification is actually working?,,Simulated editorial prompt
+3513,2007-01-12,Computer repair and diagnostics,overheating,"Why do people disagree so much about overheating, and which arguments hold up?",,Simulated editorial prompt
+3514,2020-05-22,Social networks emerging,profile privacy,What changed your mind about profile privacy after you looked into it more closely?,,Simulated editorial prompt
+3515,2012-09-28,Two-factor authentication history,backup codes,"If you had to explain backup codes to a friend, where would you start?",,Simulated editorial prompt
+3516,2004-06-18,Search engines before social media,search operators,Which warning signs around search operators should ordinary users pay attention to?,,Simulated editorial prompt
+3517,2019-02-26,ATM and payment terminal safety,terminal tampering,Are there any reliable resources for understanding terminal tampering without all the hype?,,Simulated editorial prompt
+3518,2010-07-22,Bug bounty programs,safe testing,What's one practical improvement you'd recommend for someone worried about safe testing?,,Simulated editorial prompt
+3519,2023-05-24,Peer-to-peer file sharing,file integrity,What were the biggest practical problems with file integrity at the time?,,Simulated editorial prompt
+3520,2006-11-21,Remote work technology,video meetings,What did people disagree about most when it came to video meetings?,,Simulated editorial prompt
+3521,2021-02-24,Git and version control,release tags,How could someone check claims about release tags without trusting rumors?,,Simulated editorial prompt
+3522,2015-10-30,Podcasting origins,episode transcripts,Which common advice about episode transcripts turned out to be misleading?,,Simulated editorial prompt
+3523,2008-04-25,Digital legacy and preservation,file formats,Why did file formats become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+3524,2018-12-09,Smartphone app ecosystems,app reviews,"If you were documenting app reviews for future readers, what details would you preserve?",,Simulated editorial prompt
+3525,2004-12-31,Blogging in the 2000s,blogrolls,Did anyone find a reliable way to explain blogrolls to nontechnical friends?,,Simulated editorial prompt
+3526,2022-04-28,Web accessibility history,semantic markup,What would you tell someone who was worried about the risks of semantic markup?,,Simulated editorial prompt
+3527,2011-06-17,Early web design,web fonts,What should a complete beginner understand about web fonts before trying anything?,,Simulated editorial prompt
+3528,2017-08-01,Feature phone internet,small-screen design,Has anyone here dealt with small-screen design? What did you learn the hard way?,,Simulated editorial prompt
+3529,2005-02-04,Dial-up and broadband transition,ISP limits,What are the biggest practical problems people run into with ISP limits?,,Simulated editorial prompt
+3530,2019-11-27,Internet cafés and shared PCs,time-based billing,Is there a simple way to describe time-based billing to someone new?,,Simulated editorial prompt
+3531,2013-03-22,Computer hardware history,CRT monitors,What does CRT monitors actually change in practice?,,Simulated editorial prompt
+3532,2024-06-20,Online education beginnings,forum tutorials,What is the part of forum tutorials that nobody explains properly?,,Simulated editorial prompt
+3533,2006-09-21,Password practices over time,shared passwords,Has anyone here had to deal with shared passwords? What did you learn from it?,,Simulated editorial prompt
+3534,2016-02-06,PHP and MySQL history,session handling,I'm new to session handling. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+3535,2010-01-27,Incident response,incident timelines,What are the most common mistakes people make with incident timelines?,,Simulated editorial prompt
+3536,2021-05-20,Information integrity,community corrections,Is there a good way to check whether your approach to community corrections is actually working?,,Simulated editorial prompt
+3537,2008-09-02,Modern AI and LLM safety,AI governance,"Why do people disagree so much about AI governance, and which arguments hold up?",,Simulated editorial prompt
+3538,2017-06-04,Search engines before social media,keyword stuffing,What changed your mind about keyword stuffing after you looked into it more closely?,,Simulated editorial prompt
+3539,2023-01-13,Data breaches and notifications,breach notification,"If you had to explain breach notification to a friend, where would you start?",,Simulated editorial prompt

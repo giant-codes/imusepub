@@ -1,0 +1,30 @@
+1920,2007-01-13,Online identity and pseudonyms,online personas,Has anyone here had to deal with online personas? What did you learn from it?,,Simulated editorial prompt
+1921,2013-03-09,Digital evidence preservation,case documentation,What would you tell someone who was worried about the risks of case documentation?,,Simulated editorial prompt
+1922,2020-12-19,Early web design,image compression,Did anyone find a reliable way to explain image compression to nontechnical friends?,,Simulated editorial prompt
+1923,2004-06-03,Historical events and internet reactions,email privacy,How much of the initial reporting about Gmail launch was actually confirmed?,Gmail launch,Simulated editorial prompt
+1924,2018-06-13,Online news verification,archived articles,What did people disagree about most when it came to archived articles?,,Simulated editorial prompt
+1925,2011-05-03,Backup and storage history,tape backups,"If you were documenting tape backups for future readers, what details would you preserve?",,Simulated editorial prompt
+1926,2024-08-20,Crypto exchange security,exchange hacks,Which common advice about exchange hacks turned out to be misleading?,,Simulated editorial prompt
+1927,2009-01-17,Technology and disability access,voice dictation,What should a complete beginner understand about voice dictation before trying anything?,,Simulated editorial prompt
+1928,2016-09-28,Website community growth,community guidelines,What were the biggest practical problems with community guidelines at the time?,,Simulated editorial prompt
+1929,2004-05-23,Computer hardware history,floppy disks,Has anyone here had to deal with floppy disks? What did you learn from it?,,Simulated editorial prompt
+1930,2024-09-06,Historical events and internet reactions,endpoint resilience,What were the practical consequences of CrowdStrike update outage for everyday users?,CrowdStrike update outage,Simulated editorial prompt
+1931,2014-02-26,Darknet myths and realities,research archives,What would you tell someone who was worried about the risks of research archives?,,Simulated editorial prompt
+1932,2010-08-16,Mobile phones before smartphones,handset locking,Did anyone find a reliable way to explain handset locking to nontechnical friends?,,Simulated editorial prompt
+1933,2019-07-14,Programming community questions,collaboration,What did people disagree about most when it came to collaboration?,,Simulated editorial prompt
+1934,2006-10-25,Online misinformation and manipulation,community corrections,"If you were documenting community corrections for future readers, what details would you preserve?",,Simulated editorial prompt
+1935,2018-05-04,Historical events and internet reactions,social media data,How should moderators handle rumors when an event like Cambridge Analytica reporting is still unfolding?,Cambridge Analytica reporting,Simulated editorial prompt
+1936,2021-09-22,Remote work technology,remote desktops,Which common advice about remote desktops turned out to be misleading?,,Simulated editorial prompt
+1937,2008-05-03,E-commerce logistics,counterfeit warnings,What should a complete beginner understand about counterfeit warnings before trying anything?,,Simulated editorial prompt
+1938,2015-11-15,Classic computer viruses,macro viruses,What were the biggest practical problems with macro viruses at the time?,,Simulated editorial prompt
+1939,2007-07-19,Git and version control,code history,Has anyone here had to deal with code history? What did you learn from it?,,Simulated editorial prompt
+1940,2023-11-20,Historical events and internet reactions,passwordless login,Which sources were most useful for understanding passkeys wider consumer adoption at the time?,passkeys wider consumer adoption,Simulated editorial prompt
+1941,2011-10-08,Software licensing and piracy,shareware,What would you tell someone who was worried about the risks of shareware?,,Simulated editorial prompt
+1942,2018-12-06,Firewall and home network basics,inbound traffic,Did anyone find a reliable way to explain inbound traffic to nontechnical friends?,,Simulated editorial prompt
+1943,2005-07-11,Online advertising evolution,contextual ads,What did people disagree about most when it came to contextual ads?,,Simulated editorial prompt
+1944,2020-03-27,Social networks emerging,community groups,"If you were documenting community groups for future readers, what details would you preserve?",,Simulated editorial prompt
+1945,2014-09-28,Historical events and internet reactions,server patching,What questions about server patching did Shellshock disclosure leave unanswered?,Shellshock disclosure,Simulated editorial prompt
+1946,2009-06-01,IRC and chat history,chat logs,Which common advice about chat logs turned out to be misleading?,,Simulated editorial prompt
+1947,2017-05-24,Digital legacy and preservation,data export,What should a complete beginner understand about data export before trying anything?,,Simulated editorial prompt
+1948,2004-09-10,Password practices over time,password reuse,What were the biggest practical problems with password reuse at the time?,,Simulated editorial prompt
+1949,2022-02-14,Linux desktop adoption,filesystem permissions,Has anyone here had to deal with filesystem permissions? What did you learn from it?,,Simulated editorial prompt

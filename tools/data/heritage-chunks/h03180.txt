@@ -1,0 +1,30 @@
+3180,2023-07-20,Historical events and internet reactions,third-party data security,Why did MOVEit Transfer vulnerability disclosures become such a big topic, and what were people getting wrong?,,MOVEit Transfer vulnerability disclosures,Simulated editorial prompt
+3181,2010-04-29,Bug bounty programs,triage timelines,What were the biggest practical problems with triage timelines at the time?,,Simulated editorial prompt
+3182,2020-09-02,Cryptography for ordinary users,public keys,Which common advice about public keys turned out to be misleading?,,Simulated editorial prompt
+3183,2007-05-20,Website community growth,topic organization,What should a complete beginner understand about topic organization before trying anything?,,Simulated editorial prompt
+3184,2013-08-04,Browser wars,browser extensions,What would you tell someone who was worried about the risks of browser extensions?,,Simulated editorial prompt
+3185,2018-04-25,Wi-Fi adoption,WEP risks,Has anyone here had to deal with WEP risks? What did you learn from it?,,Simulated editorial prompt
+3186,2024-12-24,Historical events and internet reactions,passwordless login,Did anyone find a reliable way to explain passkeys wider consumer adoption to nontechnical friends?,passkeys wider consumer adoption,Simulated editorial prompt
+3187,2021-07-04,Instant messaging history,file transfers,Which warning signs around file transfers should ordinary users pay attention to?,,Simulated editorial prompt
+3188,2012-05-08,RSS and syndication,feed spam,If you were documenting feed spam for future readers, what details would you preserve?,,Simulated editorial prompt
+3189,2016-08-27,Computer hardware history,motherboards,Why did motherboards become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+3190,2009-09-16,Online identity and pseudonyms,identity verification,What were the biggest practical problems with identity verification at the time?,,Simulated editorial prompt
+3191,2023-04-04,Cybercrime history and prevention,early phishing,Which common advice about early phishing turned out to be misleading?,,Simulated editorial prompt
+3192,2021-06-24,Historical events and internet reactions,critical infrastructure,What could researchers preserve from the first online discussions of Colonial Pipeline ransomware attack?,Colonial Pipeline ransomware attack,Simulated editorial prompt
+3193,2019-12-22,Firewall and home network basics,connection logs,What should a complete beginner understand about connection logs before trying anything?,,Simulated editorial prompt
+3194,2005-02-28,Online education beginnings,peer feedback,What would you tell someone who was worried about the risks of peer feedback?,,Simulated editorial prompt
+3195,2017-11-15,Digital evidence preservation,chain of custody,Has anyone here had to deal with chain of custody? What did you learn from it?,,Simulated editorial prompt
+3196,2021-02-27,Historical events and internet reactions,online investment communities,Did anyone find a reliable way to explain online investment communities to nontechnical friends?,GameStop trading surge,Simulated editorial prompt
+3197,2006-03-11,Mobile phones before smartphones,handset locking,Which warning signs around handset locking should ordinary users pay attention to?,,Simulated editorial prompt
+3198,2014-07-19,Website community growth,member onboarding,If you were documenting member onboarding for future readers, what details would you preserve?,,Simulated editorial prompt
+3199,2021-02-03,Search engines before social media,search snippets,Why did search snippets become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+3200,2010-01-31,Cloud computing adoption,vendor lock-in,What were the biggest practical problems with vendor lock-in at the time?,,Simulated editorial prompt
+3201,2018-06-21,Mac computing evolution,Mac OS X,Which common advice about Mac OS X turned out to be misleading?,,Simulated editorial prompt
+3202,2022-12-31,Historical events and internet reactions,crypto custody,What questions about crypto custody did FTX collapse leave unanswered?,FTX collapse,Simulated editorial prompt
+3203,2007-06-19,Two-factor authentication history,authenticator apps,What should a complete beginner understand about authenticator apps before trying anything?,,Simulated editorial prompt
+3204,2016-01-21,Online banking adoption,fraud disputes,What would you tell someone who was worried about the risks of fraud disputes?,,Simulated editorial prompt
+3205,2013-01-15,Forum culture and moderation,thread locking,Has anyone here had to deal with thread locking? What did you learn from it?,,Simulated editorial prompt
+3206,2013-10-16,Historical events and internet reactions,dark-web marketplace history,Did anyone find a reliable way to explain dark-web marketplace history to nontechnical friends?,Silk Road takedown,Simulated editorial prompt
+3207,2005-04-30,Android security evolution,bootloader unlocking,Which warning signs around bootloader unlocking should ordinary users pay attention to?,,Simulated editorial prompt
+3208,2011-11-08,Digital legacy and preservation,dead links,If you were documenting dead links for future readers, what details would you preserve?,,Simulated editorial prompt
+3209,2021-09-24,Online marketplaces history,escrow warnings,Why did escrow warnings become such a big topic, and what were people getting wrong?,,Simulated editorial prompt

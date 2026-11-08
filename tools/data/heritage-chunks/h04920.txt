@@ -1,0 +1,30 @@
+4920,2013-11-06,Historical events and internet reactions,digital privacy,What were people getting wrong about Snowden surveillance disclosures when the news first broke?,Snowden surveillance disclosures,Simulated editorial prompt
+4921,2021-04-10,Future internet debates,satellite internet,What would you tell someone who was worried about the risks of satellite internet?,,Simulated editorial prompt
+4922,2022-01-15,Early internet culture,online pen pals,Has anyone here dealt with online pen pals? What did you learn the hard way?,,Simulated editorial prompt
+4923,2006-07-26,MMORPG economies,auction houses,What does auction houses actually change in practice?,,Simulated editorial prompt
+4924,2013-01-09,Domain names and websites,registrar security,Which warning signs around registrar security should ordinary users pay attention to?,,Simulated editorial prompt
+4925,2019-06-13,Supply chain security,patch management,Are there any reliable resources for understanding patch management without all the hype?,,Simulated editorial prompt
+4926,2008-02-20,Darknet myths and realities,media portrayals,"If you had to explain media portrayals to a friend, where would you start?",,Simulated editorial prompt
+4927,2025-01-13,Certificate authorities and HTTPS,browser trust,How do you tell good browser trust advice from bad?,,Simulated editorial prompt
+4928,2015-11-20,Historical events and internet reactions,internet infrastructure,Did Dyn DNS DDoS outage expose any weaknesses in the way people share news online?,Dyn DNS DDoS outage,Simulated editorial prompt
+4929,2019-10-01,Cybersecurity career paths,career changes,What is the part of career changes that nobody explains properly?,,Simulated editorial prompt
+4930,2015-12-08,Cloud computing adoption,service outages,What are the most common mistakes people make with service outages?,,Simulated editorial prompt
+4931,2012-10-25,Software licensing and piracy,abandonware,How do you tell good abandonware advice from bad?,,Simulated editorial prompt
+4932,2011-05-12,Email in the early web,spam filters,How could someone check claims about spam filters without trusting rumors?,,Simulated editorial prompt
+4933,2005-07-28,Online identity and pseudonyms,public profiles,What would you tell someone who was worried about the risks of public profiles?,,Simulated editorial prompt
+4934,2025-02-02,Usenet and newsgroups,spam in newsgroups,How could someone check claims about spam in newsgroups without trusting rumors?,,Simulated editorial prompt
+4935,2006-05-17,Privacy law developments,consent notices,What does consent notices actually change in practice?,,Simulated editorial prompt
+4936,2015-02-10,Historical events and internet reactions,online climate communication,How should moderators handle rumors when an event like Paris climate agreement is still unfolding?,Paris climate agreement,Simulated editorial prompt
+4937,2008-05-28,Website community growth,topic organization,Is there a simple way to describe topic organization to someone new?,,Simulated editorial prompt
+4938,2004-09-24,Early internet culture,personal homepages,What changed your mind about personal homepages after you looked into it more closely?,,Simulated editorial prompt
+4939,2011-04-07,Instant messaging history,message archives,What's one practical improvement you'd recommend for someone worried about message archives?,,Simulated editorial prompt
+4940,2014-10-22,Home routers and broadband,guest networks,I'm new to guest networks. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+4941,2014-07-22,Cloud computing adoption,shared responsibility,"Why did shared responsibility become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+4942,2004-07-22,Blogging in the 2000s,RSS feeds,"If you were documenting RSS feeds for future readers, what details would you preserve?",,Simulated editorial prompt
+4943,2025-07-12,Shared hosting in the 2000s,host support,Which common advice about host support turned out to be misleading?,,Simulated editorial prompt
+4944,2012-01-21,Historical events and internet reactions,online emergency coordination,What would have been the most responsible way for online forums to cover Hurricane Sandy?,Hurricane Sandy,Simulated editorial prompt
+4945,2016-12-09,Early web design,animated GIFs,How do you tell good animated GIFs advice from bad?,,Simulated editorial prompt
+4946,2021-06-11,Online identity and pseudonyms,identity theft,How do you tell good identity theft advice from bad?,,Simulated editorial prompt
+4947,2010-03-29,Instant messaging history,file transfers,What should a complete beginner understand about file transfers before trying anything?,,Simulated editorial prompt
+4948,2009-07-12,Modern AI and LLM safety,training data rights,Has anyone here dealt with training data rights? What did you learn the hard way?,,Simulated editorial prompt
+4949,2018-10-01,Website community growth,answer moderation,What would you tell someone who was worried about the risks of answer moderation?,,Simulated editorial prompt

@@ -1,0 +1,30 @@
+2580,2010-02-04,Instant messaging history,message archives,Which warning signs around message archives should ordinary users pay attention to?,,Simulated editorial prompt
+2581,2014-02-16,Digital photography and metadata,photo backups,What's one practical improvement you'd recommend for someone worried about photo backups?,,Simulated editorial prompt
+2582,2010-06-06,Historical events and internet reactions,online crisis information,How much of the initial reporting about Deepwater Horizon oil spill was actually confirmed?,Deepwater Horizon oil spill,Simulated editorial prompt
+2583,2021-11-10,Internet censorship history,press freedom,If you were documenting press freedom for future readers, what details would you preserve?,,Simulated editorial prompt
+2584,2008-06-22,Peer-to-peer file sharing,malicious downloads,Why did malicious downloads become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2585,2019-08-25,Website community growth,member retention,What were the biggest practical problems with member retention at the time?,,Simulated editorial prompt
+2586,2013-04-02,Firewall and home network basics,NAT routers,Which common advice about NAT routers turned out to be misleading?,,Simulated editorial prompt
+2587,2022-01-19,Internet governance,ICANN,What should a complete beginner understand about ICANN before trying anything?,,Simulated editorial prompt
+2588,2007-03-14,Computer repair and diagnostics,memory tests,What would you tell someone who was worried about the risks of memory tests?,,Simulated editorial prompt
+2589,2017-06-26,Historical events and internet reactions,ransomware preparedness,What did WannaCry ransomware outbreak teach us about ransomware preparedness?,WannaCry ransomware outbreak,Simulated editorial prompt
+2590,2011-01-04,Public digital infrastructure,government websites,Has anyone here had to deal with government websites? What did you learn from it?,,Simulated editorial prompt
+2591,2024-07-13,Crypto exchange security,proof of reserves,Did anyone find a reliable way to explain proof of reserves to nontechnical friends?,,Simulated editorial prompt
+2592,2010-08-13,Online advertising evolution,privacy notices,Which warning signs around privacy notices should ordinary users pay attention to?,,Simulated editorial prompt
+2593,2018-10-01,Security operations teams,playbooks,What's one practical improvement you'd recommend for someone worried about playbooks?,,Simulated editorial prompt
+2594,2012-04-12,Card security awareness,bank alerts,If you were documenting bank alerts for future readers, what details would you preserve?,,Simulated editorial prompt
+2595,2006-11-19,Online marketplaces history,classified ads,Why did classified ads become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2596,2015-07-17,Remote work technology,device policies,What were the biggest practical problems with device policies at the time?,,Simulated editorial prompt
+2597,2008-09-03,Historical events and internet reactions,online banking trust,How should moderators handle rumors when an event like global financial crisis is still unfolding?,global financial crisis,Simulated editorial prompt
+2598,2020-03-19,Programming community questions,collaboration,Which common advice about collaboration turned out to be misleading?,,Simulated editorial prompt
+2599,2009-09-03,Digital evidence preservation,evidence storage,What should a complete beginner understand about evidence storage before trying anything?,,Simulated editorial prompt
+2600,2017-05-25,Search engines before social media,early Google,What would you tell someone who was worried about the risks of early Google?,,Simulated editorial prompt
+2601,2013-10-31,ATM and payment terminal safety,merchant terminals,Has anyone here had to deal with merchant terminals? What did you learn from it?,,Simulated editorial prompt
+2602,2021-08-04,Privacy law developments,consent notices,Did anyone find a reliable way to explain consent notices to nontechnical friends?,,Simulated editorial prompt
+2603,2005-09-08,Early internet culture,web counters,Which warning signs around web counters should ordinary users pay attention to?,,Simulated editorial prompt
+2604,2019-02-13,Browser security developments,tracking prevention,What's one practical improvement you'd recommend for someone worried about tracking prevention?,,Simulated editorial prompt
+2605,2014-01-04,Cloud computing adoption,virtual machines,If you were documenting virtual machines for future readers, what details would you preserve?,,Simulated editorial prompt
+2606,2024-11-22,Historical events and internet reactions,election information integrity,What were people getting wrong about US presidential election when the news first broke?,US presidential election,Simulated editorial prompt
+2607,2016-10-12,Usenet and newsgroups,newsgroup etiquette,Why did newsgroup etiquette become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2608,2011-12-06,Technology and disability access,inclusive design,What were the biggest practical problems with inclusive design at the time?,,Simulated editorial prompt
+2609,2023-02-20,Smart contracts and DeFi,governance votes,Which common advice about governance votes turned out to be misleading?,,Simulated editorial prompt

@@ -1,0 +1,30 @@
+2250,2005-01-31,Cloud computing adoption,cloud storage,Why did cloud storage become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2251,2021-10-24,Search engines before social media,early Google,What were the biggest practical problems with early Google at the time?,,Simulated editorial prompt
+2252,2009-02-10,Social networks emerging,profile privacy,Which common advice about profile privacy turned out to be misleading?,,Simulated editorial prompt
+2253,2015-04-29,Digital evidence preservation,evidence storage,What should a complete beginner understand about evidence storage before trying anything?,,Simulated editorial prompt
+2254,2007-05-16,Data breaches and notifications,post-breach lessons,What would you tell someone who was worried about the risks of post-breach lessons?,,Simulated editorial prompt
+2255,2013-12-30,Ransomware and extortion defense,ransom demands,Has anyone here had to deal with ransom demands? What did you learn from it?,,Simulated editorial prompt
+2256,2019-03-08,Online banking adoption,secure sessions,Did anyone find a reliable way to explain secure sessions to nontechnical friends?,,Simulated editorial prompt
+2257,2006-07-23,Mac computing evolution,application installs,Which warning signs around application installs should ordinary users pay attention to?,,Simulated editorial prompt
+2258,2016-07-12,Forum culture and moderation,community disputes,What's one practical improvement you'd recommend for someone worried about community disputes?,,Simulated editorial prompt
+2259,2007-03-25,Historical events and internet reactions,mobile computing,"If you were explaining iPhone announcement to someone who missed the news, where would you start?",iPhone announcement,Simulated editorial prompt
+2260,2022-03-27,Internet governance,DNS governance,Why did DNS governance become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2261,2011-07-08,Cryptocurrency beginnings,exchange custody,What were the biggest practical problems with exchange custody at the time?,,Simulated editorial prompt
+2262,2024-06-15,Supply chain security,software inventories,Which common advice about software inventories turned out to be misleading?,,Simulated editorial prompt
+2263,2010-06-20,Tor and anonymity research,traffic correlation,What should a complete beginner understand about traffic correlation before trying anything?,,Simulated editorial prompt
+2264,2017-08-26,Privacy law developments,data protection rules,What would you tell someone who was worried about the risks of data protection rules?,,Simulated editorial prompt
+2265,2005-12-27,JavaScript on old websites,DOM scripting,Has anyone here had to deal with DOM scripting? What did you learn from it?,,Simulated editorial prompt
+2266,2020-05-14,Open web standards,web compatibility,Did anyone find a reliable way to explain web compatibility to nontechnical friends?,,Simulated editorial prompt
+2267,2008-06-11,IRC and chat history,channel bans,Which warning signs around channel bans should ordinary users pay attention to?,,Simulated editorial prompt
+2268,2012-01-27,Future internet debates,AI assistants,What's one practical improvement you'd recommend for someone worried about AI assistants?,,Simulated editorial prompt
+2269,2018-01-25,Browser wars,Opera browser,"If you were documenting Opera browser for future readers, what details would you preserve?",,Simulated editorial prompt
+2270,2017-10-10,Historical events and internet reactions,identity protection,What were people getting wrong about Equifax breach disclosure when the news first broke?,Equifax breach disclosure,Simulated editorial prompt
+2271,2007-11-26,Technology and disability access,web navigation,Why did web navigation become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2272,2021-04-20,Card security awareness,card replacement,What were the biggest practical problems with card replacement at the time?,,Simulated editorial prompt
+2273,2016-02-19,Online advertising evolution,affiliate links,Which common advice about affiliate links turned out to be misleading?,,Simulated editorial prompt
+2274,2004-04-04,Consumer rights online,privacy complaints,What should a complete beginner understand about privacy complaints before trying anything?,,Simulated editorial prompt
+2275,2015-08-30,Programming community questions,release planning,What would you tell someone who was worried about the risks of release planning?,,Simulated editorial prompt
+2276,2023-05-16,VoIP and internet calling,headset security,Has anyone here had to deal with headset security? What did you learn from it?,,Simulated editorial prompt
+2277,2009-10-30,Backup and storage history,data recovery,Did anyone find a reliable way to explain data recovery to nontechnical friends?,,Simulated editorial prompt
+2278,2014-03-14,Mobile phones before smartphones,Java mobile apps,Which warning signs around Java mobile apps should ordinary users pay attention to?,,Simulated editorial prompt
+2279,2023-07-24,Historical events and internet reactions,third-party data security,What questions about third-party data security did MOVEit Transfer vulnerability disclosures leave unanswered?,MOVEit Transfer vulnerability disclosures,Simulated editorial prompt

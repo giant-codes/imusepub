@@ -1,0 +1,30 @@
+4890,2017-07-02,Shared hosting in the 2000s,email hosting,Which common advice about email hosting turned out to be misleading?,,Simulated editorial prompt
+4891,2022-12-30,RSS and syndication,feed spam,I'm new to feed spam. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+4892,2012-12-20,Virtualization and containers,test environments,What's one practical improvement you'd recommend for someone worried about test environments?,,Simulated editorial prompt
+4893,2017-10-06,Open source communities,maintainer burnout,Has anyone here dealt with maintainer burnout? What did you learn the hard way?,,Simulated editorial prompt
+4894,2024-03-25,E-commerce logistics,online ordering,Has anyone here had to deal with online ordering? What did you learn from it?,,Simulated editorial prompt
+4895,2003-11-03,Online advertising evolution,ad measurement,"Why do people disagree so much about ad measurement, and which arguments hold up?",,Simulated editorial prompt
+4896,2024-04-22,Historical events and internet reactions,endpoint resilience,How did different online communities react to CrowdStrike update outage?,CrowdStrike update outage,Simulated editorial prompt
+4897,2005-12-10,Password practices over time,credential leaks,I'm new to credential leaks. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+4898,2022-03-01,Crypto exchange security,withdrawal delays,What were the biggest practical problems with withdrawal delays at the time?,,Simulated editorial prompt
+4899,2004-05-05,E-commerce logistics,delivery disputes,"Why did delivery disputes become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+4900,2003-07-08,RSS and syndication,content attribution,Which common advice about content attribution turned out to be misleading?,,Simulated editorial prompt
+4901,2021-05-11,Smart contracts and DeFi,liquidity pools,Has anyone here dealt with liquidity pools? What did you learn the hard way?,,Simulated editorial prompt
+4902,2016-01-16,Software licensing and piracy,license keys,How could someone check claims about license keys without trusting rumors?,,Simulated editorial prompt
+4903,2021-12-12,Instant messaging history,MSN Messenger,"If you were documenting MSN Messenger for future readers, what details would you preserve?",,Simulated editorial prompt
+4904,2005-11-16,Historical events and internet reactions,breaking news and online misinformation,Did anyone else notice how London bombings changed the conversation around breaking news and online misinformation?,London bombings,Simulated editorial prompt
+4905,2004-03-01,Android security evolution,bootloader unlocking,What changed your mind about bootloader unlocking after you looked into it more closely?,,Simulated editorial prompt
+4906,2010-01-17,Search engines before social media,ranking changes,Is there a good way to check whether your approach to ranking changes is actually working?,,Simulated editorial prompt
+4907,2006-09-06,Smartphone app ecosystems,device encryption,What did people disagree about most when it came to device encryption?,,Simulated editorial prompt
+4908,2009-04-07,Identity theft recovery,account alerts,"If you had to explain account alerts to a friend, where would you start?",,Simulated editorial prompt
+4909,2024-07-21,Mobile phones before smartphones,handset locking,What does handset locking actually change in practice?,,Simulated editorial prompt
+4910,2025-09-15,Web accessibility history,color contrast,"If you were documenting color contrast for future readers, what details would you preserve?",,Simulated editorial prompt
+4911,2017-06-17,Mac computing evolution,Mac malware,What did people disagree about most when it came to Mac malware?,,Simulated editorial prompt
+4912,2012-07-20,Historical events and internet reactions,online emergency coordination,What follow-up developments should people watch after Hurricane Sandy?,Hurricane Sandy,Simulated editorial prompt
+4913,2006-12-27,NFTs and digital ownership,copyright claims,What are the most common mistakes people make with copyright claims?,,Simulated editorial prompt
+4914,2017-11-06,Programming community questions,version control,What did people disagree about most when it came to version control?,,Simulated editorial prompt
+4915,2021-02-06,Online news verification,headline accuracy,What's one practical improvement you'd recommend for someone worried about headline accuracy?,,Simulated editorial prompt
+4916,2024-08-16,Home routers and broadband,router replacement,What should a complete beginner understand about router replacement before trying anything?,,Simulated editorial prompt
+4917,2010-12-10,Remote work technology,security training,What changed your mind about security training after you looked into it more closely?,,Simulated editorial prompt
+4918,2021-03-13,Firewall and home network basics,router firewalls,"If you had to explain router firewalls to a friend, where would you start?",,Simulated editorial prompt
+4919,2009-03-27,Privacy of public records,record corrections,Is there a simple way to describe record corrections to someone new?,,Simulated editorial prompt

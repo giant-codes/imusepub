@@ -1,0 +1,30 @@
+2910,2020-10-29,Online identity and pseudonyms,identity theft,Which common advice about identity theft turned out to be misleading?,,Simulated editorial prompt
+2911,2012-04-08,Programming community questions,code reviews,What should a complete beginner understand about code reviews before trying anything?,,Simulated editorial prompt
+2912,2008-10-15,Historical events and internet reactions,browser security,What did Google Chrome launch teach us about browser security?,Google Chrome launch,Simulated editorial prompt
+2913,2016-09-04,Public digital infrastructure,public trust,What would you tell someone who was worried about the risks of public trust?,,Simulated editorial prompt
+2914,2009-02-03,Firewall and home network basics,application rules,Has anyone here had to deal with application rules? What did you learn from it?,,Simulated editorial prompt
+2915,2023-08-04,Ransomware and extortion defense,reporting channels,Did anyone find a reliable way to explain reporting channels to nontechnical friends?,,Simulated editorial prompt
+2916,2011-05-13,Online news verification,anonymous sources,Which warning signs around anonymous sources should ordinary users pay attention to?,,Simulated editorial prompt
+2917,2018-12-20,Search engines before social media,early Google,What's one practical improvement you'd recommend for someone worried about early Google?,,Simulated editorial prompt
+2918,2005-02-15,Website community growth,answer moderation,If you were documenting answer moderation for future readers, what details would you preserve?,,Simulated editorial prompt
+2919,2014-07-02,Wi-Fi adoption,device compatibility,Why did device compatibility become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2920,2023-07-27,Historical events and internet reactions,third-party data security,How did different online communities react to MOVEit Transfer vulnerability disclosures?,MOVEit Transfer vulnerability disclosures,Simulated editorial prompt
+2921,2008-03-23,Internet governance,platform regulation,What were the biggest practical problems with platform regulation at the time?,,Simulated editorial prompt
+2922,2019-07-13,Digital evidence preservation,case documentation,Which common advice about case documentation turned out to be misleading?,,Simulated editorial prompt
+2923,2013-12-16,Consumer rights online,warranty claims,What should a complete beginner understand about warranty claims before trying anything?,,Simulated editorial prompt
+2924,2004-05-02,Classic computer viruses,system cleanup,What would you tell someone who was worried about the risks of system cleanup?,,Simulated editorial prompt
+2925,2021-07-22,Crypto exchange security,phishing emails,Has anyone here had to deal with phishing emails? What did you learn from it?,,Simulated editorial prompt
+2926,2010-04-05,MMORPG economies,item trading,Did anyone find a reliable way to explain item trading to nontechnical friends?,,Simulated editorial prompt
+2927,2017-06-15,Historical events and internet reactions,ransomware preparedness,How much of the initial reporting about WannaCry ransomware outbreak was actually confirmed?,WannaCry ransomware outbreak,Simulated editorial prompt
+2928,2015-08-20,Smart contracts and DeFi,governance votes,Which warning signs around governance votes should ordinary users pay attention to?,,Simulated editorial prompt
+2929,2006-01-29,Computer hardware history,USB devices,What's one practical improvement you'd recommend for someone worried about USB devices?,,Simulated editorial prompt
+2930,2012-08-31,E-commerce logistics,shipping tracking,If you were documenting shipping tracking for future readers, what details would you preserve?,,Simulated editorial prompt
+2931,2024-04-11,Two-factor authentication history,login alerts,Why did login alerts become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2932,2009-06-15,Online marketplaces history,escrow warnings,What were the biggest practical problems with escrow warnings at the time?,,Simulated editorial prompt
+2933,2011-01-25,Historical events and internet reactions,source verification,What follow-up developments should people watch after WikiLeaks diplomatic cables publication?,WikiLeaks diplomatic cables publication,Simulated editorial prompt
+2934,2010-11-08,Blogging in the 2000s,blog comments,Which common advice about blog comments turned out to be misleading?,,Simulated editorial prompt
+2935,2018-10-19,Data breaches and notifications,incident timelines,What should a complete beginner understand about incident timelines before trying anything?,,Simulated editorial prompt
+2936,2011-03-27,Web accessibility history,accessible forms,What would you tell someone who was worried about the risks of accessible forms?,,Simulated editorial prompt
+2937,2010-06-20,Historical events and internet reactions,online crisis information,Did anyone else notice how Deepwater Horizon oil spill changed the conversation around online crisis information?,Deepwater Horizon oil spill,Simulated editorial prompt
+2938,2013-08-11,Instant messaging history,message archives,Has anyone here had to deal with message archives? What did you learn from it?,,Simulated editorial prompt
+2939,2005-11-09,Windows XP everyday use,system restore,Did anyone find a reliable way to explain system restore to nontechnical friends?,,Simulated editorial prompt

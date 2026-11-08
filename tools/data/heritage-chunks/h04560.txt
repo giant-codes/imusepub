@@ -1,0 +1,30 @@
+4560,2018-06-25,Historical events and internet reactions,ransomware preparedness,How could ordinary internet users verify the claims circulating about WannaCry ransomware outbreak?,WannaCry ransomware outbreak,Simulated editorial prompt
+4561,2022-07-29,Web accessibility history,captioned media,What did people disagree about most when it came to captioned media?,,Simulated editorial prompt
+4562,2022-07-16,Online identity and pseudonyms,online personas,I'm new to online personas. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+4563,2004-09-04,Windows XP everyday use,device drivers,"Why did device drivers become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+4564,2008-12-22,Mobile phones before smartphones,phone backups,Has anyone here had to deal with phone backups? What did you learn from it?,,Simulated editorial prompt
+4565,2010-02-22,Bug bounty programs,reward disputes,Has anyone here dealt with reward disputes? What did you learn the hard way?,,Simulated editorial prompt
+4566,2022-04-26,Internet cafés and shared PCs,shared logins,I'm new to shared logins. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+4567,2013-02-05,Shared hosting in the 2000s,hosting limits,Are there any reliable resources for understanding hosting limits without all the hype?,,Simulated editorial prompt
+4568,2004-05-24,Historical events and internet reactions,video sharing,Were there early warning signs before YouTube launch became widely discussed?,YouTube launch,Simulated editorial prompt
+4569,2010-03-30,Web accessibility history,accessible forms,"If you had to explain accessible forms to a friend, where would you start?",,Simulated editorial prompt
+4570,2005-08-30,Security operations teams,security metrics,Did anyone find a reliable way to explain security metrics to nontechnical friends?,,Simulated editorial prompt
+4571,2017-02-25,NFTs and digital ownership,wallet security,Has anyone here dealt with wallet security? What did you learn the hard way?,,Simulated editorial prompt
+4572,2025-08-24,Cryptography for ordinary users,encryption software,Which common advice about encryption software turned out to be misleading?,,Simulated editorial prompt
+4573,2009-07-30,Usenet and newsgroups,archiving discussions,How could someone check claims about archiving discussions without trusting rumors?,,Simulated editorial prompt
+4574,2012-01-04,Email in the early web,email forwarding,How do you tell good email forwarding advice from bad?,,Simulated editorial prompt
+4575,2016-11-11,Online news verification,eyewitness reports,"Why did eyewitness reports become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+4576,2022-03-22,Historical events and internet reactions,generative AI,What were the practical consequences of ChatGPT public launch for everyday users?,ChatGPT public launch,Simulated editorial prompt
+4577,2012-05-30,Security operations teams,playbooks,Which common advice about playbooks turned out to be misleading?,,Simulated editorial prompt
+4578,2003-06-12,Digital photography and metadata,EXIF data,Which common advice about EXIF data turned out to be misleading?,,Simulated editorial prompt
+4579,2012-04-16,Browser wars,browser cookies,What does browser cookies actually change in practice?,,Simulated editorial prompt
+4580,2009-12-13,Open source communities,documentation,Is there a simple way to describe documentation to someone new?,,Simulated editorial prompt
+4581,2004-03-17,iPhone security evolution,App Store review,What is the part of App Store review that nobody explains properly?,,Simulated editorial prompt
+4582,2019-04-25,Security operations teams,log monitoring,"Why do people disagree so much about log monitoring, and which arguments hold up?",,Simulated editorial prompt
+4583,2004-11-02,Mac computing evolution,software updates,"Why did software updates become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+4584,2018-07-24,Historical events and internet reactions,platform account security,How did different online communities react to Twitter account takeover?,Twitter account takeover,Simulated editorial prompt
+4585,2011-03-18,Workplace IT history,software updates,What does software updates actually change in practice?,,Simulated editorial prompt
+4586,2023-01-03,Android security evolution,Android permissions,I'm new to Android permissions. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+4587,2003-03-31,Windows XP everyday use,service packs,What would you tell someone who was worried about the risks of service packs?,,Simulated editorial prompt
+4588,2014-05-30,Online identity and pseudonyms,identity theft,What is the part of identity theft that nobody explains properly?,,Simulated editorial prompt
+4589,2022-03-31,Internet censorship history,platform removals,Which common advice about platform removals turned out to be misleading?,,Simulated editorial prompt

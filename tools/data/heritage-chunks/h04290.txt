@@ -1,0 +1,30 @@
+4290,2023-09-21,Technology and disability access,voice dictation,"Why do people disagree so much about voice dictation, and which arguments hold up?",,Simulated editorial prompt
+4291,2014-05-10,Online news verification,eyewitness reports,I'm new to eyewitness reports. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+4292,2017-06-29,Usenet and newsgroups,newsgroup etiquette,What were the biggest practical problems with newsgroup etiquette at the time?,,Simulated editorial prompt
+4293,2009-01-09,Online advertising evolution,privacy notices,What is the part of privacy notices that nobody explains properly?,,Simulated editorial prompt
+4294,2010-05-18,Crypto exchange security,account recovery,"If you had to explain account recovery to a friend, where would you start?",,Simulated editorial prompt
+4295,2005-10-13,Consumer rights online,consumer education,What were the biggest practical problems with consumer education at the time?,,Simulated editorial prompt
+4296,2022-11-29,Historical events and internet reactions,passwordless login,What did passkeys wider consumer adoption teach us about passwordless login?,passkeys wider consumer adoption,Simulated editorial prompt
+4297,2019-11-24,Gaming communities online,account theft,"Why do people disagree so much about account theft, and which arguments hold up?",,Simulated editorial prompt
+4298,2020-05-13,Home routers and broadband,network troubleshooting,What did people disagree about most when it came to network troubleshooting?,,Simulated editorial prompt
+4299,2005-10-07,Two-factor authentication history,phishing-resistant login,How could someone check claims about phishing-resistant login without trusting rumors?,,Simulated editorial prompt
+4300,2021-12-19,iPhone security evolution,iPhone phishing,What would you tell someone who was worried about the risks of iPhone phishing?,,Simulated editorial prompt
+4301,2016-12-29,Browser wars,Netscape,Has anyone here dealt with Netscape? What did you learn the hard way?,,Simulated editorial prompt
+4302,2006-02-01,Internet governance,DNS governance,Has anyone here dealt with DNS governance? What did you learn the hard way?,,Simulated editorial prompt
+4303,2019-03-04,Internet censorship history,platform removals,What does platform removals actually change in practice?,,Simulated editorial prompt
+4304,2012-04-15,Historical events and internet reactions,disaster communication,What did Japan earthquake and tsunami teach us about disaster communication?,Japan earthquake and tsunami,Simulated editorial prompt
+4305,2015-11-24,PHP and MySQL history,legacy code,How could someone check claims about legacy code without trusting rumors?,,Simulated editorial prompt
+4306,2016-10-06,Android security evolution,security patches,"Why did security patches become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+4307,2008-02-02,NFTs and digital ownership,NFT scams,Has anyone here dealt with NFT scams? What did you learn the hard way?,,Simulated editorial prompt
+4308,2019-07-31,Computer hardware history,motherboards,Which warning signs around motherboards should ordinary users pay attention to?,,Simulated editorial prompt
+4309,2010-12-12,Privacy of public records,business registries,What changed your mind about business registries after you looked into it more closely?,,Simulated editorial prompt
+4310,2003-04-22,Blogging in the 2000s,trackbacks,Is there a simple way to describe trackbacks to someone new?,,Simulated editorial prompt
+4311,2010-09-16,Cryptocurrency beginnings,early exchanges,Which common advice about early exchanges turned out to be misleading?,,Simulated editorial prompt
+4312,2012-10-09,Historical events and internet reactions,digital privacy,What would have been the most responsible way for online forums to cover Snowden surveillance disclosures?,Snowden surveillance disclosures,Simulated editorial prompt
+4313,2024-06-16,MMORPG economies,item trading,What is the part of item trading that nobody explains properly?,,Simulated editorial prompt
+4314,2014-07-17,Password practices over time,password managers,Is there a simple way to describe password managers to someone new?,,Simulated editorial prompt
+4315,2007-05-26,Public digital infrastructure,public trust,What were the biggest practical problems with public trust at the time?,,Simulated editorial prompt
+4316,2021-07-16,Social networks emerging,friend requests,How could someone check claims about friend requests without trusting rumors?,,Simulated editorial prompt
+4317,2023-04-06,Software licensing and piracy,software activation,What does software activation actually change in practice?,,Simulated editorial prompt
+4318,2024-10-28,Cybercrime history and prevention,fraud reporting,What is the part of fraud reporting that nobody explains properly?,,Simulated editorial prompt
+4319,2006-10-09,Blogging in the 2000s,post archives,What does post archives actually change in practice?,,Simulated editorial prompt

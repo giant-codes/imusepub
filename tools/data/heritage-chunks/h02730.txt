@@ -1,0 +1,30 @@
+2730,2006-03-02,Digital evidence preservation,chain of custody,What's one practical improvement you'd recommend for someone worried about chain of custody?,,Simulated editorial prompt
+2731,2018-12-24,Remote work technology,time zones,If you were documenting time zones for future readers, what details would you preserve?,,Simulated editorial prompt
+2732,2012-04-30,Privacy law developments,regulatory changes,Why did regulatory changes become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2733,2023-06-25,Classic computer viruses,boot-sector viruses,What were the biggest practical problems with boot-sector viruses at the time?,,Simulated editorial prompt
+2734,2009-05-11,Online marketplaces history,escrow warnings,Which common advice about escrow warnings turned out to be misleading?,,Simulated editorial prompt
+2735,2019-08-15,Historical events and internet reactions,platform account security,What did Twitter account takeover teach us about platform account security?,Twitter account takeover,Simulated editorial prompt
+2736,2014-03-07,Firewall and home network basics,inbound traffic,What should a complete beginner understand about inbound traffic before trying anything?,,Simulated editorial prompt
+2737,2005-08-26,Instant messaging history,file transfers,What would you tell someone who was worried about the risks of file transfers?,,Simulated editorial prompt
+2738,2020-06-22,Smartphone app ecosystems,app tracking,Has anyone here had to deal with app tracking? What did you learn from it?,,Simulated editorial prompt
+2739,2011-07-13,Forum culture and moderation,ban appeals,Did anyone find a reliable way to explain ban appeals to nontechnical friends?,,Simulated editorial prompt
+2740,2016-06-09,Historical events and internet reactions,online climate communication,How did different online communities react to Paris climate agreement?,Paris climate agreement,Simulated editorial prompt
+2741,2010-07-05,Card security awareness,card skimming awareness,Which warning signs around card skimming awareness should ordinary users pay attention to?,,Simulated editorial prompt
+2742,2022-02-18,Open source communities,documentation,What's one practical improvement you'd recommend for someone worried about documentation?,,Simulated editorial prompt
+2743,2008-04-08,Git and version control,merge conflicts,If you were documenting merge conflicts for future readers, what details would you preserve?,,Simulated editorial prompt
+2744,2019-09-19,Computer repair and diagnostics,slow boot,Why did slow boot become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2745,2013-02-07,Digital photography and metadata,photo ownership,What were the biggest practical problems with photo ownership at the time?,,Simulated editorial prompt
+2746,2021-11-28,Historical events and internet reactions,metaverse privacy,What could researchers preserve from the first online discussions of Facebook rebrands as Meta?,Facebook rebrands as Meta,Simulated editorial prompt
+2747,2021-05-19,Smart contracts and DeFi,risk disclosures,Which common advice about risk disclosures turned out to be misleading?,,Simulated editorial prompt
+2748,2007-11-11,Android security evolution,phone theft,What should a complete beginner understand about phone theft before trying anything?,,Simulated editorial prompt
+2749,2015-12-18,Password practices over time,shared passwords,What would you tell someone who was worried about the risks of shared passwords?,,Simulated editorial prompt
+2750,2011-02-14,Historical events and internet reactions,source verification,What follow-up developments should people watch after WikiLeaks diplomatic cables publication?,WikiLeaks diplomatic cables publication,Simulated editorial prompt
+2751,2024-06-25,Wi-Fi adoption,network names,Has anyone here had to deal with network names? What did you learn from it?,,Simulated editorial prompt
+2752,2010-01-14,Cloud computing adoption,cloud storage,Did anyone find a reliable way to explain cloud storage to nontechnical friends?,,Simulated editorial prompt
+2753,2018-05-21,Certificate authorities and HTTPS,self-signed certificates,Which warning signs around self-signed certificates should ordinary users pay attention to?,,Simulated editorial prompt
+2754,2009-12-15,Instant messaging history,account takeovers,What's one practical improvement you'd recommend for someone worried about account takeovers?,,Simulated editorial prompt
+2755,2016-09-08,Security operations teams,alert fatigue,If you were documenting alert fatigue for future readers, what details would you preserve?,,Simulated editorial prompt
+2756,2005-06-27,Online education beginnings,digital libraries,Why did digital libraries become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2757,2014-01-14,Historical events and internet reactions,dark-web marketplace history,How much of the initial reporting about Silk Road takedown was actually confirmed?,Silk Road takedown,Simulated editorial prompt
+2758,2013-06-13,Consumer rights online,refund requests,What were the biggest practical problems with refund requests at the time?,,Simulated editorial prompt
+2759,2006-09-18,Tor and anonymity research,Tor relays,Which common advice about Tor relays turned out to be misleading?,,Simulated editorial prompt

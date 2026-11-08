@@ -1,0 +1,30 @@
+4200,2010-05-06,Historical events and internet reactions,dark-web marketplace history,How could ordinary internet users verify the claims circulating about Silk Road takedown?,Silk Road takedown,Simulated editorial prompt
+4201,2014-09-16,Instant messaging history,AIM,Is there a simple way to describe AIM to someone new?,,Simulated editorial prompt
+4202,2012-09-12,Online advertising evolution,contextual ads,What's one practical improvement you'd recommend for someone worried about contextual ads?,,Simulated editorial prompt
+4203,2005-07-07,Security operations teams,playbooks,Which warning signs around playbooks should ordinary users pay attention to?,,Simulated editorial prompt
+4204,2006-10-19,Remote work technology,shared documents,What is the part of shared documents that nobody explains properly?,,Simulated editorial prompt
+4205,2009-09-22,Programming community questions,maintainability,Which common advice about maintainability turned out to be misleading?,,Simulated editorial prompt
+4206,2015-11-18,Online marketplaces history,listing authenticity,What changed your mind about listing authenticity after you looked into it more closely?,,Simulated editorial prompt
+4207,2004-11-05,RSS and syndication,Atom feeds,What's one practical improvement you'd recommend for someone worried about Atom feeds?,,Simulated editorial prompt
+4208,2004-09-29,Historical events and internet reactions,email attachments,Did Sobie email worm outbreak expose any weaknesses in the way people share news online?,Sobie email worm outbreak,Simulated editorial prompt
+4209,2009-03-31,Certificate authorities and HTTPS,browser trust,Has anyone here dealt with browser trust? What did you learn the hard way?,,Simulated editorial prompt
+4210,2013-08-05,Android security evolution,Play Protect,What did people disagree about most when it came to Play Protect?,,Simulated editorial prompt
+4211,2004-02-14,Data breaches and notifications,breach transparency,"If you had to explain breach transparency to a friend, where would you start?",,Simulated editorial prompt
+4212,2017-10-28,Backup and storage history,CD backups,Is there a simple way to describe CD backups to someone new?,,Simulated editorial prompt
+4213,2003-04-28,Shared hosting in the 2000s,website migration,What are the most common mistakes people make with website migration?,,Simulated editorial prompt
+4214,2003-01-06,Android security evolution,side-loaded apps,"Why did side-loaded apps become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+4215,2013-01-21,Internet cafés and shared PCs,public printing,What is the part of public printing that nobody explains properly?,,Simulated editorial prompt
+4216,2006-08-28,Historical events and internet reactions,microblogging,What did Twitter launch teach us about microblogging?,Twitter launch,Simulated editorial prompt
+4217,2008-03-15,Cybersecurity career paths,mentorship,Is there a simple way to describe mentorship to someone new?,,Simulated editorial prompt
+4218,2021-07-30,E-commerce logistics,online ordering,"If you had to explain online ordering to a friend, where would you start?",,Simulated editorial prompt
+4219,2022-01-13,Children and the early internet,parental controls,How do you tell good parental controls advice from bad?,,Simulated editorial prompt
+4220,2016-07-31,Smart contracts and DeFi,wallet approvals,Has anyone here dealt with wallet approvals? What did you learn the hard way?,,Simulated editorial prompt
+4221,2013-11-02,Email in the early web,email viruses,Has anyone here dealt with email viruses? What did you learn the hard way?,,Simulated editorial prompt
+4222,2024-04-12,Bug bounty programs,safe testing,"Why do people disagree so much about safe testing, and which arguments hold up?",,Simulated editorial prompt
+4223,2022-12-19,iPhone security evolution,privacy labels,What does privacy labels actually change in practice?,,Simulated editorial prompt
+4224,2004-09-18,Historical events and internet reactions,email attachments,What were people getting wrong about Sobie email worm outbreak when the news first broke?,Sobie email worm outbreak,Simulated editorial prompt
+4225,2023-11-01,Cryptography for ordinary users,trust models,I'm new to trust models. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+4226,2017-08-12,Digital evidence preservation,disk imaging,Is there a simple way to describe disk imaging to someone new?,,Simulated editorial prompt
+4227,2014-03-10,Mobile phones before smartphones,SIM cards,How do you tell good SIM cards advice from bad?,,Simulated editorial prompt
+4228,2013-06-21,Privacy law developments,consent notices,Which common advice about consent notices turned out to be misleading?,,Simulated editorial prompt
+4229,2009-06-04,IRC and chat history,channel takeovers,What were the biggest practical problems with channel takeovers at the time?,,Simulated editorial prompt

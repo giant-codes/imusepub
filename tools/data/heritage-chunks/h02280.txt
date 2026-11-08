@@ -1,0 +1,30 @@
+2280,2010-08-14,Online marketplaces history,escrow warnings,I'm new to escrow warnings. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+2281,2016-04-09,Digital photography and metadata,photo ownership,What are the most common mistakes people make with photo ownership?,,Simulated editorial prompt
+2282,2005-02-18,Programming community questions,code reviews,Is there a good way to check whether your approach to code reviews is actually working?,,Simulated editorial prompt
+2283,2023-01-14,Smart contracts and DeFi,oracle failures,Why do people disagree so much about oracle failures, and which arguments hold up?,,Simulated editorial prompt
+2284,2013-07-26,Windows XP everyday use,system restore,What changed your mind about system restore after you looked into it more closely?,,Simulated editorial prompt
+2285,2004-05-11,Email in the early web,email viruses,If you had to explain email viruses to a friend, where would you start?,,Simulated editorial prompt
+2286,2019-02-28,Search engines before social media,duplicate pages,Which warning signs around duplicate pages should ordinary users pay attention to?,,Simulated editorial prompt
+2287,2008-12-04,RSS and syndication,RSS readers,Are there any reliable resources for understanding RSS readers without all the hype?,,Simulated editorial prompt
+2288,2016-07-19,Historical events and internet reactions,online political information,What did Brexit referendum teach us about online political information?,Brexit referendum,Simulated editorial prompt
+2289,2014-04-03,VoIP and internet calling,call quality,What's one practical improvement you'd recommend for someone worried about call quality?,,Simulated editorial prompt
+2290,2006-09-21,Classic computer viruses,antivirus signatures,What were the biggest practical problems with antivirus signatures at the time?,,Simulated editorial prompt
+2291,2017-05-06,Software licensing and piracy,digital ownership,Why did digital ownership become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2292,2010-03-18,Online harassment and safety,evidence collection,What should a complete beginner understand about evidence collection before trying anything?,,Simulated editorial prompt
+2293,2022-08-11,Smartphone app ecosystems,app stores,What would you tell someone who was worried about the risks of app stores?,,Simulated editorial prompt
+2294,2009-06-27,Internet cafés and shared PCs,time-based billing,Has anyone here had to deal with time-based billing? What did you learn from it?,,Simulated editorial prompt
+2295,2021-02-25,Historical events and internet reactions,online investment communities,"If you were explaining GameStop trading surge to someone who missed the news, where would you start?",GameStop trading surge,Simulated editorial prompt
+2296,2012-06-12,Gaming communities online,account theft,Did anyone find a reliable way to explain account theft to nontechnical friends?,,Simulated editorial prompt
+2297,2005-11-23,Shared hosting in the 2000s,FTP uploads,Which warning signs around FTP uploads should ordinary users pay attention to?,,Simulated editorial prompt
+2298,2018-10-08,Public digital infrastructure,public records,What's one practical improvement you'd recommend for someone worried about public records?,,Simulated editorial prompt
+2299,2013-04-16,Computer hardware history,hard drives,If you were documenting hard drives for future readers, what details would you preserve?,,Simulated editorial prompt
+2300,2020-07-06,Two-factor authentication history,backup codes,Why did backup codes become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2301,2007-01-31,Mobile phones before smartphones,SMS scams,What were the biggest practical problems with SMS scams at the time?,,Simulated editorial prompt
+2302,2016-09-06,Certificate authorities and HTTPS,key management,Which common advice about key management turned out to be misleading?,,Simulated editorial prompt
+2303,2011-05-22,Blogging in the 2000s,blog spam,What should a complete beginner understand about blog spam before trying anything?,,Simulated editorial prompt
+2304,2014-04-11,Historical events and internet reactions,TLS security,What would have been the most responsible way for online forums to cover Heartbleed disclosure?,Heartbleed disclosure,Simulated editorial prompt
+2305,2024-03-04,Modern AI and LLM safety,human review,What would you tell someone who was worried about the risks of human review?,,Simulated editorial prompt
+2306,2006-02-24,Tor and anonymity research,research ethics,Has anyone here had to deal with research ethics? What did you learn from it?,,Simulated editorial prompt
+2307,2014-08-19,Domain names and websites,registrar security,Did anyone find a reliable way to explain registrar security to nontechnical friends?,,Simulated editorial prompt
+2308,2009-04-03,Online advertising evolution,pop-up ads,Which warning signs around pop-up ads should ordinary users pay attention to?,,Simulated editorial prompt
+2309,2023-06-29,Privacy of public records,data brokers,What's one practical improvement you'd recommend for someone worried about data brokers?,,Simulated editorial prompt

@@ -1,0 +1,30 @@
+3630,2020-08-11,Online news verification,rumor chains,Is there a simple way to describe rumor chains to someone new?,,Simulated editorial prompt
+3631,2016-08-02,Children and the early internet,family computers,What are the most common mistakes people make with family computers?,,Simulated editorial prompt
+3632,2011-06-17,Historical events and internet reactions,disaster communication,How should moderators handle rumors when an event like Japan earthquake and tsunami is still unfolding?,Japan earthquake and tsunami,Simulated editorial prompt
+3633,2024-07-27,Early web design,browser compatibility,"Why did browser compatibility become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+3634,2011-07-10,Online advertising evolution,publisher trust,Has anyone here dealt with publisher trust? What did you learn the hard way?,,Simulated editorial prompt
+3635,2011-03-19,Internet cafés and shared PCs,USB infections,What would you tell someone who was worried about the risks of USB infections?,,Simulated editorial prompt
+3636,2021-10-17,Online marketplaces history,shipping scams,Did anyone find a reliable way to explain shipping scams to nontechnical friends?,,Simulated editorial prompt
+3637,2008-10-22,IRC and chat history,channel moderation,What's one practical improvement you'd recommend for someone worried about channel moderation?,,Simulated editorial prompt
+3638,2009-04-21,Early internet culture,web rings,Is there a simple way to describe web rings to someone new?,,Simulated editorial prompt
+3639,2003-03-24,Feature phone internet,data charges,What are the most common mistakes people make with data charges?,,Simulated editorial prompt
+3640,2018-06-21,Historical events and internet reactions,identity protection,How much of the initial reporting about Equifax breach disclosure was actually confirmed?,Equifax breach disclosure,Simulated editorial prompt
+3641,2010-10-03,Windows XP everyday use,system restore,Which warning signs around system restore should ordinary users pay attention to?,,Simulated editorial prompt
+3642,2023-05-04,Modern AI and LLM safety,AI governance,Did anyone find a reliable way to explain AI governance to nontechnical friends?,,Simulated editorial prompt
+3643,2006-02-19,Internet cafés and shared PCs,privacy screens,What are the most common mistakes people make with privacy screens?,,Simulated editorial prompt
+3644,2004-07-05,Online harassment and safety,doxxing prevention,What changed your mind about doxxing prevention after you looked into it more closely?,,Simulated editorial prompt
+3645,2005-07-13,Peer-to-peer file sharing,peer discovery,What is the part of peer discovery that nobody explains properly?,,Simulated editorial prompt
+3646,2019-07-21,Bug bounty programs,vulnerability severity,What should a complete beginner understand about vulnerability severity before trying anything?,,Simulated editorial prompt
+3647,2019-03-02,Crypto exchange security,exchange insolvency,Is there a good way to check whether your approach to exchange insolvency is actually working?,,Simulated editorial prompt
+3648,2022-03-24,Historical events and internet reactions,generative AI,What questions about generative AI did ChatGPT public launch leave unanswered?,ChatGPT public launch,Simulated editorial prompt
+3649,2023-08-21,AI before the deep learning boom,computer vision,What is the part of computer vision that nobody explains properly?,,Simulated editorial prompt
+3650,2011-06-30,Cybercrime history and prevention,research ethics,What are the most common mistakes people make with research ethics?,,Simulated editorial prompt
+3651,2024-06-13,Online harassment and safety,harassment reports,What does harassment reports actually change in practice?,,Simulated editorial prompt
+3652,2006-01-29,Internet governance,DNS governance,What changed your mind about DNS governance after you looked into it more closely?,,Simulated editorial prompt
+3653,2005-08-18,Domain names and websites,domain registration,What would you tell someone who was worried about the risks of domain registration?,,Simulated editorial prompt
+3654,2016-06-25,Internet cafés and shared PCs,user account isolation,What would you tell someone who was worried about the risks of user account isolation?,,Simulated editorial prompt
+3655,2022-04-01,OSINT and open-source research,public records,What changed your mind about public records after you looked into it more closely?,,Simulated editorial prompt
+3656,2019-12-07,Historical events and internet reactions,remote work security,Did anyone else notice how COVID-19 pandemic response changed the conversation around remote work security?,COVID-19 pandemic response,Simulated editorial prompt
+3657,2020-01-06,Online advertising evolution,click fraud,What is the part of click fraud that nobody explains properly?,,Simulated editorial prompt
+3658,2018-09-19,Instant messaging history,chat privacy,"Why do people disagree so much about chat privacy, and which arguments hold up?",,Simulated editorial prompt
+3659,2004-04-25,Internet governance,cross-border access,Is there a simple way to describe cross-border access to someone new?,,Simulated editorial prompt

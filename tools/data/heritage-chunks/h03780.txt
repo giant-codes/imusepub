@@ -1,0 +1,30 @@
+3780,2023-10-23,Security education and CTFs,web security labs,What's one practical improvement you'd recommend for someone worried about web security labs?,,Simulated editorial prompt
+3781,2007-03-07,Gaming communities online,guild moderation,Has anyone here had to deal with guild moderation? What did you learn from it?,,Simulated editorial prompt
+3782,2022-01-27,Security operations teams,security metrics,What changed your mind about security metrics after you looked into it more closely?,,Simulated editorial prompt
+3783,2010-08-12,Open source communities,contributor onboarding,Is there a good way to check whether your approach to contributor onboarding is actually working?,,Simulated editorial prompt
+3784,2025-12-20,Historical events and internet reactions,platform dependence,What lessons should website administrators take from TikTok US service disruption?,TikTok US service disruption,Simulated editorial prompt
+3785,2017-05-26,Online advertising evolution,ad blockers,Has anyone here dealt with ad blockers? What did you learn the hard way?,,Simulated editorial prompt
+3786,2008-12-07,OSINT and open-source research,social media verification,Which common advice about social media verification turned out to be misleading?,,Simulated editorial prompt
+3787,2008-04-30,AI before the deep learning boom,computer vision,Is there a simple way to describe computer vision to someone new?,,Simulated editorial prompt
+3788,2024-04-19,Wi-Fi adoption,network names,What changed your mind about network names after you looked into it more closely?,,Simulated editorial prompt
+3789,2020-01-18,Backup and storage history,data recovery,What are the biggest practical problems people run into with data recovery?,,Simulated editorial prompt
+3790,2005-03-23,Feature phone internet,operator settings,How could someone check claims about operator settings without trusting rumors?,,Simulated editorial prompt
+3791,2016-09-02,Online harassment and safety,doxxing prevention,Did anyone find a reliable way to explain doxxing prevention to nontechnical friends?,,Simulated editorial prompt
+3792,2005-11-22,Historical events and internet reactions,microblogging,What could researchers preserve from the first online discussions of Twitter launch?,Twitter launch,Simulated editorial prompt
+3793,2014-08-30,Digital evidence preservation,timestamp accuracy,How do you tell good timestamp accuracy advice from bad?,,Simulated editorial prompt
+3794,2017-08-30,Open source communities,contributor onboarding,Which common advice about contributor onboarding turned out to be misleading?,,Simulated editorial prompt
+3795,2011-05-19,OSINT and open-source research,reverse image search,What were the biggest practical problems with reverse image search at the time?,,Simulated editorial prompt
+3796,2006-04-17,Technology and disability access,screen magnifiers,What were the biggest practical problems with screen magnifiers at the time?,,Simulated editorial prompt
+3797,2008-05-09,Programming community questions,release planning,How could someone check claims about release planning without trusting rumors?,,Simulated editorial prompt
+3798,2015-09-25,Computer repair and diagnostics,diagnostic logs,Has anyone here dealt with diagnostic logs? What did you learn the hard way?,,Simulated editorial prompt
+3799,2003-05-23,Tor and anonymity research,Tor relays,Has anyone here had to deal with Tor relays? What did you learn from it?,,Simulated editorial prompt
+3800,2003-01-05,Historical events and internet reactions,Windows XP security,Which sources were most useful for understanding Blaster worm outbreak at the time?,Blaster worm outbreak,Simulated editorial prompt
+3801,2025-09-17,IRC and chat history,IRC operators,Has anyone here had to deal with IRC operators? What did you learn from it?,,Simulated editorial prompt
+3802,2018-07-04,Remote work technology,home Wi-Fi,Has anyone here had to deal with home Wi-Fi? What did you learn from it?,,Simulated editorial prompt
+3803,2017-11-01,Virtualization and containers,hypervisor security,Are there any reliable resources for understanding hypervisor security without all the hype?,,Simulated editorial prompt
+3804,2018-01-11,Web accessibility history,accessible forms,What's one practical improvement you'd recommend for someone worried about accessible forms?,,Simulated editorial prompt
+3805,2023-01-25,Video sharing and streaming,video authenticity,"If you were documenting video authenticity for future readers, what details would you preserve?",,Simulated editorial prompt
+3806,2008-07-11,Online news verification,eyewitness reports,"If you were documenting eyewitness reports for future readers, what details would you preserve?",,Simulated editorial prompt
+3807,2025-01-05,PHP and MySQL history,application upgrades,How could someone check claims about application upgrades without trusting rumors?,,Simulated editorial prompt
+3808,2016-05-20,Historical events and internet reactions,online political information,What would have been the most responsible way for online forums to cover Brexit referendum?,Brexit referendum,Simulated editorial prompt
+3809,2003-03-04,Online advertising evolution,affiliate links,"If you were documenting affiliate links for future readers, what details would you preserve?",,Simulated editorial prompt

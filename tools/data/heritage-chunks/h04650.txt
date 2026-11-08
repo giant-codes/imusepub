@@ -1,0 +1,30 @@
+4650,2014-07-24,Video sharing and streaming,video authenticity,What's one practical improvement you'd recommend for someone worried about video authenticity?,,Simulated editorial prompt
+4651,2010-03-02,Peer-to-peer file sharing,peer discovery,Are there any reliable resources for understanding peer discovery without all the hype?,,Simulated editorial prompt
+4652,2008-07-26,Internet resilience,backup connectivity,What is the part of backup connectivity that nobody explains properly?,,Simulated editorial prompt
+4653,2024-12-22,E-commerce logistics,international deliveries,Has anyone here dealt with international deliveries? What did you learn the hard way?,,Simulated editorial prompt
+4654,2018-04-28,Ransomware and extortion defense,backup resilience,Which common advice about backup resilience turned out to be misleading?,,Simulated editorial prompt
+4655,2008-09-21,AI before the deep learning boom,computer vision,"Why do people disagree so much about computer vision, and which arguments hold up?",,Simulated editorial prompt
+4656,2016-01-20,Historical events and internet reactions,privacy and breaches,How did different online communities react to Ashley Madison data breach?,Ashley Madison data breach,Simulated editorial prompt
+4657,2010-03-30,Privacy of public records,data brokers,Is there a simple way to describe data brokers to someone new?,,Simulated editorial prompt
+4658,2008-07-25,E-commerce logistics,counterfeit warnings,What would you tell someone who was worried about the risks of counterfeit warnings?,,Simulated editorial prompt
+4659,2024-10-13,Two-factor authentication history,recovery planning,What changed your mind about recovery planning after you looked into it more closely?,,Simulated editorial prompt
+4660,2003-11-09,Children and the early internet,school networks,What are the biggest practical problems people run into with school networks?,,Simulated editorial prompt
+4661,2015-01-10,Domain names and websites,domain registration,Did anyone find a reliable way to explain domain registration to nontechnical friends?,,Simulated editorial prompt
+4662,2024-03-28,Security operations teams,shift handoffs,Did anyone find a reliable way to explain shift handoffs to nontechnical friends?,,Simulated editorial prompt
+4663,2014-01-05,Security education and CTFs,network labs,Did anyone find a reliable way to explain network labs to nontechnical friends?,,Simulated editorial prompt
+4664,2020-01-13,Historical events and internet reactions,platform account security,"Was the public reaction to Twitter account takeover justified, or was something important being overlooked?",Twitter account takeover,Simulated editorial prompt
+4665,2005-06-16,Web accessibility history,keyboard navigation,What's one practical improvement you'd recommend for someone worried about keyboard navigation?,,Simulated editorial prompt
+4666,2009-08-17,Darknet myths and realities,darknet terminology,"Why do people disagree so much about darknet terminology, and which arguments hold up?",,Simulated editorial prompt
+4667,2021-06-21,Children and the early internet,online homework,What is the part of online homework that nobody explains properly?,,Simulated editorial prompt
+4668,2016-12-31,Tor and anonymity research,research ethics,Is there a simple way to describe research ethics to someone new?,,Simulated editorial prompt
+4669,2010-11-25,Technology and disability access,assistive keyboards,Is there a good way to check whether your approach to assistive keyboards is actually working?,,Simulated editorial prompt
+4670,2009-11-12,Backup and storage history,CD backups,"Why did CD backups become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+4671,2013-05-13,Classic computer viruses,quarantine tools,What's one practical improvement you'd recommend for someone worried about quarantine tools?,,Simulated editorial prompt
+4672,2003-05-17,Historical events and internet reactions,Windows XP security,"Was the public reaction to Blaster worm outbreak justified, or was something important being overlooked?",Blaster worm outbreak,Simulated editorial prompt
+4673,2011-04-28,Mobile phones before smartphones,mobile browsing,Are there any reliable resources for understanding mobile browsing without all the hype?,,Simulated editorial prompt
+4674,2004-07-09,Identity theft recovery,police reports,What's one practical improvement you'd recommend for someone worried about police reports?,,Simulated editorial prompt
+4675,2016-08-16,Instant messaging history,file transfers,What's one practical improvement you'd recommend for someone worried about file transfers?,,Simulated editorial prompt
+4676,2015-08-08,Early digital payments,payment receipts,How could someone check claims about payment receipts without trusting rumors?,,Simulated editorial prompt
+4677,2024-07-16,VoIP and internet calling,network latency,Is there a good way to check whether your approach to network latency is actually working?,,Simulated editorial prompt
+4678,2007-04-22,RSS and syndication,content attribution,How do you tell good content attribution advice from bad?,,Simulated editorial prompt
+4679,2020-09-22,Early internet culture,web rings,Which warning signs around web rings should ordinary users pay attention to?,,Simulated editorial prompt

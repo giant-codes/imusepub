@@ -1,0 +1,30 @@
+2010,2007-05-12,Password practices over time,security questions,What did people disagree about most when it came to security questions?,,Simulated editorial prompt
+2011,2022-03-16,Early web design,animated GIFs,"If you were documenting animated GIFs for future readers, what details would you preserve?",,Simulated editorial prompt
+2012,2004-12-20,Historical events and internet reactions,browser competition,How much of the initial reporting about Firefox 1.0 release was actually confirmed?,Firefox 1.0 release,Simulated editorial prompt
+2013,2013-09-04,Digital legacy and preservation,archived forums,Which common advice about archived forums turned out to be misleading?,,Simulated editorial prompt
+2014,2018-02-03,Card security awareness,merchant security,What should a complete beginner understand about merchant security before trying anything?,,Simulated editorial prompt
+2015,2009-12-21,Git and version control,open-source workflows,What were the biggest practical problems with open-source workflows at the time?,,Simulated editorial prompt
+2016,2021-02-20,Historical events and internet reactions,online investment communities,Did anyone else notice how GameStop trading surge changed the conversation around online investment communities?,GameStop trading surge,Simulated editorial prompt
+2017,2004-04-29,Computer repair and diagnostics,power problems,Has anyone here had to deal with power problems? What did you learn from it?,,Simulated editorial prompt
+2018,2017-01-16,Online harassment and safety,privacy settings,What would you tell someone who was worried about the risks of privacy settings?,,Simulated editorial prompt
+2019,2011-06-27,IRC and chat history,channel moderation,Which common advice about channel moderation turned out to be misleading?,,Simulated editorial prompt
+2020,2025-02-10,Historical events and internet reactions,platform dependence,What could researchers preserve from the first online discussions of TikTok US service disruption?,TikTok US service disruption,Simulated editorial prompt
+2021,2006-03-24,Certificate authorities and HTTPS,HTTPS redirects,What should a complete beginner understand about HTTPS redirects before trying anything?,,Simulated editorial prompt
+2022,2016-03-11,Website community growth,feedback loops,What were the biggest practical problems with feedback loops at the time?,,Simulated editorial prompt
+2023,2003-06-02,Feature phone internet,mobile portals,Has anyone here had to deal with mobile portals? What did you learn from it?,,Simulated editorial prompt
+2024,2023-07-20,Historical events and internet reactions,third-party data security,Were there early warning signs before MOVEit Transfer vulnerability disclosures became widely discussed?,MOVEit Transfer vulnerability disclosures,Simulated editorial prompt
+2025,2012-04-24,Linux desktop adoption,printer support,What would you tell someone who was worried about the risks of printer support?,,Simulated editorial prompt
+2026,2024-02-24,Online misinformation and manipulation,algorithmic amplification,Did anyone find a reliable way to explain algorithmic amplification to nontechnical friends?,,Simulated editorial prompt
+2027,2008-10-25,Windows XP everyday use,system restore,What did people disagree about most when it came to system restore?,,Simulated editorial prompt
+2028,2015-02-20,Peer-to-peer file sharing,file integrity,"If you were documenting file integrity for future readers, what details would you preserve?",,Simulated editorial prompt
+2029,2011-11-04,Cryptography for ordinary users,key fingerprints,Which common advice about key fingerprints turned out to be misleading?,,Simulated editorial prompt
+2030,2017-06-20,Historical events and internet reactions,ransomware preparedness,Were there early warning signs before WannaCry ransomware outbreak became widely discussed?,WannaCry ransomware outbreak,Simulated editorial prompt
+2031,2005-04-14,E-commerce logistics,return policies,What should a complete beginner understand about return policies before trying anything?,,Simulated editorial prompt
+2032,2022-06-05,Security operations teams,detection engineering,What were the biggest practical problems with detection engineering at the time?,,Simulated editorial prompt
+2033,2009-02-16,Early internet culture,web rings,Has anyone here had to deal with web rings? What did you learn from it?,,Simulated editorial prompt
+2034,2010-06-20,Historical events and internet reactions,online crisis information,What lessons should website administrators take from Deepwater Horizon oil spill?,Deepwater Horizon oil spill,Simulated editorial prompt
+2035,2016-09-19,Domain names and websites,DNS troubleshooting,What would you tell someone who was worried about the risks of DNS troubleshooting?,,Simulated editorial prompt
+2036,2006-08-20,Social networks emerging,social spam,Did anyone find a reliable way to explain social spam to nontechnical friends?,,Simulated editorial prompt
+2037,2021-12-29,Computer hardware history,CRT monitors,What did people disagree about most when it came to CRT monitors?,,Simulated editorial prompt
+2038,2004-12-20,Software licensing and piracy,software activation,"If you were documenting software activation for future readers, what details would you preserve?",,Simulated editorial prompt
+2039,2018-07-13,Internet censorship history,school filtering,Which common advice about school filtering turned out to be misleading?,,Simulated editorial prompt

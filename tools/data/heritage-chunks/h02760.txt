@@ -1,0 +1,30 @@
+2760,2007-04-18,Forum culture and moderation,forum rules,What would you tell someone who was worried about the risks of forum rules?,,Simulated editorial prompt
+2761,2013-08-14,Online marketplaces history,listing authenticity,Has anyone here had to deal with listing authenticity? What did you learn from it?,,Simulated editorial prompt
+2762,2020-12-27,Computer hardware history,CD burners,Did anyone find a reliable way to explain CD burners to nontechnical friends?,,Simulated editorial prompt
+2763,2005-05-24,Wi-Fi adoption,public hotspots,Which warning signs around public hotspots should ordinary users pay attention to?,,Simulated editorial prompt
+2764,2016-11-15,Historical events and internet reactions,internet infrastructure,What questions about internet infrastructure did Dyn DNS DDoS outage leave unanswered?,Dyn DNS DDoS outage,Simulated editorial prompt
+2765,2011-10-19,Digital evidence preservation,forensic tools,What's one practical improvement you'd recommend for someone worried about forensic tools?,,Simulated editorial prompt
+2766,2016-07-21,Cloud computing adoption,service outages,If you were documenting service outages for future readers, what details would you preserve?,,Simulated editorial prompt
+2767,2009-08-25,RSS and syndication,feed discovery,Why did feed discovery become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2768,2022-09-09,Gaming communities online,game mods,What were the biggest practical problems with game mods at the time?,,Simulated editorial prompt
+2769,2014-12-19,Website community growth,search discoverability,Which common advice about search discoverability turned out to be misleading?,,Simulated editorial prompt
+2770,2021-02-22,Historical events and internet reactions,online investment communities,What were people getting wrong about GameStop trading surge when the news first broke?,GameStop trading surge,Simulated editorial prompt
+2771,2019-02-27,Android security evolution,security patches,What should a complete beginner understand about security patches before trying anything?,,Simulated editorial prompt
+2772,2012-08-02,Email in the early web,mailing lists,What would you tell someone who was worried about the risks of mailing lists?,,Simulated editorial prompt
+2773,2023-05-13,Podcasting origins,RSS enclosures,Has anyone here had to deal with RSS enclosures? What did you learn from it?,,Simulated editorial prompt
+2774,2007-07-31,Instant messaging history,chat privacy,Did anyone find a reliable way to explain chat privacy to nontechnical friends?,,Simulated editorial prompt
+2775,2018-11-03,Smart contracts and DeFi,oracle failures,Which warning signs around oracle failures should ordinary users pay attention to?,,Simulated editorial prompt
+2776,2010-05-25,Internet governance,net neutrality,What's one practical improvement you'd recommend for someone worried about net neutrality?,,Simulated editorial prompt
+2777,2015-03-25,Security operations teams,detection engineering,If you were documenting detection engineering for future readers, what details would you preserve?,,Simulated editorial prompt
+2778,2006-07-05,Social networks emerging,online identity,Why did online identity become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2779,2021-08-13,Privacy law developments,breach notification,What were the biggest practical problems with breach notification at the time?,,Simulated editorial prompt
+2780,2014-10-05,Historical events and internet reactions,server patching,What lessons should website administrators take from Shellshock disclosure?,Shellshock disclosure,Simulated editorial prompt
+2781,2005-11-13,Home routers and broadband,port forwarding,Which common advice about port forwarding turned out to be misleading?,,Simulated editorial prompt
+2782,2019-12-01,Online education beginnings,learning platforms,What should a complete beginner understand about learning platforms before trying anything?,,Simulated editorial prompt
+2783,2012-02-12,JavaScript on old websites,popup windows,What would you tell someone who was worried about the risks of popup windows?,,Simulated editorial prompt
+2784,2008-06-16,Computer repair and diagnostics,blue screens,Has anyone here had to deal with blue screens? What did you learn from it?,,Simulated editorial prompt
+2785,2016-11-29,Cryptography for ordinary users,PGP email,Did anyone find a reliable way to explain PGP email to nontechnical friends?,,Simulated editorial prompt
+2786,2004-04-20,Feature phone internet,data charges,Which warning signs around data charges should ordinary users pay attention to?,,Simulated editorial prompt
+2787,2023-10-15,Cybercrime history and prevention,early phishing,What's one practical improvement you'd recommend for someone worried about early phishing?,,Simulated editorial prompt
+2788,2015-08-10,Historical events and internet reactions,privacy and breaches,If you were explaining Ashley Madison data breach to someone who missed the news, where would you start?,Ashley Madison data breach,Simulated editorial prompt
+2789,2017-06-16,Windows XP everyday use,remote assistance,Why did remote assistance become such a big topic, and what were people getting wrong?,,Simulated editorial prompt

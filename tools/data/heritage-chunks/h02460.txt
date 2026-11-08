@@ -1,0 +1,30 @@
+2460,2019-03-20,Cybercrime history and prevention,ransomware evolution,Why did ransomware evolution become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2461,2009-08-18,Website community growth,feedback loops,What were the biggest practical problems with feedback loops at the time?,,Simulated editorial prompt
+2462,2016-07-06,Certificate authorities and HTTPS,browser trust,Which common advice about browser trust turned out to be misleading?,,Simulated editorial prompt
+2463,2012-03-06,Blogging in the 2000s,post archives,What should a complete beginner understand about post archives before trying anything?,,Simulated editorial prompt
+2464,2023-11-15,Historical events and internet reactions,passwordless login,How much of the initial reporting about passkeys wider consumer adoption was actually confirmed?,passkeys wider consumer adoption,Simulated editorial prompt
+2465,2005-01-15,Linux desktop adoption,shell commands,What would you tell someone who was worried about the risks of shell commands?,,Simulated editorial prompt
+2466,2017-11-30,Email in the early web,SMTP relays,Has anyone here had to deal with SMTP relays? What did you learn from it?,,Simulated editorial prompt
+2467,2010-03-31,Computer hardware history,power supplies,Did anyone find a reliable way to explain power supplies to nontechnical friends?,,Simulated editorial prompt
+2468,2018-12-21,Online misinformation and manipulation,bot accounts,Which warning signs around bot accounts should ordinary users pay attention to?,,Simulated editorial prompt
+2469,2013-10-21,E-commerce logistics,international deliveries,What's one practical improvement you'd recommend for someone worried about international deliveries?,,Simulated editorial prompt
+2470,2021-01-05,Historical events and internet reactions,software supply-chain security,What lessons should website administrators take from SolarWinds compromise disclosure?,SolarWinds compromise disclosure,Simulated editorial prompt
+2471,2007-02-23,Internet censorship history,blocked websites,If you were documenting blocked websites for future readers, what details would you preserve?,,Simulated editorial prompt
+2472,2015-03-31,VoIP and internet calling,voice privacy,Why did voice privacy become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2473,2011-05-27,Feature phone internet,WAP sites,What were the biggest practical problems with WAP sites at the time?,,Simulated editorial prompt
+2474,2019-11-28,Web accessibility history,color contrast,Which common advice about color contrast turned out to be misleading?,,Simulated editorial prompt
+2475,2006-02-08,Early internet culture,web rings,What should a complete beginner understand about web rings before trying anything?,,Simulated editorial prompt
+2476,2017-07-20,Historical events and internet reactions,ransomware preparedness,What were the practical consequences of WannaCry ransomware outbreak for everyday users?,WannaCry ransomware outbreak,Simulated editorial prompt
+2477,2023-08-24,Cloud computing adoption,cloud billing,What would you tell someone who was worried about the risks of cloud billing?,,Simulated editorial prompt
+2478,2010-01-26,Digital evidence preservation,file hashes,Has anyone here had to deal with file hashes? What did you learn from it?,,Simulated editorial prompt
+2479,2017-03-19,Windows XP everyday use,startup programs,Did anyone find a reliable way to explain startup programs to nontechnical friends?,,Simulated editorial prompt
+2480,2012-11-28,Internet governance,standards bodies,Which warning signs around standards bodies should ordinary users pay attention to?,,Simulated editorial prompt
+2481,2020-08-27,Smart contracts and DeFi,risk disclosures,What's one practical improvement you'd recommend for someone worried about risk disclosures?,,Simulated editorial prompt
+2482,2005-09-19,Instant messaging history,Yahoo Messenger,If you were documenting Yahoo Messenger for future readers, what details would you preserve?,,Simulated editorial prompt
+2483,2018-07-17,Online banking adoption,bank accessibility,Why did bank accessibility become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2484,2008-10-11,Historical events and internet reactions,browser security,How could ordinary internet users verify the claims circulating about Google Chrome launch?,Google Chrome launch,Simulated editorial prompt
+2485,2016-02-26,Domain names and websites,domain disputes,What were the biggest practical problems with domain disputes at the time?,,Simulated editorial prompt
+2486,2013-04-24,Public digital infrastructure,procurement security,Which common advice about procurement security turned out to be misleading?,,Simulated editorial prompt
+2487,2022-09-01,MMORPG economies,virtual currencies,What should a complete beginner understand about virtual currencies before trying anything?,,Simulated editorial prompt
+2488,2009-05-21,Programming community questions,error handling,What would you tell someone who was worried about the risks of error handling?,,Simulated editorial prompt
+2489,2016-01-06,Historical events and internet reactions,online climate communication,How could ordinary internet users verify the claims circulating about Paris climate agreement?,Paris climate agreement,Simulated editorial prompt

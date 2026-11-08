@@ -1,0 +1,30 @@
+3870,2007-07-15,Smartphone app ecosystems,app permissions,Are there any reliable resources for understanding app permissions without all the hype?,,Simulated editorial prompt
+3871,2020-06-23,Domain names and websites,DNS troubleshooting,"If you had to explain DNS troubleshooting to a friend, where would you start?",,Simulated editorial prompt
+3872,2013-04-16,Historical events and internet reactions,online emergency coordination,How should moderators handle rumors when an event like Hurricane Sandy is still unfolding?,Hurricane Sandy,Simulated editorial prompt
+3873,2010-01-24,iPhone security evolution,iOS updates,What did people disagree about most when it came to iOS updates?,,Simulated editorial prompt
+3874,2021-06-06,RSS and syndication,content attribution,Has anyone here dealt with content attribution? What did you learn the hard way?,,Simulated editorial prompt
+3875,2005-09-18,Online misinformation and manipulation,source transparency,"If you were documenting source transparency for future readers, what details would you preserve?",,Simulated editorial prompt
+3876,2021-11-05,AI before the deep learning boom,machine translation,How could someone check claims about machine translation without trusting rumors?,,Simulated editorial prompt
+3877,2004-01-26,Digital evidence preservation,metadata analysis,"Why did metadata analysis become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+3878,2013-02-22,Podcasting origins,show discovery,What is the part of show discovery that nobody explains properly?,,Simulated editorial prompt
+3879,2003-02-24,Remote work technology,home Wi-Fi,What changed your mind about home Wi-Fi after you looked into it more closely?,,Simulated editorial prompt
+3880,2020-04-14,Historical events and internet reactions,software supply-chain security,Which technical details about SolarWinds compromise disclosure were being misunderstood?,SolarWinds compromise disclosure,Simulated editorial prompt
+3881,2022-10-14,Podcasting origins,RSS enclosures,What's one practical improvement you'd recommend for someone worried about RSS enclosures?,,Simulated editorial prompt
+3882,2014-03-03,Online identity and pseudonyms,online personas,"Why did online personas become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+3883,2021-11-09,iPhone security evolution,iCloud backups,How could someone check claims about iCloud backups without trusting rumors?,,Simulated editorial prompt
+3884,2014-07-28,Digital photography and metadata,image editing,"Why do people disagree so much about image editing, and which arguments hold up?",,Simulated editorial prompt
+3885,2006-02-05,Online advertising evolution,ad measurement,Is there a good way to check whether your approach to ad measurement is actually working?,,Simulated editorial prompt
+3886,2009-04-13,Certificate authorities and HTTPS,key management,Is there a good way to check whether your approach to key management is actually working?,,Simulated editorial prompt
+3887,2020-12-31,RSS and syndication,Atom feeds,Which common advice about Atom feeds turned out to be misleading?,,Simulated editorial prompt
+3888,2022-11-14,Historical events and internet reactions,generative AI,What follow-up developments should people watch after ChatGPT public launch?,ChatGPT public launch,Simulated editorial prompt
+3889,2011-12-24,Future internet debates,digital identity futures,What are the most common mistakes people make with digital identity futures?,,Simulated editorial prompt
+3890,2016-09-21,Online news verification,headline accuracy,How could someone check claims about headline accuracy without trusting rumors?,,Simulated editorial prompt
+3891,2014-03-02,Online education beginnings,open courseware,"Why did open courseware become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+3892,2007-03-13,Cybercrime history and prevention,ransomware evolution,"Why do people disagree so much about ransomware evolution, and which arguments hold up?",,Simulated editorial prompt
+3893,2003-09-04,Email in the early web,webmail,How could someone check claims about webmail without trusting rumors?,,Simulated editorial prompt
+3894,2015-03-31,Browser wars,popup blockers,How do you tell good popup blockers advice from bad?,,Simulated editorial prompt
+3895,2012-03-29,Classic computer viruses,infected attachments,I'm new to infected attachments. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+3896,2012-01-24,Historical events and internet reactions,internet regulation,What were people getting wrong about SOPA and PIPA protests when the news first broke?,SOPA and PIPA protests,Simulated editorial prompt
+3897,2013-02-23,Blogging in the 2000s,blog migration,Is there a good way to check whether your approach to blog migration is actually working?,,Simulated editorial prompt
+3898,2013-10-05,Ransomware and extortion defense,reporting channels,What does reporting channels actually change in practice?,,Simulated editorial prompt
+3899,2018-08-05,Card security awareness,magnetic stripe cards,What's one practical improvement you'd recommend for someone worried about magnetic stripe cards?,,Simulated editorial prompt

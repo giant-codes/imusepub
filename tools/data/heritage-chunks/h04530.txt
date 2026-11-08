@@ -1,0 +1,30 @@
+4530,2007-10-03,Remote work technology,time zones,Which common advice about time zones turned out to be misleading?,,Simulated editorial prompt
+4531,2020-11-21,Open source communities,documentation,What were the biggest practical problems with documentation at the time?,,Simulated editorial prompt
+4532,2024-11-11,Cybersecurity career paths,portfolio projects,What's one practical improvement you'd recommend for someone worried about portfolio projects?,,Simulated editorial prompt
+4533,2017-04-02,Open web standards,web APIs,What would you tell someone who was worried about the risks of web APIs?,,Simulated editorial prompt
+4534,2015-12-07,Software licensing and piracy,software activation,What should a complete beginner understand about software activation before trying anything?,,Simulated editorial prompt
+4535,2006-11-10,Backup and storage history,storage failures,What would you tell someone who was worried about the risks of storage failures?,,Simulated editorial prompt
+4536,2010-10-18,Historical events and internet reactions,online crisis information,What would have been the most responsible way for online forums to cover Deepwater Horizon oil spill?,Deepwater Horizon oil spill,Simulated editorial prompt
+4537,2021-10-03,Online advertising evolution,sponsored posts,What were the biggest practical problems with sponsored posts at the time?,,Simulated editorial prompt
+4538,2015-05-22,Data breaches and notifications,regulatory reporting,What should a complete beginner understand about regulatory reporting before trying anything?,,Simulated editorial prompt
+4539,2017-08-23,Smartphone app ecosystems,app tracking,What are the biggest practical problems people run into with app tracking?,,Simulated editorial prompt
+4540,2009-01-21,Instant messaging history,ICQ,Is there a good way to check whether your approach to ICQ is actually working?,,Simulated editorial prompt
+4541,2020-08-02,Cybersecurity career paths,remote work,What are the most common mistakes people make with remote work?,,Simulated editorial prompt
+4542,2011-03-10,Tor and anonymity research,traffic correlation,What are the biggest practical problems people run into with traffic correlation?,,Simulated editorial prompt
+4543,2004-12-24,OSINT and open-source research,misinformation checks,What did people disagree about most when it came to misinformation checks?,,Simulated editorial prompt
+4544,2023-05-24,Historical events and internet reactions,crypto custody,What could researchers preserve from the first online discussions of FTX collapse?,FTX collapse,Simulated editorial prompt
+4545,2018-02-26,Crypto exchange security,asset custody,What is the part of asset custody that nobody explains properly?,,Simulated editorial prompt
+4546,2017-04-30,Browser security developments,mixed content,What does mixed content actually change in practice?,,Simulated editorial prompt
+4547,2013-04-23,Crypto exchange security,phishing emails,What were the biggest practical problems with phishing emails at the time?,,Simulated editorial prompt
+4548,2005-09-04,Software licensing and piracy,abandonware,What were the biggest practical problems with abandonware at the time?,,Simulated editorial prompt
+4549,2025-11-12,iPhone security evolution,Apple ID recovery,"Why do people disagree so much about Apple ID recovery, and which arguments hold up?",,Simulated editorial prompt
+4550,2023-01-19,Browser wars,Opera browser,I'm new to Opera browser. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+4551,2023-09-29,Digital evidence preservation,case documentation,What's one practical improvement you'd recommend for someone worried about case documentation?,,Simulated editorial prompt
+4552,2010-08-01,Historical events and internet reactions,industrial cybersecurity,Were there early warning signs before Stuxnet discovery became widely discussed?,Stuxnet discovery,Simulated editorial prompt
+4553,2012-10-23,IRC and chat history,channel bans,How do you tell good channel bans advice from bad?,,Simulated editorial prompt
+4554,2021-09-20,Programming community questions,documentation,I'm new to documentation. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+4555,2022-06-27,Smartphone app ecosystems,mobile updates,How do you tell good mobile updates advice from bad?,,Simulated editorial prompt
+4556,2016-06-02,Online marketplaces history,buyer protection,"Why did buyer protection become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+4557,2015-08-16,Internet cafés and shared PCs,USB infections,Is there a good way to check whether your approach to USB infections is actually working?,,Simulated editorial prompt
+4558,2011-02-14,Supply chain security,dependency risks,Is there a good way to check whether your approach to dependency risks is actually working?,,Simulated editorial prompt
+4559,2024-10-30,Online advertising evolution,contextual ads,What are the biggest practical problems people run into with contextual ads?,,Simulated editorial prompt

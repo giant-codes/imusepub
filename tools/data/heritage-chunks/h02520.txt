@@ -1,0 +1,30 @@
+2520,2006-06-15,Computer hardware history,graphics cards,What would you tell someone who was worried about the risks of graphics cards?,,Simulated editorial prompt
+2521,2014-09-16,Internet censorship history,accessibility barriers,Has anyone here had to deal with accessibility barriers? What did you learn from it?,,Simulated editorial prompt
+2522,2021-04-02,Historical events and internet reactions,online investment communities,Which sources were most useful for understanding GameStop trading surge at the time?,GameStop trading surge,Simulated editorial prompt
+2523,2009-01-23,Peer-to-peer file sharing,BitTorrent basics,Did anyone find a reliable way to explain BitTorrent basics to nontechnical friends?,,Simulated editorial prompt
+2524,2018-03-14,Mobile phones before smartphones,premium-rate SMS,Which warning signs around premium-rate SMS should ordinary users pay attention to?,,Simulated editorial prompt
+2525,2012-08-19,Online advertising evolution,ad measurement,What's one practical improvement you'd recommend for someone worried about ad measurement?,,Simulated editorial prompt
+2526,2005-11-04,Email in the early web,email attachments,If you were documenting email attachments for future readers, what details would you preserve?,,Simulated editorial prompt
+2527,2020-02-27,Data breaches and notifications,incident timelines,Why did incident timelines become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2528,2016-12-27,Cryptocurrency beginnings,wallet backups,What were the biggest practical problems with wallet backups at the time?,,Simulated editorial prompt
+2529,2011-06-13,Web accessibility history,alt text,Which common advice about alt text turned out to be misleading?,,Simulated editorial prompt
+2530,2023-07-20,Cloud computing adoption,access policies,What should a complete beginner understand about access policies before trying anything?,,Simulated editorial prompt
+2531,2007-06-03,Firewall and home network basics,open ports,What would you tell someone who was worried about the risks of open ports?,,Simulated editorial prompt
+2532,2015-05-27,Domain names and websites,expired domains,Has anyone here had to deal with expired domains? What did you learn from it?,,Simulated editorial prompt
+2533,2010-06-23,Historical events and internet reactions,industrial cybersecurity,Did Stuxnet discovery expose any weaknesses in the way people share news online?,Stuxnet discovery,Simulated editorial prompt
+2534,2019-09-22,Smart contracts and DeFi,token scams,Did anyone find a reliable way to explain token scams to nontechnical friends?,,Simulated editorial prompt
+2535,2013-01-27,Windows XP everyday use,user accounts,Which warning signs around user accounts should ordinary users pay attention to?,,Simulated editorial prompt
+2536,2022-04-15,Online identity and pseudonyms,account recovery,What's one practical improvement you'd recommend for someone worried about account recovery?,,Simulated editorial prompt
+2537,2006-04-15,Podcasting origins,hosting audio,If you were documenting hosting audio for future readers, what details would you preserve?,,Simulated editorial prompt
+2538,2017-02-23,Search engines before social media,keyword stuffing,Why did keyword stuffing become such a big topic, and what were people getting wrong?,,Simulated editorial prompt
+2539,2010-10-01,Privacy tools before smartphones,cookie controls,What were the biggest practical problems with cookie controls at the time?,,Simulated editorial prompt
+2540,2014-12-13,Bug bounty programs,researcher communication,Which common advice about researcher communication turned out to be misleading?,,Simulated editorial prompt
+2541,2004-03-29,Internet governance,platform regulation,What should a complete beginner understand about platform regulation before trying anything?,,Simulated editorial prompt
+2542,2021-06-21,Historical events and internet reactions,critical infrastructure,How could ordinary internet users verify the claims circulating about Colonial Pipeline ransomware attack?,Colonial Pipeline ransomware attack,Simulated editorial prompt
+2543,2018-06-09,Computer repair and diagnostics,slow boot,What would you tell someone who was worried about the risks of slow boot?,,Simulated editorial prompt
+2544,2012-03-13,Social networks emerging,social spam,Has anyone here had to deal with social spam? What did you learn from it?,,Simulated editorial prompt
+2545,2009-07-25,Two-factor authentication history,device changes,Did anyone find a reliable way to explain device changes to nontechnical friends?,,Simulated editorial prompt
+2546,2024-02-04,Online education beginnings,online certificates,Which warning signs around online certificates should ordinary users pay attention to?,,Simulated editorial prompt
+2547,2015-09-11,Tor and anonymity research,anonymity misconceptions,What's one practical improvement you'd recommend for someone worried about anonymity misconceptions?,,Simulated editorial prompt
+2548,2005-02-09,Early web design,image compression,If you were documenting image compression for future readers, what details would you preserve?,,Simulated editorial prompt
+2549,2016-08-21,Gaming communities online,digital purchases,Why did digital purchases become such a big topic, and what were people getting wrong?,,Simulated editorial prompt

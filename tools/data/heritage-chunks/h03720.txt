@@ -1,0 +1,30 @@
+3720,2023-06-16,Historical events and internet reactions,third-party data security,Did MOVEit Transfer vulnerability disclosures change how you thought about third-party data security?,MOVEit Transfer vulnerability disclosures,Simulated editorial prompt
+3721,2021-09-19,Classic computer viruses,infected attachments,"Why do people disagree so much about infected attachments, and which arguments hold up?",,Simulated editorial prompt
+3722,2010-06-28,Dial-up and broadband transition,busy phone lines,What are the most common mistakes people make with busy phone lines?,,Simulated editorial prompt
+3723,2025-06-19,Early internet culture,web directories,"Why do people disagree so much about web directories, and which arguments hold up?",,Simulated editorial prompt
+3724,2014-02-19,Peer-to-peer file sharing,sharing etiquette,Has anyone here had to deal with sharing etiquette? What did you learn from it?,,Simulated editorial prompt
+3725,2005-09-16,Search engines before social media,search snippets,Which common advice about search snippets turned out to be misleading?,,Simulated editorial prompt
+3726,2018-01-12,Wi-Fi adoption,public hotspots,What did people disagree about most when it came to public hotspots?,,Simulated editorial prompt
+3727,2025-04-01,Internet governance,platform regulation,Is there a simple way to describe platform regulation to someone new?,,Simulated editorial prompt
+3728,2008-03-29,Historical events and internet reactions,online banking trust,What were people getting wrong about global financial crisis when the news first broke?,global financial crisis,Simulated editorial prompt
+3729,2018-07-20,Early web design,Java applets,What does Java applets actually change in practice?,,Simulated editorial prompt
+3730,2015-11-12,NFTs and digital ownership,copyright claims,Is there a simple way to describe copyright claims to someone new?,,Simulated editorial prompt
+3731,2024-04-07,Instant messaging history,AIM,What did people disagree about most when it came to AIM?,,Simulated editorial prompt
+3732,2023-12-03,Cryptocurrency beginnings,wallet backups,Which warning signs around wallet backups should ordinary users pay attention to?,,Simulated editorial prompt
+3733,2017-11-01,Blogging in the 2000s,LiveJournal,I'm new to LiveJournal. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+3734,2005-04-24,Online harassment and safety,digital boundaries,How do you tell good digital boundaries advice from bad?,,Simulated editorial prompt
+3735,2017-04-06,Cybercrime history and prevention,early phishing,How do you tell good early phishing advice from bad?,,Simulated editorial prompt
+3736,2023-06-22,Historical events and internet reactions,generative AI,Were there early warning signs before ChatGPT public launch became widely discussed?,ChatGPT public launch,Simulated editorial prompt
+3737,2023-06-07,Online banking adoption,online statements,What is the part of online statements that nobody explains properly?,,Simulated editorial prompt
+3738,2025-02-20,MMORPG economies,account recovery,I'm new to account recovery. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+3739,2003-12-02,Android security evolution,phone theft,What changed your mind about phone theft after you looked into it more closely?,,Simulated editorial prompt
+3740,2015-03-29,Peer-to-peer file sharing,Kazaa downloads,What are the biggest practical problems people run into with Kazaa downloads?,,Simulated editorial prompt
+3741,2012-04-11,VoIP and internet calling,voice privacy,How do you tell good voice privacy advice from bad?,,Simulated editorial prompt
+3742,2017-05-25,Social networks emerging,social spam,What are the most common mistakes people make with social spam?,,Simulated editorial prompt
+3743,2024-12-24,Future internet debates,satellite internet,Are there any reliable resources for understanding satellite internet without all the hype?,,Simulated editorial prompt
+3744,2003-01-05,Historical events and internet reactions,video sharing,Did anyone else notice how YouTube launch changed the conversation around video sharing?,YouTube launch,Simulated editorial prompt
+3745,2012-01-11,Software licensing and piracy,copyright notices,I'm new to copyright notices. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+3746,2018-06-10,NFTs and digital ownership,wallet security,What does wallet security actually change in practice?,,Simulated editorial prompt
+3747,2008-01-24,Mac computing evolution,PowerPC hardware,"If you had to explain PowerPC hardware to a friend, where would you start?",,Simulated editorial prompt
+3748,2018-11-06,Online marketplaces history,refund policies,What would you tell someone who was worried about the risks of refund policies?,,Simulated editorial prompt
+3749,2017-08-03,JavaScript on old websites,page performance,What would you tell someone who was worried about the risks of page performance?,,Simulated editorial prompt

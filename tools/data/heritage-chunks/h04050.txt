@@ -1,0 +1,30 @@
+4050,2011-12-02,Digital evidence preservation,log retention,Is there a simple way to describe log retention to someone new?,,Simulated editorial prompt
+4051,2022-08-16,Cryptography for ordinary users,trust models,What is the part of trust models that nobody explains properly?,,Simulated editorial prompt
+4052,2013-08-31,Linux desktop adoption,distribution choices,How could someone check claims about distribution choices without trusting rumors?,,Simulated editorial prompt
+4053,2024-03-06,AI before the deep learning boom,machine translation,What changed your mind about machine translation after you looked into it more closely?,,Simulated editorial prompt
+4054,2020-01-17,VoIP and internet calling,voice privacy,What would you tell someone who was worried about the risks of voice privacy?,,Simulated editorial prompt
+4055,2012-07-22,iPhone security evolution,Apple ID recovery,What are the biggest practical problems people run into with Apple ID recovery?,,Simulated editorial prompt
+4056,2019-08-18,Historical events and internet reactions,remote work security,What could researchers preserve from the first online discussions of COVID-19 pandemic response?,COVID-19 pandemic response,Simulated editorial prompt
+4057,2018-01-20,Virtualization and containers,container isolation,"If you were documenting container isolation for future readers, what details would you preserve?",,Simulated editorial prompt
+4058,2019-09-23,Crypto exchange security,exchange insolvency,What's one practical improvement you'd recommend for someone worried about exchange insolvency?,,Simulated editorial prompt
+4059,2009-06-18,Wi-Fi adoption,public hotspots,Are there any reliable resources for understanding public hotspots without all the hype?,,Simulated editorial prompt
+4060,2024-12-09,Public digital infrastructure,service accessibility,Is there a simple way to describe service accessibility to someone new?,,Simulated editorial prompt
+4061,2018-08-24,OSINT and open-source research,investigation workflows,"If you were documenting investigation workflows for future readers, what details would you preserve?",,Simulated editorial prompt
+4062,2003-10-20,Public digital infrastructure,public trust,What's one practical improvement you'd recommend for someone worried about public trust?,,Simulated editorial prompt
+4063,2015-12-19,Wi-Fi adoption,network names,Did anyone find a reliable way to explain network names to nontechnical friends?,,Simulated editorial prompt
+4064,2019-04-17,Historical events and internet reactions,remote work security,What lessons should website administrators take from COVID-19 pandemic response?,COVID-19 pandemic response,Simulated editorial prompt
+4065,2015-04-20,Computer hardware history,power supplies,I'm new to power supplies. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+4066,2024-07-04,OSINT and open-source research,archived websites,What is the part of archived websites that nobody explains properly?,,Simulated editorial prompt
+4067,2012-05-03,Cybercrime history and prevention,spam economies,"If you were documenting spam economies for future readers, what details would you preserve?",,Simulated editorial prompt
+4068,2015-08-15,E-commerce logistics,international deliveries,Which warning signs around international deliveries should ordinary users pay attention to?,,Simulated editorial prompt
+4069,2008-03-17,Shared hosting in the 2000s,hosting limits,Has anyone here had to deal with hosting limits? What did you learn from it?,,Simulated editorial prompt
+4070,2008-03-04,Online education beginnings,online exams,What are the biggest practical problems people run into with online exams?,,Simulated editorial prompt
+4071,2022-07-23,Mobile phones before smartphones,mobile malware,I'm new to mobile malware. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+4072,2020-05-17,Historical events and internet reactions,critical infrastructure,What follow-up developments should people watch after Colonial Pipeline ransomware attack?,Colonial Pipeline ransomware attack,Simulated editorial prompt
+4073,2004-02-01,Internet cafés and shared PCs,shared logins,What should a complete beginner understand about shared logins before trying anything?,,Simulated editorial prompt
+4074,2025-06-10,Consumer rights online,consumer education,How do you tell good consumer education advice from bad?,,Simulated editorial prompt
+4075,2013-03-12,Linux desktop adoption,Linux drivers,What does Linux drivers actually change in practice?,,Simulated editorial prompt
+4076,2016-04-07,Classic computer viruses,email worms,"Why do people disagree so much about email worms, and which arguments hold up?",,Simulated editorial prompt
+4077,2017-09-29,Identity theft recovery,credit monitoring,Which warning signs around credit monitoring should ordinary users pay attention to?,,Simulated editorial prompt
+4078,2007-08-24,Git and version control,open-source workflows,What are the biggest practical problems people run into with open-source workflows?,,Simulated editorial prompt
+4079,2006-07-29,Modern AI and LLM safety,AI hallucinations,What are the most common mistakes people make with AI hallucinations?,,Simulated editorial prompt

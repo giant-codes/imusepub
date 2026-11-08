@@ -1,0 +1,30 @@
+4860,2006-01-16,Digital legacy and preservation,software emulation,"If you were documenting software emulation for future readers, what details would you preserve?",,Simulated editorial prompt
+4861,2020-02-21,JavaScript on old websites,form validation,What's one practical improvement you'd recommend for someone worried about form validation?,,Simulated editorial prompt
+4862,2015-06-19,Cryptocurrency beginnings,transaction fees,What changed your mind about transaction fees after you looked into it more closely?,,Simulated editorial prompt
+4863,2025-11-05,Two-factor authentication history,2FA usability,Is there a simple way to describe 2FA usability to someone new?,,Simulated editorial prompt
+4864,2009-12-21,Historical events and internet reactions,online crisis information,"If you were explaining Deepwater Horizon oil spill to someone who missed the news, where would you start?",Deepwater Horizon oil spill,Simulated editorial prompt
+4865,2025-02-19,iPhone security evolution,iOS updates,Has anyone here dealt with iOS updates? What did you learn the hard way?,,Simulated editorial prompt
+4866,2007-04-17,Social networks emerging,community groups,Did anyone find a reliable way to explain community groups to nontechnical friends?,,Simulated editorial prompt
+4867,2024-06-24,Online marketplaces history,buyer protection,What changed your mind about buyer protection after you looked into it more closely?,,Simulated editorial prompt
+4868,2006-03-25,Ransomware and extortion defense,attack trends,I'm new to attack trends. What's the first thing you wish someone had explained to you?,,Simulated editorial prompt
+4869,2014-05-03,Browser wars,Opera browser,Has anyone here had to deal with Opera browser? What did you learn from it?,,Simulated editorial prompt
+4870,2024-10-17,Peer-to-peer file sharing,Napster alternatives,Is there a simple way to describe Napster alternatives to someone new?,,Simulated editorial prompt
+4871,2024-07-12,Online education beginnings,learning platforms,How do you tell good learning platforms advice from bad?,,Simulated editorial prompt
+4872,2006-03-15,Historical events and internet reactions,national cyber resilience,Did Estonia cyberattacks expose any weaknesses in the way people share news online?,Estonia cyberattacks,Simulated editorial prompt
+4873,2006-01-18,Phishing through the years,email headers,What's one practical improvement you'd recommend for someone worried about email headers?,,Simulated editorial prompt
+4874,2020-02-15,OSINT and open-source research,geolocation ethics,How could someone check claims about geolocation ethics without trusting rumors?,,Simulated editorial prompt
+4875,2012-05-05,Identity theft recovery,identity verification,Are there any reliable resources for understanding identity verification without all the hype?,,Simulated editorial prompt
+4876,2003-09-06,Peer-to-peer file sharing,Napster alternatives,What are the most common mistakes people make with Napster alternatives?,,Simulated editorial prompt
+4877,2023-03-12,Online banking adoption,bank websites,Has anyone here had to deal with bank websites? What did you learn from it?,,Simulated editorial prompt
+4878,2017-12-13,ATM and payment terminal safety,PIN privacy,Did anyone find a reliable way to explain PIN privacy to nontechnical friends?,,Simulated editorial prompt
+4879,2009-07-31,Bug bounty programs,triage timelines,Which common advice about triage timelines turned out to be misleading?,,Simulated editorial prompt
+4880,2007-03-28,Historical events and internet reactions,mobile computing,Did iPhone announcement expose any weaknesses in the way people share news online?,iPhone announcement,Simulated editorial prompt
+4881,2006-08-12,Identity theft recovery,fraud prevention,"If you were documenting fraud prevention for future readers, what details would you preserve?",,Simulated editorial prompt
+4882,2015-01-28,Smart contracts and DeFi,liquidity pools,What did people disagree about most when it came to liquidity pools?,,Simulated editorial prompt
+4883,2025-11-07,Cybersecurity career paths,interviews,How do you tell good interviews advice from bad?,,Simulated editorial prompt
+4884,2024-11-08,Usenet and newsgroups,binary groups,Which warning signs around binary groups should ordinary users pay attention to?,,Simulated editorial prompt
+4885,2010-06-02,Browser wars,browser crashes,What are the most common mistakes people make with browser crashes?,,Simulated editorial prompt
+4886,2022-05-06,Feature phone internet,data charges,What is the part of data charges that nobody explains properly?,,Simulated editorial prompt
+4887,2020-01-01,E-commerce logistics,seller reputation,Has anyone here dealt with seller reputation? What did you learn the hard way?,,Simulated editorial prompt
+4888,2017-06-24,Historical events and internet reactions,social media data,Did Cambridge Analytica reporting expose any weaknesses in the way people share news online?,Cambridge Analytica reporting,Simulated editorial prompt
+4889,2018-11-24,Privacy of public records,record corrections,What would you tell someone who was worried about the risks of record corrections?,,Simulated editorial prompt

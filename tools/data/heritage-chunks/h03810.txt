@@ -1,0 +1,30 @@
+3810,2018-10-26,Certificate authorities and HTTPS,self-signed certificates,Has anyone here dealt with self-signed certificates? What did you learn the hard way?,,Simulated editorial prompt
+3811,2009-12-14,Online advertising evolution,ad blockers,"If you were documenting ad blockers for future readers, what details would you preserve?",,Simulated editorial prompt
+3812,2017-09-03,Remote work technology,remote onboarding,How do you tell good remote onboarding advice from bad?,,Simulated editorial prompt
+3813,2018-01-17,Online marketplaces history,escrow warnings,What did people disagree about most when it came to escrow warnings?,,Simulated editorial prompt
+3814,2009-11-26,Home routers and broadband,firmware upgrades,Did anyone find a reliable way to explain firmware upgrades to nontechnical friends?,,Simulated editorial prompt
+3815,2017-08-15,Incident response,breach containment,Did anyone find a reliable way to explain breach containment to nontechnical friends?,,Simulated editorial prompt
+3816,2017-12-27,Historical events and internet reactions,identity protection,Did anyone else notice how Equifax breach disclosure changed the conversation around identity protection?,Equifax breach disclosure,Simulated editorial prompt
+3817,2011-10-30,Privacy tools before smartphones,tracking pixels,Is there a simple way to describe tracking pixels to someone new?,,Simulated editorial prompt
+3818,2020-03-26,Early digital payments,payment gateways,What changed your mind about payment gateways after you looked into it more closely?,,Simulated editorial prompt
+3819,2012-01-05,Digital evidence preservation,log retention,What were the biggest practical problems with log retention at the time?,,Simulated editorial prompt
+3820,2018-06-22,Privacy law developments,cross-border data,How do you tell good cross-border data advice from bad?,,Simulated editorial prompt
+3821,2025-05-05,Online news verification,source corrections,What's one practical improvement you'd recommend for someone worried about source corrections?,,Simulated editorial prompt
+3822,2020-12-10,Security education and CTFs,learning roadmaps,Is there a simple way to describe learning roadmaps to someone new?,,Simulated editorial prompt
+3823,2012-03-15,Security education and CTFs,beginner challenges,"Why did beginner challenges become such a big topic, and what were people getting wrong?",,Simulated editorial prompt
+3824,2025-06-13,Historical events and internet reactions,platform dependence,What did TikTok US service disruption teach us about platform dependence?,TikTok US service disruption,Simulated editorial prompt
+3825,2003-07-19,Internet cafés and shared PCs,public terminals,What changed your mind about public terminals after you looked into it more closely?,,Simulated editorial prompt
+3826,2009-10-16,Smartphone app ecosystems,mobile backups,Has anyone here dealt with mobile backups? What did you learn the hard way?,,Simulated editorial prompt
+3827,2013-01-15,E-commerce logistics,counterfeit warnings,Did anyone find a reliable way to explain counterfeit warnings to nontechnical friends?,,Simulated editorial prompt
+3828,2014-08-25,Internet censorship history,platform removals,Did anyone find a reliable way to explain platform removals to nontechnical friends?,,Simulated editorial prompt
+3829,2015-07-25,ATM and payment terminal safety,PIN privacy,What is the part of PIN privacy that nobody explains properly?,,Simulated editorial prompt
+3830,2008-01-08,Online advertising evolution,sponsored posts,Which warning signs around sponsored posts should ordinary users pay attention to?,,Simulated editorial prompt
+3831,2009-01-27,Online banking adoption,transaction alerts,Did anyone find a reliable way to explain transaction alerts to nontechnical friends?,,Simulated editorial prompt
+3832,2011-07-05,Historical events and internet reactions,internet regulation,Did SOPA and PIPA protests expose any weaknesses in the way people share news online?,SOPA and PIPA protests,Simulated editorial prompt
+3833,2006-05-24,Darknet myths and realities,marketplace shutdowns,What are the most common mistakes people make with marketplace shutdowns?,,Simulated editorial prompt
+3834,2021-10-16,Digital legacy and preservation,dead links,What changed your mind about dead links after you looked into it more closely?,,Simulated editorial prompt
+3835,2009-05-22,Domain names and websites,domain disputes,Is there a simple way to describe domain disputes to someone new?,,Simulated editorial prompt
+3836,2004-02-18,Crypto exchange security,exchange insolvency,"Why do people disagree so much about exchange insolvency, and which arguments hold up?",,Simulated editorial prompt
+3837,2011-09-29,Password practices over time,shared passwords,What are the most common mistakes people make with shared passwords?,,Simulated editorial prompt
+3838,2014-09-02,Windows XP everyday use,system restore,What should a complete beginner understand about system restore before trying anything?,,Simulated editorial prompt
+3839,2015-03-02,Internet governance,DNS governance,Has anyone here had to deal with DNS governance? What did you learn from it?,,Simulated editorial prompt
