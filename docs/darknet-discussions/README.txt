@@ -583,5 +583,33 @@ AD WEBP
   app/Services/MarketplaceAdWebp.php    converter (imagick|cwebp|ffmpeg|img2webp; gd for the still)
   Uploads auto-generate the siblings; <picture> serves WebP first and keeps the GIF as fallback.
 
-  8. php artisan cache:forget pages.footer.stats feed.hero.stats pages.about.counts   footer counters are cached for 6h; forget after import
-     (same applies to any bulk content change, or the landing hero terminal and the footer both show a stale count)
+EMPTY THREADS AND MISSING ANSWER LIKES (tools/ensure-thread-answers.php)
+
+  Symptom: a live thread renders "0 answers" and the reader has nothing to read. Cause: the
+  naturalize thinning (tools/naturalize/phase5b_thin.php, step 3) deliberately hides every answer of
+  a "zero cohort" of the thinnest 12% of threads. That is a size distribution, not a bug, but 896
+  live threads ended up with literally nothing, plus a handful of staged questions were hidden with
+  no answers at all.
+
+  Fix: php tools/ensure-thread-answers.php [--dry] [--execute] [--floor=5]
+
+    1. Restore. Every live thread under --floor visible answers has hidden answers un-hidden until
+       it is back to a natural length: a fully blank thread returns at about 60% of what it
+       originally had (min 6), a thin one tops up to the floor. Only hidden_at is written.
+    2. Populate. Any question with fewer than 10 answers gets freshly composed humanised answers
+       (4-8 lines each) and replies, from tools/data/carding-voice.php + carding2-voice.php +
+       darknet-discussion-voice.php, with the angle chosen from the title's keywords. The staged
+       questions are un-hidden as well.
+    3. Likes. Every answer gets a like baseline in 168..2947 and every reply one in 37..578.
+       historical_answer_like_baselines has unique FKs (answer_import_record_id, source_record_key)
+       into the import bookkeeping, so the tool writes its own synthetic discussion_import_batches /
+       discussion_import_files row and one discussion_import_records row per answer. A bare
+       answer_id insert silently collapses to one row because of those unique keys.
+
+  Deterministic per id, idempotent, resumable (a half finished run is topped up, not doubled).
+  POST-RUN ORDER: backfill-zero-question-likes, backfill-zero-comment-likes, seo:rank-backfill,
+  seo:sanitize-replies, seo:sitemaps, materialise-imported-users, cache:forget the three page
+  caches. Guard: php tools/_eta_verify.php must report 0 empty threads and 0 baseline-less answers.
+
+  The prod runner for this is deploy/eta-prod-run.sh, which does the whole order in one pass.
+
