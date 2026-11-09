@@ -6,10 +6,11 @@ declare(strict_types=1);
  * Promote the newest authored batch so it opens the landing feed for a while.
  *
  * The landing orders by hub_priority then a random draw, so a fresh batch otherwise sits deep
- * behind months of threads. This sets hub_priority = HubPriority::BATCH for the titles listed in
- * tools/data/{activity,human,hova,seo,cyber,cyber2,fullz,heritage}-specs.txt only — the newest
- * batches, which are otherwise buried behind the on-brand pool. Idempotent, and safe to rerun.
- * Run it AFTER tools/seed-hub-priority.php, which recomputes the other rows from their titles.
+ * behind months of threads. This sets hub_priority for the titles listed in the newest spec files
+ * only: the very newest one (priority-specs) gets HubPriority::PRIORITY so it opens the landing
+ * feed while it is current, and the other recent batches keep HubPriority::BATCH so they stay in
+ * the window behind it. Idempotent, safe to rerun. Run it AFTER tools/seed-hub-priority.php, which
+ * recomputes the other rows from their titles.
  *
  * Usage: C:/xampp/php/php.exe tools/promote-activity-batch.php [--dry] [--reset]
  */
@@ -43,6 +44,16 @@ foreach (['activity-specs', 'human-specs', 'hova-specs', 'seo-specs', 'cyber-spe
     }
 }
 
+// The newest batch leads the feed on its own; everything above keeps the BATCH band behind it.
+$leadTitles = [];
+foreach (file($root.'/tools/data/priority-specs.txt') ?: [] as $raw) {
+    $line = trim($raw);
+    if ($line === '' || $line[0] === '#') {
+        continue;
+    }
+    $leadTitles[] = explode('|', $line)[1];
+}
+
 $level = $reset ? HubPriority::METHOD : HubPriority::BATCH;
 $matched = 0;
 foreach (array_chunk($titles, 200) as $chunk) {
@@ -55,4 +66,17 @@ foreach (array_chunk($titles, 200) as $chunk) {
     }
 }
 
-printf("%s batch titles=%d matched=%d level=%d\n", $dry ? 'DRY' : 'DONE', count($titles), $matched, $level);
+$leadMatched = 0;
+$leadLevel = $reset ? HubPriority::METHOD : HubPriority::PRIORITY;
+foreach (array_chunk($leadTitles, 200) as $chunk) {
+    $ids = DB::table('questions')->whereIn('title', $chunk)->pluck('id');
+    foreach ($ids as $id) {
+        $leadMatched++;
+        if (! $dry) {
+            DB::table('questions')->where('id', $id)->update(['hub_priority' => $leadLevel]);
+        }
+    }
+}
+
+printf("%s batch titles=%d matched=%d level=%d | lead titles=%d matched=%d level=%d\n",
+    $dry ? 'DRY' : 'DONE', count($titles), $matched, $level, count($leadTitles), $leadMatched, $leadLevel);

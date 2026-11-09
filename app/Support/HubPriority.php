@@ -13,6 +13,11 @@ namespace App\Support;
  *   2  "... carding method" method threads
  *   1  reserved
  *   0  everything else
+ *
+ * Above those sits the most recent authored batch, which is meant to open the landing feed:
+ *
+ *   5  the newest batch (see tools/promote-activity-batch.php)
+ *   4  any other recently promoted batch
  */
 final class HubPriority
 {
@@ -20,6 +25,8 @@ final class HubPriority
     public const METHOD = 2;
     /** A deliberately promoted fresh batch (see tools/promote-activity-batch.php). */
     public const BATCH = 4;
+    /** The newest batch, which leads the landing feed outright while it is current. */
+    public const PRIORITY = 5;
 
     public static function forTitle(?string $title): int
     {

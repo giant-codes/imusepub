@@ -1,0 +1,583 @@
+# Priority-month batch. Generated from tools/data/priority-questions.txt by
+# tools/build-priority-specs.php, do not hand edit. slug|title (the title is the reader
+# question verbatim and is what the importer keys on, so it must stay unique).
+prio-passkeys-q1|Why are people still getting hacked even when they have two-factor authentication enabled?
+prio-account-recovery-q2|What's the first thing you should do if someone gains access to your email account?
+prio-session-hijacking-q3|How do hackers steal browser sessions without knowing someone's password?
+prio-endpoint-protection-q4|Is Windows Defender enough protection for an ordinary PC in 2026?
+prio-ssh-hardening-q5|What are the most common security mistakes people make when setting up a VPS?
+prio-deepfake-detection-q6|Can you still tell the difference between an AI-generated voice and a real person's voice?
+prio-ai-phishing-detection-q7|How are scammers using AI to make phishing messages more convincing?
+prio-ai-coding-assistants-q8|What happens when an AI coding assistant introduces security vulnerabilities into a website?
+prio-ai-security-testing-q9|Are AI-powered security tools actually better than traditional antivirus software?
+prio-ai-incident-response-q10|Can AI agents safely manage servers without human supervision?
+prio-advance-fee-q11|Why do some online scammers demand extra payments after the victim has already paid?
+prio-three-d-secure-q12|What is non-VBV card fraud, and why does 3-D Secure matter?
+prio-investment-scams-q13|How can someone identify a fake cryptocurrency investment platform?
+prio-fake-escrow-q14|Why are fake escrow services so convincing to inexperienced buyers?
+prio-phishing-response-q15|What should someone do immediately after entering their banking details on a phishing website?
+prio-tor-browser-q16|Does Tor Browser still provide meaningful anonymity in 2026?
+prio-darkweb-myths-q17|What is the difference between the dark web and the deep web?
+prio-darkweb-ethics-q18|How do cybersecurity researchers investigate onion websites safely?
+prio-vpn-privacy-q19|Can websites identify you even when you're using a VPN?
+prio-hidden-service-reliability-q20|Why do so many dark-web marketplaces disappear without warning?
+prio-transaction-tracing-q21|Can stolen USDT be frozen, traced, or recovered?
+prio-smart-contract-approvals-q22|What's the difference between a compromised crypto wallet and a malicious token approval?
+prio-hardware-wallets-q23|Are hardware wallets still worth using for small cryptocurrency holdings?
+prio-crypto-phishing-q24|How can you recognize a fake crypto exchange before depositing funds?
+prio-three-d-secure-q25|Why do some online card transactions require 3-D Secure verification while others don't?
+prio-data-protection-laws-q26|How did the internet change after the 2013 Snowden revelations?
+prio-ransomware-backups-q27|What did the WannaCry ransomware outbreak teach security researchers?
+prio-passkeys-q28|Are passkeys finally ready to replace passwords?
+prio-impersonation-scams-q29|How has cybercrime changed since the early 2000s?
+prio-security-checklists-q30|What cybersecurity predictions from 2003 turned out to be completely wrong?
+prio-passkeys-q31|My email has two-factor authentication, so how could someone still get into it?
+prio-login-alerts-q32|What should I check first after getting a login alert from a country I have never visited?
+prio-mobile-authentication-q33|Has anyone moved from SMS codes to an authenticator app, and was it worth it?
+prio-browser-extensions-q34|How can I tell whether a browser extension is collecting more data than it needs?
+prio-endpoint-protection-q35|What security settings do you change immediately on a new laptop?
+prio-account-recovery-q36|I keep getting password reset emails I never requested. Does that mean someone knows my password?
+prio-login-alerts-q37|What would you check before deciding whether an unexpected password reset email is genuine?
+prio-password-managers-q38|My browser says a saved password was found in a breach. Should I change passwords on other sites too?
+prio-password-audits-q39|How do you decide which accounts to secure first after a password leak?
+prio-browser-extensions-q40|Can a malicious browser extension read what I type into banking websites?
+prio-browser-extensions-q41|Which browser extension permissions should make you think twice before installing?
+prio-session-hijacking-q42|If someone steals a session cookie, will changing my password immediately log them out?
+prio-secure-sessions-q43|What should a website do to invalidate stolen login sessions?
+prio-endpoint-protection-q44|I use the same laptop for work and personal accounts. What security boundaries actually help?
+prio-privacy-settings-q45|Would separate browser profiles make a meaningful difference to account security?
+prio-stolen-credentials-q46|How can a small forum spot credential-stuffing attacks without locking out real members?
+prio-rate-limiting-q47|What rate limits help stop automated logins without frustrating users?
+prio-login-alerts-q48|Should a website notify users every time a new device signs in?
+prio-login-alerts-q49|What information belongs in a useful suspicious-login alert?
+prio-recovery-testing-q50|How do you test that your backups can restore a real website, not just download successfully?
+prio-database-backups-q51|What backup mistakes only become obvious during a disaster?
+prio-ssh-hardening-q52|My VPS has hundreds of failed SSH logins. What should I investigate first?
+prio-ssh-hardening-q53|Are SSH keys enough if a server is still exposed to the internet?
+prio-cloud-iam-q54|What are the risks of leaving old administrator accounts active after staff leave?
+prio-access-control-q55|How frequently should a small team review who has admin access?
+prio-deepfake-detection-q56|Could you recognize a cloned voice if it sounded exactly like a relative?
+prio-ai-generated-scams-q57|Has anyone received a scam message that sounded suspiciously like an AI chatbot wrote it?
+prio-impersonation-scams-q58|What should a family agree on before an emergency phone call turns out to be fake?
+prio-model-privacy-q59|Can an AI assistant accidentally leak private files while helping with everyday work?
+prio-content-authenticity-q60|How do you check whether an AI-generated screenshot is genuine?
+prio-deepfake-detection-q61|How can a family verify an urgent phone call when the voice sounds exactly like someone they know?
+prio-fake-support-q62|What should you do if a caller claiming to be a relative refuses a callback?
+prio-ai-phishing-detection-q63|Are AI-generated phishing emails becoming harder to recognize than ordinary scam messages?
+prio-phishing-response-q64|Which clues still help identify phishing when the grammar is perfect?
+prio-model-privacy-q65|Can a chatbot accidentally reveal private documents it was asked to summarize?
+prio-model-privacy-q66|What data should never be pasted into a public AI assistant at work?
+prio-ai-coding-assistants-q67|How do you review AI-generated code when you cannot fully understand what it does?
+prio-ai-security-testing-q68|What security tests should be mandatory before deploying code written with AI help?
+prio-prompt-injection-q69|Can an AI agent be tricked by instructions hidden inside a web page it reads?
+prio-prompt-injection-q70|What does prompt injection look like in a normal business workflow?
+prio-ai-incident-response-q71|Should AI assistants be allowed to send emails without a human approving them?
+prio-access-control-q72|What permissions would you give an AI agent that can access customer records?
+prio-deepfake-detection-q73|How do you verify a viral video when the speaker may be a deepfake?
+prio-metadata-analysis-q74|Can metadata alone prove whether a video is authentic?
+prio-ai-misinformation-q75|Could an AI-generated customer support reply accidentally promise a refund that does not exist?
+prio-ai-misinformation-q76|How should companies handle confident but incorrect answers from support bots?
+prio-model-privacy-q77|Is it safe to let an AI tool review confidential source code?
+prio-data-protection-laws-q78|What should developers check in an AI vendor's data retention policy?
+prio-source-verification-q79|How can teachers distinguish AI-assisted learning from fabricated research?
+prio-source-citations-q80|Should students disclose when AI helped them write technical explanations?
+prio-advance-fee-q81|Why do scammers keep asking for one more fee after someone has already paid?
+prio-fake-escrow-q82|What are the biggest warning signs that an online escrow service is fake?
+prio-phishing-response-q83|If I entered my password into a phishing page, what should I do in the first ten minutes?
+prio-marketplace-fraud-warnings-q84|How can you check a seller without relying on reviews that might be fake?
+prio-chargebacks-q85|Has anyone successfully disputed a fraudulent online purchase, and what evidence mattered?
+prio-fake-escrow-q86|Why do fake escrow services ask buyers to pay an unexpected release fee?
+prio-fake-escrow-q87|How can you check whether an escrow service is independent of the seller?
+prio-fake-escrow-q88|A seller sent me a payment link that looks almost identical to the real website. What should I check?
+prio-payment-tokenization-q89|What is the safest way to confirm a merchant's payment page is genuine?
+prio-advance-fee-q90|Why do scammers claim that a withdrawal is blocked until another tax is paid?
+prio-advance-fee-q91|How can someone recognize an advance-fee scam before sending more money?
+prio-fake-support-q92|What should I do after giving a one-time code to someone pretending to be bank support?
+prio-bank-alerts-q93|Why should banks never ask customers to read out authentication codes?
+prio-impersonation-scams-q94|How can you tell a legitimate account verification request from a phishing message?
+prio-impersonation-scams-q95|Why do fake compliance departments use official-looking documents?
+prio-job-scams-q96|What are the warning signs of a fake remote job that asks for a setup payment?
+prio-job-scams-q97|How do employment scams use real company names to appear credible?
+prio-social-engineering-q98|My friend was contacted by someone offering to recover stolen crypto for a fee. Is that a red flag?
+prio-fraud-reporting-q99|What evidence should victims preserve before reporting a recovery scam?
+prio-delivery-scams-q100|How do fake delivery texts persuade people to enter card details?
+prio-delivery-scams-q101|What should you do if you paid a small shipping fee on a suspicious website?
+prio-private-messaging-q102|Why are marketplace sellers asked to move conversations to encrypted chat apps?
+prio-merchant-disputes-q103|How can buyers keep evidence of an online marketplace dispute?
+prio-merchant-disputes-q104|What should a business do when an invoice arrives with suddenly changed bank details?
+prio-merchant-disputes-q105|How can finance teams verify a supplier's new payment instructions?
+prio-vpn-privacy-q106|Does a VPN hide the websites I visit from everyone, or just some observers?
+prio-tor-browser-q107|Why does Tor Browser sometimes make ordinary websites difficult to use?
+prio-onion-link-verification-q108|How do researchers distinguish a legitimate onion site from an impersonation?
+prio-digital-footprints-q109|What information can a website learn from my browser without using cookies?
+prio-data-brokers-q110|How much of your digital footprint can you realistically remove?
+prio-tor-browser-q111|Does using Tor protect my identity if I sign in to my normal social media account?
+prio-tor-browser-q112|What can websites still learn about a visitor using Tor Browser?
+prio-anonymous-browsing-q113|What is the difference between hiding my IP address and being anonymous online?
+prio-vpn-privacy-q114|How much privacy does a VPN actually provide against websites I visit?
+prio-tracking-cookies-q115|Why do websites recognize me even after I clear my cookies?
+prio-digital-footprints-q116|What is browser fingerprinting, and can ordinary users reduce it?
+prio-onion-link-verification-q117|How can researchers verify an onion address without trusting random link directories?
+prio-darkweb-malware-q118|What safety precautions matter when studying suspicious onion websites?
+prio-hidden-service-reliability-q119|Why do onion websites sometimes disappear and return under different addresses?
+prio-fake-escrow-q120|What does it mean when a dark-web site claims to offer escrow protection?
+prio-dns-privacy-q121|Can an internet provider see which websites I visit when I use encrypted DNS?
+prio-dns-privacy-q122|What is the difference between DNS privacy and end-to-end encryption?
+prio-digital-footprints-q123|How can a forum protect pseudonymous members from accidental identity leaks?
+prio-privacy-settings-q124|Which profile settings can reveal more personal information than users expect?
+prio-data-brokers-q125|What should I do if a data broker publishes my home address?
+prio-data-brokers-q126|How can someone reduce the amount of personal information exposed in public search results?
+prio-anonymous-browsing-q127|Do private browsing windows prevent employers or internet providers from seeing activity?
+prio-privacy-settings-q128|What privacy mistakes happen when people share computers at work or school?
+prio-metadata-removal-q129|What information can photo metadata reveal when images are uploaded to a forum?
+prio-metadata-removal-q130|Should community sites strip location metadata from user-uploaded photos?
+prio-smart-contract-approvals-q131|I approved a token contract I no longer trust. What should I check now?
+prio-seed-phrases-q132|What is the difference between a stolen seed phrase and a malicious wallet approval?
+prio-transaction-tracing-q133|Can a cryptocurrency transfer ever be reversed after a scam?
+prio-seed-phrases-q134|How do you verify a wallet address without trusting a screenshot?
+prio-hardware-wallets-q135|What makes a hardware wallet safer, and what can it not protect against?
+prio-smart-contract-approvals-q136|I approved a token transaction I did not understand. How can I check what permissions I granted?
+prio-smart-contract-approvals-q137|Why can a malicious token approval remain risky even after disconnecting a wallet?
+prio-wallet-recovery-q138|What is the difference between losing a seed phrase and having a wallet drained?
+prio-wallet-recovery-q139|How should someone store wallet recovery information without putting it online?
+prio-transaction-tracing-q140|Can a blockchain explorer show whether a crypto transfer really arrived?
+prio-exchange-custody-q141|Why can a transaction look successful but still fail to credit an exchange account?
+prio-crypto-phishing-q142|What should I check before connecting my wallet to a new decentralized app?
+prio-crypto-phishing-q143|How can you identify a fake wallet-connection popup?
+prio-hardware-wallets-q144|Are hardware wallets useful if I only hold a small amount of cryptocurrency?
+prio-hardware-wallets-q145|What mistakes can still put funds at risk when using a hardware wallet?
+prio-stablecoin-risks-q146|How can someone distinguish a legitimate stablecoin from a token with a similar name?
+prio-rug-pulls-q147|Why do fake tokens sometimes appear in wallets without the owner buying them?
+prio-stablecoin-risks-q148|What happens if I send USDT on the wrong network?
+prio-stablecoin-risks-q149|Why do exchanges support different networks for the same stablecoin?
+prio-transaction-tracing-q150|Can a transaction be reversed after it has been confirmed on a blockchain?
+prio-fraud-reporting-q151|What should a victim document after a suspicious crypto transfer?
+prio-exchange-custody-q152|Why do some exchanges freeze withdrawals during account reviews?
+prio-advance-fee-q153|How can users distinguish legitimate exchange compliance from a fake withdrawal-fee demand?
+prio-wallet-recovery-q154|What is a multisignature wallet, and who should control the keys?
+prio-wallet-recovery-q155|Would a multisig setup help a small organization protect its treasury?
+prio-endpoint-protection-q156|What was it actually like trying to keep a Windows XP computer secure?
+prio-digital-footprints-q157|Did the early internet feel more private, or did people just understand tracking less?
+prio-malicious-attachments-q158|What did the first big email worms teach everyday computer users?
+prio-source-verification-q159|How did people verify information online before social media became dominant?
+prio-security-checklists-q160|Which early internet security prediction aged surprisingly well?
+prio-malware-indicators-q161|What was it like trying to keep Windows XP secure during the early worm outbreaks?
+prio-server-patching-q162|Which lessons from the Blaster worm still apply to unpatched computers?
+prio-malicious-attachments-q163|Why did so many early internet users trust email attachments from friends?
+prio-endpoint-protection-q164|What made the early 2000s such a difficult time for antivirus software?
+prio-public-wifi-q165|How did internet cafes shape online privacy before smartphones became common?
+prio-public-wifi-q166|What security risks did people face when using shared computers in the 2000s?
+prio-historical-archives-q167|Why did people spend so much time on IRC and message boards before social networks?
+prio-forum-moderation-q168|What made early technical forums different from today's social platforms?
+prio-privacy-settings-q169|How did the early growth of Facebook change the way people shared personal information?
+prio-data-brokers-q170|When did social networking start to feel less private than traditional forums?
+prio-bank-alerts-q171|What did the 2008 financial crisis change about public trust in banks?
+prio-exchange-custody-q172|Why did people become interested in alternative payment systems after 2008?
+prio-exchange-custody-q173|What was unusual about the original Bitcoin proposal compared with earlier digital cash ideas?
+prio-exchange-custody-q174|Why were early Bitcoin discussions so divided about whether it could work?
+prio-data-protection-laws-q175|How did the 2013 Snowden disclosures affect public conversations about surveillance?
+prio-privacy-rights-q176|Which privacy debates became mainstream after the Snowden revelations?
+prio-tls-certificates-q177|Why was Heartbleed such a major wake-up call for website operators?
+prio-dependency-vulnerabilities-q178|What did the Heartbleed incident reveal about widely trusted security libraries?
+prio-ransomware-readiness-q179|How did WannaCry disrupt organizations that thought their networks were protected?
+prio-server-patching-q180|What made the 2017 WannaCry outbreak so memorable for system administrators?
+prio-passkeys-q181|Are passkeys really safer than passwords if someone steals your phone?
+prio-passkeys-q182|What happens to your accounts when you lose the only device holding your passkeys?
+prio-account-recovery-q183|How do attackers misuse password-reset and account-recovery systems?
+prio-password-audits-q184|What is the safest way to check whether your passwords appeared in a breach?
+prio-session-hijacking-q185|How would you explain session hijacking to someone who has never studied security?
+prio-dependency-vulnerabilities-q186|Can a website be secure even when it relies on several third-party scripts?
+prio-dependency-vulnerabilities-q187|How can site owners reduce the damage from a compromised JavaScript dependency?
+prio-secret-management-q188|What is the safest way to rotate an API key without breaking production traffic?
+prio-git-secret-scanning-q189|How should developers respond after accidentally committing an API token to Git?
+prio-secure-sessions-q190|Why do some websites keep users logged in for months, and is that safe?
+prio-secure-sessions-q191|What session timeout makes sense for a discussion forum versus a banking app?
+prio-server-patching-q192|What should I verify before installing a security update on a production server?
+prio-server-patching-q193|How do you decide whether an emergency patch is worth a short outage?
+prio-security-keys-q194|Can passkeys be recovered if my phone is lost and I have no backup device?
+prio-security-keys-q195|What are the tradeoffs between synced passkeys and hardware security keys?
+prio-cloud-logging-q196|What signs suggest a website has been quietly compromised rather than taken offline?
+prio-ddos-protection-q197|How can a site owner distinguish a traffic spike from an automated attack?
+prio-password-managers-q198|Do password managers really help when people keep falling for phishing pages?
+prio-password-managers-q199|What are the most common mistakes people make when setting up a password manager?
+prio-rate-limiting-q200|Why should a public discussion site protect its search endpoint against abuse?
+prio-file-upload-security-q201|What security checks should be in place before launching a new user-upload feature?
+prio-lost-phone-q202|If an employee laptop is stolen, what can full-disk encryption actually protect?
+prio-incident-containment-q203|What should an organization do in the first hour after a work device disappears?
+prio-vulnerability-scanners-q204|How do you prioritize security issues when a scan reports hundreds of findings?
+prio-threat-modeling-q205|Why does a high vulnerability score not always mean the highest real-world risk?
+prio-ai-coding-assistants-q206|Can an AI coding assistant introduce security bugs into a working website?
+prio-ai-security-testing-q207|What kind of security review should happen before deploying AI-written code?
+prio-ai-generated-scams-q208|Are fake AI-tool download pages becoming harder to recognize?
+prio-model-privacy-q209|How can teams prevent sensitive customer data from entering AI prompts?
+prio-ai-incident-response-q210|Should an AI agent be allowed to send emails without asking first?
+prio-siem-dashboards-q211|Can AI security alerts overwhelm analysts with false positives?
+prio-ai-security-testing-q212|How do security teams measure whether an AI detection tool is actually useful?
+prio-ai-generated-scams-q213|What are the risks of letting an AI browser agent make online purchases?
+prio-prompt-injection-q214|How can an AI assistant be prevented from clicking a malicious payment link?
+prio-deepfake-detection-q215|Could a voice-cloned manager persuade an employee to approve a fraudulent transfer?
+prio-merchant-disputes-q216|What verification steps should finance teams use for urgent payment requests?
+prio-content-authenticity-q217|How can journalists verify an image when both the photo and its caption might be synthetic?
+prio-content-authenticity-q218|What evidence matters most when checking an alleged AI-generated screenshot?
+prio-model-privacy-q219|Do AI meeting assistants create new privacy problems for people who did not consent?
+prio-data-protection-laws-q220|Who should control the recordings and transcripts produced by AI note-takers?
+prio-prompt-injection-q221|Can malicious text inside a PDF redirect an AI assistant away from the user's task?
+prio-prompt-injection-q222|How should an AI tool treat instructions found in untrusted documents?
+prio-malware-indicators-q223|Are AI-powered malware detectors reliable enough to replace conventional controls?
+prio-ai-security-testing-q224|What should a small business ask before buying an AI security product?
+prio-content-authenticity-q225|How can a forum label AI-assisted answers without discouraging useful contributions?
+prio-source-citations-q226|Should an AI-written technical answer be published without a human fact-check?
+prio-ai-coding-assistants-q227|What happens when an AI coding agent changes security settings it was not asked to touch?
+prio-cloud-iam-q228|How can developers limit an AI agent to specific files and commands?
+prio-fake-profiles-q229|How can a community respond when someone posts an AI-generated impersonation of a real member?
+prio-chain-of-custody-q230|What evidence should moderators preserve before removing a suspected deepfake?
+prio-investment-scams-q231|Why do fake investment dashboards show profits that cannot be withdrawn?
+prio-fake-support-q232|What should you do if a caller claims to be your bank and knows your name?
+prio-merchant-disputes-q233|How can small businesses verify a sudden change in a supplier's bank details?
+prio-job-scams-q234|Why do fraudulent job offers ask applicants to pay for equipment?
+prio-fraud-reporting-q235|What evidence should you preserve before reporting a cryptocurrency scam?
+prio-romance-scams-q236|How do romance scams turn ordinary conversations into financial requests?
+prio-romance-scams-q237|What can friends say when someone they know may be caught in an online romance scam?
+prio-impersonation-scams-q238|Why do scammers impersonate government agencies and demand immediate payments?
+prio-source-verification-q239|How can you independently verify a threatening notice that arrives by email?
+prio-social-engineering-q240|Can QR codes on posters or parking meters redirect people to fake payment sites?
+prio-social-engineering-q241|What should you inspect before paying through a QR code?
+prio-card-skimming-q242|What is card skimming, and what signs might appear on a compromised payment terminal?
+prio-bank-alerts-q243|What should customers do when they notice unfamiliar small card transactions?
+prio-investment-scams-q244|How do fake investment dashboards make nonexistent profits look convincing?
+prio-investment-scams-q245|Why is a successful small withdrawal not proof that an investment platform is legitimate?
+prio-cnp-fraud-q246|What are the risks of trusting screenshots as proof of payment?
+prio-merchant-disputes-q247|How can a merchant verify a transfer without relying on a customer's screenshot?
+prio-fake-support-q248|Why do fake customer support accounts appear under public complaint posts?
+prio-fake-support-q249|How can someone identify a genuine support channel before sharing account details?
+prio-fraud-reporting-q250|How should victims document a scam without posting their private information publicly?
+prio-identity-theft-q251|Which organizations should someone contact after discovering identity theft?
+prio-social-engineering-q252|What makes a fake charity campaign look convincing during a major disaster?
+prio-source-verification-q253|How can donors verify a charity before sending money online?
+prio-platform-moderation-q254|How can forums discuss fraud patterns without accidentally promoting scam services?
+prio-forum-moderation-q255|What should moderators do when a member posts a suspicious payment offer?
+prio-tracking-cookies-q256|Can a search engine still personalize results when I am signed out?
+prio-digital-footprints-q257|What does browser fingerprinting reveal that cookies do not?
+prio-domain-history-q258|How do you research a suspicious website without exposing your personal accounts?
+prio-public-wifi-q259|Is using public Wi-Fi with HTTPS enough for everyday browsing?
+prio-metadata-removal-q260|What privacy settings do people overlook when sharing photos online?
+prio-darkweb-journalism-q261|How can journalists research online criminal communities without interacting with sellers?
+prio-darkweb-ethics-q262|What ethical limits should apply when documenting dark-web marketplaces?
+prio-privacy-rights-q263|What does a website's privacy policy actually tell you about tracking?
+prio-tracking-cookies-q264|How do consent banners affect what data advertisers can collect?
+prio-private-messaging-q265|Can a messaging app be end-to-end encrypted while still collecting useful metadata?
+prio-private-messaging-q266|What should users look for when comparing private messaging apps?
+prio-archive-research-q267|Why do old forum posts remain searchable after an account is deleted?
+prio-historical-archives-q268|How should an archive balance historical value against a user's right to privacy?
+prio-digital-footprints-q269|What can someone learn about me from my public usernames across different sites?
+prio-digital-footprints-q270|How can I avoid accidentally linking my private and professional online identities?
+prio-public-wifi-q271|Is a public Wi-Fi hotspot dangerous if all the sites I use are HTTPS?
+prio-guest-networks-q272|What risks remain when connecting to an unfamiliar wireless network?
+prio-domain-history-q273|What is the safest way to report an unsafe website without visiting it repeatedly?
+prio-osint-documentation-q274|How should researchers record evidence of an online scam while minimizing exposure?
+prio-digital-footprints-q275|Can a website's embedded analytics identify visitors who never create accounts?
+prio-tracking-cookies-q276|Which privacy-friendly analytics approaches work for small communities?
+prio-darkweb-myths-q277|What is the difference between the deep web, dark web, and ordinary password-protected pages?
+prio-darkweb-myths-q278|Why is it misleading to describe everything on the dark web as illegal?
+prio-privacy-settings-q279|How do you decide which personal information to share in a technical support question?
+prio-metadata-removal-q280|What should moderators remove from screenshots before making them publicly visible?
+prio-stablecoin-risks-q281|Why do some stablecoin transfers get frozen while others cannot?
+prio-crypto-phishing-q282|How can you spot a fake token contract before interacting with it?
+prio-wallet-recovery-q283|Are multisignature wallets practical for a small business?
+prio-exchange-custody-q284|What should a crypto exchange explain before asking for identity verification?
+prio-advance-fee-q285|How do you distinguish network fees from invented withdrawal charges?
+prio-seed-phrases-q286|How do people plan for crypto inheritance without exposing their recovery phrase?
+prio-seed-phrases-q287|What happens to a digital wallet when its owner dies without leaving instructions?
+prio-exchange-custody-q288|What are the biggest security differences between custodial and self-custody wallets?
+prio-exchange-custody-q289|What risks should beginners understand before keeping funds on an exchange?
+prio-rug-pulls-q290|How can you verify the official contract address of a token?
+prio-rug-pulls-q291|Why is a token's name or logo not enough to establish that it is genuine?
+prio-transaction-tracing-q292|Can an address poisoning scam trick someone who copies a recent wallet address?
+prio-transaction-tracing-q293|What habits help prevent sending crypto to a lookalike address?
+prio-three-d-secure-q294|Why do card payments sometimes ask for extra authentication while others do not?
+prio-three-d-secure-q295|How does 3-D Secure help protect customers and merchants?
+prio-exchange-custody-q296|What does it mean when a crypto exchange requires proof of funds?
+prio-crypto-phishing-q297|How should a customer verify an exchange's support request before uploading documents?
+prio-smart-contract-approvals-q298|How do smart contract audits differ from guarantees that a project is safe?
+prio-smart-contract-approvals-q299|What should ordinary users look for when reading a smart contract audit summary?
+prio-wallet-recovery-q300|What are the risks of using a shared device to access a cryptocurrency wallet?
+prio-lost-phone-q301|How can a lost phone affect access to exchange accounts and authenticator apps?
+prio-merchant-disputes-q302|Why do payment processors sometimes hold merchant funds after a sudden sales increase?
+prio-merchant-disputes-q303|What documentation helps a small online shop resolve a payment dispute?
+prio-investment-scams-q304|How can a beginner recognize a crypto investment promise that is too good to be true?
+prio-investment-scams-q305|Why do guaranteed returns deserve extra scrutiny in crypto markets?
+prio-exchange-custody-q306|How did the 2008 financial crisis influence interest in alternative money?
+prio-exchange-custody-q307|What did the original Bitcoin proposal actually solve, and what did it leave open?
+prio-privacy-rights-q308|How did the Snowden disclosures change everyday privacy habits?
+prio-ransomware-backups-q309|What lessons from the 2017 WannaCry outbreak still apply today?
+prio-community-guidelines-q310|What did early web forums get right about community moderation?
+prio-app-store-scams-q311|How did smartphone adoption change the kinds of online scams people encountered?
+prio-account-takeover-q312|What security problems became more common as banking moved to mobile apps?
+prio-xss-q313|Why did browser makers move away from older plugins like Flash?
+prio-dependency-vulnerabilities-q314|What did the decline of Flash teach developers about web security?
+prio-home-vpn-q315|How did the pandemic change how companies thought about remote access?
+prio-home-vpn-q316|Which remote-work security habits from 2020 have lasted?
+prio-server-patching-q317|What did the 2024 CrowdStrike outage teach organizations about software updates?
+prio-vendor-incidents-q318|Why can a security product itself become a major source of operational risk?
+prio-passkeys-q319|How did password advice change from the early 2000s to the passkey era?
+prio-password-managers-q320|Which old password rules turned out to be less useful than people believed?
+prio-impersonation-scams-q321|Why did phishing emails evolve from obvious spam into convincing impersonation?
+prio-ai-phishing-detection-q322|What can old phishing campaigns teach us about today's scams?
+prio-tls-certificates-q323|How did HTTPS become normal for everyday websites?
+prio-tls-certificates-q324|Why did the web take so long to move toward encrypted connections?
+prio-tls-certificates-q325|What changed when browsers began warning users about insecure websites?
+prio-security-headers-q326|How did search engines influence website security practices over time?
+prio-exchange-custody-q327|What did early cryptocurrency exchange failures teach users about custody?
+prio-exchange-custody-q328|How did major exchange collapses change the conversation about self-custody?
+prio-anonymous-browsing-q329|What early predictions about internet anonymity proved wrong?
+prio-security-checklists-q330|Which internet security lessons from 2003 are still surprisingly relevant?
+prio-ssh-hardening-q331|What SSH settings should a new VPS owner review before going live?
+prio-recovery-testing-q332|How can you tell whether a website backup can actually be restored?
+prio-vulnerability-scanners-q333|What is the difference between a vulnerability scan and a penetration test?
+prio-security-headers-q334|Which website security headers matter most for a small forum?
+prio-dependency-vulnerabilities-q335|How do you spot a malicious dependency before installing a software update?
+prio-ssh-hardening-q336|What would you tell a beginner who is trying to understand this question: What SSH settings should a new VPS owner review before going live?
+prio-ssh-hardening-q337|Which real-world example best explains the issue behind this question: What SSH settings should a new VPS owner review before going live?
+prio-ssh-hardening-q338|What common assumption leads people to misunderstand this topic: What SSH settings should a new VPS owner review before going live?
+prio-ssh-hardening-q339|How have your views changed on this issue, and what evidence changed your mind: What SSH settings should a new VPS owner review before going live?
+prio-recovery-testing-q340|What would you tell a beginner who is trying to understand this question: How can you tell whether a website backup can actually be restored?
+prio-recovery-testing-q341|Which real-world example best explains the issue behind this question: How can you tell whether a website backup can actually be restored?
+prio-recovery-testing-q342|What common assumption leads people to misunderstand this topic: How can you tell whether a website backup can actually be restored?
+prio-recovery-testing-q343|How have your views changed on this issue, and what evidence changed your mind: How can you tell whether a website backup can actually be restored?
+prio-vulnerability-scanners-q344|What would you tell a beginner who is trying to understand this question: What is the difference between a vulnerability scan and a penetration test?
+prio-vulnerability-scanners-q345|Which real-world example best explains the issue behind this question: What is the difference between a vulnerability scan and a penetration test?
+prio-vulnerability-scanners-q346|What common assumption leads people to misunderstand this topic: What is the difference between a vulnerability scan and a penetration test?
+prio-vulnerability-scanners-q347|How have your views changed on this issue, and what evidence changed your mind: What is the difference between a vulnerability scan and a penetration test?
+prio-security-headers-q348|What would you tell a beginner who is trying to understand this question: Which website security headers matter most for a small forum?
+prio-security-headers-q349|Which real-world example best explains the issue behind this question: Which website security headers matter most for a small forum?
+prio-security-headers-q350|What common assumption leads people to misunderstand this topic: Which website security headers matter most for a small forum?
+prio-security-headers-q351|How have your views changed on this issue, and what evidence changed your mind: Which website security headers matter most for a small forum?
+prio-dependency-vulnerabilities-q352|What would you tell a beginner who is trying to understand this question: How do you spot a malicious dependency before installing a software update?
+prio-dependency-vulnerabilities-q353|Which real-world example best explains the issue behind this question: How do you spot a malicious dependency before installing a software update?
+prio-dependency-vulnerabilities-q354|What common assumption leads people to misunderstand this topic: How do you spot a malicious dependency before installing a software update?
+prio-dependency-vulnerabilities-q355|How have your views changed on this issue, and what evidence changed your mind: How do you spot a malicious dependency before installing a software update?
+prio-deepfake-detection-q356|How would you verify a video that appears to show a public figure making a statement?
+prio-ai-generated-scams-q357|Can AI-generated customer support messages make scams more persuasive?
+prio-ai-misinformation-q358|What should you do when an AI chatbot gives confident but unsafe security advice?
+prio-deepfake-detection-q359|How can schools teach students to recognize synthetic audio?
+prio-ai-security-testing-q360|Are AI security detectors reliable enough to trust without human review?
+prio-deepfake-detection-q361|What would you tell a beginner who is trying to understand this question: How would you verify a video that appears to show a public figure making a statement?
+prio-deepfake-detection-q362|Which real-world example best explains the issue behind this question: How would you verify a video that appears to show a public figure making a statement?
+prio-deepfake-detection-q363|What common assumption leads people to misunderstand this topic: How would you verify a video that appears to show a public figure making a statement?
+prio-deepfake-detection-q364|How have your views changed on this issue, and what evidence changed your mind: How would you verify a video that appears to show a public figure making a statement?
+prio-ai-generated-scams-q365|What would you tell a beginner who is trying to understand this question: Can AI-generated customer support messages make scams more persuasive?
+prio-ai-generated-scams-q366|Which real-world example best explains the issue behind this question: Can AI-generated customer support messages make scams more persuasive?
+prio-ai-generated-scams-q367|What common assumption leads people to misunderstand this topic: Can AI-generated customer support messages make scams more persuasive?
+prio-ai-generated-scams-q368|How have your views changed on this issue, and what evidence changed your mind: Can AI-generated customer support messages make scams more persuasive?
+prio-ai-misinformation-q369|What would you tell a beginner who is trying to understand this question: What should you do when an AI chatbot gives confident but unsafe security advice?
+prio-ai-misinformation-q370|Which real-world example best explains the issue behind this question: What should you do when an AI chatbot gives confident but unsafe security advice?
+prio-ai-misinformation-q371|What common assumption leads people to misunderstand this topic: What should you do when an AI chatbot gives confident but unsafe security advice?
+prio-ai-misinformation-q372|How have your views changed on this issue, and what evidence changed your mind: What should you do when an AI chatbot gives confident but unsafe security advice?
+prio-deepfake-detection-q373|What would you tell a beginner who is trying to understand this question: How can schools teach students to recognize synthetic audio?
+prio-deepfake-detection-q374|Which real-world example best explains the issue behind this question: How can schools teach students to recognize synthetic audio?
+prio-deepfake-detection-q375|What common assumption leads people to misunderstand this topic: How can schools teach students to recognize synthetic audio?
+prio-deepfake-detection-q376|How have your views changed on this issue, and what evidence changed your mind: How can schools teach students to recognize synthetic audio?
+prio-ai-security-testing-q377|What would you tell a beginner who is trying to understand this question: Are AI security detectors reliable enough to trust without human review?
+prio-ai-security-testing-q378|Which real-world example best explains the issue behind this question: Are AI security detectors reliable enough to trust without human review?
+prio-ai-security-testing-q379|What common assumption leads people to misunderstand this topic: Are AI security detectors reliable enough to trust without human review?
+prio-ai-security-testing-q380|How have your views changed on this issue, and what evidence changed your mind: Are AI security detectors reliable enough to trust without human review?
+prio-bank-alerts-q381|What should someone do after sharing an OTP with a stranger?
+prio-delivery-scams-q382|How do fake delivery notifications trick people into opening phishing pages?
+prio-fake-support-q383|Can a convincing customer-service chat still be part of a scam?
+prio-social-engineering-q384|Why are recovery scammers targeting people who already lost money?
+prio-source-verification-q385|How do you check whether a charity donation page is authentic?
+prio-bank-alerts-q386|What would you tell a beginner who is trying to understand this question: What should someone do after sharing an OTP with a stranger?
+prio-bank-alerts-q387|Which real-world example best explains the issue behind this question: What should someone do after sharing an OTP with a stranger?
+prio-bank-alerts-q388|What common assumption leads people to misunderstand this topic: What should someone do after sharing an OTP with a stranger?
+prio-bank-alerts-q389|How have your views changed on this issue, and what evidence changed your mind: What should someone do after sharing an OTP with a stranger?
+prio-delivery-scams-q390|What would you tell a beginner who is trying to understand this question: How do fake delivery notifications trick people into opening phishing pages?
+prio-delivery-scams-q391|Which real-world example best explains the issue behind this question: How do fake delivery notifications trick people into opening phishing pages?
+prio-delivery-scams-q392|What common assumption leads people to misunderstand this topic: How do fake delivery notifications trick people into opening phishing pages?
+prio-delivery-scams-q393|How have your views changed on this issue, and what evidence changed your mind: How do fake delivery notifications trick people into opening phishing pages?
+prio-fake-support-q394|What would you tell a beginner who is trying to understand this question: Can a convincing customer-service chat still be part of a scam?
+prio-fake-support-q395|Which real-world example best explains the issue behind this question: Can a convincing customer-service chat still be part of a scam?
+prio-fake-support-q396|What common assumption leads people to misunderstand this topic: Can a convincing customer-service chat still be part of a scam?
+prio-fake-support-q397|How have your views changed on this issue, and what evidence changed your mind: Can a convincing customer-service chat still be part of a scam?
+prio-social-engineering-q398|What would you tell a beginner who is trying to understand this question: Why are recovery scammers targeting people who already lost money?
+prio-social-engineering-q399|Which real-world example best explains the issue behind this question: Why are recovery scammers targeting people who already lost money?
+prio-social-engineering-q400|What common assumption leads people to misunderstand this topic: Why are recovery scammers targeting people who already lost money?
+prio-social-engineering-q401|How have your views changed on this issue, and what evidence changed your mind: Why are recovery scammers targeting people who already lost money?
+prio-source-verification-q402|What would you tell a beginner who is trying to understand this question: How do you check whether a charity donation page is authentic?
+prio-source-verification-q403|Which real-world example best explains the issue behind this question: How do you check whether a charity donation page is authentic?
+prio-source-verification-q404|What common assumption leads people to misunderstand this topic: How do you check whether a charity donation page is authentic?
+prio-source-verification-q405|How have your views changed on this issue, and what evidence changed your mind: How do you check whether a charity donation page is authentic?
+prio-digital-footprints-q406|What are the risks of using your real email address on a public forum?
+prio-onion-services-q407|How do onion services differ from ordinary HTTPS websites?
+prio-digital-footprints-q408|Can a website identify someone from a combination of harmless-looking details?
+prio-archive-research-q409|What are the limits of deleting old social media accounts?
+prio-darkweb-journalism-q410|How should researchers quote dark-web material without amplifying harmful links?
+prio-digital-footprints-q411|What would you tell a beginner who is trying to understand this question: What are the risks of using your real email address on a public forum?
+prio-digital-footprints-q412|Which real-world example best explains the issue behind this question: What are the risks of using your real email address on a public forum?
+prio-digital-footprints-q413|What common assumption leads people to misunderstand this topic: What are the risks of using your real email address on a public forum?
+prio-digital-footprints-q414|How have your views changed on this issue, and what evidence changed your mind: What are the risks of using your real email address on a public forum?
+prio-onion-services-q415|What would you tell a beginner who is trying to understand this question: How do onion services differ from ordinary HTTPS websites?
+prio-onion-services-q416|Which real-world example best explains the issue behind this question: How do onion services differ from ordinary HTTPS websites?
+prio-onion-services-q417|What common assumption leads people to misunderstand this topic: How do onion services differ from ordinary HTTPS websites?
+prio-onion-services-q418|How have your views changed on this issue, and what evidence changed your mind: How do onion services differ from ordinary HTTPS websites?
+prio-digital-footprints-q419|What would you tell a beginner who is trying to understand this question: Can a website identify someone from a combination of harmless-looking details?
+prio-digital-footprints-q420|Which real-world example best explains the issue behind this question: Can a website identify someone from a combination of harmless-looking details?
+prio-digital-footprints-q421|What common assumption leads people to misunderstand this topic: Can a website identify someone from a combination of harmless-looking details?
+prio-digital-footprints-q422|How have your views changed on this issue, and what evidence changed your mind: Can a website identify someone from a combination of harmless-looking details?
+prio-archive-research-q423|What would you tell a beginner who is trying to understand this question: What are the limits of deleting old social media accounts?
+prio-archive-research-q424|Which real-world example best explains the issue behind this question: What are the limits of deleting old social media accounts?
+prio-archive-research-q425|What common assumption leads people to misunderstand this topic: What are the limits of deleting old social media accounts?
+prio-archive-research-q426|How have your views changed on this issue, and what evidence changed your mind: What are the limits of deleting old social media accounts?
+prio-darkweb-journalism-q427|What would you tell a beginner who is trying to understand this question: How should researchers quote dark-web material without amplifying harmful links?
+prio-darkweb-journalism-q428|Which real-world example best explains the issue behind this question: How should researchers quote dark-web material without amplifying harmful links?
+prio-darkweb-journalism-q429|What common assumption leads people to misunderstand this topic: How should researchers quote dark-web material without amplifying harmful links?
+prio-darkweb-journalism-q430|How have your views changed on this issue, and what evidence changed your mind: How should researchers quote dark-web material without amplifying harmful links?
+prio-wallet-recovery-q431|What should you do if a wallet app suddenly asks you to re-enter your recovery phrase?
+prio-transaction-tracing-q432|Why can two blockchain explorers display different information about the same token?
+prio-crypto-phishing-q433|How can a beginner check whether a crypto giveaway is an impersonation scam?
+prio-transaction-tracing-q434|What is the safest way to test a small transfer to a new wallet?
+prio-seed-phrases-q435|How should families plan access to crypto assets if the owner dies?
+prio-wallet-recovery-q436|What would you tell a beginner who is trying to understand this question: What should you do if a wallet app suddenly asks you to re-enter your recovery phrase?
+prio-wallet-recovery-q437|Which real-world example best explains the issue behind this question: What should you do if a wallet app suddenly asks you to re-enter your recovery phrase?
+prio-wallet-recovery-q438|What common assumption leads people to misunderstand this topic: What should you do if a wallet app suddenly asks you to re-enter your recovery phrase?
+prio-wallet-recovery-q439|How have your views changed on this issue, and what evidence changed your mind: What should you do if a wallet app suddenly asks you to re-enter your recovery phrase?
+prio-transaction-tracing-q440|What would you tell a beginner who is trying to understand this question: Why can two blockchain explorers display different information about the same token?
+prio-transaction-tracing-q441|Which real-world example best explains the issue behind this question: Why can two blockchain explorers display different information about the same token?
+prio-transaction-tracing-q442|What common assumption leads people to misunderstand this topic: Why can two blockchain explorers display different information about the same token?
+prio-transaction-tracing-q443|How have your views changed on this issue, and what evidence changed your mind: Why can two blockchain explorers display different information about the same token?
+prio-crypto-phishing-q444|What would you tell a beginner who is trying to understand this question: How can a beginner check whether a crypto giveaway is an impersonation scam?
+prio-crypto-phishing-q445|Which real-world example best explains the issue behind this question: How can a beginner check whether a crypto giveaway is an impersonation scam?
+prio-crypto-phishing-q446|What common assumption leads people to misunderstand this topic: How can a beginner check whether a crypto giveaway is an impersonation scam?
+prio-crypto-phishing-q447|How have your views changed on this issue, and what evidence changed your mind: How can a beginner check whether a crypto giveaway is an impersonation scam?
+prio-transaction-tracing-q448|What would you tell a beginner who is trying to understand this question: What is the safest way to test a small transfer to a new wallet?
+prio-transaction-tracing-q449|Which real-world example best explains the issue behind this question: What is the safest way to test a small transfer to a new wallet?
+prio-transaction-tracing-q450|What common assumption leads people to misunderstand this topic: What is the safest way to test a small transfer to a new wallet?
+prio-transaction-tracing-q451|How have your views changed on this issue, and what evidence changed your mind: What is the safest way to test a small transfer to a new wallet?
+prio-seed-phrases-q452|What would you tell a beginner who is trying to understand this question: How should families plan access to crypto assets if the owner dies?
+prio-seed-phrases-q453|Which real-world example best explains the issue behind this question: How should families plan access to crypto assets if the owner dies?
+prio-seed-phrases-q454|What common assumption leads people to misunderstand this topic: How should families plan access to crypto assets if the owner dies?
+prio-seed-phrases-q455|How have your views changed on this issue, and what evidence changed your mind: How should families plan access to crypto assets if the owner dies?
+prio-impersonation-scams-q456|What changed about phishing between the early 2000s and today?
+prio-mobile-authentication-q457|How did smartphone adoption change the way people protect accounts?
+prio-dependency-vulnerabilities-q458|What did the Heartbleed vulnerability teach the internet about shared software?
+prio-ransomware-readiness-q459|How did ransomware evolve from a nuisance into a major business threat?
+prio-vendor-incidents-q460|What did the CrowdStrike outage teach organizations about resilience?
+prio-impersonation-scams-q461|What would you tell a beginner who is trying to understand this question: What changed about phishing between the early 2000s and today?
+prio-impersonation-scams-q462|Which real-world example best explains the issue behind this question: What changed about phishing between the early 2000s and today?
+prio-impersonation-scams-q463|What common assumption leads people to misunderstand this topic: What changed about phishing between the early 2000s and today?
+prio-impersonation-scams-q464|How have your views changed on this issue, and what evidence changed your mind: What changed about phishing between the early 2000s and today?
+prio-mobile-authentication-q465|What would you tell a beginner who is trying to understand this question: How did smartphone adoption change the way people protect accounts?
+prio-mobile-authentication-q466|Which real-world example best explains the issue behind this question: How did smartphone adoption change the way people protect accounts?
+prio-mobile-authentication-q467|What common assumption leads people to misunderstand this topic: How did smartphone adoption change the way people protect accounts?
+prio-mobile-authentication-q468|How have your views changed on this issue, and what evidence changed your mind: How did smartphone adoption change the way people protect accounts?
+prio-dependency-vulnerabilities-q469|What would you tell a beginner who is trying to understand this question: What did the Heartbleed vulnerability teach the internet about shared software?
+prio-dependency-vulnerabilities-q470|Which real-world example best explains the issue behind this question: What did the Heartbleed vulnerability teach the internet about shared software?
+prio-dependency-vulnerabilities-q471|What common assumption leads people to misunderstand this topic: What did the Heartbleed vulnerability teach the internet about shared software?
+prio-dependency-vulnerabilities-q472|How have your views changed on this issue, and what evidence changed your mind: What did the Heartbleed vulnerability teach the internet about shared software?
+prio-ransomware-readiness-q473|What would you tell a beginner who is trying to understand this question: How did ransomware evolve from a nuisance into a major business threat?
+prio-ransomware-readiness-q474|Which real-world example best explains the issue behind this question: How did ransomware evolve from a nuisance into a major business threat?
+prio-ransomware-readiness-q475|What common assumption leads people to misunderstand this topic: How did ransomware evolve from a nuisance into a major business threat?
+prio-ransomware-readiness-q476|How have your views changed on this issue, and what evidence changed your mind: How did ransomware evolve from a nuisance into a major business threat?
+prio-vendor-incidents-q477|What would you tell a beginner who is trying to understand this question: What did the CrowdStrike outage teach organizations about resilience?
+prio-vendor-incidents-q478|Which real-world example best explains the issue behind this question: What did the CrowdStrike outage teach organizations about resilience?
+prio-vendor-incidents-q479|What common assumption leads people to misunderstand this topic: What did the CrowdStrike outage teach organizations about resilience?
+prio-vendor-incidents-q480|How have your views changed on this issue, and what evidence changed your mind: What did the CrowdStrike outage teach organizations about resilience?
+prio-fake-engagement-q481|How can a forum owner detect fake accounts without invading members' privacy?
+prio-security-checklists-q482|What should an incident-response checklist include for a one-person website?
+prio-server-patching-q483|How do you decide which security patches need immediate attention?
+prio-database-backups-q484|What mistakes make database backups useless during a real outage?
+prio-passkeys-q485|Can passkeys and traditional passwords coexist without weakening account security?
+prio-fake-engagement-q486|What would you tell a beginner who is trying to understand this question: How can a forum owner detect fake accounts without invading members' privacy?
+prio-fake-engagement-q487|Which real-world example best explains the issue behind this question: How can a forum owner detect fake accounts without invading members' privacy?
+prio-fake-engagement-q488|What common assumption leads people to misunderstand this topic: How can a forum owner detect fake accounts without invading members' privacy?
+prio-fake-engagement-q489|How have your views changed on this issue, and what evidence changed your mind: How can a forum owner detect fake accounts without invading members' privacy?
+prio-security-checklists-q490|What would you tell a beginner who is trying to understand this question: What should an incident-response checklist include for a one-person website?
+prio-security-checklists-q491|Which real-world example best explains the issue behind this question: What should an incident-response checklist include for a one-person website?
+prio-security-checklists-q492|What common assumption leads people to misunderstand this topic: What should an incident-response checklist include for a one-person website?
+prio-security-checklists-q493|How have your views changed on this issue, and what evidence changed your mind: What should an incident-response checklist include for a one-person website?
+prio-server-patching-q494|What would you tell a beginner who is trying to understand this question: How do you decide which security patches need immediate attention?
+prio-server-patching-q495|Which real-world example best explains the issue behind this question: How do you decide which security patches need immediate attention?
+prio-server-patching-q496|What common assumption leads people to misunderstand this topic: How do you decide which security patches need immediate attention?
+prio-server-patching-q497|How have your views changed on this issue, and what evidence changed your mind: How do you decide which security patches need immediate attention?
+prio-database-backups-q498|What would you tell a beginner who is trying to understand this question: What mistakes make database backups useless during a real outage?
+prio-database-backups-q499|Which real-world example best explains the issue behind this question: What mistakes make database backups useless during a real outage?
+prio-database-backups-q500|What common assumption leads people to misunderstand this topic: What mistakes make database backups useless during a real outage?
+prio-database-backups-q501|How have your views changed on this issue, and what evidence changed your mind: What mistakes make database backups useless during a real outage?
+prio-passkeys-q502|What would you tell a beginner who is trying to understand this question: Can passkeys and traditional passwords coexist without weakening account security?
+prio-passkeys-q503|Which real-world example best explains the issue behind this question: Can passkeys and traditional passwords coexist without weakening account security?
+prio-passkeys-q504|What common assumption leads people to misunderstand this topic: Can passkeys and traditional passwords coexist without weakening account security?
+prio-passkeys-q505|How have your views changed on this issue, and what evidence changed your mind: Can passkeys and traditional passwords coexist without weakening account security?
+prio-model-privacy-q506|What privacy questions should you ask before connecting an AI agent to your inbox?
+prio-ai-incident-response-q507|How can a company audit decisions made by an autonomous AI assistant?
+prio-deepfake-detection-q508|What does a realistic deepfake awareness exercise look like?
+prio-fake-engagement-q509|Could synthetic online reviews become indistinguishable from real customer feedback?
+prio-content-authenticity-q510|How should forums label AI-assisted answers without discouraging useful contributions?
+prio-model-privacy-q511|What would you tell a beginner who is trying to understand this question: What privacy questions should you ask before connecting an AI agent to your inbox?
+prio-model-privacy-q512|Which real-world example best explains the issue behind this question: What privacy questions should you ask before connecting an AI agent to your inbox?
+prio-model-privacy-q513|What common assumption leads people to misunderstand this topic: What privacy questions should you ask before connecting an AI agent to your inbox?
+prio-model-privacy-q514|How have your views changed on this issue, and what evidence changed your mind: What privacy questions should you ask before connecting an AI agent to your inbox?
+prio-ai-incident-response-q515|What would you tell a beginner who is trying to understand this question: How can a company audit decisions made by an autonomous AI assistant?
+prio-ai-incident-response-q516|Which real-world example best explains the issue behind this question: How can a company audit decisions made by an autonomous AI assistant?
+prio-ai-incident-response-q517|What common assumption leads people to misunderstand this topic: How can a company audit decisions made by an autonomous AI assistant?
+prio-ai-incident-response-q518|How have your views changed on this issue, and what evidence changed your mind: How can a company audit decisions made by an autonomous AI assistant?
+prio-deepfake-detection-q519|What would you tell a beginner who is trying to understand this question: What does a realistic deepfake awareness exercise look like?
+prio-deepfake-detection-q520|Which real-world example best explains the issue behind this question: What does a realistic deepfake awareness exercise look like?
+prio-deepfake-detection-q521|What common assumption leads people to misunderstand this topic: What does a realistic deepfake awareness exercise look like?
+prio-deepfake-detection-q522|How have your views changed on this issue, and what evidence changed your mind: What does a realistic deepfake awareness exercise look like?
+prio-fake-engagement-q523|What would you tell a beginner who is trying to understand this question: Could synthetic online reviews become indistinguishable from real customer feedback?
+prio-fake-engagement-q524|Which real-world example best explains the issue behind this question: Could synthetic online reviews become indistinguishable from real customer feedback?
+prio-fake-engagement-q525|What common assumption leads people to misunderstand this topic: Could synthetic online reviews become indistinguishable from real customer feedback?
+prio-fake-engagement-q526|How have your views changed on this issue, and what evidence changed your mind: Could synthetic online reviews become indistinguishable from real customer feedback?
+prio-content-authenticity-q527|What would you tell a beginner who is trying to understand this question: How should forums label AI-assisted answers without discouraging useful contributions?
+prio-content-authenticity-q528|Which real-world example best explains the issue behind this question: How should forums label AI-assisted answers without discouraging useful contributions?
+prio-content-authenticity-q529|What common assumption leads people to misunderstand this topic: How should forums label AI-assisted answers without discouraging useful contributions?
+prio-content-authenticity-q530|How have your views changed on this issue, and what evidence changed your mind: How should forums label AI-assisted answers without discouraging useful contributions?
+prio-investment-scams-q531|Why do some scams begin with a small successful withdrawal?
+prio-impersonation-scams-q532|How can someone recognize a fake security verification page?
+prio-impersonation-scams-q533|What should parents teach teenagers about impersonation scams?
+prio-fraud-reporting-q534|How do you report a fraudulent website without sharing more personal data?
+prio-investment-scams-q535|Which warning signs are most useful when a stranger offers guaranteed investment returns?
+prio-investment-scams-q536|What would you tell a beginner who is trying to understand this question: Why do some scams begin with a small successful withdrawal?
+prio-investment-scams-q537|Which real-world example best explains the issue behind this question: Why do some scams begin with a small successful withdrawal?
+prio-investment-scams-q538|What common assumption leads people to misunderstand this topic: Why do some scams begin with a small successful withdrawal?
+prio-investment-scams-q539|How have your views changed on this issue, and what evidence changed your mind: Why do some scams begin with a small successful withdrawal?
+prio-impersonation-scams-q540|What would you tell a beginner who is trying to understand this question: How can someone recognize a fake security verification page?
+prio-impersonation-scams-q541|Which real-world example best explains the issue behind this question: How can someone recognize a fake security verification page?
+prio-impersonation-scams-q542|What common assumption leads people to misunderstand this topic: How can someone recognize a fake security verification page?
+prio-impersonation-scams-q543|How have your views changed on this issue, and what evidence changed your mind: How can someone recognize a fake security verification page?
+prio-impersonation-scams-q544|What would you tell a beginner who is trying to understand this question: What should parents teach teenagers about impersonation scams?
+prio-impersonation-scams-q545|Which real-world example best explains the issue behind this question: What should parents teach teenagers about impersonation scams?
+prio-impersonation-scams-q546|What common assumption leads people to misunderstand this topic: What should parents teach teenagers about impersonation scams?
+prio-impersonation-scams-q547|How have your views changed on this issue, and what evidence changed your mind: What should parents teach teenagers about impersonation scams?
+prio-fraud-reporting-q548|What would you tell a beginner who is trying to understand this question: How do you report a fraudulent website without sharing more personal data?
+prio-fraud-reporting-q549|Which real-world example best explains the issue behind this question: How do you report a fraudulent website without sharing more personal data?
+prio-fraud-reporting-q550|What common assumption leads people to misunderstand this topic: How do you report a fraudulent website without sharing more personal data?
+prio-fraud-reporting-q551|How have your views changed on this issue, and what evidence changed your mind: How do you report a fraudulent website without sharing more personal data?
+prio-investment-scams-q552|What would you tell a beginner who is trying to understand this question: Which warning signs are most useful when a stranger offers guaranteed investment returns?
+prio-investment-scams-q553|Which real-world example best explains the issue behind this question: Which warning signs are most useful when a stranger offers guaranteed investment returns?
+prio-investment-scams-q554|What common assumption leads people to misunderstand this topic: Which warning signs are most useful when a stranger offers guaranteed investment returns?
+prio-investment-scams-q555|How have your views changed on this issue, and what evidence changed your mind: Which warning signs are most useful when a stranger offers guaranteed investment returns?
+prio-security-checklists-q556|Which online safety lesson from 2003 is still overlooked today?
+prio-xss-q557|How did browser security change after the era of Internet Explorer 6?
+prio-privacy-settings-q558|What did the rise of social networks change about personal privacy?
+prio-supply-chain-q559|Which past cyber incident best explains why software supply chains matter?
+prio-security-checklists-q560|What cybersecurity habit would you teach someone from 2003 if you could travel back?
+prio-security-checklists-q561|What would you tell a beginner who is trying to understand this question: Which online safety lesson from 2003 is still overlooked today?
+prio-security-checklists-q562|Which real-world example best explains the issue behind this question: Which online safety lesson from 2003 is still overlooked today?
+prio-security-checklists-q563|What common assumption leads people to misunderstand this topic: Which online safety lesson from 2003 is still overlooked today?
+prio-security-checklists-q564|How have your views changed on this issue, and what evidence changed your mind: Which online safety lesson from 2003 is still overlooked today?
+prio-xss-q565|What would you tell a beginner who is trying to understand this question: How did browser security change after the era of Internet Explorer 6?
+prio-xss-q566|Which real-world example best explains the issue behind this question: How did browser security change after the era of Internet Explorer 6?
+prio-xss-q567|What common assumption leads people to misunderstand this topic: How did browser security change after the era of Internet Explorer 6?
+prio-xss-q568|How have your views changed on this issue, and what evidence changed your mind: How did browser security change after the era of Internet Explorer 6?
+prio-privacy-settings-q569|What would you tell a beginner who is trying to understand this question: What did the rise of social networks change about personal privacy?
+prio-privacy-settings-q570|Which real-world example best explains the issue behind this question: What did the rise of social networks change about personal privacy?
+prio-privacy-settings-q571|What common assumption leads people to misunderstand this topic: What did the rise of social networks change about personal privacy?
+prio-privacy-settings-q572|How have your views changed on this issue, and what evidence changed your mind: What did the rise of social networks change about personal privacy?
+prio-supply-chain-q573|What would you tell a beginner who is trying to understand this question: Which past cyber incident best explains why software supply chains matter?
+prio-supply-chain-q574|Which real-world example best explains the issue behind this question: Which past cyber incident best explains why software supply chains matter?
+prio-supply-chain-q575|What common assumption leads people to misunderstand this topic: Which past cyber incident best explains why software supply chains matter?
+prio-supply-chain-q576|How have your views changed on this issue, and what evidence changed your mind: Which past cyber incident best explains why software supply chains matter?
+prio-security-checklists-q577|What would you tell a beginner who is trying to understand this question: What cybersecurity habit would you teach someone from 2003 if you could travel back?
+prio-security-checklists-q578|Which real-world example best explains the issue behind this question: What cybersecurity habit would you teach someone from 2003 if you could travel back?
+prio-security-checklists-q579|What common assumption leads people to misunderstand this topic: What cybersecurity habit would you teach someone from 2003 if you could travel back?
+prio-security-checklists-q580|How have your views changed on this issue, and what evidence changed your mind: What cybersecurity habit would you teach someone from 2003 if you could travel back?

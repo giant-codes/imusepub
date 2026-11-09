@@ -1,0 +1,610 @@
+# Priority-month batch: one reader question per line, written as  angle|question
+#
+# The angle picks the subtopic voice pool in tools/data/cyber2-voice.php (shared support/tip/
+# caveat/reply pools live in tools/data/cyber-voice.php). build-priority-specs.php turns this
+# file into priority-specs.txt, generate-priority-discussions.php turns the specs into
+# docs/darknet-discussions/unit-priority-*.txt. Titles are the reader questions verbatim.
+# The angle prefix is dropped from the title, so a question never shows its own label.
+passkeys|Why are people still getting hacked even when they have two-factor authentication enabled?
+account-recovery|What's the first thing you should do if someone gains access to your email account?
+session-hijacking|How do hackers steal browser sessions without knowing someone's password?
+endpoint-protection|Is Windows Defender enough protection for an ordinary PC in 2026?
+ssh-hardening|What are the most common security mistakes people make when setting up a VPS?
+deepfake-detection|Can you still tell the difference between an AI-generated voice and a real person's voice?
+ai-phishing-detection|How are scammers using AI to make phishing messages more convincing?
+ai-coding-assistants|What happens when an AI coding assistant introduces security vulnerabilities into a website?
+ai-security-testing|Are AI-powered security tools actually better than traditional antivirus software?
+ai-incident-response|Can AI agents safely manage servers without human supervision?
+advance-fee|Why do some online scammers demand extra payments after the victim has already paid?
+three-d-secure|What is non-VBV card fraud, and why does 3-D Secure matter?
+investment-scams|How can someone identify a fake cryptocurrency investment platform?
+fake-escrow|Why are fake escrow services so convincing to inexperienced buyers?
+phishing-response|What should someone do immediately after entering their banking details on a phishing website?
+tor-browser|Does Tor Browser still provide meaningful anonymity in 2026?
+darkweb-myths|What is the difference between the dark web and the deep web?
+darkweb-ethics|How do cybersecurity researchers investigate onion websites safely?
+vpn-privacy|Can websites identify you even when you're using a VPN?
+hidden-service-reliability|Why do so many dark-web marketplaces disappear without warning?
+transaction-tracing|Can stolen USDT be frozen, traced, or recovered?
+smart-contract-approvals|What's the difference between a compromised crypto wallet and a malicious token approval?
+hardware-wallets|Are hardware wallets still worth using for small cryptocurrency holdings?
+crypto-phishing|How can you recognize a fake crypto exchange before depositing funds?
+three-d-secure|Why do some online card transactions require 3-D Secure verification while others don't?
+data-protection-laws|How did the internet change after the 2013 Snowden revelations?
+ransomware-backups|What did the WannaCry ransomware outbreak teach security researchers?
+passkeys|Are passkeys finally ready to replace passwords?
+impersonation-scams|How has cybercrime changed since the early 2000s?
+security-checklists|What cybersecurity predictions from 2003 turned out to be completely wrong?
+# -- identity, sessions, devices and servers ------------------------------------------------
+passkeys|My email has two-factor authentication, so how could someone still get into it?
+login-alerts|What should I check first after getting a login alert from a country I have never visited?
+mobile-authentication|Has anyone moved from SMS codes to an authenticator app, and was it worth it?
+browser-extensions|How can I tell whether a browser extension is collecting more data than it needs?
+endpoint-protection|What security settings do you change immediately on a new laptop?
+account-recovery|I keep getting password reset emails I never requested. Does that mean someone knows my password?
+login-alerts|What would you check before deciding whether an unexpected password reset email is genuine?
+password-managers|My browser says a saved password was found in a breach. Should I change passwords on other sites too?
+password-audits|How do you decide which accounts to secure first after a password leak?
+browser-extensions|Can a malicious browser extension read what I type into banking websites?
+browser-extensions|Which browser extension permissions should make you think twice before installing?
+session-hijacking|If someone steals a session cookie, will changing my password immediately log them out?
+secure-sessions|What should a website do to invalidate stolen login sessions?
+endpoint-protection|I use the same laptop for work and personal accounts. What security boundaries actually help?
+privacy-settings|Would separate browser profiles make a meaningful difference to account security?
+stolen-credentials|How can a small forum spot credential-stuffing attacks without locking out real members?
+rate-limiting|What rate limits help stop automated logins without frustrating users?
+login-alerts|Should a website notify users every time a new device signs in?
+login-alerts|What information belongs in a useful suspicious-login alert?
+recovery-testing|How do you test that your backups can restore a real website, not just download successfully?
+database-backups|What backup mistakes only become obvious during a disaster?
+ssh-hardening|My VPS has hundreds of failed SSH logins. What should I investigate first?
+ssh-hardening|Are SSH keys enough if a server is still exposed to the internet?
+cloud-iam|What are the risks of leaving old administrator accounts active after staff leave?
+access-control|How frequently should a small team review who has admin access?
+# -- cloned voices, AI assistants and AI agents ---------------------------------------------
+deepfake-detection|Could you recognize a cloned voice if it sounded exactly like a relative?
+ai-generated-scams|Has anyone received a scam message that sounded suspiciously like an AI chatbot wrote it?
+impersonation-scams|What should a family agree on before an emergency phone call turns out to be fake?
+model-privacy|Can an AI assistant accidentally leak private files while helping with everyday work?
+content-authenticity|How do you check whether an AI-generated screenshot is genuine?
+deepfake-detection|How can a family verify an urgent phone call when the voice sounds exactly like someone they know?
+fake-support|What should you do if a caller claiming to be a relative refuses a callback?
+ai-phishing-detection|Are AI-generated phishing emails becoming harder to recognize than ordinary scam messages?
+phishing-response|Which clues still help identify phishing when the grammar is perfect?
+model-privacy|Can a chatbot accidentally reveal private documents it was asked to summarize?
+model-privacy|What data should never be pasted into a public AI assistant at work?
+ai-coding-assistants|How do you review AI-generated code when you cannot fully understand what it does?
+ai-security-testing|What security tests should be mandatory before deploying code written with AI help?
+prompt-injection|Can an AI agent be tricked by instructions hidden inside a web page it reads?
+prompt-injection|What does prompt injection look like in a normal business workflow?
+ai-incident-response|Should AI assistants be allowed to send emails without a human approving them?
+access-control|What permissions would you give an AI agent that can access customer records?
+deepfake-detection|How do you verify a viral video when the speaker may be a deepfake?
+metadata-analysis|Can metadata alone prove whether a video is authentic?
+ai-misinformation|Could an AI-generated customer support reply accidentally promise a refund that does not exist?
+ai-misinformation|How should companies handle confident but incorrect answers from support bots?
+model-privacy|Is it safe to let an AI tool review confidential source code?
+data-protection-laws|What should developers check in an AI vendor's data retention policy?
+source-verification|How can teachers distinguish AI-assisted learning from fabricated research?
+source-citations|Should students disclose when AI helped them write technical explanations?
+# -- escrow, payment pages, OTPs and support channels ----------------------------------------
+advance-fee|Why do scammers keep asking for one more fee after someone has already paid?
+fake-escrow|What are the biggest warning signs that an online escrow service is fake?
+phishing-response|If I entered my password into a phishing page, what should I do in the first ten minutes?
+marketplace-fraud-warnings|How can you check a seller without relying on reviews that might be fake?
+chargebacks|Has anyone successfully disputed a fraudulent online purchase, and what evidence mattered?
+fake-escrow|Why do fake escrow services ask buyers to pay an unexpected release fee?
+fake-escrow|How can you check whether an escrow service is independent of the seller?
+fake-escrow|A seller sent me a payment link that looks almost identical to the real website. What should I check?
+payment-tokenization|What is the safest way to confirm a merchant's payment page is genuine?
+advance-fee|Why do scammers claim that a withdrawal is blocked until another tax is paid?
+advance-fee|How can someone recognize an advance-fee scam before sending more money?
+fake-support|What should I do after giving a one-time code to someone pretending to be bank support?
+bank-alerts|Why should banks never ask customers to read out authentication codes?
+impersonation-scams|How can you tell a legitimate account verification request from a phishing message?
+impersonation-scams|Why do fake compliance departments use official-looking documents?
+job-scams|What are the warning signs of a fake remote job that asks for a setup payment?
+job-scams|How do employment scams use real company names to appear credible?
+social-engineering|My friend was contacted by someone offering to recover stolen crypto for a fee. Is that a red flag?
+fraud-reporting|What evidence should victims preserve before reporting a recovery scam?
+delivery-scams|How do fake delivery texts persuade people to enter card details?
+delivery-scams|What should you do if you paid a small shipping fee on a suspicious website?
+private-messaging|Why are marketplace sellers asked to move conversations to encrypted chat apps?
+merchant-disputes|How can buyers keep evidence of an online marketplace dispute?
+merchant-disputes|What should a business do when an invoice arrives with suddenly changed bank details?
+merchant-disputes|How can finance teams verify a supplier's new payment instructions?
+# -- VPN, Tor, footprints and dark-web reading ----------------------------------------------
+vpn-privacy|Does a VPN hide the websites I visit from everyone, or just some observers?
+tor-browser|Why does Tor Browser sometimes make ordinary websites difficult to use?
+onion-link-verification|How do researchers distinguish a legitimate onion site from an impersonation?
+digital-footprints|What information can a website learn from my browser without using cookies?
+data-brokers|How much of your digital footprint can you realistically remove?
+tor-browser|Does using Tor protect my identity if I sign in to my normal social media account?
+tor-browser|What can websites still learn about a visitor using Tor Browser?
+anonymous-browsing|What is the difference between hiding my IP address and being anonymous online?
+vpn-privacy|How much privacy does a VPN actually provide against websites I visit?
+tracking-cookies|Why do websites recognize me even after I clear my cookies?
+digital-footprints|What is browser fingerprinting, and can ordinary users reduce it?
+onion-link-verification|How can researchers verify an onion address without trusting random link directories?
+darkweb-malware|What safety precautions matter when studying suspicious onion websites?
+hidden-service-reliability|Why do onion websites sometimes disappear and return under different addresses?
+fake-escrow|What does it mean when a dark-web site claims to offer escrow protection?
+dns-privacy|Can an internet provider see which websites I visit when I use encrypted DNS?
+dns-privacy|What is the difference between DNS privacy and end-to-end encryption?
+digital-footprints|How can a forum protect pseudonymous members from accidental identity leaks?
+privacy-settings|Which profile settings can reveal more personal information than users expect?
+data-brokers|What should I do if a data broker publishes my home address?
+data-brokers|How can someone reduce the amount of personal information exposed in public search results?
+anonymous-browsing|Do private browsing windows prevent employers or internet providers from seeing activity?
+privacy-settings|What privacy mistakes happen when people share computers at work or school?
+metadata-removal|What information can photo metadata reveal when images are uploaded to a forum?
+metadata-removal|Should community sites strip location metadata from user-uploaded photos?
+# -- wallet approvals, seed storage and stuck transfers -------------------------------------
+smart-contract-approvals|I approved a token contract I no longer trust. What should I check now?
+seed-phrases|What is the difference between a stolen seed phrase and a malicious wallet approval?
+transaction-tracing|Can a cryptocurrency transfer ever be reversed after a scam?
+seed-phrases|How do you verify a wallet address without trusting a screenshot?
+hardware-wallets|What makes a hardware wallet safer, and what can it not protect against?
+smart-contract-approvals|I approved a token transaction I did not understand. How can I check what permissions I granted?
+smart-contract-approvals|Why can a malicious token approval remain risky even after disconnecting a wallet?
+wallet-recovery|What is the difference between losing a seed phrase and having a wallet drained?
+wallet-recovery|How should someone store wallet recovery information without putting it online?
+transaction-tracing|Can a blockchain explorer show whether a crypto transfer really arrived?
+exchange-custody|Why can a transaction look successful but still fail to credit an exchange account?
+crypto-phishing|What should I check before connecting my wallet to a new decentralized app?
+crypto-phishing|How can you identify a fake wallet-connection popup?
+hardware-wallets|Are hardware wallets useful if I only hold a small amount of cryptocurrency?
+hardware-wallets|What mistakes can still put funds at risk when using a hardware wallet?
+stablecoin-risks|How can someone distinguish a legitimate stablecoin from a token with a similar name?
+rug-pulls|Why do fake tokens sometimes appear in wallets without the owner buying them?
+stablecoin-risks|What happens if I send USDT on the wrong network?
+stablecoin-risks|Why do exchanges support different networks for the same stablecoin?
+transaction-tracing|Can a transaction be reversed after it has been confirmed on a blockchain?
+fraud-reporting|What should a victim document after a suspicious crypto transfer?
+exchange-custody|Why do some exchanges freeze withdrawals during account reviews?
+advance-fee|How can users distinguish legitimate exchange compliance from a fake withdrawal-fee demand?
+wallet-recovery|What is a multisignature wallet, and who should control the keys?
+wallet-recovery|Would a multisig setup help a small organization protect its treasury?
+# -- the era questions: 2003 onwards, written so they still read true ------------------------
+endpoint-protection|What was it actually like trying to keep a Windows XP computer secure?
+digital-footprints|Did the early internet feel more private, or did people just understand tracking less?
+malicious-attachments|What did the first big email worms teach everyday computer users?
+source-verification|How did people verify information online before social media became dominant?
+security-checklists|Which early internet security prediction aged surprisingly well?
+malware-indicators|What was it like trying to keep Windows XP secure during the early worm outbreaks?
+server-patching|Which lessons from the Blaster worm still apply to unpatched computers?
+malicious-attachments|Why did so many early internet users trust email attachments from friends?
+endpoint-protection|What made the early 2000s such a difficult time for antivirus software?
+public-wifi|How did internet cafes shape online privacy before smartphones became common?
+public-wifi|What security risks did people face when using shared computers in the 2000s?
+historical-archives|Why did people spend so much time on IRC and message boards before social networks?
+forum-moderation|What made early technical forums different from today's social platforms?
+privacy-settings|How did the early growth of Facebook change the way people shared personal information?
+data-brokers|When did social networking start to feel less private than traditional forums?
+bank-alerts|What did the 2008 financial crisis change about public trust in banks?
+exchange-custody|Why did people become interested in alternative payment systems after 2008?
+exchange-custody|What was unusual about the original Bitcoin proposal compared with earlier digital cash ideas?
+exchange-custody|Why were early Bitcoin discussions so divided about whether it could work?
+data-protection-laws|How did the 2013 Snowden disclosures affect public conversations about surveillance?
+privacy-rights|Which privacy debates became mainstream after the Snowden revelations?
+tls-certificates|Why was Heartbleed such a major wake-up call for website operators?
+dependency-vulnerabilities|What did the Heartbleed incident reveal about widely trusted security libraries?
+ransomware-readiness|How did WannaCry disrupt organizations that thought their networks were protected?
+server-patching|What made the 2017 WannaCry outbreak so memorable for system administrators?
+# -- passkeys, sessions, secrets and patching -----------------------------------------------
+passkeys|Are passkeys really safer than passwords if someone steals your phone?
+passkeys|What happens to your accounts when you lose the only device holding your passkeys?
+account-recovery|How do attackers misuse password-reset and account-recovery systems?
+password-audits|What is the safest way to check whether your passwords appeared in a breach?
+session-hijacking|How would you explain session hijacking to someone who has never studied security?
+dependency-vulnerabilities|Can a website be secure even when it relies on several third-party scripts?
+dependency-vulnerabilities|How can site owners reduce the damage from a compromised JavaScript dependency?
+secret-management|What is the safest way to rotate an API key without breaking production traffic?
+git-secret-scanning|How should developers respond after accidentally committing an API token to Git?
+secure-sessions|Why do some websites keep users logged in for months, and is that safe?
+secure-sessions|What session timeout makes sense for a discussion forum versus a banking app?
+server-patching|What should I verify before installing a security update on a production server?
+server-patching|How do you decide whether an emergency patch is worth a short outage?
+security-keys|Can passkeys be recovered if my phone is lost and I have no backup device?
+security-keys|What are the tradeoffs between synced passkeys and hardware security keys?
+cloud-logging|What signs suggest a website has been quietly compromised rather than taken offline?
+ddos-protection|How can a site owner distinguish a traffic spike from an automated attack?
+password-managers|Do password managers really help when people keep falling for phishing pages?
+password-managers|What are the most common mistakes people make when setting up a password manager?
+rate-limiting|Why should a public discussion site protect its search endpoint against abuse?
+file-upload-security|What security checks should be in place before launching a new user-upload feature?
+lost-phone|If an employee laptop is stolen, what can full-disk encryption actually protect?
+incident-containment|What should an organization do in the first hour after a work device disappears?
+vulnerability-scanners|How do you prioritize security issues when a scan reports hundreds of findings?
+threat-modeling|Why does a high vulnerability score not always mean the highest real-world risk?
+# -- AI in the pipeline, support bots and screenshot evidence --------------------------------
+ai-coding-assistants|Can an AI coding assistant introduce security bugs into a working website?
+ai-security-testing|What kind of security review should happen before deploying AI-written code?
+ai-generated-scams|Are fake AI-tool download pages becoming harder to recognize?
+model-privacy|How can teams prevent sensitive customer data from entering AI prompts?
+ai-incident-response|Should an AI agent be allowed to send emails without asking first?
+siem-dashboards|Can AI security alerts overwhelm analysts with false positives?
+ai-security-testing|How do security teams measure whether an AI detection tool is actually useful?
+ai-generated-scams|What are the risks of letting an AI browser agent make online purchases?
+prompt-injection|How can an AI assistant be prevented from clicking a malicious payment link?
+deepfake-detection|Could a voice-cloned manager persuade an employee to approve a fraudulent transfer?
+merchant-disputes|What verification steps should finance teams use for urgent payment requests?
+content-authenticity|How can journalists verify an image when both the photo and its caption might be synthetic?
+content-authenticity|What evidence matters most when checking an alleged AI-generated screenshot?
+model-privacy|Do AI meeting assistants create new privacy problems for people who did not consent?
+data-protection-laws|Who should control the recordings and transcripts produced by AI note-takers?
+prompt-injection|Can malicious text inside a PDF redirect an AI assistant away from the user's task?
+prompt-injection|How should an AI tool treat instructions found in untrusted documents?
+malware-indicators|Are AI-powered malware detectors reliable enough to replace conventional controls?
+ai-security-testing|What should a small business ask before buying an AI security product?
+content-authenticity|How can a forum label AI-assisted answers without discouraging useful contributions?
+source-citations|Should an AI-written technical answer be published without a human fact-check?
+ai-coding-assistants|What happens when an AI coding agent changes security settings it was not asked to touch?
+cloud-iam|How can developers limit an AI agent to specific files and commands?
+fake-profiles|How can a community respond when someone posts an AI-generated impersonation of a real member?
+chain-of-custody|What evidence should moderators preserve before removing a suspected deepfake?
+# -- investment, government, QR, skimming and support desks ----------------------------------
+investment-scams|Why do fake investment dashboards show profits that cannot be withdrawn?
+fake-support|What should you do if a caller claims to be your bank and knows your name?
+merchant-disputes|How can small businesses verify a sudden change in a supplier's bank details?
+job-scams|Why do fraudulent job offers ask applicants to pay for equipment?
+fraud-reporting|What evidence should you preserve before reporting a cryptocurrency scam?
+romance-scams|How do romance scams turn ordinary conversations into financial requests?
+romance-scams|What can friends say when someone they know may be caught in an online romance scam?
+impersonation-scams|Why do scammers impersonate government agencies and demand immediate payments?
+source-verification|How can you independently verify a threatening notice that arrives by email?
+social-engineering|Can QR codes on posters or parking meters redirect people to fake payment sites?
+social-engineering|What should you inspect before paying through a QR code?
+card-skimming|What is card skimming, and what signs might appear on a compromised payment terminal?
+bank-alerts|What should customers do when they notice unfamiliar small card transactions?
+investment-scams|How do fake investment dashboards make nonexistent profits look convincing?
+investment-scams|Why is a successful small withdrawal not proof that an investment platform is legitimate?
+cnp-fraud|What are the risks of trusting screenshots as proof of payment?
+merchant-disputes|How can a merchant verify a transfer without relying on a customer's screenshot?
+fake-support|Why do fake customer support accounts appear under public complaint posts?
+fake-support|How can someone identify a genuine support channel before sharing account details?
+fraud-reporting|How should victims document a scam without posting their private information publicly?
+identity-theft|Which organizations should someone contact after discovering identity theft?
+social-engineering|What makes a fake charity campaign look convincing during a major disaster?
+source-verification|How can donors verify a charity before sending money online?
+platform-moderation|How can forums discuss fraud patterns without accidentally promoting scam services?
+forum-moderation|What should moderators do when a member posts a suspicious payment offer?
+# -- search, wifi, archives and analytics ---------------------------------------------------
+tracking-cookies|Can a search engine still personalize results when I am signed out?
+digital-footprints|What does browser fingerprinting reveal that cookies do not?
+domain-history|How do you research a suspicious website without exposing your personal accounts?
+public-wifi|Is using public Wi-Fi with HTTPS enough for everyday browsing?
+metadata-removal|What privacy settings do people overlook when sharing photos online?
+darkweb-journalism|How can journalists research online criminal communities without interacting with sellers?
+darkweb-ethics|What ethical limits should apply when documenting dark-web marketplaces?
+privacy-rights|What does a website's privacy policy actually tell you about tracking?
+tracking-cookies|How do consent banners affect what data advertisers can collect?
+private-messaging|Can a messaging app be end-to-end encrypted while still collecting useful metadata?
+private-messaging|What should users look for when comparing private messaging apps?
+archive-research|Why do old forum posts remain searchable after an account is deleted?
+historical-archives|How should an archive balance historical value against a user's right to privacy?
+digital-footprints|What can someone learn about me from my public usernames across different sites?
+digital-footprints|How can I avoid accidentally linking my private and professional online identities?
+public-wifi|Is a public Wi-Fi hotspot dangerous if all the sites I use are HTTPS?
+guest-networks|What risks remain when connecting to an unfamiliar wireless network?
+domain-history|What is the safest way to report an unsafe website without visiting it repeatedly?
+osint-documentation|How should researchers record evidence of an online scam while minimizing exposure?
+digital-footprints|Can a website's embedded analytics identify visitors who never create accounts?
+tracking-cookies|Which privacy-friendly analytics approaches work for small communities?
+darkweb-myths|What is the difference between the deep web, dark web, and ordinary password-protected pages?
+darkweb-myths|Why is it misleading to describe everything on the dark web as illegal?
+privacy-settings|How do you decide which personal information to share in a technical support question?
+metadata-removal|What should moderators remove from screenshots before making them publicly visible?
+# -- stablecoins, custody and inheritance ----------------------------------------------------
+stablecoin-risks|Why do some stablecoin transfers get frozen while others cannot?
+crypto-phishing|How can you spot a fake token contract before interacting with it?
+wallet-recovery|Are multisignature wallets practical for a small business?
+exchange-custody|What should a crypto exchange explain before asking for identity verification?
+advance-fee|How do you distinguish network fees from invented withdrawal charges?
+seed-phrases|How do people plan for crypto inheritance without exposing their recovery phrase?
+seed-phrases|What happens to a digital wallet when its owner dies without leaving instructions?
+exchange-custody|What are the biggest security differences between custodial and self-custody wallets?
+exchange-custody|What risks should beginners understand before keeping funds on an exchange?
+rug-pulls|How can you verify the official contract address of a token?
+rug-pulls|Why is a token's name or logo not enough to establish that it is genuine?
+transaction-tracing|Can an address poisoning scam trick someone who copies a recent wallet address?
+transaction-tracing|What habits help prevent sending crypto to a lookalike address?
+three-d-secure|Why do card payments sometimes ask for extra authentication while others do not?
+three-d-secure|How does 3-D Secure help protect customers and merchants?
+exchange-custody|What does it mean when a crypto exchange requires proof of funds?
+crypto-phishing|How should a customer verify an exchange's support request before uploading documents?
+smart-contract-approvals|How do smart contract audits differ from guarantees that a project is safe?
+smart-contract-approvals|What should ordinary users look for when reading a smart contract audit summary?
+wallet-recovery|What are the risks of using a shared device to access a cryptocurrency wallet?
+lost-phone|How can a lost phone affect access to exchange accounts and authenticator apps?
+merchant-disputes|Why do payment processors sometimes hold merchant funds after a sudden sales increase?
+merchant-disputes|What documentation helps a small online shop resolve a payment dispute?
+investment-scams|How can a beginner recognize a crypto investment promise that is too good to be true?
+investment-scams|Why do guaranteed returns deserve extra scrutiny in crypto markets?
+# -- more era questions: plugins, remote work, big outages --
+exchange-custody|How did the 2008 financial crisis influence interest in alternative money?
+exchange-custody|What did the original Bitcoin proposal actually solve, and what did it leave open?
+privacy-rights|How did the Snowden disclosures change everyday privacy habits?
+ransomware-backups|What lessons from the 2017 WannaCry outbreak still apply today?
+community-guidelines|What did early web forums get right about community moderation?
+app-store-scams|How did smartphone adoption change the kinds of online scams people encountered?
+account-takeover|What security problems became more common as banking moved to mobile apps?
+xss|Why did browser makers move away from older plugins like Flash?
+dependency-vulnerabilities|What did the decline of Flash teach developers about web security?
+home-vpn|How did the pandemic change how companies thought about remote access?
+home-vpn|Which remote-work security habits from 2020 have lasted?
+server-patching|What did the 2024 CrowdStrike outage teach organizations about software updates?
+vendor-incidents|Why can a security product itself become a major source of operational risk?
+passkeys|How did password advice change from the early 2000s to the passkey era?
+password-managers|Which old password rules turned out to be less useful than people believed?
+impersonation-scams|Why did phishing emails evolve from obvious spam into convincing impersonation?
+ai-phishing-detection|What can old phishing campaigns teach us about today's scams?
+tls-certificates|How did HTTPS become normal for everyday websites?
+tls-certificates|Why did the web take so long to move toward encrypted connections?
+tls-certificates|What changed when browsers began warning users about insecure websites?
+security-headers|How did search engines influence website security practices over time?
+exchange-custody|What did early cryptocurrency exchange failures teach users about custody?
+exchange-custody|How did major exchange collapses change the conversation about self-custody?
+anonymous-browsing|What early predictions about internet anonymity proved wrong?
+security-checklists|Which internet security lessons from 2003 are still surprisingly relevant?
+# -- the five anchors, each with its four follow-ups --
+ssh-hardening|What SSH settings should a new VPS owner review before going live?
+recovery-testing|How can you tell whether a website backup can actually be restored?
+vulnerability-scanners|What is the difference between a vulnerability scan and a penetration test?
+security-headers|Which website security headers matter most for a small forum?
+dependency-vulnerabilities|How do you spot a malicious dependency before installing a software update?
+ssh-hardening|What would you tell a beginner who is trying to understand this question: What SSH settings should a new VPS owner review before going live?
+ssh-hardening|Which real-world example best explains the issue behind this question: What SSH settings should a new VPS owner review before going live?
+ssh-hardening|What common assumption leads people to misunderstand this topic: What SSH settings should a new VPS owner review before going live?
+ssh-hardening|How have your views changed on this issue, and what evidence changed your mind: What SSH settings should a new VPS owner review before going live?
+recovery-testing|What would you tell a beginner who is trying to understand this question: How can you tell whether a website backup can actually be restored?
+recovery-testing|Which real-world example best explains the issue behind this question: How can you tell whether a website backup can actually be restored?
+recovery-testing|What common assumption leads people to misunderstand this topic: How can you tell whether a website backup can actually be restored?
+recovery-testing|How have your views changed on this issue, and what evidence changed your mind: How can you tell whether a website backup can actually be restored?
+vulnerability-scanners|What would you tell a beginner who is trying to understand this question: What is the difference between a vulnerability scan and a penetration test?
+vulnerability-scanners|Which real-world example best explains the issue behind this question: What is the difference between a vulnerability scan and a penetration test?
+vulnerability-scanners|What common assumption leads people to misunderstand this topic: What is the difference between a vulnerability scan and a penetration test?
+vulnerability-scanners|How have your views changed on this issue, and what evidence changed your mind: What is the difference between a vulnerability scan and a penetration test?
+security-headers|What would you tell a beginner who is trying to understand this question: Which website security headers matter most for a small forum?
+security-headers|Which real-world example best explains the issue behind this question: Which website security headers matter most for a small forum?
+security-headers|What common assumption leads people to misunderstand this topic: Which website security headers matter most for a small forum?
+security-headers|How have your views changed on this issue, and what evidence changed your mind: Which website security headers matter most for a small forum?
+dependency-vulnerabilities|What would you tell a beginner who is trying to understand this question: How do you spot a malicious dependency before installing a software update?
+dependency-vulnerabilities|Which real-world example best explains the issue behind this question: How do you spot a malicious dependency before installing a software update?
+dependency-vulnerabilities|What common assumption leads people to misunderstand this topic: How do you spot a malicious dependency before installing a software update?
+dependency-vulnerabilities|How have your views changed on this issue, and what evidence changed your mind: How do you spot a malicious dependency before installing a software update?
+# -- video, synthetic audio and AI detectors, each with its four follow-ups --
+deepfake-detection|How would you verify a video that appears to show a public figure making a statement?
+ai-generated-scams|Can AI-generated customer support messages make scams more persuasive?
+ai-misinformation|What should you do when an AI chatbot gives confident but unsafe security advice?
+deepfake-detection|How can schools teach students to recognize synthetic audio?
+ai-security-testing|Are AI security detectors reliable enough to trust without human review?
+deepfake-detection|What would you tell a beginner who is trying to understand this question: How would you verify a video that appears to show a public figure making a statement?
+deepfake-detection|Which real-world example best explains the issue behind this question: How would you verify a video that appears to show a public figure making a statement?
+deepfake-detection|What common assumption leads people to misunderstand this topic: How would you verify a video that appears to show a public figure making a statement?
+deepfake-detection|How have your views changed on this issue, and what evidence changed your mind: How would you verify a video that appears to show a public figure making a statement?
+ai-generated-scams|What would you tell a beginner who is trying to understand this question: Can AI-generated customer support messages make scams more persuasive?
+ai-generated-scams|Which real-world example best explains the issue behind this question: Can AI-generated customer support messages make scams more persuasive?
+ai-generated-scams|What common assumption leads people to misunderstand this topic: Can AI-generated customer support messages make scams more persuasive?
+ai-generated-scams|How have your views changed on this issue, and what evidence changed your mind: Can AI-generated customer support messages make scams more persuasive?
+ai-misinformation|What would you tell a beginner who is trying to understand this question: What should you do when an AI chatbot gives confident but unsafe security advice?
+ai-misinformation|Which real-world example best explains the issue behind this question: What should you do when an AI chatbot gives confident but unsafe security advice?
+ai-misinformation|What common assumption leads people to misunderstand this topic: What should you do when an AI chatbot gives confident but unsafe security advice?
+ai-misinformation|How have your views changed on this issue, and what evidence changed your mind: What should you do when an AI chatbot gives confident but unsafe security advice?
+deepfake-detection|What would you tell a beginner who is trying to understand this question: How can schools teach students to recognize synthetic audio?
+deepfake-detection|Which real-world example best explains the issue behind this question: How can schools teach students to recognize synthetic audio?
+deepfake-detection|What common assumption leads people to misunderstand this topic: How can schools teach students to recognize synthetic audio?
+deepfake-detection|How have your views changed on this issue, and what evidence changed your mind: How can schools teach students to recognize synthetic audio?
+ai-security-testing|What would you tell a beginner who is trying to understand this question: Are AI security detectors reliable enough to trust without human review?
+ai-security-testing|Which real-world example best explains the issue behind this question: Are AI security detectors reliable enough to trust without human review?
+ai-security-testing|What common assumption leads people to misunderstand this topic: Are AI security detectors reliable enough to trust without human review?
+ai-security-testing|How have your views changed on this issue, and what evidence changed your mind: Are AI security detectors reliable enough to trust without human review?
+# -- OTPs, delivery texts, fake chats, recovery scammers and charities --
+bank-alerts|What should someone do after sharing an OTP with a stranger?
+delivery-scams|How do fake delivery notifications trick people into opening phishing pages?
+fake-support|Can a convincing customer-service chat still be part of a scam?
+social-engineering|Why are recovery scammers targeting people who already lost money?
+source-verification|How do you check whether a charity donation page is authentic?
+bank-alerts|What would you tell a beginner who is trying to understand this question: What should someone do after sharing an OTP with a stranger?
+bank-alerts|Which real-world example best explains the issue behind this question: What should someone do after sharing an OTP with a stranger?
+bank-alerts|What common assumption leads people to misunderstand this topic: What should someone do after sharing an OTP with a stranger?
+bank-alerts|How have your views changed on this issue, and what evidence changed your mind: What should someone do after sharing an OTP with a stranger?
+delivery-scams|What would you tell a beginner who is trying to understand this question: How do fake delivery notifications trick people into opening phishing pages?
+delivery-scams|Which real-world example best explains the issue behind this question: How do fake delivery notifications trick people into opening phishing pages?
+delivery-scams|What common assumption leads people to misunderstand this topic: How do fake delivery notifications trick people into opening phishing pages?
+delivery-scams|How have your views changed on this issue, and what evidence changed your mind: How do fake delivery notifications trick people into opening phishing pages?
+fake-support|What would you tell a beginner who is trying to understand this question: Can a convincing customer-service chat still be part of a scam?
+fake-support|Which real-world example best explains the issue behind this question: Can a convincing customer-service chat still be part of a scam?
+fake-support|What common assumption leads people to misunderstand this topic: Can a convincing customer-service chat still be part of a scam?
+fake-support|How have your views changed on this issue, and what evidence changed your mind: Can a convincing customer-service chat still be part of a scam?
+social-engineering|What would you tell a beginner who is trying to understand this question: Why are recovery scammers targeting people who already lost money?
+social-engineering|Which real-world example best explains the issue behind this question: Why are recovery scammers targeting people who already lost money?
+social-engineering|What common assumption leads people to misunderstand this topic: Why are recovery scammers targeting people who already lost money?
+social-engineering|How have your views changed on this issue, and what evidence changed your mind: Why are recovery scammers targeting people who already lost money?
+source-verification|What would you tell a beginner who is trying to understand this question: How do you check whether a charity donation page is authentic?
+source-verification|Which real-world example best explains the issue behind this question: How do you check whether a charity donation page is authentic?
+source-verification|What common assumption leads people to misunderstand this topic: How do you check whether a charity donation page is authentic?
+source-verification|How have your views changed on this issue, and what evidence changed your mind: How do you check whether a charity donation page is authentic?
+# -- public emails, onion services, deletions and quoting dark-web material --
+digital-footprints|What are the risks of using your real email address on a public forum?
+onion-services|How do onion services differ from ordinary HTTPS websites?
+digital-footprints|Can a website identify someone from a combination of harmless-looking details?
+archive-research|What are the limits of deleting old social media accounts?
+darkweb-journalism|How should researchers quote dark-web material without amplifying harmful links?
+digital-footprints|What would you tell a beginner who is trying to understand this question: What are the risks of using your real email address on a public forum?
+digital-footprints|Which real-world example best explains the issue behind this question: What are the risks of using your real email address on a public forum?
+digital-footprints|What common assumption leads people to misunderstand this topic: What are the risks of using your real email address on a public forum?
+digital-footprints|How have your views changed on this issue, and what evidence changed your mind: What are the risks of using your real email address on a public forum?
+onion-services|What would you tell a beginner who is trying to understand this question: How do onion services differ from ordinary HTTPS websites?
+onion-services|Which real-world example best explains the issue behind this question: How do onion services differ from ordinary HTTPS websites?
+onion-services|What common assumption leads people to misunderstand this topic: How do onion services differ from ordinary HTTPS websites?
+onion-services|How have your views changed on this issue, and what evidence changed your mind: How do onion services differ from ordinary HTTPS websites?
+digital-footprints|What would you tell a beginner who is trying to understand this question: Can a website identify someone from a combination of harmless-looking details?
+digital-footprints|Which real-world example best explains the issue behind this question: Can a website identify someone from a combination of harmless-looking details?
+digital-footprints|What common assumption leads people to misunderstand this topic: Can a website identify someone from a combination of harmless-looking details?
+digital-footprints|How have your views changed on this issue, and what evidence changed your mind: Can a website identify someone from a combination of harmless-looking details?
+archive-research|What would you tell a beginner who is trying to understand this question: What are the limits of deleting old social media accounts?
+archive-research|Which real-world example best explains the issue behind this question: What are the limits of deleting old social media accounts?
+archive-research|What common assumption leads people to misunderstand this topic: What are the limits of deleting old social media accounts?
+archive-research|How have your views changed on this issue, and what evidence changed your mind: What are the limits of deleting old social media accounts?
+darkweb-journalism|What would you tell a beginner who is trying to understand this question: How should researchers quote dark-web material without amplifying harmful links?
+darkweb-journalism|Which real-world example best explains the issue behind this question: How should researchers quote dark-web material without amplifying harmful links?
+darkweb-journalism|What common assumption leads people to misunderstand this topic: How should researchers quote dark-web material without amplifying harmful links?
+darkweb-journalism|How have your views changed on this issue, and what evidence changed your mind: How should researchers quote dark-web material without amplifying harmful links?
+# -- wallet popups, explorer mismatch, giveaways and inheritance --
+wallet-recovery|What should you do if a wallet app suddenly asks you to re-enter your recovery phrase?
+transaction-tracing|Why can two blockchain explorers display different information about the same token?
+crypto-phishing|How can a beginner check whether a crypto giveaway is an impersonation scam?
+transaction-tracing|What is the safest way to test a small transfer to a new wallet?
+seed-phrases|How should families plan access to crypto assets if the owner dies?
+wallet-recovery|What would you tell a beginner who is trying to understand this question: What should you do if a wallet app suddenly asks you to re-enter your recovery phrase?
+wallet-recovery|Which real-world example best explains the issue behind this question: What should you do if a wallet app suddenly asks you to re-enter your recovery phrase?
+wallet-recovery|What common assumption leads people to misunderstand this topic: What should you do if a wallet app suddenly asks you to re-enter your recovery phrase?
+wallet-recovery|How have your views changed on this issue, and what evidence changed your mind: What should you do if a wallet app suddenly asks you to re-enter your recovery phrase?
+transaction-tracing|What would you tell a beginner who is trying to understand this question: Why can two blockchain explorers display different information about the same token?
+transaction-tracing|Which real-world example best explains the issue behind this question: Why can two blockchain explorers display different information about the same token?
+transaction-tracing|What common assumption leads people to misunderstand this topic: Why can two blockchain explorers display different information about the same token?
+transaction-tracing|How have your views changed on this issue, and what evidence changed your mind: Why can two blockchain explorers display different information about the same token?
+crypto-phishing|What would you tell a beginner who is trying to understand this question: How can a beginner check whether a crypto giveaway is an impersonation scam?
+crypto-phishing|Which real-world example best explains the issue behind this question: How can a beginner check whether a crypto giveaway is an impersonation scam?
+crypto-phishing|What common assumption leads people to misunderstand this topic: How can a beginner check whether a crypto giveaway is an impersonation scam?
+crypto-phishing|How have your views changed on this issue, and what evidence changed your mind: How can a beginner check whether a crypto giveaway is an impersonation scam?
+transaction-tracing|What would you tell a beginner who is trying to understand this question: What is the safest way to test a small transfer to a new wallet?
+transaction-tracing|Which real-world example best explains the issue behind this question: What is the safest way to test a small transfer to a new wallet?
+transaction-tracing|What common assumption leads people to misunderstand this topic: What is the safest way to test a small transfer to a new wallet?
+transaction-tracing|How have your views changed on this issue, and what evidence changed your mind: What is the safest way to test a small transfer to a new wallet?
+seed-phrases|What would you tell a beginner who is trying to understand this question: How should families plan access to crypto assets if the owner dies?
+seed-phrases|Which real-world example best explains the issue behind this question: How should families plan access to crypto assets if the owner dies?
+seed-phrases|What common assumption leads people to misunderstand this topic: How should families plan access to crypto assets if the owner dies?
+seed-phrases|How have your views changed on this issue, and what evidence changed your mind: How should families plan access to crypto assets if the owner dies?
+# -- phishing evolution, mobile accounts, Heartbleed, ransomware and CrowdStrike --
+impersonation-scams|What changed about phishing between the early 2000s and today?
+mobile-authentication|How did smartphone adoption change the way people protect accounts?
+dependency-vulnerabilities|What did the Heartbleed vulnerability teach the internet about shared software?
+ransomware-readiness|How did ransomware evolve from a nuisance into a major business threat?
+vendor-incidents|What did the CrowdStrike outage teach organizations about resilience?
+impersonation-scams|What would you tell a beginner who is trying to understand this question: What changed about phishing between the early 2000s and today?
+impersonation-scams|Which real-world example best explains the issue behind this question: What changed about phishing between the early 2000s and today?
+impersonation-scams|What common assumption leads people to misunderstand this topic: What changed about phishing between the early 2000s and today?
+impersonation-scams|How have your views changed on this issue, and what evidence changed your mind: What changed about phishing between the early 2000s and today?
+mobile-authentication|What would you tell a beginner who is trying to understand this question: How did smartphone adoption change the way people protect accounts?
+mobile-authentication|Which real-world example best explains the issue behind this question: How did smartphone adoption change the way people protect accounts?
+mobile-authentication|What common assumption leads people to misunderstand this topic: How did smartphone adoption change the way people protect accounts?
+mobile-authentication|How have your views changed on this issue, and what evidence changed your mind: How did smartphone adoption change the way people protect accounts?
+dependency-vulnerabilities|What would you tell a beginner who is trying to understand this question: What did the Heartbleed vulnerability teach the internet about shared software?
+dependency-vulnerabilities|Which real-world example best explains the issue behind this question: What did the Heartbleed vulnerability teach the internet about shared software?
+dependency-vulnerabilities|What common assumption leads people to misunderstand this topic: What did the Heartbleed vulnerability teach the internet about shared software?
+dependency-vulnerabilities|How have your views changed on this issue, and what evidence changed your mind: What did the Heartbleed vulnerability teach the internet about shared software?
+ransomware-readiness|What would you tell a beginner who is trying to understand this question: How did ransomware evolve from a nuisance into a major business threat?
+ransomware-readiness|Which real-world example best explains the issue behind this question: How did ransomware evolve from a nuisance into a major business threat?
+ransomware-readiness|What common assumption leads people to misunderstand this topic: How did ransomware evolve from a nuisance into a major business threat?
+ransomware-readiness|How have your views changed on this issue, and what evidence changed your mind: How did ransomware evolve from a nuisance into a major business threat?
+vendor-incidents|What would you tell a beginner who is trying to understand this question: What did the CrowdStrike outage teach organizations about resilience?
+vendor-incidents|Which real-world example best explains the issue behind this question: What did the CrowdStrike outage teach organizations about resilience?
+vendor-incidents|What common assumption leads people to misunderstand this topic: What did the CrowdStrike outage teach organizations about resilience?
+vendor-incidents|How have your views changed on this issue, and what evidence changed your mind: What did the CrowdStrike outage teach organizations about resilience?
+# -- forum fake accounts, one-person incidents, patching and backups --
+fake-engagement|How can a forum owner detect fake accounts without invading members' privacy?
+security-checklists|What should an incident-response checklist include for a one-person website?
+server-patching|How do you decide which security patches need immediate attention?
+database-backups|What mistakes make database backups useless during a real outage?
+passkeys|Can passkeys and traditional passwords coexist without weakening account security?
+fake-engagement|What would you tell a beginner who is trying to understand this question: How can a forum owner detect fake accounts without invading members' privacy?
+fake-engagement|Which real-world example best explains the issue behind this question: How can a forum owner detect fake accounts without invading members' privacy?
+fake-engagement|What common assumption leads people to misunderstand this topic: How can a forum owner detect fake accounts without invading members' privacy?
+fake-engagement|How have your views changed on this issue, and what evidence changed your mind: How can a forum owner detect fake accounts without invading members' privacy?
+security-checklists|What would you tell a beginner who is trying to understand this question: What should an incident-response checklist include for a one-person website?
+security-checklists|Which real-world example best explains the issue behind this question: What should an incident-response checklist include for a one-person website?
+security-checklists|What common assumption leads people to misunderstand this topic: What should an incident-response checklist include for a one-person website?
+security-checklists|How have your views changed on this issue, and what evidence changed your mind: What should an incident-response checklist include for a one-person website?
+server-patching|What would you tell a beginner who is trying to understand this question: How do you decide which security patches need immediate attention?
+server-patching|Which real-world example best explains the issue behind this question: How do you decide which security patches need immediate attention?
+server-patching|What common assumption leads people to misunderstand this topic: How do you decide which security patches need immediate attention?
+server-patching|How have your views changed on this issue, and what evidence changed your mind: How do you decide which security patches need immediate attention?
+database-backups|What would you tell a beginner who is trying to understand this question: What mistakes make database backups useless during a real outage?
+database-backups|Which real-world example best explains the issue behind this question: What mistakes make database backups useless during a real outage?
+database-backups|What common assumption leads people to misunderstand this topic: What mistakes make database backups useless during a real outage?
+database-backups|How have your views changed on this issue, and what evidence changed your mind: What mistakes make database backups useless during a real outage?
+passkeys|What would you tell a beginner who is trying to understand this question: Can passkeys and traditional passwords coexist without weakening account security?
+passkeys|Which real-world example best explains the issue behind this question: Can passkeys and traditional passwords coexist without weakening account security?
+passkeys|What common assumption leads people to misunderstand this topic: Can passkeys and traditional passwords coexist without weakening account security?
+passkeys|How have your views changed on this issue, and what evidence changed your mind: Can passkeys and traditional passwords coexist without weakening account security?
+# -- AI agent inbox, deepfake drills and synthetic reviews --
+model-privacy|What privacy questions should you ask before connecting an AI agent to your inbox?
+ai-incident-response|How can a company audit decisions made by an autonomous AI assistant?
+deepfake-detection|What does a realistic deepfake awareness exercise look like?
+fake-engagement|Could synthetic online reviews become indistinguishable from real customer feedback?
+content-authenticity|How should forums label AI-assisted answers without discouraging useful contributions?
+model-privacy|What would you tell a beginner who is trying to understand this question: What privacy questions should you ask before connecting an AI agent to your inbox?
+model-privacy|Which real-world example best explains the issue behind this question: What privacy questions should you ask before connecting an AI agent to your inbox?
+model-privacy|What common assumption leads people to misunderstand this topic: What privacy questions should you ask before connecting an AI agent to your inbox?
+model-privacy|How have your views changed on this issue, and what evidence changed your mind: What privacy questions should you ask before connecting an AI agent to your inbox?
+ai-incident-response|What would you tell a beginner who is trying to understand this question: How can a company audit decisions made by an autonomous AI assistant?
+ai-incident-response|Which real-world example best explains the issue behind this question: How can a company audit decisions made by an autonomous AI assistant?
+ai-incident-response|What common assumption leads people to misunderstand this topic: How can a company audit decisions made by an autonomous AI assistant?
+ai-incident-response|How have your views changed on this issue, and what evidence changed your mind: How can a company audit decisions made by an autonomous AI assistant?
+deepfake-detection|What would you tell a beginner who is trying to understand this question: What does a realistic deepfake awareness exercise look like?
+deepfake-detection|Which real-world example best explains the issue behind this question: What does a realistic deepfake awareness exercise look like?
+deepfake-detection|What common assumption leads people to misunderstand this topic: What does a realistic deepfake awareness exercise look like?
+deepfake-detection|How have your views changed on this issue, and what evidence changed your mind: What does a realistic deepfake awareness exercise look like?
+fake-engagement|What would you tell a beginner who is trying to understand this question: Could synthetic online reviews become indistinguishable from real customer feedback?
+fake-engagement|Which real-world example best explains the issue behind this question: Could synthetic online reviews become indistinguishable from real customer feedback?
+fake-engagement|What common assumption leads people to misunderstand this topic: Could synthetic online reviews become indistinguishable from real customer feedback?
+fake-engagement|How have your views changed on this issue, and what evidence changed your mind: Could synthetic online reviews become indistinguishable from real customer feedback?
+content-authenticity|What would you tell a beginner who is trying to understand this question: How should forums label AI-assisted answers without discouraging useful contributions?
+content-authenticity|Which real-world example best explains the issue behind this question: How should forums label AI-assisted answers without discouraging useful contributions?
+content-authenticity|What common assumption leads people to misunderstand this topic: How should forums label AI-assisted answers without discouraging useful contributions?
+content-authenticity|How have your views changed on this issue, and what evidence changed your mind: How should forums label AI-assisted answers without discouraging useful contributions?
+# -- small withdrawals, fake verification pages, teen scams and reporting --
+investment-scams|Why do some scams begin with a small successful withdrawal?
+impersonation-scams|How can someone recognize a fake security verification page?
+impersonation-scams|What should parents teach teenagers about impersonation scams?
+fraud-reporting|How do you report a fraudulent website without sharing more personal data?
+investment-scams|Which warning signs are most useful when a stranger offers guaranteed investment returns?
+investment-scams|What would you tell a beginner who is trying to understand this question: Why do some scams begin with a small successful withdrawal?
+investment-scams|Which real-world example best explains the issue behind this question: Why do some scams begin with a small successful withdrawal?
+investment-scams|What common assumption leads people to misunderstand this topic: Why do some scams begin with a small successful withdrawal?
+investment-scams|How have your views changed on this issue, and what evidence changed your mind: Why do some scams begin with a small successful withdrawal?
+impersonation-scams|What would you tell a beginner who is trying to understand this question: How can someone recognize a fake security verification page?
+impersonation-scams|Which real-world example best explains the issue behind this question: How can someone recognize a fake security verification page?
+impersonation-scams|What common assumption leads people to misunderstand this topic: How can someone recognize a fake security verification page?
+impersonation-scams|How have your views changed on this issue, and what evidence changed your mind: How can someone recognize a fake security verification page?
+impersonation-scams|What would you tell a beginner who is trying to understand this question: What should parents teach teenagers about impersonation scams?
+impersonation-scams|Which real-world example best explains the issue behind this question: What should parents teach teenagers about impersonation scams?
+impersonation-scams|What common assumption leads people to misunderstand this topic: What should parents teach teenagers about impersonation scams?
+impersonation-scams|How have your views changed on this issue, and what evidence changed your mind: What should parents teach teenagers about impersonation scams?
+fraud-reporting|What would you tell a beginner who is trying to understand this question: How do you report a fraudulent website without sharing more personal data?
+fraud-reporting|Which real-world example best explains the issue behind this question: How do you report a fraudulent website without sharing more personal data?
+fraud-reporting|What common assumption leads people to misunderstand this topic: How do you report a fraudulent website without sharing more personal data?
+fraud-reporting|How have your views changed on this issue, and what evidence changed your mind: How do you report a fraudulent website without sharing more personal data?
+investment-scams|What would you tell a beginner who is trying to understand this question: Which warning signs are most useful when a stranger offers guaranteed investment returns?
+investment-scams|Which real-world example best explains the issue behind this question: Which warning signs are most useful when a stranger offers guaranteed investment returns?
+investment-scams|What common assumption leads people to misunderstand this topic: Which warning signs are most useful when a stranger offers guaranteed investment returns?
+investment-scams|How have your views changed on this issue, and what evidence changed your mind: Which warning signs are most useful when a stranger offers guaranteed investment returns?
+# -- 2003 lessons, IE6, social networks, supply chains and a time machine --
+security-checklists|Which online safety lesson from 2003 is still overlooked today?
+xss|How did browser security change after the era of Internet Explorer 6?
+privacy-settings|What did the rise of social networks change about personal privacy?
+supply-chain|Which past cyber incident best explains why software supply chains matter?
+security-checklists|What cybersecurity habit would you teach someone from 2003 if you could travel back?
+security-checklists|What would you tell a beginner who is trying to understand this question: Which online safety lesson from 2003 is still overlooked today?
+security-checklists|Which real-world example best explains the issue behind this question: Which online safety lesson from 2003 is still overlooked today?
+security-checklists|What common assumption leads people to misunderstand this topic: Which online safety lesson from 2003 is still overlooked today?
+security-checklists|How have your views changed on this issue, and what evidence changed your mind: Which online safety lesson from 2003 is still overlooked today?
+xss|What would you tell a beginner who is trying to understand this question: How did browser security change after the era of Internet Explorer 6?
+xss|Which real-world example best explains the issue behind this question: How did browser security change after the era of Internet Explorer 6?
+xss|What common assumption leads people to misunderstand this topic: How did browser security change after the era of Internet Explorer 6?
+xss|How have your views changed on this issue, and what evidence changed your mind: How did browser security change after the era of Internet Explorer 6?
+privacy-settings|What would you tell a beginner who is trying to understand this question: What did the rise of social networks change about personal privacy?
+privacy-settings|Which real-world example best explains the issue behind this question: What did the rise of social networks change about personal privacy?
+privacy-settings|What common assumption leads people to misunderstand this topic: What did the rise of social networks change about personal privacy?
+privacy-settings|How have your views changed on this issue, and what evidence changed your mind: What did the rise of social networks change about personal privacy?
+supply-chain|What would you tell a beginner who is trying to understand this question: Which past cyber incident best explains why software supply chains matter?
+supply-chain|Which real-world example best explains the issue behind this question: Which past cyber incident best explains why software supply chains matter?
+supply-chain|What common assumption leads people to misunderstand this topic: Which past cyber incident best explains why software supply chains matter?
+supply-chain|How have your views changed on this issue, and what evidence changed your mind: Which past cyber incident best explains why software supply chains matter?
+security-checklists|What would you tell a beginner who is trying to understand this question: What cybersecurity habit would you teach someone from 2003 if you could travel back?
+security-checklists|Which real-world example best explains the issue behind this question: What cybersecurity habit would you teach someone from 2003 if you could travel back?
+security-checklists|What common assumption leads people to misunderstand this topic: What cybersecurity habit would you teach someone from 2003 if you could travel back?
+security-checklists|How have your views changed on this issue, and what evidence changed your mind: What cybersecurity habit would you teach someone from 2003 if you could travel back?
+# END
