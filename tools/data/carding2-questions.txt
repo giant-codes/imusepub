@@ -1,0 +1,417 @@
+# carding2 batch (Series 13): one reader question per line, written as angle|question.
+#
+# angle = <track>-<tone>, where track is nonvbv, bin, fullz or clone and tone is van (plain) or
+# scam (a member comparing notes about a seller). tools/build-carding2-specs.php turns this into
+# carding2-specs.txt and tools/generate-carding2-discussions.php turns the specs into
+# docs/darknet-discussions/unit-cdx-*.txt. The angle prefix is dropped from the title.
+#
+# 100 rows per track (76 van, 24 scam) for a 400 thread batch, all dated at generation time.
+
+# ============================ non vbv (100) ============================
+nonvbv-van|What does non vbv actually mean on a card in 2026?
+nonvbv-van|How can I tell whether a card is non vbv before I spend on it?
+nonvbv-van|Why do some cards ask for an OTP and others just go through?
+nonvbv-van|Is a non vbv card automatically safer than a vbv one?
+nonvbv-van|What is a non vbv bin list and how current is it usually?
+nonvbv-van|How do you check whether a bin is non vbv without paying for a checker?
+nonvbv-van|Do US cards still dominate the non vbv lists?
+nonvbv-van|Which banks are the most forgiving with 3D Secure in your experience?
+nonvbv-van|Why did 3D Secure version 2 change the way frictionless works?
+nonvbv-van|What is an exemption in 3DS2 and when does it actually apply?
+nonvbv-van|How much does the basket size matter for a frictionless flow?
+nonvbv-van|Does non vbv really mean no verification at all?
+nonvbv-van|What is the difference between a non vbv card and a 3ds exempt card?
+nonvbv-van|How do you grade a non vbv bin properly?
+nonvbv-van|Are non vbv fullz worth the extra money compared with a plain cc?
+nonvbv-van|What fields on a checkout trip a 3DS challenge most often?
+nonvbv-van|How does device fingerprinting affect whether a 3DS challenge fires?
+nonvbv-van|Would a fresh browser profile reduce OTP prompts on a card?
+nonvbv-van|What is the difference between a soft and a hard decline on a non vbv attempt?
+nonvbv-van|Why does the same card go frictionless small but challenge on a bigger basket?
+nonvbv-van|How many attempts before a bin stops being worth your time?
+nonvbv-van|What does the risk engine actually score on a 3DS2 purchase?
+nonvbv-van|Can a merchant force 3DS even when the issuer would have skipped it?
+nonvbv-van|Which countries still have a lot of non vbv ranges?
+nonvbv-van|Are European cards mostly vbv now?
+nonvbv-van|What happened to non vbv ranges after PSD2 came in?
+nonvbv-van|How do you read a decline code on a 3DS challenge?
+nonvbv-van|Is there a way to test a card without triggering a challenge?
+nonvbv-van|What is the smallest sensible test amount for a non vbv check?
+nonvbv-van|How stable are non vbv bins over a month?
+nonvbv-van|Which issuers tightened 3DS in the last year?
+nonvbv-van|Do prepaid cards ever go non vbv?
+nonvbv-van|Are reloadable prepaid cards treated differently at 3DS?
+nonvbv-van|How do you explain non vbv to someone who has never carded?
+nonvbv-van|What is a frictionless ratio and does it actually matter?
+nonvbv-van|Does the merchant's acquirer affect whether a challenge fires?
+nonvbv-van|How do you keep a profile consistent enough to stay frictionless?
+nonvbv-van|Is a VPN enough infrastructure for a non vbv run?
+nonvbv-van|Does mobile infrastructure change 3DS outcomes?
+nonvbv-van|Why do non vbv lists go stale so quickly?
+nonvbv-van|What are the signs that a non vbv list is just recycled?
+nonvbv-van|How do you verify a non vbv claim before buying a list?
+nonvbv-van|What do you do when a card challenges small but passes big?
+nonvbv-van|Which merchants are the most tolerant to test a bin on?
+nonvbv-van|When is a 3DS challenge actually good news?
+nonvbv-van|Can the same bin be frictionless on one merchant and not another?
+nonvbv-van|How do you log non vbv results so they stay useful?
+nonvbv-van|Is it worth keeping a personal non vbv sheet?
+nonvbv-van|What is a fair price for a non vbv fullz?
+nonvbv-van|How do non vbv business cards behave differently at checkout?
+nonvbv-van|How do corporate cards behave differently at 3DS?
+nonvbv-van|What is the role of the CVV match in a 3DS decision?
+nonvbv-van|Does AVS matter at all on a frictionless flow?
+nonvbv-van|What happens if AVS fails but 3DS passes?
+nonvbv-van|Which is worse on a non vbv run, a bad zip or a mismatched name?
+nonvbv-van|What is out of band authentication and is it common in the US?
+nonvbv-van|Are American Express cards usually frictionless?
+nonvbv-van|How do Discover and the smaller networks behave at 3DS?
+nonvbv-van|How do you handle a card that needs an OTP you do not control?
+nonvbv-van|Is a non vbv card useless if the merchant enforces 3DS anyway?
+nonvbv-van|What is the difference between non vbv and no 3DS at all?
+nonvbv-van|How do you check whether an issuer enforces 3DS on a range?
+nonvbv-van|What is the cheapest way to build a working non vbv check routine?
+nonvbv-van|How often do non vbv bins rotate on the good banks?
+nonvbv-van|What does vbv actually stand for and why is it still used as a label?
+nonvbv-van|Do you trust a seller's non vbv tag by default?
+nonvbv-van|How do you spot a fake non vbv list?
+nonvbv-van|What success rate should people realistically expect from a good non vbv bin?
+nonvbv-van|When does a non vbv test stop being worth the data cost?
+nonvbv-van|What is the most common misunderstanding about non vbv?
+nonvbv-van|How would you explain 3DS to a friend who only uses a debit card?
+nonvbv-van|Do you prefer non vbv bins or a site that skips 3DS entirely?
+nonvbv-van|What is the difference between non vbv and non 3ds verified?
+nonvbv-van|How does chargeback risk sit behind a non vbv flow?
+nonvbv-van|Why do some legitimate cardholders never see a 3DS prompt?
+nonvbv-van|What would you tell a beginner about non vbv in one paragraph?
+nonvbv-scam|Got a non vbv fullz from a telegram seller and it challenged everything. Bad batch or bad seller?
+nonvbv-scam|Telegram seller sold me a non vbv bin list that was clearly recycled. How do you check before paying?
+nonvbv-scam|Paid a telegram vendor for non vbv cards and he went quiet after the deposit. Is this the usual exit?
+nonvbv-scam|Is the non vbv checker bot on telegram worth it or just a shill?
+nonvbv-scam|Bought a non vbv list with no dates on it. Was that my mistake?
+nonvbv-scam|A telegram shop guaranteed non vbv and every card challenged. What is a fair refund policy?
+nonvbv-scam|How do you tell a real non vbv vendor from a shiller on telegram?
+nonvbv-scam|Are non vbv claims on telegram mostly marketing?
+nonvbv-scam|A seller sent a screenshot of non vbv bins as proof. How much can a screenshot be trusted?
+nonvbv-scam|Is paying a telegram vendor in crypto normal now, or a red flag?
+nonvbv-scam|How do you avoid the non vbv deposit fee scam on telegram?
+nonvbv-scam|A middleman asked me for a non vbv bin and then disappeared. How common is that?
+nonvbv-scam|What is the safest way to buy a non vbv list without escrow?
+nonvbv-scam|Vouch threads on telegram look fake to me. How do you read them?
+nonvbv-scam|Got burned twice on non vbv fullz from telegram. Where should I actually buy?
+nonvbv-scam|Why do telegram non vbv sellers insist on no refunds after the first check?
+nonvbv-scam|Is a non vbv telegram bot that asks for your card data in chat legitimate?
+nonvbv-scam|How do you spot a non vbv vendor who is using stolen vouches?
+nonvbv-scam|A telegram middleman asked for a percentage upfront. Standard or a scam?
+nonvbv-scam|A seller blamed my infrastructure when his non vbv cards failed. Valid or deflection?
+nonvbv-scam|How do you escalate a dispute with a telegram vendor who blocks you?
+nonvbv-scam|What does a trusted non vbv vendor actually do differently?
+nonvbv-scam|Is it worth paying extra for a non vbv vendor who offers escrow?
+nonvbv-scam|Telegram scammers ruined non vbv for me. How do you rebuild trust in a seller?
+# ================================ bins (100) ================================
+bin-van|What is a bin and what do the first six digits actually tell you?
+bin-van|How do you read a bin correctly without a checker?
+bin-van|What is a bin lookup and is the free version ever accurate?
+bin-van|Why do bin lists go stale so quickly?
+bin-van|How often should you recheck a bin list you already own?
+bin-van|What is the difference between a debit and a credit bin at authorisation?
+bin-van|Why do prepaid bins behave differently at checkout?
+bin-van|How do you tell a credit card from a debit card without a checker?
+bin-van|What are issuer identification number ranges and why do they matter?
+bin-van|How do you grade a bin properly?
+bin-van|What does bin level actually mean in practice?
+bin-van|What is a bank identification number used for at checkout?
+bin-van|How do you check a bin before you build a list around it?
+bin-van|Which free bin checkers are actually worth using?
+bin-van|Are paid bin checkers better than free ones?
+bin-van|How do you spot a bin checker that lies to you?
+bin-van|What is the difference between a bin check and a live authorisation?
+bin-van|When is a bin check enough and when do you need a live test?
+bin-van|How many live tests make a bin worth keeping?
+bin-van|Do Visa and Mastercard bins behave differently?
+bin-van|Do Amex bins behave differently at checkout?
+bin-van|How do Discover and JCB bins behave?
+bin-van|How do you read an issuer range for a small credit union?
+bin-van|Why do certain bins fail everywhere?
+bin-van|What does a bin actually say about a card's potential limit?
+bin-van|Can you tell a card's limit from its bin?
+bin-van|What is the difference between a bin and a bank prefix?
+bin-van|How do you keep a bin sheet that stays useful for months?
+bin-van|Which columns belong in a bin sheet?
+bin-van|How do you date bin results so they do not mislead you?
+bin-van|What is a dead bin and how quickly should you drop it?
+bin-van|How do you spot a bin that everyone has already used?
+bin-van|Is there a season when certain bins go softer?
+bin-van|Why do some bins work better at specific merchants?
+bin-van|How do you match a bin to a merchant without wasting data?
+bin-van|What is the difference between a bin list and a card list?
+bin-van|How do you verify a bin list before buying one?
+bin-van|What makes a bin list expensive and is it worth it?
+bin-van|What is a fresh bin list and how do you check freshness?
+bin-van|Is a bin list with dates better than one without?
+bin-van|How do you read a bin list from an unknown source?
+bin-van|Which country's bins behave most consistently?
+bin-van|Are US bins still the standard for beginners?
+bin-van|How do UK bins differ from US ones at checkout?
+bin-van|Do EU bins behave differently after PSD2?
+bin-van|Why do some bins require a postcode match and others do not?
+bin-van|How does AVS interact with a bin you are testing?
+bin-van|What is the smallest live test that still tells you something about a bin?
+bin-van|How do you build a personal bin list from scratch?
+bin-van|What is the difference between a working bin and a working card?
+bin-van|How do you check whether a bin is prepaid?
+bin-van|What does signature debit mean on a bin?
+bin-van|How do you spot a business bin?
+bin-van|Are corporate bins worth a premium?
+bin-van|What is the difference between a bin and a card number range?
+bin-van|How do you explain a bin to someone new to carding?
+bin-van|What are the most common bin mistakes beginners make?
+bin-van|How do you check a bin without a paid tool and without burning data?
+bin-van|What is a bin attack and how does it relate to a bin list?
+bin-van|How many digits of a card do you actually need to start?
+bin-van|What is the Luhn check and why does it matter for bins?
+bin-van|How do you use a Luhn check when sorting a bin list?
+bin-van|What is the difference between a bin and a card tier?
+bin-van|How do you read the card type from a bin without a checker?
+bin-van|Why do some bins move between issuers?
+bin-van|How do you track a bin that has changed issuer?
+bin-van|What is a fair price for a genuinely good bin list?
+bin-van|How do you avoid paying twice for the same bin list?
+bin-van|Is a bin checker API worth it for small volume?
+bin-van|When does checking a bin become overkill?
+bin-van|What is the most overlooked detail about bins?
+bin-van|What is the difference between a bin list and a cardable site list?
+bin-van|What would you tell a beginner about bins in one paragraph?
+bin-van|What is the difference between a bin and an IIN?
+bin-van|Why do some bins behave differently on recurring payments?
+bin-van|What would change your mind about a bin you had written off?
+# ==== bins scam ====
+bin-scam|Bought a bin list on telegram and half the bins were dead. How do you vet a seller?
+bin-scam|A telegram vendor sold me a fresh 2026 bin list that turned out to be from 2024. How common is that?
+bin-scam|Paid for a bin checker subscription on telegram and it returned live on everything. Scam or lazy?
+bin-scam|A telegram shop sold me bins with no issuer names attached. Is that normal?
+bin-scam|Is a telegram bin seller with obviously bought vouches easy to spot?
+bin-scam|Got a bin list where every entry was the same issuer. Did a mock take me?
+bin-scam|A telegram vendor asked for a deposit then sent a bin list with no dates. Should I expect a refund?
+bin-scam|How do you tell a real bin vendor from a reseller on telegram?
+bin-scam|The bin checker bot asked me to upload my own list. Is that a data grab?
+bin-scam|Is buying bins from a telegram middleman safer than a random shop?
+bin-scam|Seller guaranteed one hundred percent live bins and sixty percent failed. What is a fair claim?
+bin-scam|How do you avoid the bin list bait and switch on telegram?
+bin-scam|A telegram vendor blocked me after I complained about dead bins. Is that the standard exit?
+bin-scam|Are the vouches in a telegram group worth anything at all?
+bin-scam|Bought bins twice from the same telegram vendor and the second list was identical. Normal?
+bin-scam|How do you verify a telegram bin vendor without losing money first?
+bin-scam|Is escrow worth using for a cheap bin list?
+bin-scam|A telegram shop sold bins that all challenged. Was the list bad or the cards?
+bin-scam|How do you document a bin scam so the next person is warned?
+bin-scam|Telegram scammers make bin lists look harder than they are. Do you agree?
+bin-scam|What do honest bin vendors do that scammers never do?
+bin-scam|Should bin sellers be expected to date their lists?
+bin-scam|How do you build a shortlist of bin vendors you actually trust?
+bin-scam|After two bad bin vendors on telegram, where do you look next?
+# ================================ fullz (100) ================================
+fullz-van|What exactly is a fullz and what should it contain?
+fullz-van|How does a fullz differ from a plain cc?
+fullz-van|What is the difference between a fullz and dumps?
+fullz-van|How do you grade a fullz properly?
+fullz-van|What makes a fullz fresh and how do you check?
+fullz-van|Why does the age of a fullz matter so much?
+fullz-van|Which fields should always be present in a real fullz?
+fullz-van|How do you verify a fullz before using it?
+fullz-van|What is a US fullz and what does it usually include?
+fullz-van|What is different about a UK fullz?
+fullz-van|Do Canadian fullz use a SIN and does that matter?
+fullz-van|How do fullz from different countries compare in usefulness?
+fullz-van|What is a fullz with dl and why does it cost more?
+fullz-van|Is an SSN line in a fullz always the real one?
+fullz-van|How do you check a fullz SSN without a paid tool?
+fullz-van|What is the difference between a fullz and an identity kit?
+fullz-van|How much should a good fullz actually cost?
+fullz-van|Why is cheap fullz usually more expensive per working record?
+fullz-van|How do you explain fullz to a complete beginner?
+fullz-van|What is the most common misunderstanding about fullz?
+fullz-van|Is a fullz with a credit file worth the premium?
+fullz-van|How does a fullz help with opening an account?
+fullz-van|How is a fullz used alongside a bank log?
+fullz-van|What is the relationship between fullz and KYC?
+fullz-van|Can a fullz pass a KYC check on its own?
+fullz-van|What is a fullz with documents and when is it needed?
+fullz-van|How do you read a fullz listing without being misled?
+fullz-van|What are the red flags on a fullz listing?
+fullz-van|How do you spot a recycled fullz?
+fullz-van|What does real fullz mean compared with a generated record?
+fullz-van|Why do some fullz have a DOB that does not match anything?
+fullz-van|How do you check a DOB against an SSN range?
+fullz-van|What is the SSN range rule and is it reliable?
+fullz-van|How do you grade fullz by location?
+fullz-van|Why are some states' fullz worth more?
+fullz-van|How do you check that a fullz address is current?
+fullz-van|What is the difference between a fullz and a lead?
+fullz-van|How do you store fullz so they stay usable?
+fullz-van|How long is a fullz good for?
+fullz-van|Do fullz go stale even if they are never used?
+fullz-van|When is a fullz too old to bother with?
+fullz-van|What is a business fullz and who uses it?
+fullz-van|How do business fullz differ from personal ones?
+fullz-van|Is a fullz with a driving licence always better?
+fullz-van|How do you match a fullz to the right use case?
+fullz-van|What is a fair batch size when testing a new fullz seller?
+fullz-van|How do you sample a fullz batch properly?
+fullz-van|What is the difference between a fullz seller and a reseller?
+fullz-van|How do you verify a fullz seller's claims?
+fullz-van|What should a fullz seller be able to tell you?
+fullz-van|How do you check fullz provenance?
+fullz-van|What is a fullz with a phone number worth?
+fullz-van|How do you use a fullz phone number safely?
+fullz-van|What is the difference between fullz and profile data?
+fullz-van|How do you avoid burning a good fullz on a bad run?
+fullz-van|How many fullz do you need to learn the process?
+fullz-van|What is the cheapest way to learn on fullz?
+fullz-van|How do you build a fullz grading sheet?
+fullz-van|Which columns belong in a fullz sheet?
+fullz-van|How do you date fullz results?
+fullz-van|What is the difference between a fullz and a cc with full info?
+fullz-van|Are fullz still relevant in 2026?
+fullz-van|How has fullz supply changed in the last few years?
+fullz-van|Why do US fullz dominate the market?
+fullz-van|How do you read a fullz price list?
+fullz-van|What does non vbv fullz actually add?
+fullz-van|Should you pay extra for a non vbv fullz or test it yourself?
+fullz-van|How do you check whether a fullz matches its issuer region?
+fullz-van|What is the difference between a fullz and an EIN record?
+fullz-van|How do you use a fullz for a small application?
+fullz-van|What is the safest first use for a new fullz?
+fullz-van|How do you keep a fullz usable after a failed attempt?
+fullz-van|What is the most overlooked field in a fullz?
+fullz-van|How do you spot a fullz that someone else has already used?
+fullz-van|Is one good fullz worth more than three cheap ones?
+fullz-van|What would you tell a beginner about fullz in one paragraph?
+# ==== fullz scam ====
+fullz-scam|Bought fullz on telegram that all failed the same way. Bad batch or bad seller?
+fullz-scam|A telegram vendor sold me fresh US fullz that were clearly old. How do you check age before paying?
+fullz-scam|Paid a telegram fullz seller and he stopped replying after the first batch. Is that the pattern?
+fullz-scam|A telegram shop sent fullz with mismatched DOB and SSN. Normal or garbage?
+fullz-scam|How do you verify a telegram fullz vendor without using escrow?
+fullz-scam|Bought a batch of fullz and half were missing the SSN line. Is that refund territory?
+fullz-scam|Are guaranteed live fullz claims on telegram realistic?
+fullz-scam|A telegram vendor showed a vouch screenshot as proof. How much does that actually mean?
+fullz-scam|Is paying for fullz in USDT on telegram normal now?
+fullz-scam|Got fullz from a telegram middleman cheaper than a shop. Was it worth it?
+fullz-scam|How do you spot a fullz reseller pretending to be a source on telegram?
+fullz-scam|A telegram fullz seller blamed my infrastructure when every record failed. Valid or deflection?
+fullz-scam|How do you handle a fullz seller who only sends replacements after a public complaint?
+fullz-scam|Is no refund on fullz fair in this market?
+fullz-scam|A telegram shop asked for a deposit before showing a sample. Red flag or normal?
+fullz-scam|How do you avoid the fullz same list resold scam?
+fullz-scam|Telegram vouches for fullz sellers look bought. How should they be read?
+fullz-scam|What is the safest way to buy fullz without a trusted vendor yet?
+fullz-scam|How do you document a fullz scam and warn the next person?
+fullz-scam|Does the fullz market on telegram have more scammers than real vendors?
+fullz-scam|What separates an honest fullz vendor from a shiller?
+fullz-scam|Should a fullz seller date every record?
+fullz-scam|How do you rebuild trust in fullz sellers after a bad experience?
+fullz-scam|Where should a beginner buy fullz when telegram feels like a minefield?
+# ============================== clone cards (100) ==============================
+clone-van|What is a clone card and how does it actually work?
+clone-van|What is the difference between a cloned card and the original?
+clone-van|How does a magstripe clone differ from a chip clone?
+clone-van|What is the difference between a clone and dumps?
+clone-van|Can a cloned card be used at an ATM?
+clone-van|What is MSD fallback and why do clones rely on it?
+clone-van|How does EMV cloning differ from magstripe cloning?
+clone-van|What is ARQC and what does it mean for a clone?
+clone-van|What is an ATR and why does it matter when writing a chip?
+clone-van|How do you prepare a chip for cloning properly?
+clone-van|What is JCOP and why do people keep mentioning it?
+clone-van|What is the difference between an x2 and a jcop blank?
+clone-van|How do you pick blank cards for cloning?
+clone-van|Which blanks are actually worth the extra money?
+clone-van|What writer do you need for a chip clone?
+clone-van|What is the standard magstripe writer people use?
+clone-van|How do you set up a clone workflow from scratch?
+clone-van|What is the smallest test that tells you a clone works?
+clone-van|How do you test a clone before a real spend?
+clone-van|What is the role of the service code on a clone?
+clone-van|How do you check the track data before writing?
+clone-van|What is the difference between track 1 and track 2?
+clone-van|Why does the name on track 1 matter at all?
+clone-van|How do you emboss a clone so it looks real?
+clone-van|Does embossing matter at a POS terminal?
+clone-van|How do you handle the CVV on a clone?
+clone-van|What is the difference between a CVV1 and a CVV2?
+clone-van|Can a clone work online?
+clone-van|Why do some clones fail at contactless readers?
+clone-van|What is the contactless limit and why does it matter?
+clone-van|How do you clone a card without the PIN?
+clone-van|How does PIN capture work with clones?
+clone-van|What is the difference between an online and an offline PIN?
+clone-van|Do you actually need the PIN for a clone?
+clone-van|How do you handle a clone that needs a chip at a POS?
+clone-van|What is the difference between cloning a debit and a credit card?
+clone-van|Which banks' cards clone more easily?
+clone-van|Why do some banks' cards resist cloning?
+clone-van|What is the difference between a clone and an emulator?
+clone-van|How do you keep clone data safe once it is written?
+clone-van|How many clones can you make from one dump?
+clone-van|Does writing to a blank burn the data?
+clone-van|How do you store blanks and finished clones properly?
+clone-van|What is the difference between a clone and white plastic?
+clone-van|How do you read a card's ATR before writing?
+clone-van|Which tools read and verify a clone?
+clone-van|How do you explain cloning to a beginner?
+clone-van|What is the most common cloning mistake?
+clone-van|How much does a basic clone setup cost?
+clone-van|Where do people waste money on clone gear?
+clone-van|What is the difference between a skimmer and a writer?
+clone-van|Do you need a skimmer if you work from dumps?
+clone-van|How do you match a dump to a blank?
+clone-van|What is the difference between a full track and a partial one?
+clone-van|How do you handle a clone that declines?
+clone-van|Why does a clone sometimes work once and then stop?
+clone-van|What is the role of the issuer when a clone fails?
+clone-van|How do you time a clone run?
+clone-van|When is a clone better than a card on file purchase?
+clone-van|What is the difference between a clone and a virtual card?
+clone-van|Is cloning still worth it in 2026?
+clone-van|How has chip cloning changed in the last few years?
+clone-van|Why do dumps with track 1 cost more?
+clone-van|How do you avoid a bad batch of blanks?
+clone-van|What is the difference between a clone and a real physical card?
+clone-van|How do you build a clone test routine?
+clone-van|What is the safest first spend on a fresh clone?
+clone-van|How do you log clone results so they stay useful?
+clone-van|Which columns belong in a clone log?
+clone-van|How do you date clone results?
+clone-van|How do you keep clones and cards from blurring in one sheet?
+clone-van|What is the most overlooked detail in cloning?
+clone-van|How do you spot a blank card that will fail?
+clone-van|How do you verify a writer's firmware is correct?
+clone-van|What is a fair price for a cloneable dump?
+clone-van|What would you tell a beginner about cloning in one paragraph?
+# ==== clone scam ====
+clone-scam|Bought a cloned card on telegram and it declined everywhere. Was it the clone or the seller?
+clone-scam|A telegram vendor sold ready clones that turned out to be re-writes. How do you check?
+clone-scam|Paid a telegram cloning vendor and he vanished. Is that common?
+clone-scam|A telegram shop sold me blanks that would not write. Bad luck or a bad seller?
+clone-scam|How do you tell a real clone gear vendor from a telegram reseller?
+clone-scam|Bought dumps for cloning on telegram and half were track 2 only. Did I get burned?
+clone-scam|A telegram seller guaranteed one hundred percent working clones. What is realistic?
+clone-scam|How do you verify a telegram cloning vendor before paying?
+clone-scam|Is a telegram clone service better than doing it yourself?
+clone-scam|A seller sent a photo of written cards as proof. Can a photo be trusted?
+clone-scam|A telegram vendor blamed my writer when his dumps failed to clone. Valid?
+clone-scam|How do you avoid the fake jcop blank scam on telegram?
+clone-scam|A telegram vendor wanted a deposit before shipping blanks. Red flag or normal?
+clone-scam|Are cloning vouches on telegram reliable at all?
+clone-scam|Bought a cloneable bank claim from telegram and it did not clone. Refund?
+clone-scam|How do you prove to a seller that a failure was the dump and not your setup?
+clone-scam|How do you escalate a cloning dispute when the seller blocks you?
+clone-scam|Should you use escrow for clone gear on telegram?
+clone-scam|Telegram scammers made clone sellers hard to trust. How do you rebuild that?
+clone-scam|What does an honest clone vendor do that scammers never do?
+clone-scam|Should clone sellers test a card before shipping it?
+clone-scam|How do you build a shortlist of clone vendors worth trusting?
+clone-scam|Is it better to buy blanks in bulk from one telegram seller or spread the risk?
+clone-scam|After a clone scam, what is the first thing you change in your own process?
+# CLONE_END
