@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Services\AdminSignupNotifier;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
@@ -104,6 +105,9 @@ class SocialAuthController extends Controller
 
         /** @var User $user */
         $user = $result['user'];
+        if (! empty($result['created']) && $user->email_verified_at) {
+            app(AdminSignupNotifier::class)->notifyVerifiedSignup($user);
+        }
         Auth::login($user, true);
         $request->session()->regenerate();
         $this->trackSession($request, $user);

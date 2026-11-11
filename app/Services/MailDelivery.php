@@ -30,6 +30,7 @@ class MailDelivery
         'support_inbound' => 'New member message',
         'support_reply' => 'New reply',
         'support_reminder' => 'Unread reply',
+        'admin_new_user' => 'New verified member',
         'activity_notification' => 'Activity',
         'own_question_answer' => 'Answer on your question',
         'followed_question_answer' => 'Answer posted',
@@ -112,7 +113,7 @@ class MailDelivery
 
         // These templates are only sent to an administrator explicitly by an
         // admin-only flow; they are not member notifications.
-        if (in_array($template, ['admin_password_reset', 'support_inbound'], true)) {
+        if (in_array($template, ['admin_password_reset', 'support_inbound', 'admin_new_user'], true)) {
             return DB::table('admin_accounts')->where('active', true)->whereRaw('LOWER(email) = ?', [$email])->exists();
         }
         if ($template === 'smtp_test') {

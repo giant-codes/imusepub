@@ -114,13 +114,23 @@ class AuthController extends Controller
             if (! $record) {
                 return null;
             }
-            DB::table('users')->where('id', $record->user_id)->update(['email_verified_at' => now()]);
+            $user = DB::table('users')->where('id', $record->user_id)->lockForUpdate()->first(['email_verified_at']);
+            $record->newly_verified = $user && $user->email_verified_at === null;
+            if ($record->newly_verified) {
+                DB::table('users')->where('id', $record->user_id)->update(['email_verified_at' => now()]);
+            }
             DB::table('email_verifications')->where('user_id', $record->user_id)->delete();
 
             return $record;
         });
         if (! $record) {
             return view('auth.verify-result', ['verified' => false]);
+        }
+        if ($record->newly_verified) {
+            $user = User::find($record->user_id);
+            if ($user) {
+                app(\App\Services\AdminSignupNotifier::class)->notifyVerifiedSignup($user);
+            }
         }
         $request->session()->forget('local_verification_url');
 
