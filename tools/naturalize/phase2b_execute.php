@@ -148,7 +148,8 @@ $run('4a create '.count($orphans).' orphan accounts', static function () use ($o
             'username' => $h,
             'email' => Str::lower($h).'@email.com',
             'password' => bcrypt(Str::random(12)),
-            'email_verified_at' => now(),
+            'email_verified_at' => null,
+            'signup_source' => 'imported',
             'created_at' => now()->subDays(random_int(3, 400)),
         ]);
     }

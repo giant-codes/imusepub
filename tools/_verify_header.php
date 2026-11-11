@@ -52,6 +52,23 @@ Auth::login($viewer);
 $memberHome = app(QuesviController::class)->index($request('/', 'root'))->getContent();
 ok(! str_contains($memberHome, 'q-desktop-links'), 'still gone when a member is signed in (home always uses the guest header)');
 ok(str_contains($memberHome, 'q-brand-link'), 'brand still present for a member');
+$memberHeader = view('layouts._member-topbar', ['member' => $viewer, 'avatar' => '', 'unreadMessages' => 0])->render();
+ok(substr_count($memberHeader, 'data-unread-messages-link') === 1, 'member topbar has one Messages control');
+ok(str_contains($memberHeader, 'href="'.app_url('messages').'"') && str_contains($memberHeader, 'aria-label="Messages"'), 'topbar opens the existing Messages destination with the empty accessible label');
+$appLayout = file_get_contents(resource_path('views/layouts/app.blade.php'));
+$publicLayout = file_get_contents(resource_path('views/layouts/public.blade.php'));
+preg_match('#<nav class="sidebar-nav member-primary-nav"[^>]*>(.*?)</nav>#s', $appLayout, $appPrimaryNav);
+preg_match('#<nav class="sidebar-nav member-primary-nav"[^>]*>(.*?)</nav>#s', $publicLayout, $publicPrimaryNav);
+ok(! str_contains($appPrimaryNav[1] ?? '', 'Messages'), 'Messages is removed from the authenticated sidebar');
+ok(! str_contains($publicPrimaryNav[1] ?? '', 'Messages'), 'Messages is removed from the public member drawer');
+foreach ([[0, '', true], [1, '1', false], [5, '5', false], [100, '99+', false]] as [$unread, $shown, $hidden]) {
+    $header = view('layouts._member-topbar', ['member' => $viewer, 'avatar' => '', 'unreadMessages' => $unread])->render();
+    preg_match('#<span class="header-message-badge"[^>]*>(.*?)</span>#s', $header, $badge);
+    $stateMatches = $hidden
+        ? (bool) preg_match('#<span class="header-message-badge"[^>]*\bhidden\b[^>]*>\s*</span>#s', $header)
+        : (($badge[1] ?? null) === $shown && str_contains($header, 'aria-label="'.$unread.' unread messages"'));
+    ok($stateMatches, "Messages badge renders {$unread} unread state correctly");
+}
 Auth::logout();
 
 echo "== header kept on the other guest pages ==\n";
