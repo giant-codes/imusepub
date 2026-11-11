@@ -1,8 +1,9 @@
 @php
     $publicMember = app(\App\Services\ContentAccess::class)->viewer(request());
+    $publicHeaderCanMessage = auth()->check() && $publicMember !== null;
     $publicProfileAvatar = $publicMember?->profile_image ? app_media_url($publicMember->profile_image) : app_url('images/profile.png');
     $publicProfileUrl = $publicMember ? user_url($publicMember->username ?? null, (int) $publicMember->id) : null;
-    $publicUnreadMessages = $publicMember ? \Illuminate\Support\Facades\DB::table('conversation_participants as mine')->join('private_messages as m', 'm.conversation_id', '=', 'mine.conversation_id')->where('mine.user_id', $publicMember->id)->where('mine.hidden_for_user', false)->whereNull('m.deleted_at')->whereRaw("m.created_at > COALESCE(mine.last_read_at, '1970-01-01 00:00:00')")->where(fn ($query) => $query->whereNull('m.sender_user_id')->orWhere('m.sender_user_id', '!=', $publicMember->id))->count() : 0;
+    $publicUnreadMessages = $publicMember ? app(\App\Services\UnreadMessageCount::class)->forUser((int) $publicMember->id) : 0;
     $publicTopics = collect();
     if ($publicMember) {
         $publicTopicCounts = app(\App\Services\ContentAccess::class)->scopeQuestions(\Illuminate\Support\Facades\DB::table('questions as q'), null)
@@ -16,7 +17,7 @@
 @endphp
 <!doctype html>
 <html lang="en">
-<head>@include('layouts._head')<link rel="stylesheet" href="{{ app_url('assets/css/marketplace-ads.css?v='.filemtime(public_path('assets/css/marketplace-ads.css'))) }}"></head>
+<head>@include('layouts._head')@if($publicMember)<meta name="notification-poll-url" content="{{ app_url('notifications_poll?summary=1') }}">@endif<link rel="stylesheet" href="{{ app_url('assets/css/marketplace-ads.css?v='.filemtime(public_path('assets/css/marketplace-ads.css'))) }}"><script src="{{ app_url('assets/js/marketplace-ads.js?v='.filemtime(public_path('assets/js/marketplace-ads.js'))) }}" defer></script></head>
 <body class="dashboard-page{{ app(\App\Services\AdminSettings::class)->contentProtectionEnabled() ? ' dq-content-protected' : '' }} q-public-body{{ $publicMember ? ' q-public-member' : '' }}{{ $publicMember && !request()->routeIs('root') ? ' member-topbar-page member-dashboard-page' : '' }}">
 @include('components.matrix-background')
 <div class="dq-crt" aria-hidden="true"></div>
@@ -28,7 +29,6 @@
     <nav class="sidebar-nav member-primary-nav" aria-label="Main navigation">
         <a href="{{ app_url('dashboard') }}" @if(request()->routeIs('dashboard')) class="active" aria-current="page" @endif><i class="bi bi-house-door" aria-hidden="true"></i>Dashboard</a>
         <a href="{{ app_url('ask') }}"><i class="bi bi-plus-circle" aria-hidden="true"></i>Ask a question</a>
-        <a href="{{ app_url('messages') }}"><i class="bi bi-envelope" aria-hidden="true"></i>Messages @if($publicUnreadMessages)<span class="member-nav-count">{{ $publicUnreadMessages > 99 ? '99+' : $publicUnreadMessages }}</span>@endif</a>
         <a href="{{ app_url('drafts') }}"><i class="bi bi-file-earmark-text" aria-hidden="true"></i>Drafts</a>
         <a href="{{ $publicProfileUrl }}" @if(request()->is('user/*') || request()->is('settings')) class="active" aria-current="page" @endif><i class="bi bi-person" aria-hidden="true"></i>Profile</a>
     </nav>
@@ -48,11 +48,19 @@
         <a class="q-brand-link" href="{{ app_url() }}" aria-label="Dark Quora home">@include('layouts._brand')</a>
         <form class="q-header-search" action="{{ app_url('search') }}" method="get" role="search"><label class="sr-only" for="header-search">Search questions</label><i class="bi bi-search" aria-hidden="true"></i><input id="header-search" name="q" type="search" maxlength="100" placeholder="Search dark web, privacy, and security…" value="{{ is_string(request()->query('q')) ? request()->query('q') : '' }}"><button type="submit" class="sr-only">Search</button></form>
         <div class="q-header-actions">
+            @if($publicHeaderCanMessage)<a class="q-header-messages q-header-messages-desktop" href="{{ app_url('messages') }}" aria-label="Messages{{ $publicUnreadMessages > 0 ? ', '.$publicUnreadMessages.' unread' : '' }}" data-unread-messages-link data-full-unread-count="{{ $publicUnreadMessages }}">
+                <img class="messages-icon-image" src="{{ app_url('assets/img/messages-icon.webp') }}" alt="" aria-hidden="true" width="57" height="38" decoding="async">
+                <span class="header-message-badge" data-unread-messages-badge @if($publicUnreadMessages < 1) hidden @endif @if($publicUnreadMessages > 0) aria-label="{{ $publicUnreadMessages }} unread messages" @endif>{{ $publicUnreadMessages > 99 ? '99+' : ($publicUnreadMessages > 0 ? $publicUnreadMessages : '') }}</span>
+            </a>@endif
             @if($publicMember)<a class="q-account-link" href="{{ app_url('dashboard') }}" aria-label="Open your dashboard"><i class="bi bi-person-circle" aria-hidden="true"></i><span>Dashboard</span></a>@else<a class="q-login-link" href="{{ app_url('login') }}">Sign in</a><a class="q-signup-link q-button q-button-secondary" href="{{ app_url('signup') }}">Sign up</a>@endif
             @if($publicMember && !request()->routeIs('root'))
                 <a class="q-header-member-icon q-header-member-profile" href="{{ user_url($publicMember->username ?? null, (int) $publicMember->id) }}" aria-label="Your profile"><img src="{{ $publicProfileAvatar }}" alt="" width="32" height="32"></a>
             @endif
             <a class="q-button q-ask-link" href="{{ app_url('ask') }}"><i class="bi bi-plus-lg" aria-hidden="true"></i><span class="q-ask-desktop">Ask a question</span><span class="q-ask-mobile">Ask</span></a>
+            @if($publicHeaderCanMessage)<a class="q-header-messages q-header-messages-mobile" href="{{ app_url('messages') }}" aria-label="Messages{{ $publicUnreadMessages > 0 ? ', '.$publicUnreadMessages.' unread' : '' }}" data-unread-messages-link data-full-unread-count="{{ $publicUnreadMessages }}">
+                <img class="messages-icon-image" src="{{ app_url('assets/img/messages-icon.webp') }}" alt="" aria-hidden="true" width="57" height="38" decoding="async">
+                <span class="header-message-badge" data-unread-messages-badge @if($publicUnreadMessages < 1) hidden @endif @if($publicUnreadMessages > 0) aria-label="{{ $publicUnreadMessages }} unread messages" @endif>{{ $publicUnreadMessages > 99 ? '99+' : ($publicUnreadMessages > 0 ? $publicUnreadMessages : '') }}</span>
+            </a>@endif
             <details class="q-mobile-menu">
                 <summary aria-label="Open navigation" aria-expanded="false"><i class="bi bi-list" aria-hidden="true"></i></summary>
                 <nav aria-label="Mobile navigation">
@@ -82,7 +90,7 @@
 <main class="q-public-main" id="main-content" tabindex="-1">@include('layouts._messages')@yield('content')</main>
 @endif
 @include('layouts._footer')
-@if(!empty($globalActivityPopup))
+@if(!request()->routeIs('messages', 'messages.start', 'messages.show', 'notifications') && !empty($globalActivityPopup))
     @include('components.community-activity-popup', ['events' => $globalActivityPopup['events'], 'options' => $globalActivityPopup['options']])
 @endif
 <script src="{{ app_url('media.js') }}" defer></script>

@@ -1,16 +1,18 @@
 @extends('layouts.public')
 @section('title','Conversation')
 @push('styles')
-<link rel="stylesheet" href="{{ app_url('assets/css/messages.css?v='.filemtime(public_path('assets/css/messages.css'))) }}">
+<link rel="stylesheet" href="{{ app_url('assets/css/messages.css?v='.filemtime(public_path('assets/css/messages.css')).'-'.filesize(public_path('assets/css/messages.css'))) }}">
 @endpush
 @section('content')
 @php $lastDate = null; $otherInitials = user_avatar_initials($other->username ?? 'Dark Quora Support'); @endphp
 <div class="dq-messages-page dq-chat-workspace" data-chat-workspace data-inbox-url="{{ app_url('messages') }}">
   <aside class="dq-chat-sidebar" aria-label="Your conversations">
     <section class="dq-inbox-panel" data-chat-inbox>
-      <header class="dq-inbox-heading"><div><p class="dq-messages-eyebrow">PRIVATE MESSAGES</p><h1>Inbox</h1><p>Your conversations</p></div><a class="dq-compose-link" href="{{ app_url('messages/start') }}"><i class="bi bi-pencil-square" aria-hidden="true"></i><span>New message</span></a></header>
-      <label class="dq-conversation-search"><i class="bi bi-search" aria-hidden="true"></i><span class="sr-only">Search conversations</span><input type="search" placeholder="Search conversations..." data-conversation-search autocomplete="off"></label>
-      <div class="dq-inbox-filters" role="group" aria-label="Filter conversations"><button type="button" class="is-selected" aria-pressed="true" data-message-filter="all">All <i class="bi bi-chevron-down" aria-hidden="true"></i></button><button type="button" aria-pressed="false" data-message-filter="unread"><i class="bi bi-bookmark" aria-hidden="true"></i>Unread</button></div>
+      <header class="dq-inbox-heading"><div><p class="dq-messages-eyebrow">PRIVATE MESSAGES</p><h1>Inbox</h1><p>Your conversations</p></div><a class="dq-compose-link dq-notifications-link" href="{{ app_url('notifications') }}"><i class="bi bi-bell" aria-hidden="true"></i><span>Notifications</span></a></header>
+      <div class="dq-inbox-tools">
+        <label class="dq-conversation-search"><i class="bi bi-search" aria-hidden="true"></i><span class="sr-only">Search conversations</span><input type="search" placeholder="Search conversations..." data-conversation-search autocomplete="off"></label>
+        <div class="dq-inbox-filters" role="group" aria-label="Filter conversations"><button type="button" aria-pressed="false" data-message-filter="unread"><i class="bi bi-bookmark" aria-hidden="true"></i>Unread</button></div>
+      </div>
       <div class="dq-conversation-list" data-conversation-list data-conversation-page="1"></div>
       <div class="dq-inbox-pagination"><button type="button" class="dq-load-more" data-load-more-conversations data-load-more-url="{{ app_url('messages') }}" data-next-page="2" hidden>Load more</button></div>
     </section>

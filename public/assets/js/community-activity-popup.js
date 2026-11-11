@@ -209,7 +209,7 @@
   };
   const syncPaginationVisibility = () => {
     paginationCheckFrame = 0;
-    const near = Array.from(document.querySelectorAll('.q-pagination, .pagination, .member-feed-pagination')).some((element) => {
+    const near = Array.from(document.querySelectorAll('.q-pagination, .pagination, .member-feed-pagination, .q-answer-invite, .q-ask-panel')).some((element) => {
       const bounds = element.getBoundingClientRect();
       return bounds.top <= window.innerHeight + 260 && bounds.bottom >= -260;
     });

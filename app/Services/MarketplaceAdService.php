@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Storage;
 class MarketplaceAdService
 {
     /** @return array{mobile:?array,desktop:?array,mode:string}|null */
-    public function forPlacement(string $key, int $rotationPosition = 0): ?array
+    public function forPlacement(string $key, int $rotationPosition = 0, ?array $rotationIndexes = null): ?array
     {
         $placement = DB::table('marketplace_ad_placements')->where('placement_key', $key)->first();
         if (! $placement || ! $placement->enabled) {
@@ -17,10 +17,10 @@ class MarketplaceAdService
 
         $global = DB::table('marketplace_ad_settings')->where('id', 1)->first();
         $mobile = $placement->mobile_supported && $placement->mobile_enabled
-            ? $this->resolve($placement, $global, 'mobile', $this->rotationIndex($placement, 'mobile', $rotationPosition))
+            ? $this->resolve($placement, $global, 'mobile', $rotationIndexes['mobile'] ?? $this->rotationIndex($placement, 'mobile', $rotationPosition))
             : null;
         $desktop = $placement->desktop_supported && $placement->desktop_enabled
-            ? $this->resolve($placement, $global, 'desktop', $this->rotationIndex($placement, 'desktop', $rotationPosition))
+            ? $this->resolve($placement, $global, 'desktop', $rotationIndexes['desktop'] ?? $this->rotationIndex($placement, 'desktop', $rotationPosition))
             : null;
 
         if (! $mobile && ! $desktop) {
@@ -32,6 +32,71 @@ class MarketplaceAdService
             'desktop' => $desktop,
             'mode' => $mobile && $desktop ? 'both' : ($mobile ? 'mobile-only' : 'desktop-only'),
         ];
+    }
+
+    /**
+     * Return the eligible creatives in a placement's rotation, beginning with the
+     * creative selected for this slot. The browser uses these options to avoid
+     * showing a visitor the same campaign repeatedly across placements.
+     *
+     * @return array{mobile:list<array<string,mixed>>,desktop:list<array<string,mixed>>}
+     */
+    public function rotationOptions(string $key, int $rotationPosition = 0): array
+    {
+        $placement = DB::table('marketplace_ad_placements')->where('placement_key', $key)->first();
+        if (! $placement || ! $placement->enabled) {
+            return ['mobile' => [], 'desktop' => []];
+        }
+
+        $max = 1;
+        $startIndexes = [];
+        foreach (['mobile', 'desktop'] as $device) {
+            if ($placement->{$device.'_supported'} && $placement->{$device.'_enabled'}) {
+                $max = max($max, count($this->rotationCreativeIds($placement, $device)));
+                $startIndexes[$device] = $this->rotationIndex($placement, $device, $rotationPosition);
+            }
+        }
+
+        $options = ['mobile' => [], 'desktop' => []];
+        $seen = ['mobile' => [], 'desktop' => []];
+        foreach (range(0, $max - 1) as $step) {
+            $rotationIndexes = [];
+            foreach ($startIndexes as $device => $startIndex) {
+                $rotationIndexes[$device] = $startIndex + $step;
+            }
+            $resolved = $this->forPlacement($key, $rotationPosition, $rotationIndexes);
+            foreach (['mobile', 'desktop'] as $device) {
+                $ad = $resolved[$device] ?? null;
+                if (! $ad) {
+                    continue;
+                }
+
+                $creative = $ad['creative'];
+                // A campaign can have several distinct creatives that share one destination.
+                // Use the creative ID so rotations can vary the artwork while still recognizing
+                // the same creative when it is assigned to another placement.
+                $campaign = (string) $creative->id;
+                $option = [
+                    'id' => (int) $creative->id,
+                    'campaign' => $campaign,
+                    'name' => (string) $creative->name,
+                    'destination' => (string) $creative->destination_url,
+                    'alt' => (string) $creative->alt_text,
+                    'width' => (int) $creative->gif_width,
+                    'height' => (int) $creative->gif_height,
+                    'gif' => $ad['gif'],
+                    'webp' => $ad['webp'] ?? null,
+                    'still' => $ad['still'] ?? null,
+                    'fallback' => $ad['fallback'] ?? null,
+                ];
+                if (! isset($seen[$device][$campaign])) {
+                    $seen[$device][$campaign] = true;
+                    $options[$device][] = $option;
+                }
+            }
+        }
+
+        return $options;
     }
 
     private function rotationIndex(object $placement, string $device, int $position): int

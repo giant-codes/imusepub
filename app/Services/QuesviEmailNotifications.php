@@ -25,6 +25,7 @@ class QuesviEmailNotifications
             ->join('users as u', 'u.id', '=', 'n.user_id')
             ->where('n.id', $notificationId)
             ->whereNotNull('u.email_verified_at')
+            ->where('u.signup_source', '!=', 'imported')
             ->first(['n.id', 'n.title', 'n.body', 'n.link', 'u.email']);
         if (! $notification) return false;
 
@@ -60,7 +61,7 @@ class QuesviEmailNotifications
     {
         $count = 0;
         foreach (array_unique(array_map('intval', $userIds)) as $userId) {
-            $user = DB::table('users')->where('id', $userId)->whereNotNull('email_verified_at')->first(['id','email']);
+            $user = DB::table('users')->where('id', $userId)->whereNotNull('email_verified_at')->where('signup_source', '!=', 'imported')->first(['id','email']);
             if (! $user) continue;
             $preferences = DB::table('email_notification_preferences')->where('user_id', $userId)->value('preferences_json');
             $preferences = $preferences ? json_decode($preferences, true) : [];

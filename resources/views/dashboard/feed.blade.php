@@ -14,7 +14,7 @@
       <div class="member-welcome-copy">
         <p class="member-welcome-kicker">A STRONGER COMMUNITY STARTS WITH CURIOSITY</p>
         <h1>Welcome back, <span><x-user-identity :username="$member->username" :user-id="$member->id" :label="$member->username" :show-country="false" /></span></h1>
-        <h2>Your threads, your topics, your drafts.</h2>
+        <h2>Your threads, your topics, your knowledge zone.</h2>
         <p>Ask questions. Share knowledge. Learn together.</p>
       </div>
     </section>

@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Throwable;
 
@@ -211,19 +212,27 @@ class SocialAuthController extends Controller
                 if ($otherLink) {
                     return ['conflict' => true];
                 }
-                if (!empty($identity['email_verified']) && !$user->email_verified_at) {
-                    $user->forceFill(['email_verified_at' => now()])->save();
+                if (!empty($identity['email_verified']) && (!$user->email_verified_at || $user->signup_source === 'imported')) {
+                    $updates = ['email_verified_at' => now()];
+                    if ($user->signup_source === 'imported') {
+                        $updates['signup_source'] = $provider;
+                    }
+                    $user->forceFill($updates)->save();
                 }
             } else {
                 if ($mode === 'login') {
                     return ['needs_signup' => true];
                 }
-                $user = User::create([
+                $attributes = [
                     'username' => $this->uniqueUsername((string) ($identity['name'] ?? ''), $email),
                     'email' => $email,
                     'password' => Str::random(64),
                     'email_verified_at' => !empty($identity['email_verified']) ? now() : null,
-                ]);
+                ];
+                if (Schema::hasColumn('users', 'signup_source')) {
+                    $attributes['signup_source'] = $provider;
+                }
+                $user = User::create($attributes);
                 DB::table('user_profile_details')->insert([
                     'user_id' => $user->id,
                     'country_code' => null,

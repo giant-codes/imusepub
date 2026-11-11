@@ -106,7 +106,7 @@ body.q-admin-body .q-admin-button.q-admin-ghost { color:#fff!important; }
 
 /* Match the member topbar's flush layout and responsive height. */
 .q-admin-top.dashboard-topbar.member-dashboard-topbar {
-  display:grid; grid-template-columns:minmax(0,1fr); align-items:center; justify-items:start; gap:0;
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; justify-items:stretch; gap:10px;
   width:100%; height:58px; min-height:58px; box-sizing:border-box; margin:0; padding:0 18px 0 35px;
   border:0; border-bottom:1px solid rgba(37,255,134,.25); border-radius:0; background:rgba(0,8,4,.99); color:#edf4ef;
 }
@@ -123,7 +123,7 @@ body.q-admin-body .q-admin-button.q-admin-ghost { color:#fff!important; }
 .q-admin-top-actions { justify-self:end; gap:12px; color:#d9e4dc; font-size:11px; white-space:nowrap; }
 .q-admin-top-actions .q-admin-button { min-height:35px; border-radius:9px; }
 @media(max-width:1000px) and (min-width:768px) {
-  .q-admin-top.dashboard-topbar.member-dashboard-topbar { grid-template-columns:minmax(0,1fr); gap:0; padding-inline:12px; }
+  .q-admin-top.dashboard-topbar.member-dashboard-topbar { grid-template-columns:minmax(0,1fr) auto; gap:8px; padding-inline:12px; }
   .q-admin-brand.member-topbar-brand .q-brand { gap:6px; font-size:18px; }
   .q-admin-brand.member-topbar-brand .q-brand img { width:30px; height:30px; flex-basis:30px; }
   .q-admin-top-links { gap:13px; }
@@ -139,4 +139,35 @@ body.q-admin-body .q-admin-button.q-admin-ghost { color:#fff!important; }
   .q-admin-top-actions { gap:6px; }
   .q-admin-top-actions>span { display:none; }
   .q-admin-top-actions .q-admin-button { min-height:32px; padding:5px 9px; }
+}
+
+/* Keep every admin screen inside the phone viewport. */
+@media (max-width: 900px) {
+  .q-admin-shell { grid-template-columns:minmax(0,1fr); width:100%; }
+  .q-admin-sidebar.dashboard-sidebar.member-dashboard-sidebar { top:58px; }
+  .q-admin-main { width:100%; min-width:0; box-sizing:border-box; }
+  .q-admin-columns { grid-template-columns:minmax(0,1fr); }
+  .q-admin-panel,.q-admin-stat { min-width:0; }
+  .q-admin-table-wrap { max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+}
+@media (max-width: 767px) {
+  .q-admin-sidebar.dashboard-sidebar.member-dashboard-sidebar { top:56px; }
+  .q-admin-main { padding:14px 12px 28px; }
+}
+@media (max-width: 600px) {
+  .q-admin-stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .q-admin-stat { gap:6px; padding:10px; }
+  .q-admin-stat span { font-size:10px; line-height:1.35; overflow-wrap:anywhere; }
+  .q-admin-stat strong { font-size:20px; overflow-wrap:anywhere; }
+  .q-admin-form-grid { grid-template-columns:minmax(0,1fr); }
+  .q-admin-filter { align-items:stretch; flex-direction:column; }
+  .q-admin-filter label { width:100%; min-width:0; }
+  .q-admin-topic-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .q-admin-panel-heading { align-items:flex-start; flex-wrap:wrap; }
+  .q-admin-body details form { width:100%; min-width:0; box-sizing:border-box; }
+}
+@media (max-width: 360px) {
+  .q-admin-stats,.q-admin-topic-list { grid-template-columns:minmax(0,1fr); }
+  .q-admin-main { padding-inline:9px; }
+  .q-admin-panel { padding:10px; }
 }

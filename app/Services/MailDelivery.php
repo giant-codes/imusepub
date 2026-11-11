@@ -65,6 +65,11 @@ class MailDelivery
         if (! $id) {
             return false;
         }
+        if (! $this->recipientIsEligible($recipient, $template)) {
+            DB::table('mail_delivery_logs')->where('dedupe_key', $key)->update(['status' => 'suppressed']);
+
+            return false;
+        }
         try {
             $settings = app(AdminSettings::class);
             $settings->applyMailConfig();
@@ -99,6 +104,38 @@ class MailDelivery
 
             return false;
         }
+    }
+
+    private function recipientIsEligible(string $recipient, string $template): bool
+    {
+        $email = mb_strtolower(trim($recipient));
+
+        // These templates are only sent to an administrator explicitly by an
+        // admin-only flow; they are not member notifications.
+        if (in_array($template, ['admin_password_reset', 'support_inbound'], true)) {
+            return DB::table('admin_accounts')->where('active', true)->whereRaw('LOWER(email) = ?', [$email])->exists();
+        }
+        if ($template === 'smtp_test') {
+            return true;
+        }
+
+        $member = DB::table('users')->whereRaw('LOWER(email) = ?', [$email])->first(['signup_source', 'email_verified_at']);
+        if (! $member || $member->signup_source === 'imported') {
+            return false;
+        }
+
+        // Account recovery and verification are needed for a real signup even
+        // before the address is verified. Imported/archive profiles are denied above.
+        if (in_array($template, ['verification', 'password_reset'], true)) {
+            return true;
+        }
+
+        $memberNotifications = [
+            'activity_notification', 'own_question_answer', 'followed_question_answer',
+            'followed_question_like', 'followed_user_question', 'support_reply', 'support_reminder',
+        ];
+
+        return in_array($template, $memberNotifications, true) && $member->email_verified_at !== null;
     }
 
     /**

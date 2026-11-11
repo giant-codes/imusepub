@@ -201,7 +201,8 @@ foreach ($handles as $handle) {
                 'email' => $email,
                 'password' => Hash::make($plain),
                 'profile_image' => null,
-                'email_verified_at' => $joined,
+                'email_verified_at' => null,
+                'signup_source' => 'imported',
                 'created_at' => $joined,
                 'remember_token' => null,
             ]);

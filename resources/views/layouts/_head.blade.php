@@ -87,6 +87,7 @@
 <link rel="stylesheet" href="{{ app_url('assets/css/responsive.css?v='.filemtime(public_path('assets/css/responsive.css'))) }}">
 <link rel="stylesheet" href="{{ app_url('assets/css/system.css?v='.filemtime(public_path('assets/css/system.css'))) }}">
 <link rel="stylesheet" href="{{ app_url('assets/css/dark-quora.css?v='.filemtime(public_path('assets/css/dark-quora.css')).'-'.filesize(public_path('assets/css/dark-quora.css'))) }}">
+<link rel="stylesheet" href="{{ app_url('assets/css/header-messages.css?v='.filemtime(public_path('assets/css/header-messages.css')).'-'.filesize(public_path('assets/css/header-messages.css'))) }}">
 <link rel="stylesheet" href="{{ app_url('assets/css/page-preloader.css?v='.filemtime(public_path('assets/css/page-preloader.css'))) }}">
 <link rel="stylesheet" href="{{ app_url('assets/css/seo-links.css?v='.filemtime(public_path('assets/css/seo-links.css'))) }}">
 <link rel="stylesheet" href="{{ app_url('assets/css/footer.css?v='.filemtime(public_path('assets/css/footer.css'))) }}">

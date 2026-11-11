@@ -5,11 +5,12 @@ use App\Services\ContentAccess;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class NotificationController extends Controller
 {
-    private const PAGE_SIZE = 25;
+    private const PAGE_SIZE = 15;
 
     public function __construct(private ContentAccess $access) {}
 
@@ -50,6 +51,37 @@ class NotificationController extends Controller
         $item->id = (int) $item->id;
         $item->is_read = (int) $item->is_read;
         $item->link = app_media_url($item->link ?? '');
+        $title = trim((string) ($item->title ?? ''));
+        $kind = strtolower((string) ($item->target_type ?? ''));
+        $item->display_actor = $title !== '' ? $title : 'Dark Quora';
+        $item->display_action = match ($kind) {
+            'message' => 'Private message',
+            'answer' => 'Answer',
+            'question' => 'Question',
+            'comment' => 'Discussion reply',
+            'moderation' => 'Moderation update',
+            default => (str_contains(strtolower($title), 'idea') ? 'Idea update' : (str_contains(strtolower($title), 'channel') ? 'Community update' : 'Community activity')),
+        };
+        if ($kind === 'message' && preg_match('/^(.+?)\s+replied to your message$/iu', $title, $match)) {
+            $item->display_actor = trim($match[1]);
+            $item->display_action = 'replied to your message';
+        }
+        $item->display_icon = match ($kind) {
+            'message' => 'bi-chat-square-text',
+            'answer' => 'bi-chat-left-text',
+            'question' => 'bi-patch-question',
+            'comment' => 'bi-reply',
+            'moderation' => 'bi-shield-exclamation',
+            default => (str_contains(strtolower($title), 'like') ? 'bi-heart' : 'bi-bell'),
+        };
+        if (!empty($item->created_at)) {
+            $createdAt = Carbon::parse($item->created_at);
+            $item->created_at_label = $createdAt->format('M j, Y · H:i');
+            $item->created_at_iso = $createdAt->toIso8601String();
+        } else {
+            $item->created_at_label = '';
+            $item->created_at_iso = '';
+        }
         return $item;
     }
 
@@ -79,6 +111,7 @@ class NotificationController extends Controller
         }
         return response()->json([
             'unread' => DB::table('notifications')->where('user_id', $userId)->where('is_read', 0)->count(),
+            'unread_messages' => app(\App\Services\UnreadMessageCount::class)->forUser($userId),
             'items' => $items,
             'page' => $page ?? 1,
             'has_more' => $hasMore,

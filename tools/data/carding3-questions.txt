@@ -1,0 +1,416 @@
+# carding3 batch (Series 14): 200 fullz and 200 binz discussions, written as angle|question.
+#
+# angle = <track>-<tone>, where track is fullz or bin and tone is van (plain) or scam (a member
+# comparing notes about a seller). tools/build-carding3-specs.php turns this into carding3-specs.txt
+# and tools/generate-carding3-discussions.php turns the specs into
+# docs/darknet-discussions/unit-cdx3-*.txt. The angle prefix is dropped from the title.
+#
+# 200 rows per track (176 van, 24 scam) for a 400 thread batch, dated 10 or 11 November 2026.
+fullz-van|What actually is a fullz, and what fields does a complete one carry?
+fullz-van|What is the difference between a fullz and a plain cc?
+fullz-van|Is an SSN always included, or is that just a seller claim?
+fullz-van|What does "with DL" really mean on a fullz listing?
+fullz-van|Do you ever need MMN, or is it filler?
+fullz-van|How do you explain fullz to someone who has never carded?
+fullz-van|What is a lead versus a fullz?
+fullz-van|When is a fullz overkill and a plain card would do?
+fullz-van|What is a business fullz and who actually uses one?
+fullz-van|Is "fresh fullz" a real category or marketing?
+fullz-van|What is an aged fullz and when does age help?
+fullz-van|What is the difference between a fullz and a log?
+fullz-van|What does a fullz look like as a raw text line?
+fullz-van|Which bolt-on field do sellers charge for that nobody uses?
+fullz-van|What is the most overlooked field on a fullz?
+fullz-van|What is a "full info" line and what does it hold on a US record?
+fullz-van|Are fullz only a US thing, or do other countries sell them too?
+fullz-van|What is a "high credit" fullz and does the label mean anything?
+fullz-van|What is a fullz dump, and is that even a real term?
+fullz-van|Which two fields do people confuse most when reading a fullz?
+
+fullz-van|How do you grade a fullz before spending on it?
+fullz-van|What is the smallest sensible test for a fullz?
+fullz-van|How do you check a fullz without burning it?
+fullz-van|How do you read a fullz the way an underwriter would?
+fullz-van|Which failure shows up most on cheap fullz?
+fullz-van|How do you tell whether a seller actually pulled the record?
+fullz-van|What does "verified fullz" mean in practice?
+fullz-van|How do you spot a DOB that does not match the address history?
+fullz-van|How do you date a fullz result so the notes stay useful?
+fullz-van|What is a fair price for a graded US fullz?
+fullz-van|Why do cheap fullz cost more per working record?
+fullz-van|How many fullz belong in a first batch?
+fullz-van|What evidence should a seller show before you pay?
+fullz-van|How do you compare two fullz vendors fairly?
+fullz-van|Which columns belong in a fullz log?
+fullz-van|How do you keep notes when you run hundreds of records?
+fullz-van|What is the most common grading mistake?
+fullz-van|How do you tell a genuine fresh pull from a resold file?
+fullz-van|How do you grade a fullz for a bank rather than a checkout?
+fullz-van|What is the first thing you check when a fullz arrives?
+fullz-van|How fresh does a fullz need to be to be useful?
+fullz-van|Does a pull date on a fullz mean anything at all?
+fullz-van|How do you spot a fake pull date?
+fullz-van|What actually changes about a fullz as it ages?
+fullz-van|Is an older fullz with a clean file better than a fresh messy one?
+fullz-van|How do you tell a fullz came from a breach rather than a bureau pull?
+fullz-van|What is the difference between an aged fullz and a stale one?
+fullz-van|How long is a US fullz usable for retail?
+fullz-van|How long is a fullz usable for a bank application?
+fullz-van|Why do fullz prices rise right after a big breach?
+fullz-van|How do you prove to yourself a record is not recycled stock?
+fullz-van|What provenance does a seller need to show for you to trust a batch?
+fullz-van|Is a "gym" or "legacy" fullz a real category?
+fullz-van|How do you handle a fullz where only the SSN is fresh?
+fullz-van|Which source types produce the cleanest fullz?
+fullz-van|How do you tell a broker fullz from a milled one?
+fullz-van|What does "just pulled" mean when a seller says it?
+fullz-van|How often should you re-check a fullz you hold?
+fullz-van|Do fullz from one broker go stale at the same rate?
+fullz-van|What is the single biggest freshness myth?
+fullz-van|Which US states throw up the most address mismatches?
+fullz-van|Why do some fullz fail a ZIP check at checkout?
+fullz-van|How do you handle a fullz with a PO box address?
+fullz-van|Why do US fullz sometimes carry two addresses?
+fullz-van|What is the phone line on a fullz used for?
+fullz-van|How do you handle a fullz where the middle name is missing?
+fullz-van|What is the difference between a track 1 and track 2 line on a fullz?
+fullz-van|How do you read a fullz where the state code looks wrong?
+fullz-van|What does "resident" versus "non-resident" mean on a fullz?
+
+fullz-van|How do you handle a fullz with a hyphenated surname?
+fullz-van|What is the AT&T or landline field actually for?
+fullz-van|How do you handle a fullz with no apartment number?
+fullz-van|Why does a fullz have a "years at address" field?
+fullz-van|How do you treat a fullz where the DOB is a placeholder?
+fullz-van|What are the DOB formats that trip an automated form?
+fullz-van|How do you handle a fullz with a maiden name?
+fullz-van|Why do some fullz carry an employer line?
+fullz-van|How do you use the credit line field on a fullz?
+fullz-van|What does a "verified SSN" claim actually verify?
+fullz-van|Which field do buyers misread as a guarantee?
+fullz-van|How do UK fullz differ from US ones in what they carry?
+fullz-van|Are UK fullz worth the premium without an SSN?
+fullz-van|What does a Canadian fullz include that a US one does not?
+fullz-van|How do you use an Australian fullz with no SSN equivalent?
+fullz-van|Which European fullz markets are actually active?
+fullz-van|Is a German fullz usable at US merchants?
+fullz-van|How do you handle a French fullz address layout at checkout?
+fullz-van|Do Indian fullz behave differently at authorisation?
+fullz-van|What is a Nigerian fullz with a US address and how is it used?
+fullz-van|Are South African fullz priced fairly for the quality?
+fullz-van|Which country's fullz are the most overpriced right now?
+fullz-van|Do sellers fake the country to charge more?
+fullz-van|Which non-US market has the best grading discipline?
+fullz-van|Is an EU fullz useful for EU-only merchants?
+fullz-van|How do you verify a country field you cannot read?
+fullz-van|How do you match a non-US fullz to the right merchant region?
+fullz-van|Which countries still produce genuinely non-VBV records?
+fullz-van|Are Asian fullz worth building a workflow around?
+fullz-van|What is the difference between a UK fullz and a UK log?
+fullz-van|Which non-US fullz is easiest for a beginner to start on?
+fullz-van|Where is the most reliable place to buy fullz right now?
+fullz-van|How do you verify a vendor before paying for fullz?
+fullz-van|Is a fullz shop safer than a telegram seller?
+fullz-van|What does an honest fullz vendor do that scammers never do?
+fullz-van|Should a vendor test a record before shipping it?
+fullz-van|How do you build a shortlist of fullz vendors worth trusting?
+fullz-van|Is it better to buy fullz small and often, or in bulk?
+fullz-van|How do you price-check a vendor without getting burnt?
+fullz-van|What is the giveaway that a fullz shop is just a reseller front?
+fullz-scam|A vendor sent a screenshot as proof. Can a screenshot be trusted?
+fullz-van|What is a fair refund policy for a fullz batch?
+fullz-scam|Are fullz vouches bought and sold like everything else?
+fullz-van|How do you negotiate the price of a fullz batch?
+fullz-van|Which question should you ask a vendor before paying?
+fullz-van|How many sellers should you keep live at once?
+fullz-van|How do you tell a broker from a front?
+fullz-scam|What is the biggest red flag in a fullz sales post?
+fullz-scam|How do you catch a vendor faking a pull date?
+fullz-van|Are "instant delivery" fullz sellers real?
+fullz-scam|Paid a telegram fullz seller and he vanished. Is that normal?
+fullz-scam|A telegram vendor sold me half-stale fullz. Refund or move on?
+fullz-scam|How do you spot a vendor reselling old breach dumps as fullz?
+fullz-scam|Are vouches on a telegram fullz channel worth anything?
+fullz-scam|Escrow on telegram for fullz. Does it actually work?
+fullz-scam|A seller claimed the SSN was verified and it was not. Common?
+fullz-scam|Telegram scammers made fullz hard to trust. How do you rebuild confidence?
+fullz-scam|After a fullz scam, what is the first thing you change in your own process?
+fullz-scam|How do you escalate a fullz dispute when the seller blocks you?
+fullz-scam|What is the duplicate-file trick some telegram sellers pull?
+fullz-scam|A vendor blamed my setup when his fullz died on arrival. Valid?
+fullz-scam|How do you keep a record of fullz disputes that actually helps?
+fullz-scam|Are telegram middlemen ever worth the markup?
+fullz-scam|How do you avoid the "guaranteed working" fullz lie?
+fullz-scam|Do fullz guarantees mean anything at all?
+fullz-scam|How do you tell a shill review from a real one on a fullz vendor?
+fullz-scam|A seller wanted a deposit before samples. Red flag or normal?
+fullz-scam|How do you handle a vendor who replaces bad records very slowly?
+fullz-scam|What is the most common fullz scam in 2026?
+fullz-scam|Which telegram habits make you a mark?
+fullz-van|How do you use a fullz to open a bank drop?
+fullz-van|Which banks open cleanly off a fullz in your experience?
+fullz-van|Does the geo-IP need to match the fullz address for a drop?
+fullz-van|How much does the record score matter for a drop approval?
+fullz-van|Which KYC layers does a fullz actually satisfy?
+fullz-van|How do you use a fullz to pass a selfie check?
+fullz-van|How do you handle a bank that calls the fullz phone number?
+fullz-van|How do you use a fullz for a loan rather than a card?
+fullz-van|Which small lenders still skip the SSN cross-check?
+fullz-van|How do you use a business fullz for a merchant account?
+fullz-van|How do you use a fullz to open a broker account?
+fullz-van|How do you use a fullz for a crypto exchange account?
+fullz-van|How do you explain an address history to a bank?
+fullz-van|How do you keep a drop from being flagged by the same fullz twice?
+fullz-van|What is the safest first bank to try a new fullz on?
+fullz-van|How do you use a fullz for a utility account?
+fullz-van|How do you retire a fullz once a bank links it?
+fullz-van|How do you use a fullz for an insurance quote?
+fullz-van|How do you handle a fullz where the credit file is thin?
+fullz-van|What breaks most often at the KYC stage?
+fullz-van|How do you match a fullz to a card for a checkout run?
+fullz-van|What AVS settings do you need before using a fullz?
+fullz-van|How do you use a fullz at a merchant that forces 3DS?
+fullz-van|What is the best first merchant for a new fullz?
+fullz-van|Can you use one fullz across several merchants in a day?
+fullz-van|How do you use a fullz for a subscription that renews?
+fullz-van|How do you use a fullz for a gift card cash-out?
+fullz-van|How do you use a fullz for a PayPal or web wallet?
+fullz-van|How do you use a fullz for a travel booking?
+fullz-van|How do you use a fullz where the drop address differs from the record?
+fullz-van|How do you use a fullz to pass a fraud score on a digital purchase?
+fullz-van|How do you keep one fullz from bleeding into another in your notes?
+fullz-van|How do you use an aged fullz differently from a fresh one?
+fullz-van|How do you handle a fullz where the address is stale but the SSN is fine?
+fullz-van|How do you time a fullz run to reduce declines?
+fullz-van|How do you use a fullz for a car rental?
+fullz-van|How do you use a fullz for a phone or SIM account?
+fullz-van|How do you use a fullz to open a line of credit?
+fullz-van|How do you split a fullz between a card run and a bank run?
+fullz-van|What is the safest low-value test merchant to keep?
+fullz-van|Are fullz actually illegal, or just unregulated?
+fullz-van|What is the legal status of using someone else's fullz?
+fullz-van|How does a fullz relate to the credit bureaus?
+fullz-van|How do you dispute something using a fullz?
+fullz-van|Should you store fullz in plain text or encrypted?
+fullz-van|What fullz data should never be pasted into a chat?
+fullz-van|How do you compartmentalise fullz work on one machine?
+fullz-van|Which OPSEC habits matter most when running fullz?
+fullz-van|How do you back up fullz logs safely?
+fullz-van|What is the risk of reusing one address across many drops?
+fullz-van|Fullz versus dumps versus logs. What is the difference?
+fullz-van|Fullz versus a virtual card. Which do you reach for?
+fullz-van|Fullz versus a CPN. Where is the line?
+fullz-van|Fullz versus a synthetic identity. Which is stronger?
+fullz-van|What did 3-D Secure do to the fullz market?
+fullz-van|When did fullz stop being cheap, and why?
+fullz-van|What is the most overpriced fullz product right now?
+fullz-van|What is the most common myth about fullz?
+fullz-van|What is the most overlooked detail about fullz?
+fullz-van|If a beginner asked about fullz, what would you say first?
+bin-van|What actually is a BIN, and what does each digit mean?
+bin-van|How do you read a BIN without a tool?
+bin-van|What is Luhn and why does a checker use it?
+bin-van|Is the BIN always the first six digits?
+bin-van|What changed when BINs moved from six to eight digits?
+bin-van|What is the difference between an IIN and a BIN?
+bin-van|How do you explain a BIN to someone who has never carded?
+bin-van|What is a BIN range and how is it different from a BIN?
+bin-van|Why do two cards sharing one BIN behave differently?
+bin-van|What is a BIN prefix versus a BIN level?
+bin-van|Can you tell a card's limit from the BIN alone?
+bin-van|What does the last digit of a card number do?
+bin-van|How do you check a BIN is even valid before testing?
+bin-van|What is a "shared BIN" and why does it matter?
+bin-van|How do you spot a made-up BIN on a list?
+bin-van|What does a BIN tell you that a fullz does not?
+bin-van|Why do payment networks reuse old BIN ranges?
+bin-van|What is a co-branded BIN?
+bin-van|How do you read a BIN where the country looks mismatched?
+bin-van|What is the single most misread part of a BIN?
+bin-van|How do you work out the issuer from a BIN?
+bin-van|What does the card type field on a BIN actually tell you?
+bin-van|How do you read the funding source on a BIN?
+bin-van|How do you tell a debit BIN from a credit BIN?
+bin-van|What is a charge card BIN and how does it behave?
+bin-van|How do you read a BIN level such as classic, gold, platinum or signature?
+bin-van|Does a higher BIN level mean a higher limit?
+bin-van|How do you read the issuer country from a BIN?
+bin-van|Which issuer ranges have the most generous limits?
+bin-van|How do you tell a corporate BIN from a consumer one?
+bin-van|What does "commercial" on a BIN change at checkout?
+bin-van|How do you read a BIN for a prepaid programme?
+bin-van|What is a "consumer" versus "business" BIN flag?
+bin-van|How do you handle a BIN where the type looks wrong?
+bin-van|What does the network, Visa or Mastercard, change for you?
+bin-van|How do you read an Amex BIN differently?
+bin-van|Why do some BINs have an unusual digit count?
+bin-van|How do you confirm an issuer name you are unsure of?
+bin-van|What is the difference between issuer and acquirer on a BIN?
+bin-van|How do you keep BIN reading consistent across your notes?
+bin-van|How do debit BINs behave differently at authorisation?
+bin-van|Do debit BINs decline more often than credit?
+bin-van|How do prepaid BINs cap out, and why?
+bin-van|Are reloadable prepaid BINs treated differently?
+bin-van|How do gift card BINs behave online?
+bin-van|What is a "secured" card BIN and is it useful?
+bin-van|How do credit BINs tolerate larger baskets?
+bin-van|Which BIN type is best for a bank run?
+bin-van|Which BIN type is best for retail?
+bin-van|How do commercial BINs behave on invoicing?
+bin-van|Why do prepaid BINs fail AVS more often?
+bin-van|How do you spot a BIN tied to a fintech programme?
+bin-van|Is a fintech BIN more or less stable than a bank BIN?
+bin-van|How do virtual card BINs behave at checkout?
+bin-van|What is a "signature" versus "world" BIN in practice?
+bin-van|Do charge card BINs force settlement differently?
+bin-van|How do you handle a BIN where the product type is vague?
+bin-van|What is the riskiest BIN type to build a workflow on?
+bin-van|Which BIN type is most forgiving for a beginner?
+bin-van|How do you compare two card types for one merchant?
+bin-van|What is a BIN list actually for?
+bin-van|How current does a BIN list need to be?
+bin-scam|How do you spot a recycled BIN list?
+bin-van|Why does a BIN list go stale so fast?
+bin-van|What is a "pull date" on a BIN list worth?
+bin-van|How do you build your own BIN list rather than buying one?
+bin-van|What is the difference between a BIN database and a checker?
+bin-van|How do you verify a BIN claim before buying a list?
+bin-van|What columns belong in a BIN sheet?
+bin-van|How do you date BIN results so they stay useful?
+bin-van|Is a paid BIN database worth it over a free one?
+bin-van|How do you tell a list is just a scrape of another list?
+bin-van|What does "updated daily" actually mean on a BIN shop?
+bin-van|How do you merge two BIN lists without duplicating?
+bin-van|When do you retire a BIN from your list?
+bin-van|How do you group BINs so the sheet stays readable?
+bin-van|Is one big list better than several small ones?
+bin-van|How do you grade a BIN list's reliability?
+bin-scam|What is a BIN list scam and how do you avoid it?
+bin-van|How often should you re-verify your own list?
+bin-van|Are free BIN checkers accurate enough to rely on?
+bin-van|What does a checker actually query?
+bin-van|Why do two checkers disagree on one BIN?
+bin-van|How do you use a checker without trusting it blindly?
+bin-van|Is a paid checker better than a free one?
+bin-van|What is a "live" BIN check versus a static lookup?
+bin-van|Can a checker tell you if a BIN is non-VBV?
+bin-van|What does a checker's "valid" result really mean?
+bin-van|How do you spot a checker that is just a local database?
+bin-van|How do you verify a checker's output on a live card?
+bin-scam|Are telegram checker bots any good?
+bin-scam|How do you avoid a checker that logs your cards?
+bin-van|What is the safest way to run a card through a checker?
+bin-van|How many checkers should you cross-reference?
+bin-van|Does a checker trigger an auth or a zero-value check?
+bin-van|What is a "zero dollar auth" and is it safe?
+bin-van|How do you compare checkers fairly?
+bin-van|Which checker fields are actually useful to you?
+bin-van|How do you log checker results so they mean something?
+bin-van|What is the biggest checker misconception?
+bin-van|How do you work out whether a BIN is non-VBV?
+bin-van|Why do some BINs skip 3DS and others do not?
+bin-van|What is a 3DS exemption and when does it fire?
+bin-van|How does the amount change whether a challenge fires?
+bin-van|Does the merchant's acquirer affect the challenge?
+bin-van|Which BIN ranges are most often non-VBV right now?
+bin-van|Are US BINs still the most non-VBV?
+bin-van|How did 3DS2 change non-VBV behaviour?
+bin-van|What is the difference between non-VBV and frictionless?
+bin-van|How do you test a BIN for 3DS without a real purchase?
+bin-van|Which banks tightened 3DS over the past year?
+bin-van|Do prepaid BINs ever go non-VBV?
+bin-van|How does device fingerprinting affect a challenge?
+bin-van|Would a fresh browser profile reduce challenges?
+bin-van|How do you keep a profile frictionless across a BIN run?
+bin-van|Why does the same BIN pass small and challenge big?
+bin-van|What is a soft versus hard decline on a non-VBV attempt?
+bin-van|How do you read the decline code when a 3DS challenge fires?
+bin-van|Can a merchant force 3DS even if the BIN would skip it?
+bin-van|Which BIN countries still run a lot of non-VBV?
+bin-van|How does AVS behave differently across BINs?
+bin-van|Why do some BINs fail a ZIP check?
+bin-van|How do you match a BIN to an address for AVS?
+bin-van|Does AVS even apply to non-US BINs?
+bin-van|What AVS codes should you recognise?
+bin-van|How do you handle an AVS mismatch that is the BIN's fault?
+bin-van|Why do prepaid BINs trip AVS checks so often?
+bin-van|How do you set up a profile so AVS passes?
+bin-van|Does the billing address have to be a real one?
+bin-van|How do you handle a BIN where the issuer country is not the card country?
+bin-van|What is the difference between AVS and CVV failure?
+bin-van|How do you test AVS without a full purchase?
+bin-van|Which merchants are most forgiving on AVS?
+bin-van|How do you handle a BIN that passes AVS but declines auth?
+bin-van|Does a BIN's issuer country change AVS rules?
+bin-van|How do you keep AVS notes so they stay useful?
+bin-van|What is a "partial AVS match" and does it matter?
+bin-van|How do you avoid AVS failures when the drop differs?
+bin-van|Does 3DS override AVS on some BINs?
+bin-van|What is the most common AVS mistake with a new BIN?
+bin-van|How do you test a BIN without triggering a challenge?
+bin-van|What is the smallest sensible test amount?
+bin-van|Why does a small test sometimes trip velocity rules?
+bin-van|How many test attempts before a BIN stops being worth it?
+bin-van|What is a soft decline versus a hard decline?
+bin-van|How do you read a decline code correctly?
+bin-van|Why does one BIN decline at one merchant and pass at another?
+bin-van|How do you space tests so velocity does not catch you?
+bin-van|What is the role of the issuer when a BIN declines?
+bin-van|How do you tell a BIN problem from a profile problem?
+bin-van|What does "insufficient funds" on a BIN actually mean?
+bin-van|How do you handle a BIN that declines then passes later?
+bin-van|What is a "do not honour" code and how do you react?
+bin-van|How do you keep a test log for a BIN batch?
+bin-van|When do you abandon a BIN as dead?
+bin-van|How do you retry a BIN without burning the whole batch?
+bin-van|What velocity limits do issuers actually apply?
+bin-van|How do you test two BINs without cross-contaminating?
+bin-van|What is the safest sequence for a fresh BIN batch?
+bin-van|What is the most costly testing mistake?
+bin-scam|Bought a BIN list on telegram and half were dead. Normal?
+bin-scam|A seller resold me a list I already had. How do you check?
+bin-scam|Are telegram BIN checker bots reliable?
+bin-scam|How do you spot a BIN list that is just a recycled scrape?
+bin-scam|A vendor guaranteed "100 percent live" BINs. What is realistic?
+bin-scam|Paid a telegram BIN seller and got blocked. Is that common?
+bin-scam|How do you verify a BIN vendor before paying?
+bin-scam|Are vouches on a BIN sales thread trustworthy?
+bin-scam|What is the duplicate-list scam and how do you catch it?
+bin-scam|Should a BIN seller offer replacements?
+bin-scam|How do you escalate a BIN list dispute when the seller ghosts?
+bin-scam|How do you tell a real BIN broker from a telegram reseller?
+bin-scam|Is a BIN list ever worth escrow?
+bin-scam|What does an honest BIN vendor do that scammers never do?
+bin-scam|How do you rebuild trust in BIN sellers after a burn?
+bin-scam|How do you avoid the fake "instantly loaded" BIN claim?
+bin-scam|Which BIN scam caught you out and what did you change?
+bin-scam|How do you price-check a BIN list without getting burnt?
+bin-scam|Do telegram BIN sellers ever beat a proper database?
+bin-scam|What is the biggest BIN vendor red flag?
+bin-van|How do you grade a BIN before you trust it?
+bin-van|How long does a non-VBV BIN stay non-VBV?
+bin-van|How do you rotate BINs without losing track?
+bin-van|What is a frictionless ratio and does it matter?
+bin-van|Which BINs are best for a digital-goods merchant?
+bin-van|Which BINs are best for a bank run?
+bin-van|How do you pick a BIN for a specific merchant?
+bin-van|How do you log BIN results across BINs and merchants?
+bin-van|What is the most overlooked detail about BIN work?
+bin-van|How do you explain BIN grading to a beginner?
+bin-van|BINs versus fullz versus dumps. What is the difference?
+bin-van|How do you use a BIN checker in a workflow safely?
+bin-van|Which BINs are the most forgiving for a beginner?
+bin-van|Which BINs still get you a frictionless checkout in 2026?
+bin-van|What did PSD2 do to European BINs?
+bin-van|How do you pick BINs for a subscription rather than a one-off?
+bin-van|How do you avoid overfitting to one good BIN?
+bin-van|What is the most common BIN myth?
+bin-van|What is a sensible low-cost BIN setup for one person?
+bin-van|If a beginner asked about BINs, what would you say first?
+
+
+
+
+
+
+fullz-van|How do you onboard a new fullz vendor safely?

@@ -9,10 +9,13 @@ use Illuminate\View\View;
 class MarketplaceAd extends Component
 {
     public ?array $ad;
+    public array $rotationOptions;
 
     public function __construct(string $placement, public string $device = 'both', public int $rotation = 0)
     {
-        $this->ad = app(MarketplaceAdService::class)->forPlacement($placement, $rotation);
+        $service = app(MarketplaceAdService::class);
+        $this->ad = $service->forPlacement($placement, $rotation);
+        $this->rotationOptions = $service->rotationOptions($placement, $rotation);
         if ($device !== 'both' && $this->ad) {
             $this->ad['mobile'] = $device === 'mobile' ? $this->ad['mobile'] : null;
             $this->ad['desktop'] = $device === 'desktop' ? $this->ad['desktop'] : null;

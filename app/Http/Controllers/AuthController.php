@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
@@ -44,6 +45,11 @@ class AuthController extends Controller
 
             return back()->withErrors(['email' => 'Invalid email or password.'])->onlyInput('email');
         }
+        if ($request->user()->signup_source === 'imported') {
+            Auth::logout();
+
+            return back()->withErrors(['email' => 'Imported archive profiles cannot sign in. Create your own account with an email address you control.'])->onlyInput('email');
+        }
         RateLimiter::clear($key);
         $request->session()->regenerate();
         $this->trackSession($request);
@@ -54,7 +60,7 @@ class AuthController extends Controller
             return redirect(app_url(ltrim($continue, '/')));
         }
 
-        return redirect(app_url($request->user()->email_verified_at ? 'dashboard' : 'resend-verification'));
+        return redirect(app_url('dashboard'));
     }
 
     public function signup(Request $request)
@@ -67,7 +73,11 @@ class AuthController extends Controller
             'password' => ['required', 'string', 'min:8', new BcryptPasswordLength, 'confirmed'],
         ]);
         $user = DB::transaction(function () use ($data) {
-            $user = User::create(['username' => $data['username'], 'email' => Str::lower($data['email']), 'password' => $data['password']]);
+            $attributes = ['username' => $data['username'], 'email' => Str::lower($data['email']), 'password' => $data['password']];
+            if (Schema::hasColumn('users', 'signup_source')) {
+                $attributes['signup_source'] = 'password';
+            }
+            $user = User::create($attributes);
             DB::table('user_profile_details')->insert(['user_id' => $user->id, 'country_code' => Str::upper($data['country_code']), 'account_status' => 'active', 'country_locked' => false, 'updated_at' => now()]);
 
             return $user;
@@ -120,7 +130,7 @@ class AuthController extends Controller
     public function forgot(Request $request)
     {
         $data = $request->validate(['email' => ['required', 'email', 'max:100']]);
-        $user = User::where('email', $data['email'])->first();
+        $user = User::where('email', $data['email'])->where('signup_source', '!=', 'imported')->first();
         if ($user) {
             $token = bin2hex(random_bytes(32));
             DB::transaction(function () use ($user, $token) {
@@ -191,6 +201,11 @@ class AuthController extends Controller
 
     public function sendVerification(User $user): bool
     {
+        if ($user->signup_source === 'imported') {
+            session()->flash('error', 'Imported archive profiles cannot receive account emails. Create an account with an email address you control.');
+
+            return false;
+        }
         if (! $user->email) {
             session()->flash('error', 'Add an email address in Settings before requesting email verification.');
 

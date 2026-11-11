@@ -31,6 +31,19 @@
     if (failure?.loginUrl) { const link = document.createElement('a'); link.href = failure.loginUrl; link.textContent = ' Continue to your account'; element.append(link); }
     element.hidden = false;
   };
+  const updateUnreadMessageBadges = count => {
+    const fullCount = Math.max(0, Math.floor(Number(count) || 0));
+    document.querySelectorAll('[data-unread-messages-link]').forEach(link => {
+      const badge = link.querySelector('[data-unread-messages-badge]');
+      if (!badge) return;
+      link.dataset.fullUnreadCount = String(fullCount);
+      badge.hidden = fullCount === 0;
+      badge.textContent = fullCount > 99 ? '99+' : (fullCount > 0 ? String(fullCount) : '');
+      if (fullCount > 0) badge.setAttribute('aria-label', `${fullCount} unread messages`);
+      else badge.removeAttribute('aria-label');
+      link.setAttribute('aria-label', fullCount > 0 ? `Messages, ${fullCount} unread` : 'Messages');
+    });
+  };
   window.Quesvi = {requestJson, showStatus, csrf};
 
   const sidebar = document.getElementById('dashboard-sidebar');
@@ -41,7 +54,7 @@
   const mobile = matchMedia('(max-width: 767px)');
   const menuEnabled = () => mobile.matches || Boolean(sidebar?.classList.contains('member-public-sidebar'));
   const publicMenu = document.querySelector('.q-public-header .q-mobile-menu');
-  const publicPhone = matchMedia('(max-width: 575.98px)');
+  const publicPhone = matchMedia('(max-width: 767px)');
   const syncPublicMenu = () => {
     if (!publicMenu) return;
     const open = publicMenu.open && publicPhone.matches;
@@ -174,15 +187,17 @@
     if (!notificationList || !Array.isArray(items)) return;
     const fragment = document.createDocumentFragment();
     items.forEach(item => {
-      const article = document.createElement('article'); article.className = 'notification-item'; article.dataset.notificationId = String(item.id);
+      const article = document.createElement('article'); article.className = 'notification-item'; article.dataset.notificationId = String(item.id); article.dataset.read = Number(item.is_read) ? 'true' : 'false';
       const icon = document.createElement('div'); icon.className = 'notification-symbol'; icon.setAttribute('aria-hidden', 'true');
-      const symbol = document.createElement('i'); symbol.className = 'bi bi-chat-left-text'; icon.append(symbol);
-      const content = document.createElement('div'), title = document.createElement('h3'), body = document.createElement('p');
-      title.textContent = item.title || ''; body.textContent = item.body || ''; content.append(title, body);
+      const symbol = document.createElement('i'); symbol.className = `bi ${item.display_icon || 'bi-bell'}`; icon.append(symbol);
+      const content = document.createElement('div'); content.className = 'notification-content';
+      const title = document.createElement('h2'), action = document.createElement('p'), body = document.createElement('p');
+      title.textContent = item.display_actor || item.title || ''; action.className = 'notification-action'; action.textContent = item.display_action || 'Community activity'; body.className = 'notification-description'; body.textContent = item.body || ''; content.append(title, action, body);
+      const footer = document.createElement('footer'); footer.className = 'notification-footer';
+      if (item.created_at_label) { const time = document.createElement('time'); time.textContent = item.created_at_label; time.dateTime = item.created_at_iso || item.created_at || ''; footer.append(time); }
       const href = item.link ? safeLink(item.link) : '';
-      if (href) { const link = document.createElement('a'); link.className = 'q-text-link'; link.href = href; link.textContent = 'View update →'; content.append(link); }
-      const time = document.createElement('time'); time.className = 'post-meta'; time.textContent = item.created_at || ''; time.dateTime = item.created_at || ''; content.append(time);
-      article.append(icon, content); fragment.append(article);
+      if (href) { const link = document.createElement('a'); link.href = href; link.append(document.createTextNode('View update ')); const arrow = document.createElement('span'); arrow.setAttribute('aria-hidden', 'true'); arrow.textContent = '→'; link.append(arrow); footer.append(link); }
+      article.append(icon, content, footer); fragment.append(article);
     });
     if (preservePosition) {
       const updates = new Map([...fragment.children].map(article => [article.dataset.notificationId, article]));
@@ -220,7 +235,9 @@
           if (!document.hidden && !notificationList.contains(document.activeElement)) renderNotifications(history.items, true);
         }
       }
-      updateBadges(Number(data.unread || 0)); if (notificationStatus) notificationStatus.hidden = true;
+      updateBadges(Number(data.unread || 0));
+      if (Number.isFinite(Number(data.unread_messages))) updateUnreadMessageBadges(Number(data.unread_messages));
+      if (notificationStatus) notificationStatus.hidden = true;
     } catch (error) {
       if ([401,403,419].includes(error.status)) notificationsExpired = true;
       showStatus(notificationStatus, error.status ? error : 'Notifications could not be refreshed. Your current updates are still displayed.');

@@ -35,7 +35,8 @@ $reset = in_array('--reset', $argv, true);
 
 $titles = [];
 foreach (['activity-specs', 'human-specs', 'hova-specs', 'seo-specs', 'cyber-specs', 'cyber2-specs', 'fullz-specs',
-    'heritage-specs', 'priority-specs', 'cardinghub-specs', 'cardingsecrets-specs', 'cardingsecrets-remaining-specs'] as $specFile) {
+    'heritage-specs', 'priority-specs', 'cardinghub-specs', 'cardingsecrets-specs', 'cardingsecrets-remaining-specs',
+    'carding2-specs'] as $specFile) {
     foreach (file($root.'/tools/data/'.$specFile.'.txt') ?: [] as $raw) {
         $line = trim($raw);
         if ($line === '' || $line[0] === '#') {
@@ -47,7 +48,7 @@ foreach (['activity-specs', 'human-specs', 'hova-specs', 'seo-specs', 'cyber-spe
 
 // The newest batch leads the feed on its own; everything above keeps the BATCH band behind it.
 $leadTitles = [];
-foreach (file($root.'/tools/data/carding2-specs.txt') ?: [] as $raw) {
+foreach (file($root.'/tools/data/carding3-specs.txt') ?: [] as $raw) {
     $line = trim($raw);
     if ($line === '' || $line[0] === '#') {
         continue;

@@ -15,7 +15,7 @@ class AdminUsersController extends Controller
     {
         $filters = $request->validate(['q' => ['nullable', 'string', 'max:120']]);
         $users = DB::table('users as u')->leftJoin('user_profile_details as p', 'p.user_id', '=', 'u.id')
-            ->select('u.id', 'u.username', 'u.email', 'u.profile_image', 'u.email_verified_at', 'u.created_at', 'p.country_code', 'p.account_status')
+            ->select('u.id', 'u.username', 'u.email', 'u.profile_image', 'u.email_verified_at', 'u.signup_source', 'u.created_at', 'p.country_code', 'p.account_status')
             ->when(! empty($filters['q']), fn ($query) => $query->where(fn ($nested) => $nested->where('u.username', 'like', '%'.$filters['q'].'%')->orWhere('u.email', 'like', '%'.$filters['q'].'%')->orWhere('u.id', $filters['q'])))
             ->orderByDesc('u.id')->paginate(25)->withQueryString();
 
@@ -24,7 +24,7 @@ class AdminUsersController extends Controller
 
     public function show(int $user)
     {
-        $user = DB::table('users as u')->leftJoin('user_profile_details as p', 'p.user_id', '=', 'u.id')->select('u.id','u.username','u.email','u.profile_image','u.email_verified_at','u.created_at','p.country_code', 'p.location', 'p.bio', 'p.account_status', 'p.country_locked', 'p.admin_note')->where('u.id', $user)->first();
+        $user = DB::table('users as u')->leftJoin('user_profile_details as p', 'p.user_id', '=', 'u.id')->select('u.id','u.username','u.email','u.profile_image','u.email_verified_at','u.signup_source','u.created_at','p.country_code', 'p.location', 'p.bio', 'p.account_status', 'p.country_locked', 'p.admin_note')->where('u.id', $user)->first();
         abort_unless($user, 404);
         $user->question_count = DB::table('questions')->where('user_id', $user->id)->count();
         $user->answer_count = DB::table('answers')->where('user_id', $user->id)->count();
@@ -92,7 +92,7 @@ class AdminUsersController extends Controller
 
     public function resendVerification(Request $request, int $user, AdminAudit $audit)
     {
-        $target=DB::table('users')->where('id',$user)->first(); abort_unless($target,404); abort_if($target->email_verified_at,422,'This email is already verified.');
+        $target=DB::table('users')->where('id',$user)->first(); abort_unless($target,404); abort_if($target->signup_source==='imported',422,'Imported profiles cannot receive account emails.'); abort_if($target->email_verified_at,422,'This email is already verified.');
         $sent=app(AuthController::class)->sendVerification(\App\Models\User::findOrFail($user));
         $audit->record((int)Auth::guard('admin')->id(),'user.verification_resent','user',$user,null,['delivery'=>$sent?'accepted':'failed']);
         return back()->with('status',$sent?'Verification email sent using the configured mail transport.':'Verification email could not be delivered; check the mail log.');

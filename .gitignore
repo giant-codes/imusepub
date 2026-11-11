@@ -7,6 +7,9 @@
 .env.*
 !.env.example
 /auth.json
+/auth/
+/state.json
+/docs/imported-user-credentials.csv
 .phpactor.json
 
 # Dependencies

@@ -42,6 +42,8 @@ return [
             'security'=>1189,
             'crypto'=>932,
             'fullz'=>234,
+            'bins'=>200,
+            'checkers'=>160,
             'cybersecurity'=>92,
         ],
     ],

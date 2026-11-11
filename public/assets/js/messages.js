@@ -26,9 +26,10 @@
     });
     search?.addEventListener('input', updateRows);
     filterButtons.forEach((button) => button.addEventListener('click', () => {
-      filter = button.dataset.messageFilter || 'all';
+      const selectedFilter = button.dataset.messageFilter || 'unread';
+      filter = filter === selectedFilter ? 'all' : selectedFilter;
       filterButtons.forEach((item) => {
-        const selected = item === button;
+        const selected = filter === item.dataset.messageFilter;
         item.classList.toggle('is-selected', selected);
         item.setAttribute('aria-pressed', selected ? 'true' : 'false');
       });

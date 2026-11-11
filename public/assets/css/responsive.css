@@ -145,7 +145,7 @@ input[type="file"]::file-selector-button { margin-right: 12px; padding: 8px 12px
 .password-fieldset legend { float: none; width: auto; padding: 0 12px 0 0; margin: 0; font-size: 1rem; font-weight: 800; }
 .password-fieldset > .field-help { margin: -4px 0 0; }
 .form-actions { display: flex; justify-content: flex-start; margin-top: 10px; }
-.notifications-card { max-width: 1000px; }
+.notifications-card { max-width: 1000px; margin-top: 8px; }
 .notification-list { display: grid; gap: 0; }
 .notification-item { display: grid; grid-template-columns: 40px minmax(0,1fr); gap: 16px; padding: 24px 0; border: 0; border-top: 1px solid var(--gp-line); border-radius: 0; background: none; min-width: 0; }
 .notification-item h3 { margin: 0 0 6px; font-size: .95rem !important; }

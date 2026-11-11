@@ -32,20 +32,20 @@
                             <form method="post" action="{{ app_url('people/'.$author->id.'/follow') }}">
                                 @csrf
                                 <input type="hidden" name="active" value="{{ $following ? 0 : 1 }}">
-                                <button class="q-profile-action q-profile-follow" type="submit" aria-pressed="{{ $following ? 'true' : 'false' }}">{{ $following ? 'Following' : 'Follow' }}</button>
+                                <button class="q-profile-action q-profile-follow" type="submit" aria-pressed="{{ $following ? 'true' : 'false' }}"><span>{{ $following ? 'Following' : 'Follow' }}</span></button>
                             </form>
                             <form method="post" action="{{ app_url('messages/start') }}">
                                 @csrf
                                 <input type="hidden" name="user_id" value="{{ $author->id }}">
-                                <button class="q-profile-action q-profile-message" type="submit"><i class="bi bi-chat-dots" aria-hidden="true"></i> Message</button>
+                                <button class="q-profile-action q-profile-message" type="submit"><i class="bi bi-chat-dots" aria-hidden="true"></i><span>Message</span></button>
                             </form>
                         </div>
                     @elseif(!($isOwnProfile ?? false))
                         @php($messageContinue = '/messages/start?user_id='.$author->id)
                         @php($profileContinue = '/people/'.$author->id)
                         <div class="q-profile-actions">
-                            <a class="q-profile-action q-profile-follow" href="{{ app_url('login?continue='.rawurlencode($profileContinue)) }}">Follow</a>
-                            <a class="q-profile-action q-profile-message" href="{{ app_url('login?continue='.rawurlencode($messageContinue)) }}"><i class="bi bi-chat-dots" aria-hidden="true"></i> Message</a>
+                            <a class="q-profile-action q-profile-follow" href="{{ app_url('login?continue='.rawurlencode($profileContinue)) }}"><span>Follow</span></a>
+                            <a class="q-profile-action q-profile-message" href="{{ app_url('login?continue='.rawurlencode($messageContinue)) }}"><i class="bi bi-chat-dots" aria-hidden="true"></i><span>Message</span></a>
                         </div>
                     @endif
                 </div>

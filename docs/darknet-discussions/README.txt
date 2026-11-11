@@ -613,3 +613,51 @@ EMPTY THREADS AND MISSING ANSWER LIKES (tools/ensure-thread-answers.php)
 
   The prod runner for this is deploy/eta-prod-run.sh, which does the whole order in one pass.
 
+SERIES 14 - "carding3-specs" (400 discussions, mode g) - fullz and binz, the two search workhorses
+
+  Aim:      two focused 200 thread clusters on the terms outside search actually uses, FULLZ and BINZ.
+            Every cluster is 176 plain plus 24 scam toned threads, so a quarter of each reads like
+            members comparing notes about a telegram seller (deposit exits, recycled sheets, bought
+            vouches, shilled reviews) while the rest explains the field end to end: what a fullz is and
+            which fields matter, grading and freshness, record specifics, country markets, vendors,
+            drops and banks, retail matching, legality and opsec; for binz, what a BIN is and how to
+            read one, card types, lists and databases, checkers, non vbv behaviour by BIN, AVS, testing
+            and velocity, scam toned supply, and grading and rotation.
+  Inputs:   tools/data/carding3-questions.txt   authored list, one `<track>-<tone>|question` row per thread
+            tools/data/carding3-specs.txt        build output (slug|title|question|topics|product|subject|X,Y|mode)
+  Tools:    tools/build-carding3-specs.php       questions -> specs, warns on a repeat or a cross-batch clash
+            tools/generate-carding3-discussions.php   specs -> unit-cdx3-*.txt (deterministic)
+  Voice:    tools/data/carding-voice.php + tools/data/carding2-voice.php + tools/data/carding3-voice.php
+            (this overlay: fullzq3, binz3, scamz3 angles plus vouchz3/disputez3 replies and fresh
+            support/tip/caveat pools). Answers stay on their own track.
+  Coverage: 400 threads, 200 per track, tracks fullz (topics fullz,identity) and bin (topics bins,checkers).
+            347 dated 10 November 2026 and 53 dated 11 November 2026, answers and replies inside the
+            question's own day, question body carrying a first-person lead, a context line and a closing
+            line so it reads as typed rather than generated.
+  Stats:    measured 7,969 answers and 159,140 replies, 16-24 answers per thread, 5-9 lines per answer,
+            14-26 replies per answer, answer likes 168-2947, roughly a third of the authors freshly
+            minted, and 277 answer plus 9,703 reply mentions of https://cardexmarket.shop/ so the shop is
+            promoted from inside the threads while the scam toned quarter carries the complaint register.
+  Question likes: floored by the default run, so a same-day carding thread reads 427-1037. Use plain
+            php tools/backfill-zero-question-likes.php. Replies get 37-578 from
+            php tools/backfill-zero-comment-likes.php.
+            The batch leads the landing feed: promote-activity-batch.php now sets carding3 to
+            HubPriority::PRIORITY and moves carding2 into the BATCH band behind it. config/quesvi.php
+            feed.lead_topics gained 'bins' => 200 and 'checkers' => 160 so bin threads are on-brand and
+            cannot fall behind the archive.
+  Verify score: seed-verify-scores.php now also treats every title authored in a carding spec file as a
+            method, so the whole carding family (including this batch) sits at 8.5-9.5 rather than 6-9.
+  POST-IMPORT ORDER (after tools/import-darknet-discussions.php "unit-cdx3-*.txt"):
+    1. php tools/backfill-question-slugs.php
+    2. php tools/backfill-zero-question-likes.php
+    3. php tools/backfill-zero-comment-likes.php      reply floor follows the new parents
+    4. php tools/seed-hub-priority.php
+    5. php tools/promote-activity-batch.php           run AFTER step 4
+    6. php tools/seed-verify-scores.php               confirm score floor
+    7. php artisan seo:rank-backfill, php artisan seo:sanitize-replies, php artisan seo:sitemaps
+    8. php tools/materialise-imported-users.php
+    9. php artisan cache:forget pages.footer.stats feed.hero.stats pages.about.counts
+  Deployment: docs/darknet-discussions/ is git-ignored, so the server regenerates the units from the
+            committed tools/data/carding3-questions.txt + carding3-voice.php via deploy/cdx3-prod-run.sh.
+
+

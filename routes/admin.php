@@ -37,6 +37,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('reports', [AdminOperationsController::class, 'contentReports'])->name('reports.index');
         Route::post('reports/{report}/resolve', [AdminOperationsController::class, 'resolveContentReport'])->whereNumber('report')->name('reports.resolve');
         Route::get('messages', [AdminOperationsController::class, 'messages'])->name('messages.index');
+        Route::get('messages/unread-count', [AdminOperationsController::class, 'unreadMessageCount'])->name('messages.unread-count');
         Route::get('messages/{conversation}', [AdminOperationsController::class, 'showConversation'])->whereNumber('conversation')->name('messages.show');
         Route::post('messages/{conversation}/reply', [AdminOperationsController::class, 'reply'])->whereNumber('conversation')->name('messages.reply');
         Route::post('message-reports/{report}/resolve', [AdminOperationsController::class, 'resolveReport'])->whereNumber('report')->name('messages.report.resolve');

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\AdminAudit;
+use App\Services\AdminUnreadMessageCount;
 use App\Services\SupportConversationMailer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -67,6 +68,12 @@ class AdminOperationsController extends Controller
         $hasMoreConversations = $offset + $rows->count() < $totalRows;
         $reports = DB::table('message_reports as r')->join('private_messages as m', 'm.id', '=', 'r.message_id')->leftJoin('users as u', 'u.id', '=', 'r.reporter_id')->select('r.*', 'm.body', 'u.username as reporter')->where('r.state', 'open')->orderByDesc('r.id')->paginate(20, ['*'], 'reports_page');
         return view('admin.messages', compact('rows', 'reports', 'hasMoreConversations', 'pageNumber'));
+    }
+
+    public function unreadMessageCount(AdminUnreadMessageCount $unreadMessages)
+    {
+        return response()->json(['count' => $unreadMessages->count()])
+            ->header('Cache-Control', 'no-store, private');
     }
 
     public function showConversation(int $conversation)

@@ -1,0 +1,97 @@
+/* Notifications history page. Keep this treatment isolated from other dashboard cards. */
+body.dashboard-page:not(:has(.q-landing)):has(.notifications-page) .dq-matrix { opacity:.7; }
+body.dashboard-page .notifications-page { width:min(100%,980px); margin:0 auto; padding:8px 18px 52px; color:#f4f8f6; font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; }
+body.dashboard-page .notifications-page :is(h1,h2,p,a,time,span) { font-family:inherit; }
+.notifications-intro { display:flex; align-items:center; gap:15px; margin:0 0 20px; }
+.notifications-intro > i { flex:0 0 auto; color:#00e6a0; font-size:32px; line-height:1; }
+.notifications-intro h1 { margin:0; color:#f5f8f6; font-size:clamp(24px,2.8vw,32px); font-weight:760; letter-spacing:-.035em; line-height:1.12; }
+.notifications-intro p { margin:12px 0 0; color:#c3ccc7; font-size:clamp(16px,2.2vw,21px); line-height:1.4; }
+.notifications-page .q-notification-toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 20px; }
+.notifications-page .q-notification-toolbar p { margin:0; color:#c3ccc7; font-size:16px; }
+.q-notification-total { display:inline-flex; min-height:30px; align-items:center; padding:3px 12px; border:1px solid rgba(0,230,160,.55); border-radius:999px; background:rgba(0,230,160,.1); color:#00e6a0; font-size:14px; font-weight:700; white-space:nowrap; }
+.notifications-page .notification-list { display:grid; gap:14px; }
+body.dashboard-page:not(:has(.q-landing)) .notifications-page .notification-item { display:grid; grid-template-columns:46px minmax(0,1fr); align-items:start; gap:10px 14px; min-width:0; margin:0; padding:18px; border:1px solid rgba(99,151,126,.42); border-radius:19px; background:linear-gradient(145deg,rgba(8,24,17,.94),rgba(4,14,10,.96)); color:#f3f7f5; box-shadow:0 8px 24px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.025); }
+body.dashboard-page:not(:has(.q-landing)) .notifications-page .notification-item[data-read="false"] { border-color:rgba(99,151,126,.55); box-shadow:inset 3px 0 rgba(0,230,160,.38),0 8px 24px rgba(0,0,0,.2); }
+body.dashboard-page:not(:has(.q-landing)) .notifications-page .notification-symbol { display:grid; width:40px; height:40px; place-items:center; border:1px solid rgba(0,230,160,.42); border-radius:11px; background:rgba(0,230,160,.08); color:#00e6a0; }
+.notifications-page .notification-symbol i { font-size:24px; }
+.notifications-page .notification-content { min-width:0; }
+body.dashboard-page:not(:has(.q-landing)) .notifications-page .notification-content h2 { margin:0 0 2px; overflow-wrap:anywhere; color:#f5f8f6; font-size:clamp(19px,2.8vw,27px); font-weight:750; letter-spacing:-.02em; line-height:1.25; }
+body.dashboard-page:not(:has(.q-landing)) .notifications-page .notification-content .notification-action { margin:0; color:#f0f4f2; font-size:clamp(16px,2.2vw,21px); line-height:1.35; }
+body.dashboard-page:not(:has(.q-landing)) .notifications-page .notification-content .notification-description { margin:10px 0 0; color:#aab6b0; font-size:clamp(14px,1.8vw,17px); line-height:1.5; overflow-wrap:anywhere; }
+.notifications-page .notification-footer { grid-column:1 / -1; display:flex; align-items:center; justify-content:space-between; gap:12px; min-width:0; margin-top:8px; padding-top:13px; border-top:1px solid rgba(151,177,163,.3); }
+body.dashboard-page .notifications-page .notification-footer time { color:#b7c1bc; font-size:15px; line-height:1.35; }
+body.dashboard-page:not(:has(.q-landing)) .notifications-page .notification-footer a { display:inline-flex; flex:0 0 auto; align-items:center; gap:6px; color:#00e6a0; font-size:16px; font-weight:700; text-decoration:none; white-space:nowrap; }
+body.dashboard-page:not(:has(.q-landing)) .notifications-page .notification-footer a:hover { color:#62ffca; text-decoration:underline; }
+.notifications-page :is(.notification-footer a,.q-text-link):focus-visible { outline:2px solid #00e6a0; outline-offset:4px; border-radius:4px; }
+.notifications-empty { display:grid; justify-items:center; gap:7px; padding:42px 18px; border:1px solid rgba(99,151,126,.38); border-radius:19px; background:rgba(8,24,17,.8); color:#b7c1bc; text-align:center; }
+.notifications-empty[hidden] { display:none; }
+.notifications-empty > i { color:#00e6a0; font-size:32px; }
+.notifications-empty h2 { margin:0; color:#f5f8f6; font-size:20px; }
+.notifications-empty p { margin:0; color:#b7c1bc; }
+.notifications-page .q-pagination { display:flex; justify-content:center; margin:30px 0 0; }
+.notifications-page .q-pagination > p { display:none; }
+.notifications-page .q-pagination-links { gap:9px; }
+.notifications-page .q-pagination-links > :first-child,
+.notifications-page .q-pagination-links > :last-child { width:46px; min-width:46px; height:46px; padding:0; overflow:hidden; font-size:0; }
+.notifications-page .q-pagination-links > :first-child i,
+.notifications-page .q-pagination-links > :last-child i { font-size:18px; }
+.notifications-page .q-pagination-links > :is(:first-child,:last-child) span { font-size:0; }
+body.dashboard-page:not(:has(.q-landing)) .notifications-page .q-pagination-links > a,
+.notifications-page .q-pagination-links > [aria-current="page"],
+.notifications-page .q-pagination-links > [aria-disabled="true"] { display:inline-flex; min-width:46px; height:46px; align-items:center; justify-content:center; padding:0 13px; border:1px solid rgba(99,151,126,.45); border-radius:13px; background:rgba(8,24,17,.86); color:#d2dbd6; font-size:16px; text-decoration:none; }
+body.dashboard-page:not(:has(.q-landing)) .notifications-page .q-pagination-links > [aria-current="page"] { border-color:#00e6a0; background:#00d99a; color:#00160d; font-weight:800; }
+.notifications-page .q-pagination-links > [aria-disabled="true"] { opacity:.55; }
+@media (max-width:640px) {
+  body.dashboard-page .notifications-page { padding:6px 16px 38px; }
+  .notifications-intro { align-items:flex-start; gap:12px; margin-bottom:20px; }
+  .notifications-intro > i { margin-top:2px; font-size:24px; }
+  .notifications-intro h1 { font-size:24px; }
+  .notifications-intro p { margin-top:7px; font-size:16px; }
+  .notifications-page .q-notification-toolbar { margin-bottom:15px; }
+  .q-notification-total { min-height:27px; padding:2px 10px; font-size:12px; }
+  .notifications-page .q-notification-toolbar p { font-size:13px; }
+  .notifications-page .notification-list { gap:12px; }
+  body.dashboard-page:not(:has(.q-landing)) .notifications-page .notification-item { grid-template-columns:32px minmax(0,1fr); gap:9px 10px; padding:14px; border-radius:17px; }
+  body.dashboard-page:not(:has(.q-landing)) .notifications-page .notification-symbol { width:30px; height:30px; border-radius:8px; }
+  .notifications-page .notification-symbol i { font-size:19px; }
+  .notifications-page .notification-content h2 { font-size:18px; }
+  .notifications-page .notification-content .notification-action { font-size:15px; }
+  .notifications-page .notification-content .notification-description { margin-top:7px; font-size:14px; }
+  .notifications-page .notification-footer { flex-wrap:wrap; gap:8px 12px; margin-top:5px; padding-top:10px; }
+  .notifications-page .notification-footer time { font-size:12px; }
+  body.dashboard-page:not(:has(.q-landing)) .notifications-page .notification-footer a { font-size:13px; }
+  .notifications-page .q-pagination { margin-top:23px; }
+  .notifications-page .q-pagination-links { gap:5px; }
+  .notifications-page .q-pagination-links > :first-child,
+  .notifications-page .q-pagination-links > :last-child,
+  .notifications-page .q-pagination-links > a,
+  .notifications-page .q-pagination-links > [aria-current="page"],
+  .notifications-page .q-pagination-links > [aria-disabled="true"] { min-width:38px; width:38px; height:40px; padding:0; border-radius:11px; }
+  .notifications-page .q-pagination-links > :first-child i,
+  .notifications-page .q-pagination-links > :last-child i { font-size:16px; }
+}
+
+@media (prefers-color-scheme:light) {
+  html:has(body.dashboard-page:not(:has(.q-landing)):has(.notifications-page)) { color-scheme:light; background:#f1f6f3 !important; }
+  body.dashboard-page:not(:has(.q-landing)):has(.notifications-page) { color-scheme:light; background:#f1f6f3 !important; color:#17251e; }
+  body.dashboard-page:not(:has(.q-landing)):has(.notifications-page) .dq-matrix { opacity:.7; }
+  body.dashboard-page .notifications-page { color:#17251e; }
+  .notifications-intro h1,.notifications-empty h2 { color:#15221b; }
+  body.dashboard-page:not(:has(.q-landing)) .notifications-page .notification-content h2 { color:#15221b; }
+  .notifications-intro p,.notifications-page .q-notification-toolbar p { color:#51645a; }
+  body.dashboard-page:not(:has(.q-landing)) .notifications-page .notification-item { border-color:rgba(27,90,61,.22); background:linear-gradient(145deg,#fff,#f6fbf8); color:#17251e; box-shadow:0 8px 24px rgba(22,59,39,.07); }
+  body.dashboard-page:not(:has(.q-landing)) .notifications-page .notification-item[data-read="false"] { border-color:rgba(27,130,82,.34); box-shadow:inset 3px 0 rgba(0,147,89,.35),0 8px 24px rgba(22,59,39,.07); }
+  body.dashboard-page:not(:has(.q-landing)) .notifications-page .notification-symbol { border-color:rgba(0,130,83,.2); background:#e6f7ef; color:#008653; }
+  body.dashboard-page:not(:has(.q-landing)) .notifications-page .notification-content .notification-action { color:#263b30; }
+  body.dashboard-page:not(:has(.q-landing)) .notifications-page .notification-content .notification-description,
+  body.dashboard-page .notifications-page .notification-footer time,
+  .notifications-empty,.notifications-empty p { color:#5b6b62; }
+  .notifications-page .notification-footer { border-color:rgba(27,90,61,.18); }
+  body.dashboard-page:not(:has(.q-landing)) .notifications-page .notification-footer a { color:#00734a; }
+  .notifications-empty { border-color:rgba(27,90,61,.22); background:#f6fbf8; }
+  .notifications-empty > i,body.dashboard-page .notifications-page .notification-footer a { color:#008653; }
+  body.dashboard-page:not(:has(.q-landing)) .notifications-page .q-pagination-links > a,
+  .notifications-page .q-pagination-links > [aria-current="page"],
+  .notifications-page .q-pagination-links > [aria-disabled="true"] { border-color:rgba(27,90,61,.25); background:#fff; color:#30483a; }
+  body.dashboard-page:not(:has(.q-landing)) .notifications-page .q-pagination-links > [aria-current="page"] { border-color:#008653; background:#00d99a; color:#00160d; }
+}

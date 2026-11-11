@@ -54,7 +54,7 @@ class DashboardPresentationTest extends TestCase
         $ids = $this->notifications(65);
         $otherId = DB::table('notifications')->insertGetId(['user_id' => $this->other->id, 'title' => 'OTHER RECIPIENT CANARY', 'body' => 'Other user', 'is_read' => 0, 'created_at' => now()]);
         $this->login();
-        $response = $this->get('/notifications?page=3')->assertOk()->assertSee('History fixture 1')->assertDontSee('History fixture 65')->assertDontSee('OTHER RECIPIENT CANARY')->assertSee('Notification history');
+        $response = $this->get('/notifications?page=3')->assertOk()->assertSee('History fixture 35')->assertDontSee('History fixture 65')->assertDontSee('OTHER RECIPIENT CANARY')->assertSee('Notification history');
         $this->assertStringContainsString('no-store', $response->headers->get('Cache-Control'));
         $this->assertStringContainsString('private', $response->headers->get('Cache-Control'));
         $this->assertSame(15, DB::table('notifications')->whereIn('id', $ids)->where('is_read', 1)->count());
@@ -67,10 +67,38 @@ class DashboardPresentationTest extends TestCase
     {
         $this->notifications(65); $this->login();
         $this->getJson('/notifications_poll')->assertOk()->assertJsonCount(50, 'items')->assertJsonPath('has_more', true)->assertJsonPath('next_page', 3);
-        $this->getJson('/notifications_poll?page=2')->assertOk()->assertJsonCount(25, 'items')->assertJsonPath('next_page', 3);
-        $this->getJson('/notifications_poll?page=3')->assertOk()->assertJsonCount(15, 'items')->assertJsonPath('next_page', null);
+        $this->getJson('/notifications_poll?page=2')->assertOk()->assertJsonCount(15, 'items')->assertJsonPath('next_page', 3);
+        $this->getJson('/notifications_poll?page=3')->assertOk()->assertJsonCount(15, 'items')->assertJsonPath('next_page', 4);
+        $this->getJson('/notifications_poll?page=5')->assertOk()->assertJsonCount(5, 'items')->assertJsonPath('next_page', null);
         $this->getJson('/notifications_poll?summary=1')->assertOk()->assertJsonCount(0, 'items')->assertJsonPath('unread', 65);
         $this->assertSame(65, DB::table('notifications')->where('user_id', $this->member->id)->where('is_read', 0)->count());
+    }
+
+    public function test_notification_history_uses_fifteen_rows_and_real_pagination_totals(): void
+    {
+        $this->notifications(110); $this->login();
+        $pageOne = $this->get('/notifications?page=1')->assertOk()->assertSee('110 updates')->assertDontSee('Page 1 of 8');
+        $this->assertSame(15, substr_count($pageOne->getContent(), 'class="notification-item"'));
+        $pageTwo = $this->get('/notifications?page=2')->assertOk()->assertDontSee('Page 2 of 8')->assertSee('History fixture 95');
+        $this->assertSame(15, substr_count($pageTwo->getContent(), 'class="notification-item"'));
+        $lastPage = $this->get('/notifications?page=8')->assertOk()->assertDontSee('Page 8 of 8')->assertSee('History fixture 1')->assertDontSee('History fixture 6');
+        $this->assertSame(5, substr_count($lastPage->getContent(), 'class="notification-item"'));
+    }
+
+    public function test_notification_history_handles_empty_fifteen_and_sixteen_records(): void
+    {
+        $this->login();
+        $this->get('/notifications')->assertOk()->assertSee('No notifications yet.')->assertSee('0 updates')->assertDontSee('Page 1 of 0');
+
+        $this->notifications(15);
+        $exactPage = $this->get('/notifications?page=1')->assertOk()->assertSee('15 updates')->assertDontSee('Page 1 of 1');
+        $this->assertSame(15, substr_count($exactPage->getContent(), 'class="notification-item"'));
+
+        $this->notifications(1);
+        $firstPage = $this->get('/notifications?page=1')->assertOk()->assertSee('16 updates')->assertDontSee('Page 1 of 2');
+        $this->assertSame(15, substr_count($firstPage->getContent(), 'class="notification-item"'));
+        $lastPage = $this->get('/notifications?page=2')->assertOk()->assertDontSee('Page 2 of 2');
+        $this->assertSame(1, substr_count($lastPage->getContent(), 'class="notification-item"'));
     }
 
     public function test_notifications_redact_hidden_targets_in_history_and_poll(): void

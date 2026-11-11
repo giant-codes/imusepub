@@ -16,7 +16,8 @@ declare(strict_types=1);
  *
  * A "carding method" is the site's own definition: HubPriority::METHOD / HOW_TO_CARD titles
  * ("how do you card ...", "... carding method", "cc to btc") plus anything whose title says
- * "method".
+ * "method", plus every title authored in a carding batch spec file (tools/data/carding*-specs.txt,
+ * cardex-specs.txt, fullz-specs.txt).
  *
  * Raise-only, so a reader's +0.5 click is never overwritten, and deterministic per id, so a rerun
  * is a no-op. Chunked by id.
@@ -61,8 +62,21 @@ $general = static function (int $id): float {
 $method = static fn (int $id): float => 8.5 + ((crc32('vsm'.$id) % 3) * 0.5);
 
 /** The site's own definition of a carding-method thread, plus any title that says "method". */
+$methodTitles = [];
+foreach (['carding-specs', 'carding2-specs', 'carding3-specs', 'cardex-specs', 'cardinghub-specs',
+    'cardingsecrets-specs', 'cardingsecrets-remaining-specs', 'fullz-specs'] as $specFile) {
+    foreach (file(__DIR__.'/data/'.$specFile.'.txt') ?: [] as $raw) {
+        $line = trim($raw);
+        if ($line === '' || $line[0] === '#') {
+            continue;
+        }
+        $methodTitles[explode('|', $line)[1]] = true;
+    }
+}
+
 $isMethod = static fn (?string $title): bool => HubPriority::forTitle($title) >= HubPriority::METHOD
-    || stripos((string) $title, 'method') !== false;
+    || stripos((string) $title, 'method') !== false
+    || isset($methodTitles[trim((string) $title)]);
 
 $corroborated = 0;
 $generalRaised = 0;

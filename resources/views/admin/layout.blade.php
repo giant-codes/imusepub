@@ -8,12 +8,18 @@
     <link rel="stylesheet" href="{{ app_url('assets/vendor/bootstrap-icons/bootstrap-icons.css') }}">
     <link rel="stylesheet" href="{{ app_url('assets/css/dark-quora.css?v='.filemtime(public_path('assets/css/dark-quora.css'))) }}">
     <link rel="stylesheet" href="{{ app_url('assets/css/admin.css?v='.filemtime(public_path('assets/css/admin.css'))) }}">
+    <link rel="stylesheet" href="{{ app_url('assets/css/header-messages.css?v='.filemtime(public_path('assets/css/header-messages.css')).'-'.filesize(public_path('assets/css/header-messages.css'))) }}">
     @stack('head')
 </head>
 <body class="q-admin-body">
 @include('components.matrix-background')
+@php($adminUnreadMessages = app(\App\Services\AdminUnreadMessageCount::class)->count())
 <header class="q-admin-top dashboard-topbar member-dashboard-topbar">
     <a href="{{ app_url('admin') }}" class="q-admin-brand member-topbar-brand q-brand-link" aria-label="Dark Quora admin home">@include('layouts._brand')<span class="q-admin-brand-badge">ADMIN</span></a>
+    <a class="member-topbar-messages" href="{{ app_url('admin/messages') }}" aria-label="Admin messages{{ $adminUnreadMessages > 0 ? ', '.$adminUnreadMessages.' awaiting a reply' : '' }}" data-admin-unread-messages data-unread-url="{{ app_url('admin/messages/unread-count') }}" data-full-unread-count="{{ $adminUnreadMessages }}">
+        <img class="messages-icon-image" src="{{ app_url('assets/img/messages-icon.webp') }}" alt="" aria-hidden="true" width="57" height="38" decoding="async">
+        <span class="header-message-badge" data-unread-messages-badge @if($adminUnreadMessages < 1) hidden @endif @if($adminUnreadMessages > 0) aria-label="{{ $adminUnreadMessages }} conversations awaiting a reply" @endif>{{ $adminUnreadMessages > 99 ? '99+' : ($adminUnreadMessages > 0 ? $adminUnreadMessages : '') }}</span>
+    </a>
 </header>
 <div class="q-admin-shell">
     <aside class="q-admin-sidebar dashboard-sidebar member-dashboard-sidebar" aria-label="Dark Quora admin navigation">
@@ -45,6 +51,7 @@
 </div>
 <script src="{{ app_url('assets/js/dark-quora.js?v='.filemtime(public_path('assets/js/dark-quora.js'))) }}" defer></script>
 <script src="{{ app_url('assets/js/instant-navigation.js?v='.filemtime(public_path('assets/js/instant-navigation.js'))) }}" defer></script>
+<script src="{{ app_url('assets/js/admin-header-messages.js?v='.filemtime(public_path('assets/js/admin-header-messages.js'))) }}" defer></script>
 @stack('scripts')
 </body>
 </html>

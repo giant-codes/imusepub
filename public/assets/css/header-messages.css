@@ -1,0 +1,184 @@
+/* Header messages shortcut shared by public and authenticated shells. */
+.q-header-messages,
+.member-topbar-messages {
+  position: relative;
+  display: grid;
+  flex: 0 0 44px;
+  place-items: center;
+  box-sizing: border-box;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  border: 1px solid rgba(53, 245, 138, .34);
+  border-radius: 13px;
+  background: #000;
+  color: var(--dq-green, #16e68a);
+  text-decoration: none;
+  transition: border-color .16s ease, background-color .16s ease, color .16s ease;
+}
+.q-header-messages:hover,
+.member-topbar-messages:hover { border-color: var(--dq-green, #16e68a); background: rgba(10, 90, 49, .16); color: var(--dq-green, #16e68a); }
+.q-header-messages:focus-visible,
+.member-topbar-messages:focus-visible,
+.member-topbar-menu-toggle:focus-visible,
+.q-public-header .q-mobile-menu > summary:focus-visible { outline: 2px solid var(--dq-green, #16e68a); outline-offset: 3px; }
+.messages-icon-image { display: block; width: 38px; height: 38px; object-fit: cover; object-position: center; }
+.header-message-badge {
+  position: absolute;
+  z-index: 2;
+  top: -7px;
+  right: -7px;
+  display: grid;
+  place-items: center;
+  min-width: 23px;
+  height: 23px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border: 2px solid var(--q-solid, #000);
+  border-radius: 999px;
+  background: #ed3037;
+  color: #fff;
+  font: 700 12px/1 var(--font-ui, Arial, sans-serif);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.header-message-badge[hidden] { display: none !important; }
+@keyframes header-message-badge-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.header-message-badge:not([hidden]) { animation: header-message-badge-blink 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .header-message-badge:not([hidden]) { animation: none; }
+}
+
+@media (min-width: 768px) {
+  .q-public-header .q-header-inner { gap: clamp(8px, 1.25vw, 18px); }
+  .q-public-header .q-header-inner > .q-brand-link { flex: 0 1 auto; min-width: 0; }
+  .q-public-header .q-header-search {
+    display: flex;
+    flex: 1 1 320px;
+    align-items: center;
+    gap: 10px;
+    width: auto;
+    min-width: 120px;
+    max-width: none;
+    height: 42px;
+    margin: 0;
+    padding: 0 13px;
+    border: 1px solid var(--q-line-strong);
+    border-radius: 13px;
+    background: var(--q-input);
+    color: var(--q-secondary);
+  }
+  .q-public-header .q-header-search input { flex: 1 1 auto; min-width: 0; width: 100%; border: 0; outline: 0; background: transparent; color: var(--q-text); font: 12px var(--font-ui, sans-serif); }
+  .q-public-header .q-header-search input::placeholder { color: var(--q-muted); }
+  .q-public-header .q-header-actions { gap: clamp(7px, 1vw, 12px); margin-left: 0; }
+  .q-public-header .q-header-messages-desktop { flex: 0 0 42px; width: 42px; min-width: 42px; height: 42px; }
+  .q-public-header .q-mobile-menu { display: none; }
+}
+
+/* Tablet portrait has a compact brand/search; landscape restores a wider search. */
+@media (min-width: 768px) and (max-width: 899px) {
+  .q-public-header .q-brand-logo { max-width: 180px; height: 34px; }
+  .q-public-header .q-header-search { flex-basis: 160px; max-width: none; }
+  .q-public-header .q-header-actions { gap: 6px; }
+  .q-public-header .q-login-link,
+  .q-public-header .q-account-link,
+  .q-public-header .q-signup-link { display: none !important; }
+  .q-public-header .q-ask-link { min-height: 40px; padding-inline: 11px; }
+  .q-public-header .q-ask-desktop { display: none; }
+  .q-public-header .q-ask-mobile { display: inline; }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .q-public-header .q-brand-logo { max-width: 220px; }
+  .q-public-header .q-header-search { flex-basis: 240px; max-width: none; }
+}
+
+/* Desktop and tablet: search is followed by Messages, then the existing controls. */
+@media (min-width: 768px) {
+  body.member-topbar-page .dashboard-topbar {
+    grid-template-columns: minmax(165px, 250px) minmax(0, 1fr) auto !important;
+    gap: clamp(8px, 1.25vw, 18px) !important;
+    padding-inline: clamp(10px, 2.3vw, 35px) !important;
+  }
+  body.member-topbar-page .member-topbar-brand { grid-column: 1; }
+  body.member-topbar-page .member-topbar-search { grid-column: 2; justify-self: stretch; max-width: none; min-width: 0; }
+  body.member-topbar-page .member-topbar-actions { grid-column: 3; justify-self: end; gap: 9px; transform: none !important; }
+  body.member-topbar-page .member-topbar-messages { width: 42px; min-width: 42px; height: 42px; }
+  body.member-topbar-page .member-topbar-menu-toggle { display: none !important; }
+}
+
+@media (min-width: 768px) and (max-width: 1000px) {
+  body.member-topbar-page .dashboard-topbar { grid-template-columns: minmax(145px, 24vw) minmax(0, 1fr) auto !important; gap: 8px !important; }
+  body.member-topbar-page .member-topbar-search { max-width: none; height: 36px; padding-inline: 9px; }
+  body.member-topbar-page .member-topbar-messages { width: 40px; min-width: 40px; height: 40px; }
+  body.member-topbar-page .member-topbar-actions { gap: 6px; }
+}
+
+/* Phones: one visible shortcut, immediately before the hamburger. */
+@media (max-width: 767px) {
+  body.member-topbar-page .dashboard-topbar { grid-template-columns: minmax(0, 1fr) auto !important; align-items: center !important; gap: 8px !important; overflow: visible; }
+  body.member-topbar-page .member-topbar-brand { align-self: center; transform: none !important; }
+  body.member-topbar-page .member-topbar-actions { grid-column: 2; display: flex; align-items: center; align-self: center; gap: 8px; transform: none !important; }
+  body.member-topbar-page .member-topbar-messages,
+  body.member-topbar-page .member-topbar-menu-toggle,
+  body.q-admin-body .member-topbar-messages { flex: 0 0 36px; width: 36px !important; min-width: 36px; height: 36px !important; border: 1px solid rgba(53, 245, 138, .34) !important; border-radius: 11px !important; background: #000 !important; color: var(--dq-green, #16e68a) !important; transform: none !important; }
+  body.member-topbar-page .member-topbar-messages .messages-icon-image,
+  body.q-admin-body .member-topbar-messages .messages-icon-image { width: 32px; height: 32px; }
+  body.member-topbar-page .member-topbar-menu-toggle { display: grid !important; place-items: center; padding: 0 !important; }
+  body.member-topbar-page .member-topbar-menu-toggle > i { font-size: 20px; line-height: 1; }
+  body.member-topbar-page .member-topbar-brand .q-brand .q-brand-logo { max-width: min(210px, calc(100vw - 130px)); }
+  body.member-topbar-page .header-message-badge { border-color: #000; }
+  .q-header-messages-desktop { display: none !important; }
+  .q-header-messages-mobile { display: grid !important; }
+  .q-public-header .q-header-inner { gap: 8px; overflow: visible; }
+  .q-public-header .q-header-inner > .q-brand-link { min-width: 0; flex: 1 1 auto; }
+  .q-public-header .q-header-search { display: none !important; }
+  .q-public-header .q-header-actions { flex: 0 0 auto; gap: 7px; }
+  .q-public-header .q-header-actions .q-account-link,
+  .q-public-header .q-header-actions .q-login-link,
+  .q-public-header .q-header-actions .q-signup-link { display: none !important; }
+  .q-public-header .q-header-actions .q-ask-link { min-width: 42px; min-height: 42px; padding: 7px 10px; }
+  .q-public-header .q-header-actions .q-mobile-menu { margin-left: 0; }
+  .q-public-header .q-header-actions .q-mobile-menu { display: block; }
+  .q-public-header .header-message-badge { border-color: var(--q-solid, #000); }
+  .q-public-header .q-header-actions .q-mobile-menu > summary { display: grid; place-items: center; box-sizing: border-box; width: 44px; min-width: 44px; height: 44px; min-height: 44px; border: 1px solid rgba(53, 245, 138, .34); border-radius: 13px; background: var(--q-solid, #000); color: var(--dq-green, #16e68a); }
+}
+
+@media (max-width: 767px) {
+  body.q-public-body .q-public-header {
+    display:flex; align-items:center; box-sizing:border-box; height:44px !important; min-height:44px !important; padding-block:0 !important;
+  }
+  body.q-public-body .q-public-header .q-header-inner {
+    align-items:center; height:44px; min-height:44px; box-sizing:border-box; padding-block:0 !important;
+  }
+  body.q-public-body .q-public-header .q-brand-logo {
+    height:32px !important; max-height:32px; width:auto;
+  }
+  body.q-public-body .q-public-header .q-header-actions {
+    height:44px; align-items:center; transform:none !important;
+  }
+  body.q-public-body .q-public-header .q-header-messages-mobile,
+  body.q-public-body .q-public-header .q-mobile-menu > summary {
+    flex:0 0 36px; width:36px !important; min-width:36px; height:36px !important; min-height:36px;
+    align-self:center; transform:none !important; border-radius:11px !important;
+  }
+  body.q-public-body .q-public-header .q-header-messages-mobile .messages-icon-image {
+    width:32px; height:32px;
+  }
+}
+
+@media (min-width: 768px) {
+  .q-header-messages-desktop { display: grid !important; }
+  .q-header-messages-mobile { display: none !important; }
+}
+
+@media (max-width: 380px) {
+  .q-public-header .q-header-inner { padding-inline: 10px; gap: 6px; }
+  .q-public-header .q-header-inner .q-brand-logo { max-width: min(160px, calc(100vw - 166px)); height: auto; }
+  .q-public-header .q-header-actions { gap: 5px; }
+  .q-public-header .q-header-actions .q-ask-link { min-width: 38px; min-height: 38px; padding-inline: 8px; }
+  .q-public-header .q-header-messages { flex-basis: 40px; width: 40px; min-width: 40px; height: 40px; }
+  .q-public-header .q-header-actions .q-mobile-menu > summary { width: 40px; min-width: 40px; height: 40px; min-height: 40px; }
+}

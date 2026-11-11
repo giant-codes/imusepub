@@ -7,6 +7,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Schema;
 
 class User extends Authenticatable
 {
@@ -25,6 +26,7 @@ class User extends Authenticatable
         'password',
         'profile_image',
         'email_verified_at',
+        'signup_source',
     ];
 
     /**
@@ -36,6 +38,16 @@ class User extends Authenticatable
         'password',
         'remember_token',
     ];
+
+
+    protected static function booted(): void
+    {
+        static::creating(static function (User $user): void {
+            if (! $user->signup_source && Schema::hasColumn('users', 'signup_source')) {
+                $user->signup_source = 'password';
+            }
+        });
+    }
 
     /**
      * Get the attributes that should be cast.

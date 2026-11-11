@@ -92,16 +92,16 @@ class QaIntegrationEdgesTest extends TestCase
         }
         $foreign = DB::table('notifications')->insertGetId(['user_id' => $this->other->id, 'title' => 'FOREIGN RECIPIENT CANARY', 'body' => 'Foreign body', 'is_read' => 0, 'created_at' => now()]);
         $this->loginMember();
-        $this->get('/notifications?page=3')->assertOk()->assertSee('History notice 9')->assertSee('Content unavailable')->assertDontSee('HIDDEN NOTIFICATION CANARY')->assertDontSee('HIDDEN BODY CANARY')->assertDontSee('FOREIGN RECIPIENT CANARY');
-        $this->assertSame(10, DB::table('notifications')->where('user_id', $this->member->id)->where('is_read', 1)->count());
-        $poll = $this->getJson('/notifications_poll?page=3')->assertOk()->assertJsonCount(10, 'items')->assertJson(['unread' => 50, 'has_more' => false]);
+        $this->get('/notifications?page=4')->assertOk()->assertSee('History notice 9')->assertSee('Content unavailable')->assertDontSee('HIDDEN NOTIFICATION CANARY')->assertDontSee('HIDDEN BODY CANARY')->assertDontSee('FOREIGN RECIPIENT CANARY');
+        $this->assertSame(15, DB::table('notifications')->where('user_id', $this->member->id)->where('is_read', 1)->count());
+        $poll = $this->getJson('/notifications_poll?page=4')->assertOk()->assertJsonCount(15, 'items')->assertJson(['unread' => 45, 'has_more' => false]);
         $this->assertStringNotContainsString('HIDDEN BODY CANARY', $poll->getContent());
         $hiddenItem = collect($poll->json('items'))->firstWhere('id', $ids[0]);
         $this->assertSame('Content unavailable', $hiddenItem['title']);
         $this->assertEmpty($hiddenItem['link']);
-        $this->postJson('/notifications_poll', ['action' => 'mark_read', 'ids' => [$ids[59], $foreign]])->assertOk()->assertJson(['unread' => 49]);
+        $this->postJson('/notifications_poll', ['action' => 'mark_read', 'ids' => [$ids[59], $foreign]])->assertOk()->assertJson(['unread' => 44]);
         $this->assertSame(0, DB::table('notifications')->where('id', $foreign)->value('is_read'));
-        $this->getJson('/notifications_poll?summary=1')->assertOk()->assertJsonCount(0, 'items')->assertJson(['unread' => 49]);
+        $this->getJson('/notifications_poll?summary=1')->assertOk()->assertJsonCount(0, 'items')->assertJson(['unread' => 44]);
         $legacy = app(ContentAccess::class)->notification((object) ['title' => 'LEGACY HIDDEN CANARY', 'body' => 'Legacy body', 'link' => 'http://localhost/dashboard/home.php?section=question&id='.$hidden], $this->member->id);
         $this->assertSame('Content unavailable', $legacy->title);
         $this->assertNull($legacy->link);
