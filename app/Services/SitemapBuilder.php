@@ -104,6 +104,7 @@ class SitemapBuilder
 
         $this->access->scopeQuestions(DB::table('questions as q'), null)
             ->where('q.audience', 'public')
+            ->whereNotNull('q.slug')->where('q.slug', '<>', '')
             // Mirror the controller's thin-thread noindex exactly: zero visible answers AND a
             // body under 120 chars. Submitting a noindexed URL is a mixed signal.
             ->whereRaw('NOT ((SELECT COUNT(*) FROM answers thin_a WHERE thin_a.question_id = q.id AND thin_a.hidden_at IS NULL AND thin_a.published_at IS NOT NULL) = 0 AND CHAR_LENGTH(TRIM(COALESCE(q.body, \'\'))) < 120)')
