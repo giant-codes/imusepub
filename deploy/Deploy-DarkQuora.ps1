@@ -2,7 +2,7 @@
 param([switch]$PreviewOnly)
 
 $ErrorActionPreference = 'Stop'
-$Server = '194.36.184.22'
+$Server = '2.24.142.133'
 $Port = 65002
 $User = 'u709919885'
 $IdentityFile = if ($env:DARKQUORA_SSH_KEY) { $env:DARKQUORA_SSH_KEY } else { Join-Path $env:USERPROFILE '.ssh\id_ed25519' }
