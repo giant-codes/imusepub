@@ -81,8 +81,10 @@ echo 'Files to copy (no deletion):'
 if [ -s "$CHANGED_FILE" ]; then sed 's/^/  /' "$CHANGED_FILE"; else echo '  (none)'; fi
 echo 'Tracked deletions requiring separate approval:'
 if [ -s "$DELETED_FILE" ]; then sed 's/^/  /' "$DELETED_FILE"; else echo '  (none)'; fi
-echo 'Pending migration files (listed only; never run by this script):'
-if git -C "$STAGING" diff --name-only "$DEPLOYED" "$HEAD_COMMIT" -- database/migrations/ | grep .; then :; else echo '  (none)'; fi
+MIGRATION_FILES="$(git -C "$STAGING" diff --name-only "$DEPLOYED" "$HEAD_COMMIT" -- database/migrations/)" || fail 'Could not list release migrations.'
+MIGRATION_COUNT="$(printf '%s\n' "$MIGRATION_FILES" | sed '/^$/d' | wc -l | tr -d ' ')"
+echo 'Migrations in this release (applied only after explicit approval):'
+if [ -n "$MIGRATION_FILES" ]; then printf '%s\n' "$MIGRATION_FILES"; else echo '  (none)'; fi
 echo 'Production database migration status (read-only):'
 MIGRATION_STATUS="$(cd "$LIVE" && php artisan migrate:status --no-ansi 2>&1)" || { printf '%s\n' "$MIGRATION_STATUS"; fail 'Could not read production migration status; refusing to continue without a reliable migration preview.'; }
 printf '%s\n' "$MIGRATION_STATUS"
@@ -108,7 +110,12 @@ echo "PREVIEW_MARKER_MATCHES_HEAD=$PREVIEW_MARKER_MATCHES_HEAD"
 if [ "$MODE" = preview ]; then exit 0; fi
 [ "$MODE" = deploy ] || fail "Unknown mode: $MODE"
 [ "$EXPECTED" = "$HEAD_COMMIT" ] || fail 'main changed after preview; preview again.'
-[ "$APPROVE_MIGRATIONS" = yes ] || ! printf '%s\n' "$MIGRATION_STATUS" | grep -q 'Pending' || fail 'Production has pending migrations and they were not approved.'
+if [ "$MIGRATION_COUNT" -eq 0 ] && printf '%s\n' "$MIGRATION_STATUS" | grep -q 'Pending'; then
+    fail 'Production has pending migrations outside this release; refusing to run unreviewed migrations.'
+fi
+if [ "$MIGRATION_COUNT" -gt 0 ] && [ "$APPROVE_MIGRATIONS" != yes ]; then
+    fail 'This release includes migrations and they were not approved.'
+fi
 if [ -s "$DELETED_FILE" ] && [ "$APPROVE_DELETIONS" != yes ]; then fail 'Deleted files are unapproved; nothing was removed.'; fi
 if [ ! -s "$CHANGED_FILE" ] && [ ! -s "$DELETED_FILE" ]; then
     if [ "$PREVIEW_MARKER_MATCHES_HEAD" = true ]; then
@@ -164,6 +171,9 @@ fi
 
 
 cd "$LIVE"
+if [ "$MIGRATION_COUNT" -gt 0 ]; then
+    php artisan migrate --force || fail 'Laravel migrations failed.'
+fi
 php artisan optimize:clear || fail 'Laravel optimize:clear failed.'
 php artisan config:cache || fail 'Laravel config:cache failed.'
 php artisan route:cache || fail 'Laravel route:cache failed.'

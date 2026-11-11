@@ -87,8 +87,8 @@ try {
     $migrationPending = $preview -match 'MIGRATION_STATUS_PENDING=true'
     $approveMigrations = 'no'
 
-    if ($migrationPending) {
-        Write-Host "`nThe production database has pending migrations. The status appears in the preview above; this script will not run them."
+    if ($migrationPending -or $migrations.Count -gt 0) {
+        Write-Host "`nThis release includes database migrations. The status appears in the preview above; they will run only after explicit approval."
         if ($migrations.Count -gt 0) {
             Write-Host 'Migration files changed in this release:'
             $migrations | ForEach-Object { Write-Host "  $_" }
