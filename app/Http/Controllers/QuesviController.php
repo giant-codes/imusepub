@@ -886,7 +886,10 @@ class QuesviController extends Controller
     {
         abort_unless($chunk >= 1, 404);
 
-        return $this->sitemapResponse(app(SitemapBuilder::class)->replies($chunk), 'urlset');
+        $xml = app(SitemapBuilder::class)->replies($chunk);
+        abort_if(substr_count($xml, '<loc>') === 0, 404);
+
+        return $this->sitemapResponse($xml, 'urlset');
     }
 
     private function sitemapResponse(string $xml, string $kind)
