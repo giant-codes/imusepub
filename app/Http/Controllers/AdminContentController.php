@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\AdminAudit;
+use App\Services\BingIndexNow;
 use App\Support\LikeCount;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -99,6 +100,15 @@ class AdminContentController extends Controller
             }
         }
         $audit->record((int)Auth::guard('admin')->id(),'content.admin_created',$type,$id,null,['user_id'=>$data['user_id'] ?? null,'imported_author_id'=>$identityId,'title'=>$data['title'] ?? null,'parent_question_id'=>$data['question_id'] ?? null],'Administrator created and published content.');
+        $indexNow = app(BingIndexNow::class);
+        if ($type === 'question') {
+            $indexNow->question((int) $id);
+        } elseif ($type === 'answer') {
+            $indexNow->question((int) $data['question_id']);
+            $indexNow->answer((int) $id);
+        } else {
+            $indexNow->comment((int) $id);
+        }
         return redirect(app_url('admin/content/'.$type.'/'.$id))->with('status','Discussion created and published by administrator.');
     }
 
@@ -156,6 +166,15 @@ class AdminContentController extends Controller
             DB::table('content_revisions')->insert(['content_type' => $type, 'content_id' => (string) $id, 'before_json' => json_encode($before, JSON_THROW_ON_ERROR), 'after_json' => json_encode($after, JSON_THROW_ON_ERROR), 'admin_id' => Auth::guard('admin')->id(), 'reason' => 'Administrator edited content.', 'created_at' => now()]);
             $audit->record((int) Auth::guard('admin')->id(), 'content.edited', $type, $id, $before, $after, 'Administrator edited content.');
         });
+
+        $indexNow = app(BingIndexNow::class);
+        if ($type === 'question') {
+            $indexNow->question($id);
+        } elseif ($type === 'answer') {
+            $indexNow->answer($id);
+        } else {
+            $indexNow->comment($id);
+        }
 
         return redirect(app_url('admin/content/'.$type.'/'.$id))->with('status', 'Content saved; a revision was recorded.');
     }

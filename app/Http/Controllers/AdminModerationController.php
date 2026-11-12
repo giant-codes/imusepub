@@ -82,6 +82,7 @@ class AdminModerationController extends Controller
                 return $id;
             });
             $this->notifyAuthor((int) $item->user_id, 'Your submission was approved', 'Your reply passed review and is now published.', 'comment', $created);
+            app(\App\Services\BingIndexNow::class)->comment((int) $created);
         }
 
         return redirect(app_url('admin/moderation'))->with('status', 'Submission approved and published.');

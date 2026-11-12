@@ -223,6 +223,20 @@ return $clean;
             app(AdminAudit::class)->record($adminId, 'content.approved', $draft->kind, $id, ['submission_id' => $submissionId], ['status' => 'published']);
             $this->files->discardUnclaimed($draft);
 
+            // Notify Bing only after the publication transaction has committed.
+            DB::afterCommit(function () use ($draft, $id) {
+                $indexNow = app(BingIndexNow::class);
+                if ($draft->kind === 'question') {
+                    $indexNow->question($id);
+                } else {
+                    $parent = (int) ($draft->question_id ?? 0);
+                    if ($parent > 0) {
+                        $indexNow->question($parent);
+                    }
+                    $indexNow->answer($id);
+                }
+            });
+
             return ['type' => $draft->kind, 'id' => $id];
         });
     }

@@ -1,6 +1,10 @@
 <?php
 
 return [
+    'indexnow' => [
+        // Public ownership proof is hosted at public/{key}.txt.
+        'key' => '836164ec64ac59de284426f6090ced3d',
+    ],
     'google' => [
         'client_id' => env('GOOGLE_CLIENT_ID'),
         'client_secret' => env('GOOGLE_CLIENT_SECRET'),
