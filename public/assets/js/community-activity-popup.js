@@ -209,8 +209,10 @@
   };
   const syncPaginationVisibility = () => {
     paginationCheckFrame = 0;
-    const near = Array.from(document.querySelectorAll('.q-pagination, .pagination, .member-feed-pagination, .q-answer-invite, .q-ask-panel')).some((element) => {
+    const near = Array.from(document.querySelectorAll('.q-pagination, .pagination, .member-feed-pagination, .q-answer-invite')).some((element) => {
+      if (element.hidden || element.getClientRects().length === 0) return false;
       const bounds = element.getBoundingClientRect();
+      if (bounds.width <= 0 || bounds.height <= 0) return false;
       return bounds.top <= window.innerHeight + 260 && bounds.bottom >= -260;
     });
     if (near === paginationNearViewport) return;
