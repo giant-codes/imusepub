@@ -2,7 +2,7 @@
   'use strict';
 
   const popup = document.querySelector('[data-community-activity-popup]');
-  const boot = (config) => {
+  const boot = (config, popup) => {
   if (!config || !popup || !Array.isArray(config.events) || config.events.length === 0) return;
   const options = config.options || {};
   const seenKey = 'darkQuoraActivityEventKeys';
@@ -259,10 +259,17 @@
   };
 
   // The pool is fetched now, not inlined: the server-rendered card stays as the no-JS fallback.
-  const popupUrl = popup.dataset.activityPopupUrl;
-  if (!popupUrl) return;
-  fetch(popupUrl, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
-    .then((response) => response.ok ? response.json() : null)
-    .then((payload) => { if (payload) boot(payload); })
-    .catch(() => {});
+  // Re-arming keys on the element, so a destination without one simply never fetches.
+  const arm = () => {
+    const element = document.querySelector('[data-community-activity-popup]');
+    const popupUrl = element?.dataset.activityPopupUrl;
+    if (!element || !popupUrl) return;
+    fetch(popupUrl, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+      .then((response) => response.ok ? response.json() : null)
+      .then((payload) => { if (payload) boot(payload, element); })
+      .catch(() => {});
+  };
+
+  arm();
+  document.addEventListener('dq:arm-activity-popup', arm);
 })();

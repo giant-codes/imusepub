@@ -2,6 +2,8 @@
     const historyKey = 'dq-marketplace-ad-history-v1';
     const historyLimit = 12;
     // Rotation payloads, emitted once per page instead of inline on every anchor.
+    let processSlotsRef = null;
+    let slotObserver = null;
     const boot = (adRotations) => {
     let history = [];
 
@@ -102,6 +104,8 @@
         });
     };
 
+    processSlotsRef = processSlots;
+
     processSlots(Array.from(document.querySelectorAll('[data-marketplace-ad]')));
     let resizeTimer;
     window.addEventListener('resize', () => {
@@ -120,10 +124,31 @@
     };
 
     // The pools are fetched now, not inlined; an empty registry leaves the server-picked creative.
-    const rotationsUrl = document.body.dataset.adRotationsUrl;
-    if (!rotationsUrl) { boot({}); return; }
-    fetch(rotationsUrl, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
-        .then((response) => response.ok ? response.json() : {})
-        .then((payload) => boot(payload || {}))
-        .catch(() => boot({}));
+    // Re-arming only happens when the destination carries a different pool URL.
+    let rotationsUrl = '';
+    const rotations = {};
+    let armed = false;
+
+    const arm = () => {
+        const url = document.body.dataset.adRotationsUrl || '';
+        if (armed && url === rotationsUrl) return;
+        if (!url) {
+            if (!armed) { armed = true; boot(rotations); }
+            return;
+        }
+        rotationsUrl = url;
+        const started = armed;
+        armed = true;
+        fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+            .then((response) => response.ok ? response.json() : {})
+            .then((payload) => {
+                Object.assign(rotations, payload || {});
+                if (started) processSlotsRef?.([...document.querySelectorAll('[data-marketplace-ad]')]);
+                else boot(rotations);
+            })
+            .catch(() => { if (!started) boot(rotations); });
+    };
+
+    document.addEventListener('dq:arm-ad-rotations', arm);
+    arm();
 })();

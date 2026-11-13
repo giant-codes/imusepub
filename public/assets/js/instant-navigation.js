@@ -344,6 +344,15 @@
     drainPrefetchQueue();
   };
 
+  /**
+   * Re-arm whatever payload the destination carries. Presence decides: a page without a slot
+   * never fetches, and a page with one refetches its pool instead of inheriting the old one.
+   */
+  const armPayloads = () => {
+    if (document.querySelector('[data-activity-popup-url]')) document.dispatchEvent(new CustomEvent('dq:arm-activity-popup'));
+    if (document.querySelector('[data-ad-rotations-url]')) document.dispatchEvent(new CustomEvent('dq:arm-ad-rotations'));
+  };
+
   const renderPage = async (url, pushHistory, requestId) => {
     const page = await fetchPage(url);
     if (requestId !== activeNavigation) return;
@@ -357,16 +366,21 @@
     const hasNewStyles = [...parsed.head.querySelectorAll('link[rel="stylesheet"]')].some((link) => !currentStyles.has(link.href));
     const currentScripts = new Set([...document.scripts].map((script) => script.src).filter(Boolean));
     const hasNewScripts = [...parsed.querySelectorAll('script[src]')].some((script) => !currentScripts.has(script.src));
-    const hasUnsupportedInlineScripts = [...parsed.querySelectorAll('script:not([src])')].some((script) => {
+    // Inline blocks that already exist on this document (the chat widget bootstrap) are not a
+    // reason to full-load; only a block the current page does not carry is. Payload elements
+    // are shell-level and re-armed from the DOM, so they never decide this.
+    const currentInline = new Set([...document.querySelectorAll('script:not([src])')].map((script) => (script.textContent || '').trim()));
+    const hasNewInlineScripts = [...parsed.querySelectorAll('script:not([src])')].some((script) => {
       const type = (script.getAttribute('type') || '').toLowerCase();
       if (type && !['text/javascript', 'application/javascript', 'module'].includes(type)) return false;
-      const code = script.textContent || '';
-      return code.trim() !== '' && !code.includes('window.darkQuoraActivityPopup =');
+      const code = (script.textContent || '').trim();
+
+      return code !== '' && !currentInline.has(code);
     });
     // Keep the current frame on screen and replace only the page content when both
     // documents share the same shell and its global assets. Full document writes
     // clear the viewport before the destination can paint, which causes a black flash.
-    if (currentContent && nextContent && sameShell && !hasNewStyles && !hasNewScripts && !hasUnsupportedInlineScripts) {
+    if (currentContent && nextContent && sameShell && !hasNewStyles && !hasNewScripts && !hasNewInlineScripts) {
       if (pushHistory) {
         history.replaceState({ ...(history.state || {}), sidebarNavigation: true }, '', location.href);
         history.pushState({ sidebarNavigation: true }, '', page.url);
@@ -391,6 +405,7 @@
       });
       window.scrollTo(0, 0);
       document.dispatchEvent(new CustomEvent('dq:content-swapped'));
+      armPayloads();
       syncRelatedDisclosure();
       clearNativeNavigationStart();
       hidePagePreloader();
@@ -426,6 +441,7 @@
     // Swapped content does not re-run scripts, so anything that binds to the new DOM
     // (typing, tickers, counters) listens for this instead of running once at load.
     document.dispatchEvent(new CustomEvent('dq:content-swapped'));
+    armPayloads();
     syncRelatedDisclosure();
     document.title = parsed.title;
     const canonical = parsed.querySelector('link[rel="canonical"]');
