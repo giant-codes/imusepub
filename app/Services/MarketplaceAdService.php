@@ -16,9 +16,14 @@ class MarketplaceAdService
      *
      * @var array<string, array>
      */
+    /** @var array<string, list<array<string, mixed>>> */
     private array $rotationRegistry = [];
 
-    /** Register a payload and return its ref. Identical payloads share one ref. */
+    /**
+     * Register a payload and return its ref. Identical payloads share one ref.
+     *
+     * @param  list<array<string, mixed>>  $options
+     */
     public function registerRotation(array $options): string
     {
         $options = array_values($options);
@@ -47,7 +52,7 @@ class MarketplaceAdService
      * anchors point at.
      *
      * @param  list<string>  $keys
-     * @return array<string, array>
+     * @return array<string, list<array<string, mixed>>>
      */
     public function registryForKeys(array $keys): array
     {
@@ -71,11 +76,11 @@ class MarketplaceAdService
      */
     public function rotationPool(string $key): array
     {
+        $this->usedPlacements[$key] = true;
+
         if (isset($this->poolCache[$key])) {
             return $this->poolCache[$key];
         }
-
-        $this->usedPlacements[$key] = true;
 
         $placement = DB::table('marketplace_ad_placements')->where('placement_key', $key)->first();
         if (! $placement || ! $placement->enabled) {
@@ -85,7 +90,11 @@ class MarketplaceAdService
         return $this->poolCache[$key] = $this->rotationWindow($placement, $key, ['mobile' => 0, 'desktop' => 0]);
     }
 
-    /** Register a pool and return its ref. */
+    /**
+     * Register a pool and return its ref.
+     *
+     * @param  list<array<string, mixed>>  $pool
+     */
     public function registerPool(array $pool): string
     {
         return $this->registerRotation($pool);
@@ -99,7 +108,10 @@ class MarketplaceAdService
             : (string) json_encode($this->rotationRegistry, JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_HEX_TAG);
     }
 
-    /** @return array{mobile:?array,desktop:?array,mode:string}|null */
+    /**
+     * @param  array<string, int>  $rotationIndexes
+     * @return array{mobile: array<string, mixed>|null, desktop: array<string, mixed>|null, mode: string}|null
+     */
     public function forPlacement(string $key, int $rotationPosition = 0, ?array $rotationIndexes = null): ?array
     {
         $placement = DB::table('marketplace_ad_placements')->where('placement_key', $key)->first();
@@ -289,7 +301,7 @@ class MarketplaceAdService
         ];
     }
 
-    /** @return list<int> */
+    /** @return array<int, int> */
     private function rotationCreativeIds(object $placement, string $device): array
     {
         $enabledColumn = $device.'_enabled';
@@ -388,7 +400,11 @@ class MarketplaceAdService
         ];
     }
 
-    /** Return local card numbers for eligible feed slots; empty slots never affect card counts. */
+    /**
+     * Return local card numbers for eligible feed slots; empty slots never affect card counts.
+     *
+     * @return array<int, array<string, bool>>
+     */
     public function feedInsertions(string $key, int $offset, int $cardCount): array
     {
         $placement = DB::table('marketplace_ad_placements')->where('placement_key', $key)->first();
@@ -431,7 +447,9 @@ class MarketplaceAdService
                     }
                 }
                 foreach ($customPositions as $position) {
-                    $isInitialProfileSlot = $key === 'public_profile' && $position === 0 && $offset === 0;
+                    // Inside this branch the key is always topic_feed, so the profile hero slot
+                    // this flag used to test for is already handled by the generic path below.
+                    $isInitialProfileSlot = $position === 0 && $offset === 0;
                     if (($position > $offset || $isInitialProfileSlot) && $position <= $offset + $cardCount) {
                         $positions[$position - $offset][$device] = true;
                     }

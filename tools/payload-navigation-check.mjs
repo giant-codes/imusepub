@@ -15,6 +15,14 @@ page.on('request', (r) => {
 });
 
 const settle = () => page.waitForTimeout(2500);
+const settleUrl = async () => {
+  let last = page.url();
+  for (let i = 0; i < 12; i++) {
+    await page.waitForTimeout(400);
+    if (page.url() === last) return;
+    last = page.url();
+  }
+};
 const snapshot = async () => ({
   url: new URL(page.url()).pathname,
   api: [...bucket],
@@ -30,12 +38,21 @@ steps.push({ step: 'load thread A', ...(await snapshot()) });
 bucket = [];
 const related = page.locator('.q-related-list a, a.q-related-more').first();
 await Promise.all([page.waitForURL(/darkquora\.com\/(?!can-)[a-z0-9-]{12,}/, { timeout: 30000 }).catch(() => {}), related.click()]);
+await page.waitForLoadState('domcontentloaded').catch(() => {});
 await settle();
+await settleUrl();
 steps.push({ step: 'click through to thread B', ...(await snapshot()) });
 
 bucket = [];
-await page.goto(bare, { waitUntil: 'domcontentloaded', timeout: 60000 });
+const bareLink = page.locator(`a[href="${bare}"]`).first();
+if (await bareLink.count()) {
+  await bareLink.click();
+  await page.waitForLoadState('domcontentloaded').catch(() => {});
+} else {
+  await page.goto(bare, { waitUntil: 'domcontentloaded', timeout: 60000 });
+}
 await settle();
+await settleUrl();
 steps.push({ step: 'load no-slot page', ...(await snapshot()) });
 
 await page.screenshot({ path: 'payload-navigation.png' });
