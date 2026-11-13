@@ -1,13 +1,14 @@
 <?php
 
+use App\Http\Controllers\AdminAdvertisementsController as Ads;
 use App\Http\Controllers\AnswerLinkController;
 use App\Http\Controllers\CommentLinkController;
 use App\Http\Controllers\GuideController as G;
 use App\Http\Controllers\PagesController as P;
+use App\Http\Controllers\PayloadController;
 use App\Http\Controllers\QaInteractionController as I;
 use App\Http\Controllers\QuesviController as Q;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AdminAdvertisementsController as Ads;
 
 // Publisher pages. Registered before the root-level {slug} catch-all in web.php so they win.
 Route::get('about', [P::class, 'about'])->name('about');
@@ -41,6 +42,9 @@ Route::get('people/imported/{id}', [Q::class, 'importedAuthor'])->whereNumber('i
 Route::get('people/{id}', [Q::class, 'author'])->whereNumber('id')->name('people.show');
 Route::get('answers/{id}/comments', [I::class, 'comments'])->whereNumber('id')->name('answers.comments');
 Route::get('answers/{id}', AnswerLinkController::class)->whereNumber('id')->name('answers.link');
+// Payloads the layout used to inline: fetched by the popup and ad scripts instead.
+Route::get('api/activity-popup.json', [PayloadController::class, 'activityPopup'])->middleware('throttle:payloads')->name('activity.popup.json');
+Route::get('api/ad-rotations.json', [PayloadController::class, 'adRotations'])->middleware('throttle:payloads')->name('ads.rotations.json');
 Route::get('comments/{id}', CommentLinkController::class)->whereNumber('id')->name('comments.link');
 Route::get('sitemap.xml', [Q::class, 'sitemap']);
 Route::get('sitemap-main.xml', [Q::class, 'sitemapMain']);

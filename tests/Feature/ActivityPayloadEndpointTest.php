@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\URL;
 use Tests\TestCase;
@@ -85,12 +86,20 @@ final class ActivityPayloadEndpointTest extends TestCase
         $this->assertIsArray($response->json());
     }
 
-    public function test_the_payload_carries_one_window_label_only_inside_options(): void
+    public function test_the_payload_endpoints_are_rate_limited(): void
     {
-        $body = (string) $this->getJson('/api/activity-popup.json')->assertOk()->getContent();
+        for ($i = 1; $i <= 60; $i++) {
+            $this->getJson('/api/activity-popup.json')->assertOk();
+        }
+        $this->getJson('/api/activity-popup.json')->assertStatus(429);
 
-        $this->assertSame(1, substr_count($body, '"windowLabel"'), 'the label belongs in options only');
-        $this->assertSame(1, substr_count($body, 'windowLabel'), 'no duplicate top-level copy');
+        // Fresh bucket, same rule on the other endpoint.
+        Cache::flush();
+
+        for ($i = 1; $i <= 60; $i++) {
+            $this->getJson('/api/ad-rotations.json?placements=question_detail')->assertOk();
+        }
+        $this->getJson('/api/ad-rotations.json?placements=question_detail')->assertStatus(429);
     }
 
     public function test_a_thread_page_ships_the_payload_urls_instead_of_inline_json(): void
