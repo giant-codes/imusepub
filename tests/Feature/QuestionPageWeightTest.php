@@ -121,6 +121,15 @@ final class QuestionPageWeightTest extends TestCase
         return '';
     }
 
+    /** @return array<string, mixed> */
+    private function acceptedAnswer(string $jsonLd): array
+    {
+        $data = json_decode($jsonLd, true);
+        $accepted = is_array($data) ? ($data['mainEntity']['acceptedAnswer'] ?? []) : [];
+
+        return is_array($accepted) ? $accepted : [];
+    }
+
     public function test_structured_data_carries_only_the_lead_answer_and_fits_the_budget(): void
     {
         $html = $this->page();
@@ -220,16 +229,43 @@ final class QuestionPageWeightTest extends TestCase
     public function test_the_structured_data_answer_is_rendered_on_the_page(): void
     {
         $html = $this->page();
-        $jsonLd = $this->structuredData($html);
+        $accepted = $this->acceptedAnswer($this->structuredData($html));
 
-        preg_match('#"url":"([^"]+/answers/\d+)"#', $jsonLd, $match);
-
-        $this->assertNotEmpty($match[1] ?? null, 'the accepted answer must carry a url');
+        $this->assertNotEmpty($accepted['url'] ?? null, 'the accepted answer must carry a url');
         $this->assertStringContainsString(
-            'id="answer-'.basename($match[1]).'"',
+            'id="'.basename(str_replace('#', '/', (string) $accepted['url'])).'"',
             $html,
             'acceptedAnswer must point at an answer the page actually renders',
         );
+    }
+
+    public function test_the_structured_data_answer_url_is_the_fragment_on_its_page(): void
+    {
+        $html = $this->page();
+        $jsonLd = $this->structuredData($html);
+        $accepted = $this->acceptedAnswer($jsonLd);
+        $url = (string) ($accepted['url'] ?? '');
+
+        $this->assertSame(
+            'http://localhost/'.$this->slug.'?page=1#answer-'.$this->answerIds[$this->leadIndex],
+            $url,
+            'the structured-data answer must point at the fragment, not the 301 endpoint',
+        );
+
+        $response = $this->get($url);
+        $response->assertOk();
+        $this->assertNull($response->headers->get('Location'), 'the fragment URL must not redirect');
+        $response->assertSee('id="answer-'.$this->answerIds[$this->leadIndex].'"', false);
+
+        // Only the acceptedAnswer url changed; the rest of the block is stable render to render.
+        unset($accepted['url']);
+        $jsonLdAgain = $this->structuredData($this->page());
+        $acceptedAgain = $this->acceptedAnswer($jsonLdAgain);
+        unset($acceptedAgain['url']);
+
+        $this->assertSame(1, substr_count($jsonLd, '?page='));
+        $this->assertSame($accepted, $acceptedAgain);
+        $this->assertStringContainsString('Fixture answer '.$this->leadIndex.' body text.', (string) ($accepted['text'] ?? ''));
     }
 
     public function test_every_card_links_to_its_own_permalink(): void
@@ -238,7 +274,7 @@ final class QuestionPageWeightTest extends TestCase
 
         foreach ($this->renderedAnswerIds($html) as $id) {
             $this->assertStringContainsString(
-                '<a class="q-answer-permalink" href="http://localhost/answers/'.$id.'"',
+                '<a class="q-answer-permalink" href="#answer-'.$id.'" data-answer-url="http://localhost/answers/'.$id.'"',
                 $html,
             );
         }

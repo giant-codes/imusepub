@@ -8,6 +8,7 @@ use App\Services\MarketplaceAdService;
 use App\Services\MediaService;
 use App\Services\SeoDescription;
 use App\Services\SitemapBuilder;
+use App\Support\AnswerPage;
 use App\Support\LikeCount;
 use App\Support\TopicIcons;
 use Illuminate\Database\Query\Builder;
@@ -550,7 +551,7 @@ class QuesviController extends Controller
         return response()->view('quesvi.topics', compact('topics', 'viewer', 'following') + ['seo' => $this->seo('Explore topics', 'Find your next question.')])->header('Cache-Control', 'private, no-store');
     }
 
-    public function show(Request $request, int $id, bool|string|null $canonical = true): Response|RedirectResponse
+    public function show(Request $request, int $id): Response|RedirectResponse
     {
         $viewer = $this->access->viewer($request);
         $viewerId = $viewer?->id;
@@ -584,7 +585,7 @@ class QuesviController extends Controller
         // Canonical permalinks are root level slugs, so legacy /q/{id}/{slug} requests and
         // any stale slug 301 into the canonical URL.
         $requestedSlug = (string) $request->route('slug');
-        if ($request->routeIs('questions.public') || ($canonical !== false && $requestedSlug !== (string) ($question->slug ?? ''))) {
+        if ($request->routeIs('questions.public') || $requestedSlug !== (string) ($question->slug ?? '')) {
             $query = http_build_query(array_filter($navigation, fn ($value) => $value !== null));
 
             return redirect($question->canonical.($query !== '' ? '?'.$query : ''), 301)->header('Cache-Control', 'private, no-store');
@@ -713,7 +714,9 @@ class QuesviController extends Controller
                     'acceptedAnswer' => $leadAnswer === null ? null : [
                         '@type' => 'Answer',
                         'text' => strip_tags($this->media->sanitizeHtml((string) $leadAnswer->body)),
-                        'url' => $this->access->answerUrl($leadAnswer),
+                        'url' => $this->access->questionUrl($question).'?page='
+                            .AnswerPage::forAnswer($this->access, $question, $leadAnswer, $viewerId)
+                            .'#answer-'.$leadAnswer->id,
                         'upvoteCount' => (int) $leadAnswer->like_count,
                         'dateCreated' => date(DATE_ATOM, strtotime($leadAnswer->published_at)),
                         'author' => $this->personSchema($leadAnswer->username, $leadAnswer->user_id, (bool) ($leadAnswer->authored_by_ai ?? false)),
