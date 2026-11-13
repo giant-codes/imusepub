@@ -119,6 +119,29 @@ final class AnswerPermalinkRedirectTest extends TestCase
             ->assertSee('id="answer-'.$id.'"', false);
     }
 
+    public function test_the_card_permalink_is_a_fragment_and_carries_the_absolute_answer_url(): void
+    {
+        $html = (string) $this->get('/'.$this->slug)->assertOk()->getContent();
+
+        preg_match_all('#<a class="q-answer-permalink" href="([^"]+)" data-answer-url="([^"]+)"#', $html, $matches, PREG_SET_ORDER);
+
+        $rendered = $this->renderedAnswerIds();
+        $this->assertCount(count($rendered), $matches, 'every rendered answer needs a fragment permalink');
+
+        foreach ($matches as [$anchor, $href, $absolute]) {
+            $id = (int) substr($href, strlen('#answer-'));
+
+            // The in-page link must not leave the document it is already on.
+            $this->assertSame('#answer-'.$id, $href);
+            $this->assertStringNotContainsString('/', $href);
+            $this->assertStringContainsString('id="answer-'.$id.'"', $html, 'the fragment target must exist');
+
+            // The absolute form stays for copy-link, and it still resolves through the 301.
+            $this->assertSame('http://localhost/answers/'.$id, $absolute);
+            $this->get($absolute)->assertStatus(301);
+        }
+    }
+
     public function test_the_comments_route_stays_a_page_and_is_not_collapsed_into_the_redirect(): void
     {
         $id = $this->answerIds[0];
