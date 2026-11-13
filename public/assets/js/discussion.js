@@ -1,6 +1,8 @@
 const loadDiscussion = async (panel) => {
   if (panel.dataset.loaded || panel.dataset.loading) return;
-  const target = panel.querySelector('[data-discussion-content]');
+  // The panel is also the content node now (one element per answer instead of a wrapper plus
+  // an inner target), so fall back to the panel itself.
+  const target = panel.querySelector('[data-discussion-content]') || panel;
   if (!target) return;
 
   panel.dataset.loading = '1';

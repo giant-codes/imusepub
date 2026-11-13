@@ -35,6 +35,13 @@ class QuesviController extends Controller
     /** Landing and member feeds use the same batch size. */
     private const LANDING_PAGE_SIZE = 42;
 
+    /**
+     * Answers rendered per thread page. Deliberately small: answers are spun from a shared
+     * sentence pool, so answers 9-16 add bulk far faster than they add information. The
+     * remainder stays reachable through the existing ?page=N pagination.
+     */
+    private const ANSWER_PAGE_SIZE = 8;
+
     /** Halved on hubs that carry a guide, which already links the topic's best ten. */
     private const BLOCK_SIZE_GUIDE = 10;
 
@@ -601,10 +608,20 @@ class QuesviController extends Controller
             ->where('a.question_id', $id)
             ->selectRaw($likeCount.' AS like_count')
             ->selectSub($this->access->scopeComments(DB::table('answer_comments as c'), $viewerId)->whereColumn('c.answer_id', 'a.id')->selectRaw('COUNT(*)'), 'comment_count');
+        // The lead answer is deterministic and independent of the visitor's sort: highest
+        // score, then lowest id. It is pinned first, so it is always on page one, and it is
+        // the only answer the JSON-LD carries.
+        $leadId = (int) ($query->clone()->reorder()->orderByRaw($likeCount.' DESC')->orderBy('a.id')->forPage(1, 1)->value('a.id'));
+
+        if ($leadId > 0) {
+            $query->orderByRaw('CASE WHEN a.id = ? THEN 0 ELSE 1 END', [$leadId]);
+        }
+
         if ($sort === 'liked') {
             $query->orderByDesc('like_count');
         }$direction = $sort === 'oldest' ? 'asc' : 'desc';
-        $answers = $query->orderBy('a.published_at', $direction)->orderBy('a.id', $direction)->paginate(15)->withQueryString();
+        $answers = $query->orderBy('a.published_at', $direction)->orderBy('a.id', $direction)->paginate(self::ANSWER_PAGE_SIZE)->withQueryString();
+        $leadAnswer = $leadId > 0 ? $query->clone()->forPage(1, 1)->first() : null;
         $liked = $viewer ? DB::table('answer_likes')->where('user_id', $viewerId)->whereIn('answer_id', $answers->pluck('id'))->pluck('answer_id')->all() : [];
         $questionSeo = DB::table('question_seo')->where('question_id', $question->id)->first();
         // Two highest voted visible answers: the first supplies the description tail,
@@ -678,32 +695,28 @@ class QuesviController extends Controller
             $answerCount = (int) $answers->total();
             $commentCount = (int) DB::table('answer_comments as c')->join('answers as a', 'a.id', '=', 'c.answer_id')
                 ->where('a.question_id', $question->id)->whereNull('c.hidden_at')->whereNull('a.hidden_at')->count();
-            $commentsByAnswer = DB::table('answer_comments as c')
-                ->leftJoin('users as cu', 'cu.id', '=', 'c.user_id')
-                ->leftJoin('imported_discussion_authors as cia', 'cia.id', '=', 'c.imported_author_id')
-                ->whereIn('c.answer_id', $answers->pluck('id')->all())
-                ->whereNull('c.hidden_at')->orderBy('c.id')
-                ->select('c.id', 'c.answer_id', 'c.body', 'c.created_at', 'c.user_id')
-                ->selectRaw("COALESCE(CASE WHEN cia.display_name IS NOT NULL THEN CASE WHEN cia.display_name LIKE '@%' THEN cia.display_name ELSE CONCAT('@',cia.display_name) END END, cu.username, CASE WHEN c.imported_author_status IN ('absent','recognition_unresolved') THEN '@unknown' END) AS username")
-                ->get()->groupBy('answer_id');
+            // The per-answer comment walk moved into the JSON-LD: only the lead answer is
+            // carried now, so the grouped comment query is no longer needed here.
             // A thread with a visible answer is a Q&A page; only a zero-answer thread is a
             // forum posting. Never both on one template.
             if ($answerCount > 0) {
+                // dateModified comes from the real column, never from verified_at.
                 $seo['structured_data'] = ['@context' => 'https://schema.org', '@type' => 'QAPage', 'mainEntity' => [
                     '@type' => 'Question', 'name' => $question->title, 'text' => $questionText,
                     'answerCount' => $answerCount, 'commentCount' => $commentCount, 'datePublished' => $published,
                     'author' => $this->personSchema($question->username, $question->user_id, (bool) ($question->authored_by_ai ?? false)),
-                    // Replies under an answer are Comment, never Answer.
-                    'suggestedAnswer' => $answers->map(function ($a) use ($commentsByAnswer) {
-                        $nodes = $commentsByAnswer->get($a->id, collect())->map(fn ($c) => ['@type' => 'Comment', 'text' => strip_tags($this->media->sanitizeHtml((string) $c->body)), 'dateCreated' => date(DATE_ATOM, strtotime($c->created_at)), 'author' => $this->personSchema($c->username, $c->user_id)])->all();
-                        $answer = ['@type' => 'Answer', 'text' => strip_tags($this->media->sanitizeHtml((string) $a->body)), 'url' => $this->access->answerUrl($a), 'upvoteCount' => (int) $a->like_count, 'dateCreated' => date(DATE_ATOM, strtotime($a->published_at)), 'author' => $this->personSchema($a->username, $a->user_id, (bool) ($a->authored_by_ai ?? false))];
-                        if ($nodes !== []) {
-                            $answer['comment'] = $nodes;
-                            $answer['commentCount'] = count($nodes);
-                        }
-
-                        return $answer;
-                    })->all()]];
+                    // One answer, not fifteen. `suggestedAnswer` plus every comment object was
+                    // 79 KB of the page for metadata no validator needs; the lead answer
+                    // (highest score, then lowest id) is the one worth carrying.
+                    'acceptedAnswer' => $leadAnswer === null ? null : [
+                        '@type' => 'Answer',
+                        'text' => strip_tags($this->media->sanitizeHtml((string) $leadAnswer->body)),
+                        'url' => $this->access->answerUrl($leadAnswer),
+                        'upvoteCount' => (int) $leadAnswer->like_count,
+                        'dateCreated' => date(DATE_ATOM, strtotime($leadAnswer->published_at)),
+                        'author' => $this->personSchema($leadAnswer->username, $leadAnswer->user_id, (bool) ($leadAnswer->authored_by_ai ?? false)),
+                    ],
+                ]];
                 // dateModified comes from the real column, never from verified_at.
                 $modified = ($question->updated_at ?? null) ? date(DATE_ATOM, strtotime($question->updated_at)) : null;
                 if ($modified !== null && $modified !== $published) {

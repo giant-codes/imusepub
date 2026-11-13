@@ -2,8 +2,14 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
+use App\Services\AdminSettings;
+use App\Services\CommunityActivityFeed;
+use App\Services\MarketplaceAdService;
+use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
+use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -12,7 +18,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // One instance per request: the ad components register their rotation payload on it and
+        // the layout reads the registry back once, at the end of the body.
+        $this->app->singleton(MarketplaceAdService::class);
     }
 
     /**
@@ -22,12 +30,12 @@ class AppServiceProvider extends ServiceProvider
     {
         View::composer(['layouts.public', 'layouts.app', 'layouts.auth', 'layouts.admin'], function ($view): void {
             $activityPopup = null;
-            $settings = app(\App\Services\AdminSettings::class);
+            $settings = app(AdminSettings::class);
             if ($settings->enabled('activity_popup_enabled', true)) {
                 $maxPerSession = max(1, min(20, (int) $settings->get('activity_popup_max_per_session', 5)));
                 // The card now cycles the pool for as long as the page is open, so a wider pool
                 // means more variety before an event comes round again.
-                $feed = app(\App\Services\CommunityActivityFeed::class)->latest(60);
+                $feed = app(CommunityActivityFeed::class)->latest(60);
                 if ($feed['events']->isNotEmpty()) {
                     $legacyPosition = (string) $settings->get('activity_popup_position', 'bottom-right');
                     $desktopPosition = (string) $settings->get('activity_popup_desktop_position', $legacyPosition);
@@ -56,12 +64,14 @@ class AppServiceProvider extends ServiceProvider
             $view->with('globalActivityPopup', $activityPopup);
         });
 
-        if (config('quesvi.isolated')) { \Illuminate\Support\Facades\Http::preventStrayRequests(); }
+        if (config('quesvi.isolated')) {
+            Http::preventStrayRequests();
+        }
         $sitePath = rtrim((string) parse_url(config('app.url'), PHP_URL_PATH), '/');
         $urlRoot = app()->runningInConsole()
             ? rtrim((string) config('app.url'), '/')
             : request()->getSchemeAndHttpHost().$sitePath;
-        \Illuminate\Support\Facades\URL::forceRootUrl($urlRoot);
-        \Illuminate\Pagination\Paginator::useBootstrapFive();
+        URL::forceRootUrl($urlRoot);
+        Paginator::useBootstrapFive();
     }
 }

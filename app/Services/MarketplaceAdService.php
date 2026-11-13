@@ -7,6 +7,67 @@ use Illuminate\Support\Facades\Storage;
 
 class MarketplaceAdService
 {
+    /**
+     * Rotation payloads emitted once per page, keyed by a short ref.
+     *
+     * The same payload is attached to the mobile and desktop anchor of a slot, so inlining the
+     * JSON on both doubled it (151 KB of one 350 KB page). The anchors now carry `ref:<hash>`
+     * and the page emits the registry once, at the end of the body.
+     *
+     * @var array<string, array>
+     */
+    private array $rotationRegistry = [];
+
+    /** Register a payload and return its ref. Identical payloads share one ref. */
+    public function registerRotation(array $options): string
+    {
+        $options = array_values($options);
+        $ref = substr(md5((string) json_encode($options, JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_HEX_TAG)), 0, 10);
+        $this->rotationRegistry[$ref] = $options;
+
+        return $ref;
+    }
+
+    /** @var array<string, array{mobile: list<array<string,mixed>>, desktop: list<array<string,mixed>>}> */
+    private array $poolCache = [];
+
+    /**
+     * The placement's full eligible rotation, unrotated.
+     *
+     * A slot's payload is this list rotated to that slot's index — and every slot on a page
+     * shares the list, so the page can emit it once and give each anchor an offset instead of
+     * repeating the JSON per anchor.
+     *
+     * @return array{mobile: list<array<string,mixed>>, desktop: list<array<string,mixed>>}
+     */
+    public function rotationPool(string $key): array
+    {
+        if (isset($this->poolCache[$key])) {
+            return $this->poolCache[$key];
+        }
+
+        $placement = DB::table('marketplace_ad_placements')->where('placement_key', $key)->first();
+        if (! $placement || ! $placement->enabled) {
+            return $this->poolCache[$key] = ['mobile' => [], 'desktop' => []];
+        }
+
+        return $this->poolCache[$key] = $this->rotationWindow($placement, $key, ['mobile' => 0, 'desktop' => 0]);
+    }
+
+    /** Register a pool and return its ref. */
+    public function registerPool(array $pool): string
+    {
+        return $this->registerRotation($pool);
+    }
+
+    /** The registry as one JSON object, or null when the page rendered no ad at all. */
+    public function rotationRegistryJson(): ?string
+    {
+        return $this->rotationRegistry === []
+            ? null
+            : (string) json_encode($this->rotationRegistry, JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_HEX_TAG);
+    }
+
     /** @return array{mobile:?array,desktop:?array,mode:string}|null */
     public function forPlacement(string $key, int $rotationPosition = 0, ?array $rotationIndexes = null): ?array
     {
@@ -48,12 +109,28 @@ class MarketplaceAdService
             return ['mobile' => [], 'desktop' => []];
         }
 
-        $max = 1;
         $startIndexes = [];
         foreach (['mobile', 'desktop'] as $device) {
             if ($placement->{$device.'_supported'} && $placement->{$device.'_enabled'}) {
-                $max = max($max, count($this->rotationCreativeIds($placement, $device)));
                 $startIndexes[$device] = $this->rotationIndex($placement, $device, $rotationPosition);
+            }
+        }
+
+        return $this->rotationWindow($placement, $key, $startIndexes, $rotationPosition);
+    }
+
+    /**
+     * One window of the rotation, starting at the given per-device index.
+     *
+     * @param  array<string, int>  $startIndexes
+     * @return array{mobile:list<array<string,mixed>>,desktop:list<array<string,mixed>>}
+     */
+    private function rotationWindow(object $placement, string $key, array $startIndexes, int $rotationPosition = 0): array
+    {
+        $max = 1;
+        foreach (['mobile', 'desktop'] as $device) {
+            if ($placement->{$device.'_supported'} && $placement->{$device.'_enabled'}) {
+                $max = max($max, count($this->rotationCreativeIds($placement, $device)));
             }
         }
 
@@ -310,6 +387,7 @@ class MarketplaceAdService
                         }
                     }
                 }
+
                 continue;
             }
 
@@ -327,6 +405,7 @@ class MarketplaceAdService
                         $positions[$position - $offset][$device] = true;
                     }
                 }
+
                 continue;
             }
 
@@ -362,7 +441,9 @@ class MarketplaceAdService
 
     public function isRelevantTopic(?object $topic): bool
     {
-        if (! $topic) return false;
+        if (! $topic) {
+            return false;
+        }
         $text = strtolower(($topic->slug ?? '').' '.($topic->name ?? ''));
 
         return (bool) preg_match('/\b(phone|phones|smartphone|smartphones|mobile|electronics|technology|tech|accessories)\b/', $text);

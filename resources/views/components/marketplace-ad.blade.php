@@ -5,7 +5,7 @@
     <aside class="dq-marketplace-ad {{ $slotClass }}" data-marketplace-ad aria-label="Marketplace promotion">
         @foreach(['mobile' => 'dq-marketplace-ad__mobile', 'desktop' => 'dq-marketplace-ad__desktop'] as $variant => $class)
             @if($ad[$variant])
-                <a class="dq-marketplace-ad__creative {{ $class }}" href="{{ $ad[$variant]['creative']->destination_url }}" target="_self" rel="noopener" aria-label="Marketplace promotion: {{ $ad[$variant]['creative']->name }}" data-ad-device="{{ $variant }}" data-ad-options="{{ json_encode($rotationOptions[$variant] ?? [], JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_HEX_TAG) }}">
+                <a class="dq-marketplace-ad__creative {{ $class }}" href="{{ $ad[$variant]['creative']->destination_url }}" target="_self" rel="noopener" aria-label="Marketplace promotion: {{ $ad[$variant]['creative']->name }}" data-ad-device="{{ $variant }}" data-ad-options="ref:{{ $rotationRefs[$variant] ?? '' }}">
                     <picture style="--dq-ad-ratio: {{ $ad[$variant]['creative']->gif_width }} / {{ $ad[$variant]['creative']->gif_height }};">
                         {{-- Reduced motion: prefer the auto still WebP, else the admin fallback. Only
                              emitted when the file exists, so a reduced-motion visitor never fetches 404. --}}

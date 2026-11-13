@@ -1,6 +1,14 @@
 (() => {
     const historyKey = 'dq-marketplace-ad-history-v1';
     const historyLimit = 12;
+    // Rotation payloads, emitted once per page instead of inline on every anchor.
+    const adRotations = (() => {
+        try {
+            return JSON.parse(document.getElementById('dq-ad-rotations')?.textContent || '{}');
+        } catch (_) {
+            return {};
+        }
+    })();
     let history = [];
 
     try {
@@ -41,8 +49,18 @@
             processedLinks.add(link);
 
             let options = [];
+            const raw = link.dataset.adOptions || '[]';
             try {
-                options = JSON.parse(link.dataset.adOptions || '[]');
+                // `ref:<pool>:<offset>` is the current shape: one shared pool in the page, an
+                // offset per slot. A raw array is the older, fully inlined shape.
+                if (raw.startsWith('ref:')) {
+                    const [ref, offset] = raw.slice(4).split(':');
+                    const pool = adRotations[ref] || [];
+                    const at = pool.length ? (parseInt(offset, 10) || 0) % pool.length : 0;
+                    options = at ? pool.slice(at).concat(pool.slice(0, at)) : pool.slice();
+                } else {
+                    options = JSON.parse(raw);
+                }
             } catch (_) {}
             if (!Array.isArray(options) || !options.length) return;
 

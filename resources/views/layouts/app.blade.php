@@ -51,6 +51,7 @@
 @if(!request()->routeIs('messages', 'messages.start', 'messages.show', 'notifications') && !$emailVerificationPending && !empty($globalActivityPopup))
     @include('components.community-activity-popup', ['events' => $globalActivityPopup['events'], 'options' => $globalActivityPopup['options']])
 @endif
-<script src="{{ app_url('media.js') }}" defer></script><script src="{{ app_url('telegram-posts.js') }}" defer></script><script src="{{ app_url('assets/js/app.js?v='.filemtime(public_path('assets/js/app.js'))) }}" defer></script><script src="{{ app_url('assets/js/dark-quora.js?v='.filemtime(public_path('assets/js/dark-quora.js'))) }}" defer></script><script src="{{ app_url('assets/js/instant-navigation.js?v='.filemtime(public_path('assets/js/instant-navigation.js'))) }}" defer></script>@stack('scripts')
+<script src="{{ app_url('media.js') }}" defer></script><script src="{{ app_url('telegram-posts.js') }}" defer></script><script src="{{ app_url('assets/js/app.js?v='.filemtime(public_path('assets/js/app.js'))) }}" defer></script><script src="{{ app_url('assets/js/dark-quora.js?v='.filemtime(public_path('assets/js/dark-quora.js'))) }}" defer></script><script src="{{ app_url('assets/js/instant-navigation.js?v='.filemtime(public_path('assets/js/instant-navigation.js'))) }}" defer></script>@if($adRotationRegistry = app(\App\Services\MarketplaceAdService::class)->rotationRegistryJson())<script type="application/json" id="dq-ad-rotations">{!! $adRotationRegistry !!}</script>@endif
+@stack('scripts')
 </body>
 </html>

@@ -100,6 +100,7 @@
 <script src="{{ app_url('assets/js/instant-navigation.js?v='.filemtime(public_path('assets/js/instant-navigation.js'))) }}" defer></script>
 <script src="{{ app_url('assets/js/feed-infinite.js?v='.filemtime(public_path('assets/js/feed-infinite.js'))) }}" defer></script>
 <script src="{{ app_url('assets/js/compact-feed.js?v='.filemtime(public_path('assets/js/compact-feed.js'))) }}" defer></script>
+@if($adRotationRegistry = app(\App\Services\MarketplaceAdService::class)->rotationRegistryJson())<script type="application/json" id="dq-ad-rotations">{!! $adRotationRegistry !!}</script>@endif
 @stack('scripts')
 </body>
 </html>
