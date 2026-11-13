@@ -74,7 +74,11 @@ class SeedCommunityEngagement extends Command
         return self::SUCCESS;
     }
 
-    /** Verified, named members with a saved country, so the toast can render them. */
+    /**
+     * Verified, named members with a saved country, so the toast can render them.
+     *
+     * @return array<int, int>
+     */
     private function userPool(): array
     {
         return DB::table('users as u')->join('user_profile_details as p', 'p.user_id', '=', 'u.id')
@@ -103,7 +107,13 @@ class SeedCommunityEngagement extends Command
         return [$priority, $general];
     }
 
-    /** Two priority questions for every general one, so the popup leads on the right topics. */
+    /**
+     * Two priority questions for every general one, so the popup leads on the right topics.
+     *
+     * @param  array<int, int>  $priority
+     * @param  array<int, int>  $general
+     * @return array<int, int>
+     */
     private function interleave(array $priority, array $general): array
     {
         $out = [];
@@ -125,6 +135,10 @@ class SeedCommunityEngagement extends Command
         return now()->subMinutes(mt_rand(5, $days * 1440))->format('Y-m-d H:i:s');
     }
 
+    /**
+     * @param  array<int, int>  $order
+     * @param  array<int, int>  $users
+     */
     private function seedQuestionLikes(int $target, array $order, array $users, int $days): int
     {
         if ($order === [] || $target < 1) {
@@ -132,7 +146,7 @@ class SeedCommunityEngagement extends Command
         }
 
         $existing = DB::table('question_likes')->get(['user_id', 'question_id'])
-            ->map(static fn ($r): string => $r->user_id.':'.$r->question_id)->flip();
+            ->map(static fn ($r): string => $r->user_id.':'.$r->question_id)->flip()->all();
 
         $rows = [];
         for ($n = 0; $n < $target; $n++) {
@@ -148,6 +162,10 @@ class SeedCommunityEngagement extends Command
         return $this->insert('question_likes', $rows);
     }
 
+    /**
+     * @param  array<int, int>  $order
+     * @param  array<int, int>  $users
+     */
     private function seedAnswerLikes(int $target, array $order, array $users, int $days): int
     {
         if ($order === [] || $target < 1) {
@@ -162,12 +180,12 @@ class SeedCommunityEngagement extends Command
         }
 
         $existing = DB::table('answer_likes')->get(['user_id', 'answer_id'])
-            ->map(static fn ($r): string => $r->user_id.':'.$r->answer_id)->flip();
+            ->map(static fn ($r): string => $r->user_id.':'.$r->answer_id)->flip()->all();
 
         $rows = [];
         $count = $candidates->count();
         for ($n = 0; $n < $target; $n++) {
-            $answer = $candidates[($n * 23 + 3) % $count]->id;
+            $answer = (int) $candidates[($n * 23 + 3) % $count]?->id;
             $user = $users[($n * 17 + 5) % count($users)];
             if (isset($existing[$user.':'.$answer])) {
                 continue;
@@ -179,6 +197,7 @@ class SeedCommunityEngagement extends Command
         return $this->insert('answer_likes', $rows);
     }
 
+    /** @param  array<int, int>  $users */
     private function seedTopicFollows(int $target, array $users, int $days): int
     {
         if ($target < 1) {
@@ -195,7 +214,7 @@ class SeedCommunityEngagement extends Command
         }
 
         $existing = DB::table('topic_follows')->get(['user_id', 'topic_id'])
-            ->map(static fn ($r): string => $r->user_id.':'.$r->topic_id)->flip();
+            ->map(static fn ($r): string => $r->user_id.':'.$r->topic_id)->flip()->all();
 
         $rows = [];
         for ($n = 0; $n < $target; $n++) {
@@ -211,6 +230,10 @@ class SeedCommunityEngagement extends Command
         return $this->insert('topic_follows', $rows);
     }
 
+    /**
+     * @param  array<int, int>  $order
+     * @param  array<int, int>  $users
+     */
     private function seedShares(int $target, array $order, array $users, int $days): int
     {
         if ($order === [] || $target < 1) {
@@ -219,7 +242,7 @@ class SeedCommunityEngagement extends Command
 
         $channels = ['link', 'whatsapp', 'telegram'];
         $existing = DB::table('question_shares')->get(['user_id', 'question_id'])
-            ->map(static fn ($r): string => $r->user_id.':'.$r->question_id)->flip();
+            ->map(static fn ($r): string => $r->user_id.':'.$r->question_id)->flip()->all();
 
         $rows = [];
         for ($n = 0; $n < $target; $n++) {
@@ -235,6 +258,7 @@ class SeedCommunityEngagement extends Command
         return $this->insert('question_shares', $rows);
     }
 
+    /** @param  array<int, array<string, mixed>>  $rows */
     private function insert(string $table, array $rows): int
     {
         $inserted = 0;

@@ -44,6 +44,7 @@ Route::get('answers/{id}', AnswerLinkController::class)->whereNumber('id')->name
 Route::get('comments/{id}', CommentLinkController::class)->whereNumber('id')->name('comments.link');
 Route::get('sitemap.xml', [Q::class, 'sitemap']);
 Route::get('sitemap-main.xml', [Q::class, 'sitemapMain']);
+Route::get('sitemap-users.xml', [Q::class, 'sitemapUsers']);
 Route::get('sitemap-replies-{chunk}.xml', [Q::class, 'sitemapReplies'])->whereNumber('chunk');
 Route::middleware(['auth', 'member.session', 'member.verified'])->group(function () {
     Route::post('questions/{id}/like', [I::class, 'questionLike'])->middleware(['throttle:90,1', 'member.writable'])->whereNumber('id');

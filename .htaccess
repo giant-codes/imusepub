@@ -78,7 +78,7 @@ DirectoryIndex index.php
     # (stable), not about application directories (which rot), so it is safe.
     RewriteCond %{DOCUMENT_ROOT}/public/$1 -f [OR]
     RewriteCond %{DOCUMENT_ROOT}/darkquora/public/$1 -f
-    RewriteRule ^(assets/.*|images/.*|sitemap(?:-main|-replies-[0-9]+)?\.xml|dashboard\.css|media\.js|telegram-posts\.js|favicon\.ico|robots\.txt|sw\.js|email-preview\.html)$ public/$1 [END]
+    RewriteRule ^(assets/.*|images/.*|sitemap(?:-main|-users|-replies-[0-9]+)?\.xml|dashboard\.css|media\.js|telegram-posts\.js|favicon\.ico|robots\.txt|sw\.js|email-preview\.html)$ public/$1 [END]
 
     # A real file sitting directly in the install root (verification html, ...).
     # Deeper real files deliberately fall through, so /vendor/autoload.php and

@@ -22,7 +22,7 @@ final class RecoverDiscussions extends Command
             $connection->disableQueryLog();$connection->unsetEventDispatcher();
             $result=$this->option('execute')?$recovery->recover((string)$this->option('batch')):$recovery->plan((string)$this->option('batch'));
             $this->line(json_encode($result,JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR));return self::SUCCESS;
-        }catch(ImportFormatException $e){$this->line(json_encode(['status'=>'recovery_stopped','code'=>$e->safeCode]));return self::FAILURE;}
+        }catch(ImportFormatException $e){$this->line((string) json_encode(['status'=>'recovery_stopped','code'=>$e->safeCode]));return self::FAILURE;}
         catch(Throwable){$this->line('{"status":"recovery_stopped","code":"E_RECOVERY_FAILED"}');return self::FAILURE;}
         finally{if($connection!==null){if($dispatcher!==null)$connection->setEventDispatcher($dispatcher);if($logging)$connection->enableQueryLog();}restore_error_handler();}
     }

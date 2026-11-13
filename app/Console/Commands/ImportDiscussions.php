@@ -62,7 +62,7 @@ final class ImportDiscussions extends Command
 
     private function safeFailure(string $code): int
     {
-        $this->line(json_encode(['status' => 'failed', 'code' => $code], JSON_UNESCAPED_SLASHES));
+        $this->line((string) json_encode(['status' => 'failed', 'code' => $code], JSON_UNESCAPED_SLASHES));
 
         return self::FAILURE;
     }

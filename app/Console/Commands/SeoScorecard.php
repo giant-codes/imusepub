@@ -46,7 +46,7 @@ class SeoScorecard extends Command
         }
         $add('answers/user min', (string) ($perUser[0] ?? 0), '—', true);
         $add('answers/user max', (string) ($perUser[$n - 1] ?? 0), '—', true);
-        $add('answers/user p90 / p50', $pct(50) > 0 ? round($pct(90) / $pct(50), 2) : 'inf', '>8', $pct(50) > 0 && $pct(90) / $pct(50) > 8);
+        $add('answers/user p90 / p50', $pct(50) > 0 ? (string) round($pct(90) / $pct(50), 2) : 'inf', '>8', $pct(50) > 0 && $pct(90) / $pct(50) > 8);
 
         $answers = (int) DB::table('answers')->count();
         $afterQ = (int) DB::selectOne('SELECT COUNT(*) c FROM answers a JOIN questions q ON q.id=a.question_id WHERE a.created_at >= q.created_at')->c;
@@ -67,7 +67,7 @@ class SeoScorecard extends Command
         $add('zero-answer threads', $zeroPct.'%', '10-15%', $zeroPct >= 10 && $zeroPct <= 15);
         $commentCount = (int) DB::table('answer_comments')->whereNull('hidden_at')->count();
         $liveAnswers = max(1, (int) DB::table('answers')->whereNull('hidden_at')->count());
-        $add('comments per visible answer', round($commentCount / $liveAnswers, 2), '~8', $commentCount / $liveAnswers >= 6 && $commentCount / $liveAnswers <= 11);
+        $add('comments per visible answer', (string) round($commentCount / $liveAnswers, 2), '~8', $commentCount / $liveAnswers >= 6 && $commentCount / $liveAnswers <= 11);
 
         // Only live threads count: a merged loser deliberately keeps its twin's title
         // while being hidden, 301'd and excluded from the sitemap.

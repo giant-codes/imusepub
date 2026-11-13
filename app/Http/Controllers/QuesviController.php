@@ -2,17 +2,22 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\ContentAccess;
 use App\Services\AdminSettings;
+use App\Services\ContentAccess;
+use App\Services\MarketplaceAdService;
 use App\Services\MediaService;
 use App\Services\SeoDescription;
 use App\Services\SitemapBuilder;
 use App\Support\LikeCount;
 use App\Support\TopicIcons;
 use Illuminate\Database\Query\Builder;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -106,7 +111,8 @@ class QuesviController extends Controller
         return '('.$replyDepth.' * 3 + '.$answerDepth.' * 2 + ('.$this->questionLikeExpr().'))';
     }
 
-    private function decorate($questions, ?int $viewerId): void
+    /** @param  Collection<int, mixed>  $questions */
+    private function decorate(Collection $questions, ?int $viewerId): void
     {
         $ids = $questions->pluck('id');
         $topics = DB::table('question_topics as qt')->join('topics as t', 't.id', '=', 'qt.topic_id')->whereIn('qt.question_id', $ids)->select('qt.question_id', 't.*')->get()->groupBy('question_id');
@@ -122,19 +128,20 @@ class QuesviController extends Controller
         }
     }
 
-    public function index(Request $request)
+    public function index(Request $request): Response
     {
         return $this->feed($request, null, 'Dark web security and privacy discussions');
     }
 
-    public function memberQuestions(Request $request)
+    public function memberQuestions(Request $request): Response
     {
-        return $this->feed($request, (int) $request->user()->id, 'Member questions', true);
+        return $this->feed($request, (int) $request->user()?->id, 'Member questions', true);
     }
 
-    public function dashboardQuestions(Request $request, string $tab, int $feedSeed)
+    /** @return array<int, mixed> */
+    public function dashboardQuestions(Request $request, string $tab, int $feedSeed): array
     {
-        $viewerId = (int) $request->user()->id;
+        $viewerId = (int) $request->user()?->id;
         $query = $this->questions($viewerId, $tab === 'trending');
         $notice = null;
 
@@ -174,15 +181,17 @@ class QuesviController extends Controller
         return [$questions, $notice];
     }
 
-    public function topic(Request $request, string $slug)
+    public function topic(Request $request, string $slug): Response
     {
-        $topic = DB::table('topics as t')->leftJoin('topic_admin_metadata as m', 'm.topic_id', '=', 't.id')->where('t.slug', $slug)->where(function ($query) { $query->whereNull('m.hidden')->orWhere('m.hidden', false); })->select('t.*','m.seo_title','m.meta_description','m.description')->first();
-        abort_unless($topic, 404);
+        $topic = DB::table('topics as t')->leftJoin('topic_admin_metadata as m', 'm.topic_id', '=', 't.id')->where('t.slug', $slug)->where(function ($query) {
+            $query->whereNull('m.hidden')->orWhere('m.hidden', false);
+        })->select('t.*', 'm.seo_title', 'm.meta_description', 'm.description')->first();
+        abort_unless($topic !== null, 404);
 
         return $this->feed($request, null, $topic->name, false, $topic);
     }
 
-    public function peopleDirectory(Request $request)
+    public function peopleDirectory(Request $request): Response
     {
         $data = $request->validate(['q' => ['nullable', 'string', 'max:80'], 'page' => ['nullable', 'integer', 'min:1', 'max:10000']]);
         $viewer = $this->access->viewer($request);
@@ -253,7 +262,7 @@ class QuesviController extends Controller
             ->orderBy('q.id');
     }
 
-    private function feed(Request $request, ?int $viewerId, string $heading, bool $member = false, ?object $topic = null, bool $personal = false)
+    private function feed(Request $request, ?int $viewerId, string $heading, bool $member = false, ?object $topic = null, bool $personal = false): Response
     {
         $data = $request->validate(['q' => ['nullable', 'string', 'max:100'], 'sort' => ['nullable', 'in:popular,new,unanswered'], 'page' => ['nullable', 'integer', 'min:1', 'max:10000'], 'topic' => ['nullable', 'string', 'max:90'], 'feed_seed' => ['nullable', 'integer', 'min:1', 'max:2147483647'], 'feed_offset' => ['nullable', 'integer', 'min:0', 'max:1000000']]);
         $sort = $data['sort'] ?? 'new';
@@ -296,7 +305,7 @@ class QuesviController extends Controller
                 // The landing page is the shop window: lead with the on-brand topics so the
                 // opening batches stay on carding, hacking, methods, banking, cards and cashout
                 // instead of a random draw across all 6,500 threads.
-                $this->leadWithPriorityTopics($query, $feedSeed);
+                $this->leadWithPriorityTopics($query, $feedSeed ?? 0);
             } else {
                 // Keep older public questions in the feed too. The previous 30-day
                 // cutoff made the homepage appear to have only a handful of pages.
@@ -314,7 +323,8 @@ class QuesviController extends Controller
         // compact-feed.js from the real pointer type, covers iPadOS 13+ (which sends a Mac UA)
         // and corrects any mis-detection. Laptops keep their 15-per-page paging.
         $uaCompact = preg_match('/Android|iPhone|iPod|iPad|Tablet|Kindle|Silk|PlayBook|Windows Phone|Opera Mini|Mobile/i', (string) $request->userAgent()) === 1;
-        $compactCookie = (string) $request->cookie('dq_compact', '');
+        $cookie = $request->cookie('dq_compact', '');
+        $compactCookie = is_array($cookie) ? (string) reset($cookie) : (string) $cookie;
         $compactDevice = $compactCookie === '1' ? true : ($compactCookie === '0' ? false : $uaCompact);
         $infinite = $randomizeLanding || ($topic !== null && $compactDevice && $search === '' && ! $member && ! $personal);
         $pageSize = ($request->routeIs('root') || ($topic !== null && $infinite)) ? self::LANDING_PAGE_SIZE : 15;
@@ -405,7 +415,7 @@ class QuesviController extends Controller
         }
         $this->decorate($questions->getCollection(), $viewer?->id);
         if ($infinite && $request->boolean('feed_fragment')) {
-            $adService = app(\App\Services\MarketplaceAdService::class);
+            $adService = app(MarketplaceAdService::class);
             $adPlacement = null;
             if (! $member && ! $personal) {
                 if ($randomizeLanding) {
@@ -464,7 +474,7 @@ class QuesviController extends Controller
         // A hub under five threads has too little to rank on its own, so it is reachable and
         // useful (it borrows sibling names for a unique description) but not indexable, and it
         // is not submitted in the sitemap. The two must agree or the signal contradicts itself.
-        if ($topic && ($thinHub ?? false)) {
+        if ($topic && $thinHub) {
             $seo['robots'] = 'noindex,follow';
         }
         // Paginated hubs get absolute prev/next, matching the reply pages. Page one gets a
@@ -520,16 +530,18 @@ class QuesviController extends Controller
         return response()->view('quesvi.feed', compact('questions', 'topics', 'heading', 'sort', 'notice', 'topic', 'member', 'seo', 'viewer', 'topThreads', 'blockOpen', 'hubGuide', 'feedSeed', 'infinite', 'feedUrl', 'compactDevice'))->header('Cache-Control', $cacheControl);
     }
 
-    public function topics(Request $request)
+    public function topics(Request $request): Response
     {
         $viewer = $this->access->viewer($request);
-        $topics = DB::table('topics as t')->leftJoin('topic_admin_metadata as m', 'm.topic_id', '=', 't.id')->where(function ($query) { $query->whereNull('m.hidden')->orWhere('m.hidden', false); })->select('t.*', 'm.description', 'm.icon', 'm.featured')->selectSub($this->access->scopeQuestions(DB::table('questions as q'), null)->join('question_topics as qt', 'qt.question_id', '=', 'q.id')->whereColumn('qt.topic_id', 't.id')->selectRaw('COUNT(*)'), 'question_count')->orderByDesc('question_count')->orderBy('name')->get();
+        $topics = DB::table('topics as t')->leftJoin('topic_admin_metadata as m', 'm.topic_id', '=', 't.id')->where(function ($query) {
+            $query->whereNull('m.hidden')->orWhere('m.hidden', false);
+        })->select('t.*', 'm.description', 'm.icon', 'm.featured')->selectSub($this->access->scopeQuestions(DB::table('questions as q'), null)->join('question_topics as qt', 'qt.question_id', '=', 'q.id')->whereColumn('qt.topic_id', 't.id')->selectRaw('COUNT(*)'), 'question_count')->orderByDesc('question_count')->orderBy('name')->get();
         $following = $viewer ? DB::table('topic_follows')->where('user_id', $viewer->id)->pluck('topic_id')->all() : [];
 
         return response()->view('quesvi.topics', compact('topics', 'viewer', 'following') + ['seo' => $this->seo('Explore topics', 'Find your next question.')])->header('Cache-Control', 'private, no-store');
     }
 
-    public function show(Request $request, int $id, bool|string|null $canonical = true)
+    public function show(Request $request, int $id, bool|string|null $canonical = true): Response|RedirectResponse
     {
         $viewer = $this->access->viewer($request);
         $viewerId = $viewer?->id;
@@ -541,7 +553,7 @@ class QuesviController extends Controller
             $question = $this->questions($viewerId, true, false, true)->where('q.id', $id)->whereNotNull('q.hidden_at')->first();
             $archived = $question !== null;
         }
-        abort_unless($question, 404);
+        abort_unless($question !== null, 404);
         if ($archived) {
             // A merged duplicate is hidden *and* carries a canonical override. That is the
             // signal for "this URL should permanently move", not the 410 tombstone an
@@ -660,7 +672,9 @@ class QuesviController extends Controller
         if (! $viewer && $question->audience === 'public' && $indexing && ! $questionSeo?->noindex) {
             $published = date(DATE_ATOM, strtotime($question->published_at));
             $questionText = trim(strip_tags($this->media->sanitizeHtml((string) $question->body)));
-            if ($questionText === '') { $questionText = (string) $question->title; }
+            if ($questionText === '') {
+                $questionText = (string) $question->title;
+            }
             $answerCount = (int) $answers->total();
             $commentCount = (int) DB::table('answer_comments as c')->join('answers as a', 'a.id', '=', 'c.answer_id')
                 ->where('a.question_id', $question->id)->whereNull('c.hidden_at')->whereNull('a.hidden_at')->count();
@@ -683,7 +697,11 @@ class QuesviController extends Controller
                     'suggestedAnswer' => $answers->map(function ($a) use ($commentsByAnswer) {
                         $nodes = $commentsByAnswer->get($a->id, collect())->map(fn ($c) => ['@type' => 'Comment', 'text' => strip_tags($this->media->sanitizeHtml((string) $c->body)), 'dateCreated' => date(DATE_ATOM, strtotime($c->created_at)), 'author' => $this->personSchema($c->username, $c->user_id)])->all();
                         $answer = ['@type' => 'Answer', 'text' => strip_tags($this->media->sanitizeHtml((string) $a->body)), 'url' => $this->access->answerUrl($a), 'upvoteCount' => (int) $a->like_count, 'dateCreated' => date(DATE_ATOM, strtotime($a->published_at)), 'author' => $this->personSchema($a->username, $a->user_id, (bool) ($a->authored_by_ai ?? false))];
-                        if ($nodes !== []) { $answer['comment'] = $nodes; $answer['commentCount'] = count($nodes); }
+                        if ($nodes !== []) {
+                            $answer['comment'] = $nodes;
+                            $answer['commentCount'] = count($nodes);
+                        }
+
                         return $answer;
                     })->all()]];
                 // dateModified comes from the real column, never from verified_at.
@@ -727,7 +745,7 @@ class QuesviController extends Controller
      * public/index.php for /public/, and Apache then reports a path with no
      * segment to bind). Without the default that is a 500, not a 404.
      */
-    public function showBySlug(Request $request, string $slug = '')
+    public function showBySlug(Request $request, string $slug = ''): Response|RedirectResponse
     {
         if ($slug === '') {
             abort(404);
@@ -744,11 +762,11 @@ class QuesviController extends Controller
         return $this->show($request, $id);
     }
 
-    public function author(Request $request, int $id, ?string $canonical = null)
+    public function author(Request $request, int $id, ?string $canonical = null): Response|RedirectResponse
     {
         $request->validate(['page' => ['nullable', 'integer', 'min:1', 'max:10000'], 'answers_page' => ['nullable', 'integer', 'min:1', 'max:10000']]);
         $author = DB::table('users as u')->leftJoin('user_profile_details as p', 'p.user_id', '=', 'u.id')->where('u.id', $id)->select('u.id', 'u.username', 'u.profile_image', 'u.created_at', 'p.country_code', 'p.location', 'p.bio')->first();
-        abort_unless($author, 404);
+        abort_unless($author !== null, 404);
 
         // /people/{id} is the legacy shape: a profile's canonical URL is /user/{username}.
         if ($canonical === null) {
@@ -766,7 +784,7 @@ class QuesviController extends Controller
         $stats = ['questions' => $questions->total(), 'answers' => $answers->total(), 'replies' => DB::table('answer_comments as c')->join('answers as a', 'a.id', '=', 'c.answer_id')->where('c.user_id', $id)->whereNull('c.hidden_at')->whereNotNull('a.published_at')->count(), 'followers' => DB::table('user_followers')->where('user_id', $id)->count(), 'following' => DB::table('user_followers')->where('follower_user_id', $id)->count()];
         $topicsContributed = DB::table('topics as t')->join('question_topics as qt', 'qt.topic_id', '=', 't.id')->join('questions as q', 'q.id', '=', 'qt.question_id')->where('q.user_id', $id)->whereNotNull('q.published_at')->whereNull('q.hidden_at')->select('t.id', 't.name', 't.slug')->distinct()->orderBy('t.name')->limit(12)->get();
         // Answer-side topics, so a thin profile description can still reach the floor.
-        $answerTopics = DB::table('topics as t')->join('question_topics as qt', 'qt.topic_id', '=', 't.id')->join('questions as q', 'q.id', '=', 'qt.question_id')->join('answers as a', 'a.question_id', '=', 'q.id')->where('a.user_id', $id)->whereNull('a.hidden_at')->whereNull('q.hidden_at')->select('t.name')->distinct()->orderBy('t.name')->limit(2)->get()->pluck('name')->all();
+        $answerTopics = DB::table('topics as t')->join('question_topics as qt', 'qt.topic_id', '=', 't.id')->join('questions as q', 'q.id', '=', 'qt.question_id')->join('answers as a', 'a.question_id', '=', 'q.id')->where('a.user_id', $id)->whereNull('a.hidden_at')->whereNull('q.hidden_at')->select('t.name')->distinct()->orderBy('t.name')->limit(2)->pluck('name')->all();
 
         $seo = $this->seo($author->username, $this->descriptions->profile($author, $topicsContributed->pluck('name')->all(), $stats, $answerTopics));
         $seo['canonical'] = $canonical;
@@ -795,7 +813,7 @@ class QuesviController extends Controller
     }
 
     /** Canonical profile handler: /user/{username}. */
-    public function userByName(Request $request, string $username)
+    public function userByName(Request $request, string $username): Response|RedirectResponse
     {
         $name = ltrim(trim($username), '@');
         $account = DB::table('users')->whereRaw('LOWER(username) = ?', [mb_strtolower($name)])->first(['id', 'username']);
@@ -812,7 +830,7 @@ class QuesviController extends Controller
                 $account = DB::table('users')->where('id', $target)->first(['id', 'username']);
             }
         }
-        abort_unless($account, 404);
+        abort_unless($account !== null, 404);
 
         // Anything that did not match the handle exactly is a stale URL, so it moves permanently.
         return $this->author(
@@ -822,15 +840,15 @@ class QuesviController extends Controller
         );
     }
 
-    public function importedAuthor(Request $request, int $id)
+    public function importedAuthor(Request $request, int $id): Response|RedirectResponse
     {
         abort_unless(Schema::hasTable('imported_discussion_authors'), 404);
         $identity = DB::table('imported_discussion_authors')->where('id', $id)->first(['id', 'display_name', 'created_at']);
-        abort_unless($identity, 404);
+        abort_unless($identity !== null, 404);
 
         // Join month mirrors the profile pages: the earliest year this handle posted, not import day.
         $earliest = DB::table('questions')->where('imported_author_id', $id)->whereNotNull('historical_source_date')->min('historical_source_date');
-        $joined = $earliest ? \Illuminate\Support\Carbon::parse($earliest)->format('F Y') : null;
+        $joined = $earliest ? Carbon::parse($earliest)->format('F Y') : null;
 
         // Once an imported handle has a real account, the user profile is the canonical page.
         $account = DB::table('users')->where('username', ltrim((string) $identity->display_name, '@'))->first(['id', 'username']);
@@ -841,6 +859,7 @@ class QuesviController extends Controller
                     $account = $merged;
                 }
             }
+
             return redirect($this->access->userUrl($account->username, (int) $account->id), 301)->header('Cache-Control', 'public, max-age=3600');
         }
 
@@ -865,24 +884,58 @@ class QuesviController extends Controller
         $topicsContributed = DB::table('topics as t')->join('question_topics as qt', 'qt.topic_id', '=', 't.id')
             ->join('questions as q', 'q.id', '=', 'qt.question_id')->where('q.imported_author_id', $id)
             ->whereNotNull('q.published_at')->whereNull('q.hidden_at')
-            
+
             ->select('t.id', 't.name', 't.slug')->distinct()->orderBy('t.name')->limit(12)->get();
 
         return response()->view('quesvi.imported-author', compact('identity', 'questions', 'topQuestions', 'answers', 'topicsContributed', 'stats', 'viewer', 'joined') + ['seo' => $this->seo($identity->display_name, 'Public discussions attributed to '.$identity->display_name.'.')])->header('Cache-Control', $this->cacheControl($viewer));
     }
 
     /** Sitemap index. Served statically from public/ when generated. */
-    public function sitemap()
+    public function sitemap(): Response
     {
-        return $this->sitemapResponse(app(SitemapBuilder::class)->index(), 'sitemapindex');
+        $builder = app(SitemapBuilder::class);
+
+        // The served index is the on-disk listing as well, so a request that reaches
+        // PHP can never advertise a file the generator did not write.
+        $files = $builder->filesOnDisk();
+
+        // Nothing on disk: a 404 here makes Google drop the sitemap and wait for a
+        // re-discovery. 503 + Retry-After asks it to come back instead.
+        if ($files === []) {
+            return $this->sitemapUnavailable();
+        }
+
+        return $this->sitemapResponse($builder->index($files), 'sitemapindex');
     }
 
-    public function sitemapMain()
+    /** Enabled but not generated yet: 503, never 404. */
+    private function sitemapUnavailable(): Response
+    {
+        if (! app(SitemapBuilder::class)->enabled()) {
+            // Indexing switched off is a deliberate empty 200, not a transient failure.
+            return $this->sitemapResponse('', 'sitemapindex');
+        }
+
+        $empty = '<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"/>';
+
+        return response($empty, 503, [
+            'Content-Type' => 'application/xml',
+            'Retry-After' => '600',
+            'X-Robots-Tag' => 'noindex',
+        ]);
+    }
+
+    public function sitemapUsers(): Response
+    {
+        return $this->sitemapResponse(app(SitemapBuilder::class)->users(), 'urlset');
+    }
+
+    public function sitemapMain(): Response
     {
         return $this->sitemapResponse(app(SitemapBuilder::class)->main(), 'urlset');
     }
 
-    public function sitemapReplies(int $chunk)
+    public function sitemapReplies(int $chunk): Response
     {
         abort_unless($chunk >= 1, 404);
 
@@ -892,7 +945,7 @@ class QuesviController extends Controller
         return $this->sitemapResponse($xml, 'urlset');
     }
 
-    private function sitemapResponse(string $xml, string $kind)
+    private function sitemapResponse(string $xml, string $kind): Response
     {
         if (! app(SitemapBuilder::class)->enabled()) {
             $empty = '<?xml version="1.0" encoding="UTF-8"?><'.$kind.' xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"/>';
@@ -909,7 +962,11 @@ class QuesviController extends Controller
         return $viewer ? 'no-store, private' : 'public, max-age=120, stale-while-revalidate=600';
     }
 
-    /** Person node for structured data, with a profile URL when the author has a username. */
+    /**
+     * Person node for structured data, with a profile URL when the author has a username.
+     *
+     * @return array<string, mixed>
+     */
     private function personSchema(?string $username, ?int $userId, bool $aiAuthored = false): array
     {
         $raw = trim((string) $username);
@@ -962,6 +1019,7 @@ class QuesviController extends Controller
         return array_values($out);
     }
 
+    /** @return array<string, mixed> */
     private function seo(string $title, string $description): array
     {
         $settings = app(AdminSettings::class);
@@ -971,6 +1029,7 @@ class QuesviController extends Controller
         $indexing = $this->indexingAllowed();
 
         $metaDescription = str_ireplace('Quesvi', 'Dark Quora', (string) $settings->get('default_meta_description', 'Ask, share, and explore on Dark Quora.'));
+
         return ['title' => $pageTitle, 'description' => $description ?: $metaDescription, 'robots' => $indexing ? (string) $settings->get('robots_directives', 'index,follow') : 'noindex,follow'];
     }
 
@@ -986,6 +1045,7 @@ class QuesviController extends Controller
         if ($basePath !== '' && $appPath !== '' && ($path === $appPath || str_starts_with($path, $appPath.'/'))) {
             $path = substr($path, strlen($appPath));
         }
+
         // $path may already begin with a slash (either from parse_url or the substr above),
         // so normalise both sides before joining to avoid a "//" in the canonical URL.
         return rtrim($base, '/').rtrim('/'.ltrim($path, '/'), '/');

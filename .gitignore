@@ -24,8 +24,11 @@
 /storage/pail
 /bootstrap/cache/*.php
 
-# Generated sitemaps. Rebuilt on the server (cron + deploy step) so the host in the
-# <loc> values always comes from the served .env, never from a local APP_URL.
+# Generated sitemaps — owned by `php artisan sitemap:generate`, never by git.
+# Rebuilt on the server by the deploy step and the daily schedule, so the host in the
+# <loc> values always comes from the served .env, never from a local APP_URL. A committed
+# copy silently shadows the /sitemap.xml route and resurrects a stale index on every
+# pull, which is why the three once-force-added files were untracked.
 /public/sitemap*.xml
 
 # Laravel runtime storage

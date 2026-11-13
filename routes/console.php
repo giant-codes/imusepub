@@ -8,9 +8,13 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-// Regenerate the static sitemaps hourly. Needs the scheduler running
-// (`php artisan schedule:work`, or a cron entry running `schedule:run`).
-Schedule::command('seo:sitemaps')->hourly()->withoutOverlapping();
+// Regenerate the static sitemaps daily. The index is only a snapshot: content drifts from
+// the moment it is written, so the run is locked (withoutOverlapping uses the cache lock)
+// and pinned to one server.
+Schedule::command('sitemap:generate --strict')
+    ->dailyAt('03:40')
+    ->withoutOverlapping(180)
+    ->onOneServer();
 
 // Warm the community activity feed so the homepage toast never waits on the query.
 Schedule::command('activity:refresh')->everyFiveMinutes()->withoutOverlapping();

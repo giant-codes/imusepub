@@ -1,0 +1,29 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: 8
+
+    # Scoped deliberately: the sitemap pipeline and the controller that serves it. Widening
+    # to all of app/ drags in the legacy surface and buries the signal.
+    paths:
+        - app/Services/SitemapBuilder.php
+        - app/Console/Commands
+        - app/Http/Controllers/QuesviController.php
+
+    # Eloquent/DB row objects are stdClass|Model at the query builder's own type level;
+    # `$row->id` on a `DB::table()` result is not knowable statically.
+    treatPhpDocTypesAsCertain: false
+
+    reportUnmatchedIgnoredErrors: false
+
+    ignoreErrors:
+        # `DB::table()` rows are untyped: these are real at runtime by construction and
+        # pinning them would need a DTO layer the app does not have.
+        -
+            identifier: property.notFound
+
+        # Kept as the written-down definition of the denormalised rank_score expression,
+        # which the hub query now inlines. Unused on purpose.
+        -
+            message: '#weightedScoreExpr\(\) is unused#'

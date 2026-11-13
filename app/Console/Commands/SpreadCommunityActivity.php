@@ -53,7 +53,7 @@ class SpreadCommunityActivity extends Command
                 }
             }
             $total += count($ids);
-            $this->line(sprintf('  %-16s %d rows re-timed, newest %s ago', $table, count($ids), $base->copy()->subSeconds($offset + $step)->diffForHumans($base, true)));
+            $this->line(sprintf('  %-16s %d rows re-timed, newest %s ago', $table, count($ids), $base->copy()->subSeconds($offset + $step)->diffForHumans($base, \Carbon\CarbonInterface::DIFF_ABSOLUTE)));
         }
 
         if (! $dry) {

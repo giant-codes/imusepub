@@ -6,6 +6,7 @@ namespace App\DiscussionImport;
 
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Throwable;
 
 /** Historical-only writer. Query-builder writes bypass live posting events and never create native users/votes. */
@@ -63,7 +64,7 @@ final class HistoricalDiscussionWriter
         if (! preg_match('/^[a-f0-9]{64}$/D', $sourceRootHash) || ! preg_match('/^[a-f0-9]{64}$/D', $profileHash)) {
             throw new ImportFormatException('E_IMPORT_BATCH_IDENTITY');
         }
-        $id = (string) \Illuminate\Support\Str::uuid();
+        $id = (string) Str::uuid();
         DB::table('discussion_import_batches')->insert([
             'id' => $id, 'source_root_hash' => $sourceRootHash, 'profile_hash' => $profileHash,
             'parser_version' => ProvisionalTextParser::VERSION, 'status' => 'in_progress',
@@ -85,6 +86,7 @@ final class HistoricalDiscussionWriter
             ->where('content_sha256', $sourceHash)->first();
         if ($existing) {
             DB::table('discussion_import_batch_files')->insertOrIgnore(['batch_id' => $batchId, 'file_id' => $existing->id, 'created_at' => now()]);
+
             return (int) $existing->id;
         }
         $id = (int) DB::table('discussion_import_files')->insertGetId([
@@ -94,6 +96,7 @@ final class HistoricalDiscussionWriter
             'reply_count' => $counts['replies'] ?? 0, 'error_code' => null, 'created_at' => now(),
         ]);
         DB::table('discussion_import_batch_files')->insertOrIgnore(['batch_id' => $batchId, 'file_id' => $id, 'created_at' => now()]);
+
         return $id;
     }
 
@@ -251,8 +254,10 @@ final class HistoricalDiscussionWriter
             }, 3);
         } catch (ImportFormatException $failure) {
             throw $failure;
-        } catch (Throwable) {
-            throw new ImportFormatException('E_IMPORT_TRANSACTION_ROLLED_BACK');
+        } catch (Throwable $failure) {
+            // Keep the cause: `E_IMPORT_TRANSACTION_ROLLED_BACK` alone does not say which
+            // statement failed, and the rollback hides the original error.
+            throw new ImportFormatException('E_IMPORT_TRANSACTION_ROLLED_BACK', null, $failure);
         }
     }
 
@@ -374,6 +379,7 @@ final class HistoricalDiscussionWriter
     {
         $key = hash('sha256', $eligibility['source_record_key'].'|'.$type.'|'.$order);
         $parentKey = $parentRecordId === null ? null : DB::table('discussion_import_records')->where('id', $parentRecordId)->value('source_record_key');
+
         return (int) DB::table('discussion_import_records')->insertGetId([
             'file_id' => $fileId, 'source_record_key' => $key, 'parent_record_key' => $parentKey,
             'record_type' => $type, 'source_order' => $order, 'content_sha256' => hash('sha256', json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)),
