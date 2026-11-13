@@ -18,7 +18,7 @@ class CommentLinkController extends Controller
         $comment->parent_id ? $siblings->where('c.parent_id', $comment->parent_id) : $siblings->whereNull('c.parent_id');
         $before = $siblings->where(fn (Builder $query) => $query->where('c.created_at', '<', $comment->created_at)
             ->orWhere(fn (Builder $query) => $query->where('c.created_at', $comment->created_at)->where('c.id', '<', $id)))->count();
-        $query = ['page' => intdiv($before, 15) + 1];
+        $query = ['page' => intdiv($before, QaInteractionController::REPLY_PAGE_SIZE) + 1];
         if ($comment->parent_id) {
             $query['parent'] = $comment->parent_id;
         }

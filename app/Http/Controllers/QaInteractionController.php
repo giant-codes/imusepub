@@ -4,16 +4,25 @@ namespace App\Http\Controllers;
 
 use App\Services\AdminSettings;
 use App\Services\ContentAccess;
+use App\Services\MediaService;
+use App\Services\QuesviEmailNotifications;
+use App\Services\SeoDescription;
 use App\Support\LikeCount;
 use App\Support\RankScore;
-use App\Services\SeoDescription;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
 class QaInteractionController extends Controller
 {
+    /**
+     * Page-1 replies rendered per comments page. Public because the reply permalink has to
+     * compute the same page boundaries — a hardcoded copy there drifts.
+     */
+    public const REPLY_PAGE_SIZE = 25;
+
     public function __construct(private ContentAccess $access, private SeoDescription $descriptions) {}
 
     private function question(int $id, int $userId): object
@@ -50,9 +59,11 @@ class QaInteractionController extends Controller
         if ($state) {
             $inserted = DB::table('question_likes')->insertOrIgnore($where + ['created_at' => now()]);
             if ($inserted && $q->user_id && (int) $q->user_id !== (int) $request->user()->id) {
-                app(\App\Services\QuesviEmailNotifications::class)->recordNotification(['user_id' => $q->user_id, 'title' => 'Someone liked your question', 'body' => 'Someone liked: '.$q->title, 'link' => $this->access->questionUrl($q), 'target_type' => 'question', 'target_id' => $id, 'is_read' => 0, 'created_at' => now()]);
+                app(QuesviEmailNotifications::class)->recordNotification(['user_id' => $q->user_id, 'title' => 'Someone liked your question', 'body' => 'Someone liked: '.$q->title, 'link' => $this->access->questionUrl($q), 'target_type' => 'question', 'target_id' => $id, 'is_read' => 0, 'created_at' => now()]);
             }
-            if ($inserted) app(\App\Services\QuesviEmailNotifications::class)->followersOfQuestion($id, 'followed_question_like', 'A followed question received a like', 'Someone liked: '.$q->title, $this->access->questionUrl($q), $request->user()->id.'-'.now()->timestamp);
+            if ($inserted) {
+                app(QuesviEmailNotifications::class)->followersOfQuestion($id, 'followed_question_like', 'A followed question received a like', 'Someone liked: '.$q->title, $this->access->questionUrl($q), $request->user()->id.'-'.now()->timestamp);
+            }
         } else {
             DB::table('question_likes')->where($where)->delete();
         }
@@ -137,7 +148,7 @@ class QaInteractionController extends Controller
             }
             // Either an established account, or an active contributor with a verified email.
             // Age alone excluded the whole imported corpus; post count rewards real activity.
-            $aged = $user->created_at && \Illuminate\Support\Carbon::parse($user->created_at)->lte(now()->subDays(7));
+            $aged = $user->created_at && Carbon::parse($user->created_at)->lte(now()->subDays(7));
             $contributor = $this->postCount($userId) >= 10 && $user->email_verified_at !== null;
             if (! $aged && ! $contributor) {
                 return $this->result($request, ['verified' => false, 'count' => $this->verifyCount($id), 'message' => 'Verifying needs an account 7 days old, or 10 posts with a verified email.'], $url);
@@ -254,11 +265,11 @@ class QaInteractionController extends Controller
             ->selectRaw($commentLikeCount.' AS like_count')
             ->selectSub(DB::table('answer_comments as r')->whereColumn('r.parent_id', 'c.id')->whereNull('r.hidden_at')->selectRaw('COUNT(*)'), 'reply_count');
         $parent ? $query->where('c.parent_id', $parent->id) : $query->whereNull('c.parent_id');
-        $comments = $query->orderBy('c.created_at')->orderBy('c.id')->paginate(25)->withQueryString();
+        $comments = $query->orderBy('c.created_at')->orderBy('c.id')->paginate(self::REPLY_PAGE_SIZE)->withQueryString();
         $liked = $viewer ? DB::table('comment_likes')->where('user_id', $viewer->id)->whereIn('comment_id', $comments->pluck('id'))->pluck('comment_id')->all() : [];
         // Sanitize before the schema is built, not just in the view, so the JSON-LD text and
         // the rendered body agree on a first-ever fetch. Persists; later calls are no-ops.
-        $media = app(\App\Services\MediaService::class);
+        $media = app(MediaService::class);
         foreach ($comments as $comment) {
             $media->sanitizeReply($comment);
         }
