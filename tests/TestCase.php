@@ -22,6 +22,9 @@ abstract class TestCase extends BaseTestCase
      * `db:wipe`, so `migrate:fresh` leaves a half-built schema ("table does not exist" for
      * a table it just created). Rebuilding through the mysql client in one session and
      * applying the migrations on top is deterministic.
+     * A scratch reproduction on MariaDB 10.4.32 with both an empty schema and the 20-table
+     * fixture passed; keep this workaround until the original failure is reproducible with
+     * the same connection setup.
      */
     protected function refreshTestDatabase(): void
     {
@@ -82,8 +85,12 @@ abstract class TestCase extends BaseTestCase
     }
 }
 
-/** @param  list<string>  $args */
+/**
+ * @param  list<string>  $auth
+ * @param  list<string>  $args
+ * @return list<string>
+ */
 function mysqlArgs(string $binary, array $auth, array $args): array
 {
-    return array_merge([$binary], $auth, $args);
+    return array_values(array_merge([$binary], $auth, $args));
 }
