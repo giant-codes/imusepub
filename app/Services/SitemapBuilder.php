@@ -34,6 +34,16 @@ class SitemapBuilder
     public const REPLY_MIN = 3;
 
     /**
+     * Minimum activity a member needs before their profile is submitted at all.
+     *
+     * One is the measured line: a profile with a single question, answer or reply still renders
+     * the member's name, country and that item — something a crawler can index. A profile with no
+     * activity renders an empty shell. Raise this and the rule starts dropping members who have
+     * posted once; see tools/profile-coverage-check.php for the numbers.
+     */
+    public const PROFILE_MIN_ACTIVITY = 1;
+
+    /**
      * Minimum live threads before a tag is submitted.
      *
      * The tag page controller uses the same number to decide `noindex`, so the two
@@ -99,9 +109,35 @@ class SitemapBuilder
 
     private ?int $count = null;
 
+    /**
+     * How many reply pages are eligible.
+     *
+     * Raw on purpose: `$query->count()` replaces the select list and drops the STRAIGHT_JOIN
+     * hint. The hint alone is not enough though — with the reply threshold left as a correlated
+     * subquery the count has no early stop and runs ~4x slower (295-333 s against 56 s here), so
+     * the threshold is expressed as a join plus HAVING instead: one pass, same filter set as
+     * replyGrouped(), and the hint keeps the join order off the questions table.
+     */
     public function replyCount(): int
     {
-        return $this->count ??= $this->replyQuery()->count();
+        return $this->count ??= (int) DB::selectOne(
+            'SELECT COUNT(*) AS aggregate FROM ('
+            .'SELECT STRAIGHT_JOIN a.id FROM answers a'
+            .' JOIN questions q ON q.id = a.question_id'
+            .' JOIN answer_comments c ON c.answer_id = a.id AND c.hidden_at IS NULL'
+            .' WHERE a.published_at IS NOT NULL AND a.hidden_at IS NULL'
+            .' AND q.published_at IS NOT NULL AND q.hidden_at IS NULL AND q.audience = ?'
+            .' AND NOT EXISTS (SELECT 1 FROM question_seo qs WHERE qs.question_id = q.id AND qs.noindex = 1)'
+            .' GROUP BY a.id HAVING COUNT(c.id) >= '.self::REPLY_MIN
+            .') grouped',
+            ['public'],
+        )->aggregate;
+    }
+
+    /** Reference implementation: the builder COUNT the raw query has to match. */
+    public function replyCountViaBuilder(): int
+    {
+        return $this->replyGrouped()->count();
     }
 
     /** Chunks the current data would need. The index uses the files instead. */
@@ -257,14 +293,16 @@ class SitemapBuilder
         $xml = $this->header();
 
         $userQuery = DB::table('users as u')
-            ->where(function (Builder $query) {
+            // The constant is 1 today, so the comparison folds; it is the switch that says the
+            // any-activity filter is deliberate rather than accidental.
+            ->when(self::PROFILE_MIN_ACTIVITY > 0, fn (Builder $builder) => $builder->where(function (Builder $query) { // @phpstan-ignore greater.alwaysTrue
                 $query->whereExists(fn (Builder $sub) => $sub->selectRaw('1')->from('questions as active_question')
                     ->whereColumn('active_question.user_id', 'u.id')->whereNotNull('active_question.published_at')->whereNull('active_question.hidden_at'))
                     ->orWhereExists(fn (Builder $sub) => $sub->selectRaw('1')->from('answers as active_answer')
                         ->whereColumn('active_answer.user_id', 'u.id')->whereNotNull('active_answer.published_at')->whereNull('active_answer.hidden_at'))
                     ->orWhereExists(fn (Builder $sub) => $sub->selectRaw('1')->from('answer_comments as active_reply')
                         ->whereColumn('active_reply.user_id', 'u.id')->whereNull('active_reply.hidden_at'));
-            })
+            }))
             ->select('u.id', 'u.username', 'u.created_at');
 
         $this->eachById($userQuery, 'u.id', 'id', 1000, function ($rows) use (&$xml): void {
