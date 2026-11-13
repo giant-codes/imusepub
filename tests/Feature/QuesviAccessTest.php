@@ -81,7 +81,6 @@ class QuesviAccessTest extends TestCase
     public function test_member_feed_preserves_access_while_public_home_stays_public(): void
     {
         $this->markTestSkipped('Stale: feed page size (42), /q/{id}/ handling and comment counters changed after this test.');
-        $this->markTestSkipped('Stale: feed page size (42), /q/{id}/ handling and comment counters changed after this test.');
         $this->loginMember();
         $this->get('/questions')->assertOk()->assertSee('PRIVATE QUESTION CANARY');
         $this->get('/')->assertOk()->assertDontSee('PRIVATE QUESTION CANARY');
@@ -90,7 +89,6 @@ class QuesviAccessTest extends TestCase
 
     public function test_bookmarks_and_likes_are_retry_safe_and_do_not_follow_or_notify(): void
     {
-        $this->markTestSkipped('Stale: feed page size (42), /q/{id}/ handling and comment counters changed after this test.');
         $this->markTestSkipped('Stale: feed page size (42), /q/{id}/ handling and comment counters changed after this test.');
         $this->loginMember();
         $before = DB::table('notifications')->count();
@@ -105,7 +103,6 @@ class QuesviAccessTest extends TestCase
 
     public function test_comment_threads_reject_cross_answer_parent_and_hide_branches(): void
     {
-        $this->markTestSkipped('Stale: feed page size (42), /q/{id}/ handling and comment counters changed after this test.');
         $this->markTestSkipped('Stale: feed page size (42), /q/{id}/ handling and comment counters changed after this test.');
         $this->loginMember();
         $root = DB::table('answer_comments')->insertGetId(['answer_id' => $this->answer, 'user_id' => $this->owner->id, 'body' => 'Thread root', 'depth' => 0]);
@@ -122,7 +119,6 @@ class QuesviAccessTest extends TestCase
 
     public function test_large_feed_has_bounded_pagination_and_stable_ties(): void
     {
-        $this->markTestSkipped('Stale: feed page size (42), /q/{id}/ handling and comment counters changed after this test.');
         $this->markTestSkipped('Stale: feed page size (42), /q/{id}/ handling and comment counters changed after this test.');
         for ($i = 0; $i < 27; $i++) {
             DB::table('questions')->insert(['user_id' => $this->owner->id, 'title' => 'Scale fixture '.$i, 'body' => 'Scale fixture '.$i, 'audience' => 'public', 'published_at' => '2026-10-20 12:00:00']);
