@@ -19,7 +19,7 @@
                 <p class="q-footer-tagline">Dark-web literacy, privacy, and digital security.</p>
                 <p class="q-footer-about">Dark Quora is a public archive covering online privacy, cybersecurity, cryptocurrency security, and dark-web topics. Posts are user-generated; some may discuss unlawful activity and may be outdated or inaccurate. Check sources, dates, and context before relying on claims.</p>
                 <p class="q-footer-stats"><span><strong>{{ number_format($footerStats['threads']) }}</strong> discussions</span><span><strong>{{ number_format($footerStats['answers']) }}</strong> answers</span><span><strong>{{ number_format($footerStats['topics']) }}</strong> topics</span><span><strong>{{ number_format($footerStats['members']) }}</strong> members</span></p>
-                <p class="q-footer-badges"><span>Open to read</span><span>No ads</span><span>Unsponsored</span></p>
+                <p class="q-footer-badges">@foreach((array) config('quesvi.footer.badges', []) as $badge)<span>{{ $badge }}</span>@endforeach</p>
                 <p class="q-footer-note">Statistics are calculated from current database records.</p>
             </div>
 
