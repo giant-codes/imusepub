@@ -31,6 +31,35 @@ class MarketplaceAdService
     /** @var array<string, array{mobile: list<array<string,mixed>>, desktop: list<array<string,mixed>>}> */
     private array $poolCache = [];
 
+    /** @var array<string, true> placement keys whose pool this page rendered */
+    private array $usedPlacements = [];
+
+    /** @return list<string> */
+    public function usedPlacements(): array
+    {
+        return array_keys($this->usedPlacements);
+    }
+
+    /**
+     * Rebuild the registry for the given placement keys.
+     *
+     * Refs are content hashes, so a payload fetched later carries exactly the refs the page's
+     * anchors point at.
+     *
+     * @param  list<string>  $keys
+     * @return array<string, array>
+     */
+    public function registryForKeys(array $keys): array
+    {
+        foreach ($keys as $key) {
+            foreach ($this->rotationPool($key) as $pool) {
+                $this->registerPool($pool);
+            }
+        }
+
+        return $this->rotationRegistry;
+    }
+
     /**
      * The placement's full eligible rotation, unrotated.
      *
@@ -45,6 +74,8 @@ class MarketplaceAdService
         if (isset($this->poolCache[$key])) {
             return $this->poolCache[$key];
         }
+
+        $this->usedPlacements[$key] = true;
 
         $placement = DB::table('marketplace_ad_placements')->where('placement_key', $key)->first();
         if (! $placement || ! $placement->enabled) {

@@ -7,7 +7,7 @@
     $firstActivity = $events->first();
     $logoUrl = app_url('assets/img/dark-quora-mark.png?v='.filemtime(public_path('assets/img/dark-quora-mark.png')));
 @endphp
-<aside class="fb-notificationx fb-notificationx-{{ $options['desktopPosition'] }} fb-notificationx-mobile-{{ $options['mobilePosition'] }}" data-community-activity-popup role="status" aria-live="polite" aria-atomic="true">
+<aside class="fb-notificationx fb-notificationx-{{ $options['desktopPosition'] }} fb-notificationx-mobile-{{ $options['mobilePosition'] }}" data-community-activity-popup data-activity-popup-url="{{ app_url('api/activity-popup.json') }}" role="status" aria-live="polite" aria-atomic="true">
     <a class="fb-notificationx-card" href="{{ $firstActivity['url'] }}" data-activity-link>
         <span class="fb-notificationx-media"><img src="{{ $logoUrl }}" alt="" width="56" height="56"></span>
         <span class="fb-notificationx-copy">
@@ -26,11 +26,5 @@
         </button>
     @endif
 </aside>
-<script>
-window.darkQuoraActivityPopup = {
-    events: @json($events->values()->all(), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT),
-    options: @json($options, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT)
-};
-</script>
 <script src="{{ app_url('assets/js/community-activity-popup.js?v='.filemtime(public_path('assets/js/community-activity-popup.js'))) }}" defer></script>
 @endunless

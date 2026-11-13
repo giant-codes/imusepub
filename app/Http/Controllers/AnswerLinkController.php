@@ -54,6 +54,10 @@ class AnswerLinkController extends Controller
             $rank = 0;
         }
 
-        return redirect($access->questionUrl($question).'?answer_sort='.$sort.'&page='.(intdiv($rank, $size) + 1).'#answer-'.$id, 301)->header('Cache-Control', 'private, no-store');
+        // No answer_sort in the target: the permalink is the default order, and dropping it keeps
+        // one cacheable URL per answer instead of one per order. The target does not vary by
+        // viewer, so the 301 itself can be cached.
+        return redirect($access->questionUrl($question).'?page='.(intdiv($rank, $size) + 1).'#answer-'.$id, 301)
+            ->header('Cache-Control', 'public, max-age=86400');
     }
 }

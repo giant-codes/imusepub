@@ -1,8 +1,8 @@
 (() => {
   'use strict';
 
-  const config = window.darkQuoraActivityPopup;
   const popup = document.querySelector('[data-community-activity-popup]');
+  const boot = (config) => {
   if (!config || !popup || !Array.isArray(config.events) || config.events.length === 0) return;
   const options = config.options || {};
   const seenKey = 'darkQuoraActivityEventKeys';
@@ -256,4 +256,13 @@
     showNext();
   }, Math.max(1, Number(options.initialDelay || 6)) * 1000);
   if (reduced.matches) popup.dataset.reducedMotion = '1';
+  };
+
+  // The pool is fetched now, not inlined: the server-rendered card stays as the no-JS fallback.
+  const popupUrl = popup.dataset.activityPopupUrl;
+  if (!popupUrl) return;
+  fetch(popupUrl, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+    .then((response) => response.ok ? response.json() : null)
+    .then((payload) => { if (payload) boot(payload); })
+    .catch(() => {});
 })();

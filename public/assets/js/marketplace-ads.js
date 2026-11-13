@@ -2,13 +2,7 @@
     const historyKey = 'dq-marketplace-ad-history-v1';
     const historyLimit = 12;
     // Rotation payloads, emitted once per page instead of inline on every anchor.
-    const adRotations = (() => {
-        try {
-            return JSON.parse(document.getElementById('dq-ad-rotations')?.textContent || '{}');
-        } catch (_) {
-            return {};
-        }
-    })();
+    const boot = (adRotations) => {
     let history = [];
 
     try {
@@ -123,4 +117,13 @@
         }));
         if (added.length) processSlots([...new Set(added)]);
     }).observe(document.body, { childList: true, subtree: true });
+    };
+
+    // The pools are fetched now, not inlined; an empty registry leaves the server-picked creative.
+    const rotationsUrl = document.body.dataset.adRotationsUrl;
+    if (!rotationsUrl) { boot({}); return; }
+    fetch(rotationsUrl, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+        .then((response) => response.ok ? response.json() : {})
+        .then((payload) => boot(payload || {}))
+        .catch(() => boot({}));
 })();

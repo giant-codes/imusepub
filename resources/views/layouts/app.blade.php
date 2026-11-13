@@ -18,7 +18,7 @@
 <!doctype html>
 <html lang="en">
 <head>@include('layouts._head')<link rel="stylesheet" href="{{ app_url('assets/css/marketplace-ads.css?v='.filemtime(public_path('assets/css/marketplace-ads.css'))) }}"><script src="{{ app_url('assets/js/marketplace-ads.js?v='.filemtime(public_path('assets/js/marketplace-ads.js'))) }}" defer></script><meta name="notification-poll-url" content="{{ app_url('notifications_poll?summary=1') }}"></head>
-<body class="dashboard-page{{ app(\App\Services\AdminSettings::class)->contentProtectionEnabled() ? ' dq-content-protected' : '' }} app-body q-member-body member-topbar-page member-dashboard-page{{ isset($kind) && in_array($kind, ['question', 'answer'], true) ? ' q-composer-body' : '' }}">
+{{-- Always emitted, even with no ads: the payload is fetched, and an empty registry is harmless. --}}<body data-ad-rotations-url="{{ app_url('api/ad-rotations.json?placements='.implode(',', app(\App\Services\MarketplaceAdService::class)->usedPlacements())) }}" class="dashboard-page{{ app(\App\Services\AdminSettings::class)->contentProtectionEnabled() ? ' dq-content-protected' : '' }} app-body q-member-body member-topbar-page member-dashboard-page{{ isset($kind) && in_array($kind, ['question', 'answer'], true) ? ' q-composer-body' : '' }}">
 @include('components.matrix-background')
 <a class="skip-link" href="#main-content">Skip to content</a>
 <noscript><nav class="q-fallback-nav" aria-label="Dark Quora navigation"><a href="{{ app_url('dashboard') }}">Dashboard</a><a href="{{ app_url('topics') }}">Topics</a><a href="{{ app_url('ask') }}">Ask</a><a href="{{ app_url('drafts') }}">Drafts</a><a href="{{ $profileUrl }}">Profile</a><form method="post" action="{{ app_url('logout') }}">@csrf<button type="submit">Log out</button></form></nav></noscript>
@@ -51,7 +51,6 @@
 @if(!request()->routeIs('messages', 'messages.start', 'messages.show', 'notifications') && !$emailVerificationPending && !empty($globalActivityPopup))
     @include('components.community-activity-popup', ['events' => $globalActivityPopup['events'], 'options' => $globalActivityPopup['options']])
 @endif
-<script src="{{ app_url('media.js') }}" defer></script><script src="{{ app_url('telegram-posts.js') }}" defer></script><script src="{{ app_url('assets/js/app.js?v='.filemtime(public_path('assets/js/app.js'))) }}" defer></script><script src="{{ app_url('assets/js/dark-quora.js?v='.filemtime(public_path('assets/js/dark-quora.js'))) }}" defer></script><script src="{{ app_url('assets/js/instant-navigation.js?v='.filemtime(public_path('assets/js/instant-navigation.js'))) }}" defer></script>@if($adRotationRegistry = app(\App\Services\MarketplaceAdService::class)->rotationRegistryJson())<script type="application/json" id="dq-ad-rotations">{!! $adRotationRegistry !!}</script>@endif
-@stack('scripts')
+<script src="{{ app_url('media.js') }}" defer></script><script src="{{ app_url('telegram-posts.js') }}" defer></script><script src="{{ app_url('assets/js/app.js?v='.filemtime(public_path('assets/js/app.js'))) }}" defer></script><script src="{{ app_url('assets/js/dark-quora.js?v='.filemtime(public_path('assets/js/dark-quora.js'))) }}" defer></script><script src="{{ app_url('assets/js/instant-navigation.js?v='.filemtime(public_path('assets/js/instant-navigation.js'))) }}" defer></script>@stack('scripts')
 </body>
 </html>
