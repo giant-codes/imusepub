@@ -18,7 +18,7 @@
 <!doctype html>
 <html lang="en">
 <head>@include('layouts._head')@if($publicMember)<meta name="notification-poll-url" content="{{ app_url('notifications_poll?summary=1') }}">@endif<link rel="stylesheet" href="{{ app_url('assets/css/marketplace-ads.css?v='.filemtime(public_path('assets/css/marketplace-ads.css'))) }}"><script src="{{ app_url('assets/js/marketplace-ads.js?v='.filemtime(public_path('assets/js/marketplace-ads.js'))) }}" defer></script></head>
-{{-- Always emitted, even with no ads: the payload is fetched, and an empty registry is harmless. --}}<body data-ad-rotations-url="{{ app_url('api/ad-rotations.json?placements='.implode(',', app(\App\Services\MarketplaceAdService::class)->usedPlacements())) }}" class="dashboard-page{{ app(\App\Services\AdminSettings::class)->contentProtectionEnabled() ? ' dq-content-protected' : '' }} q-public-body{{ $publicMember ? ' q-public-member' : '' }}{{ $publicMember && !request()->routeIs('root') ? ' member-topbar-page member-dashboard-page' : '' }}">
+{{-- The ad-rotation URL is emitted at the end of the body, and only when a slot rendered. --}}<body class="dashboard-page{{ app(\App\Services\AdminSettings::class)->contentProtectionEnabled() ? ' dq-content-protected' : '' }} q-public-body{{ $publicMember ? ' q-public-member' : '' }}{{ $publicMember && !request()->routeIs('root') ? ' member-topbar-page member-dashboard-page' : '' }}">
 @include('components.matrix-background')
 <div class="dq-crt" aria-hidden="true"></div>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -100,6 +100,7 @@
 <script src="{{ app_url('assets/js/instant-navigation.js?v='.filemtime(public_path('assets/js/instant-navigation.js'))) }}" defer></script>
 <script src="{{ app_url('assets/js/feed-infinite.js?v='.filemtime(public_path('assets/js/feed-infinite.js'))) }}" defer></script>
 <script src="{{ app_url('assets/js/compact-feed.js?v='.filemtime(public_path('assets/js/compact-feed.js'))) }}" defer></script>
+@if($adRotationPlacements = app(\App\Services\MarketplaceAdService::class)->usedPlacements())<span hidden data-ad-rotations-url="{{ app_url('api/ad-rotations.json?placements='.implode(',', $adRotationPlacements)) }}"></span>@endif
 @stack('scripts')
 </body>
 </html>

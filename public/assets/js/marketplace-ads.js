@@ -130,7 +130,7 @@
     let armed = false;
 
     const arm = () => {
-        const url = document.body.dataset.adRotationsUrl || '';
+        const url = document.querySelector('[data-ad-rotations-url]')?.dataset.adRotationsUrl || '';
         if (armed && url === rotationsUrl) return;
         if (!url) {
             if (!armed) { armed = true; boot(rotations); }

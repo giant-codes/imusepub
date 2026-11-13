@@ -85,6 +85,14 @@ final class ActivityPayloadEndpointTest extends TestCase
         $this->assertIsArray($response->json());
     }
 
+    public function test_the_payload_carries_one_window_label_only_inside_options(): void
+    {
+        $body = (string) $this->getJson('/api/activity-popup.json')->assertOk()->getContent();
+
+        $this->assertSame(1, substr_count($body, '"windowLabel"'), 'the label belongs in options only');
+        $this->assertSame(1, substr_count($body, 'windowLabel'), 'no duplicate top-level copy');
+    }
+
     public function test_a_thread_page_ships_the_payload_urls_instead_of_inline_json(): void
     {
         $html = (string) $this->get('/payload-fixture-0')->assertOk()->getContent();
@@ -92,6 +100,5 @@ final class ActivityPayloadEndpointTest extends TestCase
         $this->assertStringNotContainsString('window.darkQuoraActivityPopup =', $html);
         $this->assertStringNotContainsString('id="dq-ad-rotations"', $html);
         $this->assertStringContainsString('data-activity-popup-url', $html);
-        $this->assertStringContainsString('data-ad-rotations-url', $html);
     }
 }
