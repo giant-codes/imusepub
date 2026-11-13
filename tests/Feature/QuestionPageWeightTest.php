@@ -190,4 +190,72 @@ final class QuestionPageWeightTest extends TestCase
         $this->assertSame($this->answerIds[$this->leadIndex], $oldest[0]);
         $this->assertSame($this->answerIds[0], $oldest[1]);
     }
+
+    public function test_pages_are_disjoint_and_cover_every_answer(): void
+    {
+        $first = $this->renderedAnswerIds($this->page());
+        $second = $this->renderedAnswerIds($this->page('?page=2'));
+
+        $this->assertCount(self::RENDERED, $first);
+        $this->assertCount(self::ANSWERS - self::RENDERED, $second);
+        $this->assertSame([], array_intersect($first, $second), 'the offset must be applied, not ignored');
+        $this->assertCount(self::ANSWERS, array_unique([...$first, ...$second]), 'every answer stays reachable');
+    }
+
+    public function test_page_links_pair_up_and_the_canonical_stays_on_page_one(): void
+    {
+        $one = $this->page();
+        $two = $this->page('?page=2');
+
+        $this->assertMatchesRegularExpression('#<link rel="next" href="[^"]+\?page=2">#', $one);
+        $this->assertStringNotContainsString('rel="prev"', $one);
+        $this->assertMatchesRegularExpression('#<link rel="prev" href="[^"]+">#', $two);
+        $this->assertStringNotContainsString('rel="next"', $two);
+
+        foreach ([$one, $two] as $html) {
+            $this->assertStringContainsString('<link rel="canonical" href="http://localhost/'.$this->slug.'">', $html);
+        }
+    }
+
+    public function test_the_structured_data_answer_is_rendered_on_the_page(): void
+    {
+        $html = $this->page();
+        $jsonLd = $this->structuredData($html);
+
+        preg_match('#"url":"([^"]+/answers/\d+)"#', $jsonLd, $match);
+
+        $this->assertNotEmpty($match[1] ?? null, 'the accepted answer must carry a url');
+        $this->assertStringContainsString(
+            'id="answer-'.basename($match[1]).'"',
+            $html,
+            'acceptedAnswer must point at an answer the page actually renders',
+        );
+    }
+
+    public function test_every_card_links_to_its_own_permalink(): void
+    {
+        $html = $this->page();
+
+        foreach ($this->renderedAnswerIds($html) as $id) {
+            $this->assertStringContainsString(
+                '<a class="q-answer-permalink" href="http://localhost/answers/'.$id.'"',
+                $html,
+            );
+        }
+    }
+
+    public function test_the_permalink_lands_on_the_page_that_holds_the_answer(): void
+    {
+        $pageOne = $this->renderedAnswerIds($this->page());
+        $pageTwo = $this->renderedAnswerIds($this->page('?page=2'));
+
+        foreach ([...$pageOne, ...$pageTwo] as $id) {
+            $location = (string) $this->get('/answers/'.$id)->headers->get('Location');
+
+            preg_match('#[?&]page=(\d+)#', $location, $match);
+            $page = (int) ($match[1] ?? 1);
+
+            $this->assertContains($id, $page === 2 ? $pageTwo : $pageOne, "the permalink for {$id} landed on the wrong page");
+        }
+    }
 }

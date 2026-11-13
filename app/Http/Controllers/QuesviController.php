@@ -39,8 +39,10 @@ class QuesviController extends Controller
      * Answers rendered per thread page. Deliberately small: answers are spun from a shared
      * sentence pool, so answers 9-16 add bulk far faster than they add information. The
      * remainder stays reachable through the existing ?page=N pagination.
+     *
+     * Public because the answer permalink has to compute the same page boundaries.
      */
-    private const ANSWER_PAGE_SIZE = 8;
+    public const ANSWER_PAGE_SIZE = 8;
 
     /** Halved on hubs that carry a guide, which already links the topic's best ten. */
     private const BLOCK_SIZE_GUIDE = 10;
