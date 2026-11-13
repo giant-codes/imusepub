@@ -6,11 +6,13 @@ use App\Services\AdminSettings;
 use App\Services\ContentAccess;
 use App\Services\SitemapBuilder;
 use Illuminate\Console\Command;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\URL;
+use RuntimeException;
 use Tests\TestCase;
 
 /**
@@ -41,7 +43,15 @@ class SitemapTest extends TestCase
         }
 
         foreach (glob($this->dir.DIRECTORY_SEPARATOR.'*') ?: [] as $file) {
-            @unlink($file);
+            if (is_dir($file)) {
+                foreach (glob($file.DIRECTORY_SEPARATOR.'*') ?: [] as $inner) {
+                    @unlink($inner);
+                }
+
+                @rmdir($file);
+            } else {
+                @unlink($file);
+            }
         }
 
         // One builder instance shared with the command, so the test can shrink the
@@ -441,6 +451,226 @@ class SitemapTest extends TestCase
         ]);
 
         $this->artisan('sitemap:verify', ['--remote' => true])->assertExitCode(0);
+    }
+
+    /**
+     * Two names, one command: `seo:sitemaps` is `$aliases` on the same class, so a refactor
+     * that updates only one of them would show up here as differing bytes.
+     */
+    public function test_alias_is_the_same_command_and_writes_identical_bytes(): void
+    {
+        $this->seedAnswers();
+
+        $one = $this->dir.DIRECTORY_SEPARATOR.'canonical';
+        $two = $this->dir.DIRECTORY_SEPARATOR.'alias';
+
+        $this->assertSame(
+            Command::SUCCESS,
+            Artisan::call('sitemap:generate', ['--path' => $one, '--chunk' => 2]),
+            Artisan::output(),
+        );
+        $this->assertSame(
+            Command::SUCCESS,
+            Artisan::call('seo:sitemaps', ['--path' => $two, '--chunk' => 2]),
+            Artisan::output(),
+        );
+
+        $names = $this->namesIn($one);
+        $this->assertNotEmpty($names);
+        $this->assertSame($names, $this->namesIn($two));
+
+        foreach ($names as $name) {
+            $this->assertSame(
+                (string) file_get_contents($one.DIRECTORY_SEPARATOR.$name),
+                (string) file_get_contents($two.DIRECTORY_SEPARATOR.$name),
+                $name.' differs between sitemap:generate and seo:sitemaps',
+            );
+        }
+    }
+
+    /**
+     * A run that dies mid-way must leave the set that is already being served untouched:
+     * regeneration is staged and swapped, and the index moves last.
+     */
+    public function test_mid_run_failure_leaves_the_previous_set_live(): void
+    {
+        $this->seedAnswers(6, 0);
+        $this->generate(2);
+
+        $served = $this->snapshot();
+        $this->assertNotEmpty($served);
+
+        // The second chunk write dies, an eighth of the way through the reply set.
+        $failing = $this->builderFailingOnChunk(2);
+        $failing->replyChunk = 2;
+        $this->app->instance(SitemapBuilder::class, $failing);
+
+        $status = Artisan::call('sitemap:generate', ['--path' => $this->dir]);
+
+        $this->assertNotSame(Command::SUCCESS, $status, Artisan::output());
+        $this->assertSame($served, $this->snapshot(), 'the served set must be byte-identical');
+        $this->assertDirectoryDoesNotExist($this->dir.DIRECTORY_SEPARATOR.'sitemap-staging');
+
+        // The old index is still what the route serves, and every child it names is there.
+        $this->app->usePublicPath($this->dir);
+
+        $response = $this->get('/sitemap.xml');
+
+        $response->assertOk();
+        $body = (string) $response->getContent();
+
+        foreach ($this->locsOf('sitemap.xml') as $loc) {
+            $this->assertStringContainsString($loc, $body);
+            $this->assertFileExists($this->dir.DIRECTORY_SEPARATOR.basename((string) parse_url($loc, PHP_URL_PATH)));
+        }
+    }
+
+    /** `--strict` refuses to publish a short set rather than replacing a complete one. */
+    public function test_strict_short_run_does_not_publish(): void
+    {
+        $this->seedAnswers();
+        $this->generate(2);
+
+        $served = $this->snapshot();
+        $this->assertNotEmpty($served);
+
+        // Pretend the eligible set grew after the chunks were read.
+        $inflated = $this->builderWithInflatedCount();
+        $inflated->replyChunk = 2;
+        $this->app->instance(SitemapBuilder::class, $inflated);
+
+        $this->artisan('sitemap:generate', ['--path' => $this->dir, '--strict' => true])
+            ->expectsOutputToContain('content moved during the run')
+            ->expectsOutputToContain('the live set is untouched')
+            ->assertExitCode(1);
+
+        $this->assertSame($served, $this->snapshot(), 'a refused run must not publish');
+        $this->assertDirectoryDoesNotExist($this->dir.DIRECTORY_SEPARATOR.'sitemap-staging');
+    }
+
+    /**
+     * The index is staged and moved last, so failing while producing it cannot leave the live
+     * index missing or half-published. This is the case the old write-in-place order got
+     * wrong: it deleted the index before the new one existed.
+     */
+    public function test_failure_building_the_index_keeps_the_old_index_live(): void
+    {
+        $this->seedAnswers(6, 0);
+        $this->generate(2);
+
+        $served = $this->snapshot();
+        $this->assertArrayHasKey('sitemap.xml', $served);
+
+        $failing = $this->builderFailingOnIndex();
+        $failing->replyChunk = 2;
+        $this->app->instance(SitemapBuilder::class, $failing);
+
+        $this->assertNotSame(Command::SUCCESS, Artisan::call('sitemap:generate', ['--path' => $this->dir]));
+        $this->assertSame($served, $this->snapshot(), 'the served set must be byte-identical');
+
+        // The route renders through the container's builder, so put a working one back. What
+        // matters is that the OLD index is still live and still served, not a 503.
+        $this->app->instance(SitemapBuilder::class, new SitemapBuilder(
+            $this->app->make(ContentAccess::class),
+            $this->app->make(AdminSettings::class),
+        ));
+
+        $this->app->usePublicPath($this->dir);
+        $this->get('/sitemap.xml')->assertOk()->assertSee('sitemap-replies-1.xml');
+
+        // Whatever staging a failed run leaves behind must not disturb the next run.
+        $this->app->instance(SitemapBuilder::class, new SitemapBuilder(
+            $this->app->make(ContentAccess::class),
+            $this->app->make(AdminSettings::class),
+        ));
+
+        $this->assertSame(
+            Command::SUCCESS,
+            Artisan::call('sitemap:generate', ['--path' => $this->dir, '--chunk' => 2]),
+            Artisan::output(),
+        );
+        $this->assertSame($served, $this->snapshot(), 'a re-run over the same fixture publishes the same bytes');
+        $this->assertDirectoryDoesNotExist($this->dir.DIRECTORY_SEPARATOR.'sitemap-staging');
+    }
+
+    /** @return array<string, string> filename => contents, of the published set only */
+    private function snapshot(): array
+    {
+        $out = [];
+
+        foreach (glob($this->dir.DIRECTORY_SEPARATOR.'sitemap*.xml') ?: [] as $path) {
+            $out[basename($path)] = (string) file_get_contents($path);
+        }
+
+        ksort($out);
+
+        return $out;
+    }
+
+    /** @return list<string> */
+    private function namesIn(string $dir): array
+    {
+        $names = array_map('basename', glob($dir.DIRECTORY_SEPARATOR.'sitemap*.xml') ?: []);
+        sort($names);
+
+        return $names;
+    }
+
+    /** A builder whose chunk writer throws on the Nth window. */
+    private function builderFailingOnChunk(int $failOn): SitemapBuilder
+    {
+        return new class($this->app->make(ContentAccess::class), $this->app->make(AdminSettings::class), $failOn) extends SitemapBuilder
+        {
+            private int $calls = 0;
+
+            public function __construct(ContentAccess $access, AdminSettings $settings, private int $failOn)
+            {
+                parent::__construct($access, $settings);
+            }
+
+            public function replyWindow(int $afterId, int $limit): Collection
+            {
+                if (++$this->calls === $this->failOn) {
+                    throw new RuntimeException('chunk writer died');
+                }
+
+                return parent::replyWindow($afterId, $limit);
+            }
+        };
+    }
+
+    /** A builder that dies while the index is being produced. */
+    private function builderFailingOnIndex(): SitemapBuilder
+    {
+        return new class($this->app->make(ContentAccess::class), $this->app->make(AdminSettings::class)) extends SitemapBuilder
+        {
+            public function __construct(ContentAccess $access, AdminSettings $settings)
+            {
+                parent::__construct($access, $settings);
+            }
+
+            public function index(array $files): string
+            {
+                throw new RuntimeException('index writer died');
+            }
+        };
+    }
+
+    /** A builder that reports more eligible rows than it wrote. */
+    private function builderWithInflatedCount(): SitemapBuilder
+    {
+        return new class($this->app->make(ContentAccess::class), $this->app->make(AdminSettings::class)) extends SitemapBuilder
+        {
+            public function __construct(ContentAccess $access, AdminSettings $settings)
+            {
+                parent::__construct($access, $settings);
+            }
+
+            public function freshReplyCount(): int
+            {
+                return parent::freshReplyCount() + 999;
+            }
+        };
     }
 
     /** @param  list<string>  $urls */
