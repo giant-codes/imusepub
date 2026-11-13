@@ -1,0 +1,25 @@
+1682 cdx3-prod.log
+---ERRORS---
+ssh.exe : bash: fatal: 
+command not found
+At line:1 char:78
++ ... 25519"; $o=(& ssh.exe 
+-o BatchMode=yes -o 
+IdentitiesOnly=yes -i $key  
+...
++                 ~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~
+    + CategoryInfo          : 
+    NotSpecified: (bash: fat  
+  al: command not found:Str   
+ ing) [], RemoteException
+    + FullyQualifiedErrorId : 
+    NativeCommandError
+ 
+bash: warning:: command not 
+found
+bash: failed: command not 
+found
+bash: exception: command not 
+found
