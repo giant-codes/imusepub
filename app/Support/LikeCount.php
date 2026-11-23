@@ -73,7 +73,13 @@ final class LikeCount
 
     private static function expr(string $nativeTable, string $fk, string $baselineTable, string $contentType, string $alias): string
     {
+        // B5: native only when `realism.archive.likes_native_only` is on (the default), so
+        // the rendered count is exactly the native row count and never double-counts the
+        // retired baseline / admin adjustment.
         $sql = '(SELECT COUNT(*) FROM '.$nativeTable.' AS n WHERE n.'.$fk.' = '.$alias.'.id)';
+        if (config('realism.archive.likes_native_only', true)) {
+            return $sql;
+        }
         if (Schema::hasTable($baselineTable)) {
             $sql .= ' + (SELECT COALESCE(SUM(b.like_count), 0) FROM '.$baselineTable.' AS b WHERE b.'.$fk.' = '.$alias.'.id)';
         }
@@ -87,6 +93,9 @@ final class LikeCount
     private static function scalar(string $nativeTable, string $fk, string $baselineTable, string $contentType, int $id): int
     {
         $total = (int) DB::table($nativeTable)->where($fk, $id)->count();
+        if (config('realism.archive.likes_native_only', true)) {
+            return $total;
+        }
         if (Schema::hasTable($baselineTable)) {
             $total += (int) DB::table($baselineTable)->where($fk, $id)->sum('like_count');
         }

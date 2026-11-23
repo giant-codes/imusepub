@@ -6,7 +6,7 @@
     <article class="q-card q-static-body">
         <p class="q-eyebrow">PRIVACY POLICY</p>
         <h1>Privacy policy</h1>
-        <p class="q-static-lede">This page says exactly what Dark Quora collects, why, where it goes, and how to get rid of it. There is no advertising network on this site, so there is nothing to "personalise" and nobody to sell you to.</p>
+        <p class="q-static-lede">This page says exactly what iMusePub collects, why, where it goes, and how to get rid of it. There is no advertising network on this site, so there is nothing to "personalise" and nobody to sell you to.</p>
         <p class="q-meta q-static-foot">Last updated: {{ now()->format('j F Y') }}. The previous version of this page is superseded; material changes are described at the end.</p>
 
         <div class="q-static-note">
@@ -26,7 +26,7 @@
         <h2 id="cookies">Cookies and sessions</h2>
         <p>We use as few as possible, and all of them are first-party:</p>
         <ul>
-            <li><strong>Session cookie</strong> (<code>darkquora_laravel_session</code>) — keeps you signed in between page loads. This is the only cookie a guest may receive.</li>
+            <li><strong>Session cookie</strong> (<code>imusepub_laravel_session</code>) — keeps you signed in between page loads. This is the only cookie a guest may receive.</li>
             <li><strong>CSRF token</strong> — a per-session value that stops other sites posting forms as you. Carried with the session, not as a separate tracking cookie.</li>
         </ul>
         <p>There is no advertising pixel and no third-party embed on thread pages. Analytics, when it is switched on, is a single cookie-free script: it counts page views without setting cookies and without following you across other sites. If that changes, this section changes first and the cookie set will be listed here in full.</p>

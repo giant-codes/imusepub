@@ -1,13 +1,13 @@
 @extends('layouts.public')
-@section('title', 'About Dark Quora')
+@section('title', 'About iMusePub')
 @section('content')
 <div class="q-page q-static">
     <nav class="q-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="{{ app_url('') }}">Home</a></li><li aria-current="page">About</li></ol></nav>
     <article class="q-card q-static-body">
         <p class="q-eyebrow">ABOUT</p>
-        <h1>About Dark Quora</h1>
+        <h1>About iMusePub</h1>
 
-        <p class="q-static-lede">Dark Quora is a public archive covering dark-web topics, online privacy, cybersecurity, and cryptocurrency security. Every thread here is written by a community member. Some posts may discuss unlawful activity; all user content can be incomplete, outdated, or inaccurate and is not endorsed by the site. Review sources, dates, and context.</p>
+        <p class="q-static-lede">iMusePub is a public archive covering dark-web topics, online privacy, cybersecurity, and cryptocurrency security. Every thread here is written by a community member. Some posts may discuss unlawful activity; all user content can be incomplete, outdated, or inaccurate and is not endorsed by the site. Review sources, dates, and context.</p>
 
         <h2>What this site is</h2>
         <p>A public archive of discussions, open to guests, with no paywall and no account needed to read. Threads are grouped into {{ number_format($topicCount ?? 308) }} topics; the front page is the community feed. Anyone can read everything. An account is only needed to ask, answer, reply or confirm that something still works.</p>

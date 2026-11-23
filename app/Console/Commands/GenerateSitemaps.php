@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Services\SitemapBuilder;
+use App\Support\SitemapLock;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
@@ -169,10 +170,12 @@ class GenerateSitemaps extends Command
             $this->stage($stage, 'sitemap.xml', $builder->index($staged));
 
             foreach ($staged as $name) {
-                $this->swap($stage.DIRECTORY_SEPARATOR.$name, $dir.DIRECTORY_SEPARATOR.$name);
+                // Shared per-group lock with the 5-minute realism job: skip a group whose
+                // file another writer is mid-swap on; it will pick the change up next tick.
+                SitemapLock::run(SitemapLock::name($name), fn () => $this->swap($stage.DIRECTORY_SEPARATOR.$name, $dir.DIRECTORY_SEPARATOR.$name));
             }
 
-            $this->swap($stage.DIRECTORY_SEPARATOR.'sitemap.xml', $dir.DIRECTORY_SEPARATOR.'sitemap.xml');
+            SitemapLock::run('index', fn () => $this->swap($stage.DIRECTORY_SEPARATOR.'sitemap.xml', $dir.DIRECTORY_SEPARATOR.'sitemap.xml'));
         } catch (RuntimeException $e) {
             $this->error($e->getMessage());
             $this->warn('  nothing was published; the live set is untouched');

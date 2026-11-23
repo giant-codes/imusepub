@@ -31,6 +31,13 @@ final class TopicIcons
         'bank-logs', 'wallets', 'cardable-sites', 'non-vbv-cards', 'gift-cards', 'beginners',
     ];
 
+    /** Landing-page topic pills, ordered for a useful first impression. */
+    public const HOME_PILLS = [
+        'carding', 'crypto', 'banks', 'opsec', 'security', 'privacy', 'dark-web', 'fraud',
+        'identity', 'tools', 'payments', 'cards', 'cashout', 'bank-logs', 'wallets',
+        'gift-cards', 'markets', 'shops', 'beginners',
+    ];
+
     /** How many curated topics a discovery rail should show before "All topics". */
     public const RAIL_LIMIT = 12;
 

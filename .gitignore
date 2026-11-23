@@ -1,5 +1,5 @@
 # ==========================================
-# DARK QUORA - GIT IGNORE
+# IMUSEPUB - GIT IGNORE
 # ==========================================
 
 # Environment variables and credentials
@@ -90,3 +90,6 @@ Homestead.json
 Homestead.yaml
 
 /docs/darknet-discussions/
+
+# Scratch scripts used while auditing/building the retrofit, kept for reference.
+/tmp_*.php

@@ -34,7 +34,7 @@ class QuesviEmailNotifications
         return app(MailDelivery::class)->send(
             $notification->email,
             'activity_notification',
-            'Dark Quora | '.trim((string) $notification->title),
+            'iMusePub | '.trim((string) $notification->title),
             $body,
             'notification:'.$notification->id,
             'View the update',
@@ -66,7 +66,7 @@ class QuesviEmailNotifications
             $preferences = DB::table('email_notification_preferences')->where('user_id', $userId)->value('preferences_json');
             $preferences = $preferences ? json_decode($preferences, true) : [];
             if (isset($preferences[$event]) && ! $preferences[$event]) continue;
-            $count += (int) app(MailDelivery::class)->send($user->email, $event, $subject, $body, $key.':user:'.$userId, 'Open Dark Quora', $url);
+            $count += (int) app(MailDelivery::class)->send($user->email, $event, $subject, $body, $key.':user:'.$userId, 'Open iMusePub', $url);
         }
         return $count;
     }

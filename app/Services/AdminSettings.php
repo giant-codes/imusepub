@@ -12,18 +12,17 @@ class AdminSettings
     /**
      * Site-wide mail identity defaults.
      *
-     * The administrator can override every value from Admin -> Settings -> Email;
-     * these defaults keep transactional mail working out of the box (Hostinger SMTP
-     * sending as info@darkquora.com).
+     * The administrator can override these values from Admin -> Settings -> Email
+     * when transport settings are managed in the database.
      */
     public const MAIL_DEFAULTS = [
-        'sender_name' => 'Dark Quora',
+        'sender_name' => 'iMusePub',
         'sender_email' => 'info@darkquora.com',
         'reply_to_email' => 'info@darkquora.com',
         'smtp_host' => 'smtp.hostinger.com',
         'smtp_port' => '587',
         'smtp_username' => 'info@darkquora.com',
-        'smtp_password' => 'Asiat@2904',
+        'smtp_password' => '',
         'smtp_encryption' => 'tls',
         'smtp_timeout' => '30',
     ];
@@ -95,21 +94,48 @@ class AdminSettings
         return true;
     }
 
-    /** Every mail key resolved to a stored value or the built-in default. */
+    public function mailSettingsFromEnvironment(): bool
+    {
+        return (bool) config('mail.use_env_settings');
+    }
+
+    /** Every mail key resolved to the effective sender and transport settings. */
     public function mailValues(): array
     {
+        $smtp = config('mail.mailers.smtp');
+        if ($this->mailSettingsFromEnvironment()) {
+            return [
+                'sender_name' => (string) config('mail.from.name'),
+                'sender_email' => (string) config('mail.from.address'),
+                'reply_to_email' => (string) config('mail.reply_to'),
+                'smtp_host' => (string) $smtp['host'],
+                'smtp_port' => (string) $smtp['port'],
+                'smtp_username' => (string) $smtp['username'],
+                'smtp_password' => (string) $smtp['password'],
+                'smtp_encryption' => ($smtp['scheme'] ?? null) === 'smtps' ? 'ssl' : 'tls',
+                'smtp_timeout' => (string) ($smtp['timeout'] ?? self::MAIL_DEFAULTS['smtp_timeout']),
+            ];
+        }
+
+        $defaults = self::MAIL_DEFAULTS;
+        $defaults['smtp_password'] = (string) $smtp['password'];
         $values = [];
-        foreach (self::MAIL_DEFAULTS as $key => $default) {
+        foreach ($defaults as $key => $default) {
             $stored = $this->get($key);
             $values[$key] = ($stored === null || $stored === '') ? $default : (string) $stored;
         }
+        $values['sender_name'] = (string) preg_replace('/Dark[ -]?Quora|Quesvi/i', 'iMusePub', $values['sender_name']);
 
         return $values;
     }
 
-    public function applyMailConfig(): void
+    public function applyMailConfig(?array $mail = null): void
     {
-        $mail = $this->mailValues();
+        if ($this->mailSettingsFromEnvironment()) {
+            return;
+        }
+
+        $mail ??= $this->mailValues();
         if (! $mail['smtp_host']) {
             return;
         }
@@ -128,7 +154,7 @@ class AdminSettings
             'mail.mailers.smtp.password' => $mail['smtp_password'],
             'mail.mailers.smtp.timeout' => (int) $mail['smtp_timeout'],
             'mail.from.address' => $mail['sender_email'],
-            'mail.from.name' => str_ireplace('Quesvi', 'Dark Quora', $mail['sender_name']),
+            'mail.from.name' => $mail['sender_name'],
         ]);
     }
 }

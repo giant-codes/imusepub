@@ -106,7 +106,7 @@ final class ActivityPayloadEndpointTest extends TestCase
     {
         $html = (string) $this->get('/payload-fixture-0')->assertOk()->getContent();
 
-        $this->assertStringNotContainsString('window.darkQuoraActivityPopup =', $html);
+        $this->assertStringNotContainsString('window.iMusePubActivityPopup =', $html);
         $this->assertStringNotContainsString('id="dq-ad-rotations"', $html);
         $this->assertStringContainsString('data-activity-popup-url', $html);
     }

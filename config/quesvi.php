@@ -1,6 +1,6 @@
 <?php
 
-$host = parse_url(env('APP_URL', 'http://localhost/darkquora'), PHP_URL_HOST);
+$host = parse_url(env('APP_URL', 'http://localhost/imusepub'), PHP_URL_HOST);
 
 return [
     'isolated' => (bool) env('QUESVI_ISOLATED', false),

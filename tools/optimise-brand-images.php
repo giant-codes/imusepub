@@ -15,8 +15,8 @@ if (! extension_loaded('gd')) {
 }
 
 $targets = [
-    'public/assets/img/dark-quora-logo.png' => 96,   // height in px (2x the 44px auth slot)
-    'public/assets/img/dark-quora-mark.png' => 112,  // 2x the 56px activity-toast avatar
+    'public/assets/img/imusepub-logo.png' => 96,   // height in px (2x the 44px auth slot)
+    'public/assets/img/imusepub-mark.png' => 112,  // 2x the 56px activity-toast avatar
 ];
 
 foreach ($targets as $path => $height) {

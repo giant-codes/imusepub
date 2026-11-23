@@ -5,6 +5,9 @@
 
     RewriteEngine On
 
+    # Let the hosting provider serve certificate challenges on either host.
+    RewriteRule ^\.well-known/acme-challenge/ - [L]
+
     # Canonical host: www -> apex in ONE hop, path and query preserved.
     # %{REQUEST_URI} already carries path + query string, and the apex host cannot
     # match this condition again, so there is never a chain.

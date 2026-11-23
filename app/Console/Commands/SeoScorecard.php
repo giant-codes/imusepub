@@ -62,11 +62,11 @@ class SeoScorecard extends Command
 
         $questions = (int) DB::table('questions')->count();
         $liveQuestions = max(1, (int) DB::table('questions')->whereNotNull('published_at')->whereNull('hidden_at')->count());
-        $zero = (int) DB::selectOne('SELECT COUNT(*) c FROM questions q WHERE q.published_at IS NOT NULL AND q.hidden_at IS NULL AND NOT EXISTS (SELECT 1 FROM answers a WHERE a.question_id=q.id AND a.hidden_at IS NULL AND a.published_at IS NOT NULL)')->c;
+        $zero = (int) DB::selectOne('SELECT COUNT(*) c FROM questions q WHERE q.published_at IS NOT NULL AND q.hidden_at IS NULL AND NOT EXISTS (SELECT 1 FROM answers a WHERE a.question_id=q.id AND a.hidden_at IS NULL AND a.removed_at IS NULL AND a.published_at IS NOT NULL)')->c;
         $zeroPct = $liveQuestions ? round(100 * $zero / $liveQuestions, 1) : 0;
         $add('zero-answer threads', $zeroPct.'%', '10-15%', $zeroPct >= 10 && $zeroPct <= 15);
-        $commentCount = (int) DB::table('answer_comments')->whereNull('hidden_at')->count();
-        $liveAnswers = max(1, (int) DB::table('answers')->whereNull('hidden_at')->count());
+        $commentCount = (int) DB::table('answer_comments')->whereNull('hidden_at')->whereNull('removed_at')->count();
+        $liveAnswers = max(1, (int) DB::table('answers')->whereNull('hidden_at')->whereNull('removed_at')->count());
         $add('comments per visible answer', (string) round($commentCount / $liveAnswers, 2), '~8', $commentCount / $liveAnswers >= 6 && $commentCount / $liveAnswers <= 11);
 
         // Only live threads count: a merged loser deliberately keeps its twin's title

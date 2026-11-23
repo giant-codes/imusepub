@@ -28,7 +28,7 @@
 
         <tr><td class="dq-pad" style="padding:20px 26px 4px;">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-                <td style="font-size:17px;font-weight:700;color:#f4faf6;letter-spacing:.02em;">Dark <span style="color:#35f58a;">Quora</span></td>
+                <td style="font-size:17px;font-weight:700;color:#f4faf6;letter-spacing:.02em;">iMuse<span style="color:#35f58a;">Pub</span></td>
                 <td align="right" style="font-size:11px;color:#8b9a92;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;">{{ $eyebrow }}</td>
             </tr></table>
         </td></tr>
@@ -60,12 +60,12 @@
         </td></tr>
 
         <tr><td class="dq-pad" style="padding:18px 26px 22px;border-top:1px solid #16281f;color:#9aa89f;font-size:12.5px;line-height:1.68;">
-            <p style="margin:0 0 10px;">You are receiving this because you have a Dark Quora account. Replies to this address reach a person, not a bot.</p>
+            <p style="margin:0 0 10px;">You are receiving this because you have an iMusePub account. Replies to this address reach a person, not a bot.</p>
             <p style="margin:0 0 10px;"><a href="{{ app_url('editorial-policy') }}" style="color:#8fd8b6;text-decoration:underline;">Editorial policy</a> &nbsp;·&nbsp; <a href="{{ app_url('privacy') }}" style="color:#8fd8b6;text-decoration:underline;">Privacy</a> &nbsp;·&nbsp; <a href="{{ app_url('terms') }}" style="color:#8fd8b6;text-decoration:underline;">Terms</a> &nbsp;·&nbsp; <a href="{{ app_url('contact') }}" style="color:#8fd8b6;text-decoration:underline;">Contact</a></p>
-            <p style="margin:0;color:#84928a;">&copy; {{ date('Y') }} Dark Quora &nbsp;·&nbsp; <a href="mailto:{{ $contactEmail }}" style="color:#8fd8b6;text-decoration:underline;">{{ $contactEmail }}</a></p>
+            <p style="margin:0;color:#84928a;">&copy; {{ date('Y') }} iMusePub</p>
         </td></tr>
     </table>
-    <p style="margin:14px 0 0;color:#84928a;font-size:12px;">Dark Quora · sent {{ $issued }}</p>
+    <p style="margin:14px 0 0;color:#84928a;font-size:12px;">iMusePub · sent {{ $issued }}</p>
 </td></tr>
 </table>
 </body>

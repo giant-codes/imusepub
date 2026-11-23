@@ -14,7 +14,31 @@ return [
     |
     */
 
-    'default' => env('MAIL_MAILER', 'log'),
+    // Switch provider by pasting TRANSACTIONAL_MAIL_* and setting MAIL_MAILER=transactional.
+    // With MAIL_MAILER unset, a configured transactional host wins over the log fallback.
+    'default' => env('MAIL_MAILER')
+        ?: (env('TRANSACTIONAL_MAIL_HOST') ? 'transactional' : 'log'),
+    'use_env_settings' => env('MAIL_USE_ENV_SETTINGS', false),
+    'reply_to' => env('MAIL_REPLY_TO_ADDRESS'),
+
+    /*
+    | A transactional provider (Postmark/SES/Resend/Mailgun/smtp) is described here as
+    | one block so switching provider is a config change, not a code change. When the
+    | host is set it is preferred over the legacy database mail settings.
+    */
+    'transactional' => [
+        'host' => env('TRANSACTIONAL_MAIL_HOST'),
+        'port' => (int) env('TRANSACTIONAL_MAIL_PORT', 587),
+        'username' => env('TRANSACTIONAL_MAIL_USERNAME'),
+        'password' => env('TRANSACTIONAL_MAIL_PASSWORD'),
+        // Accept either TRANSACTIONAL_MAIL_SCHEME (smtp|smtps) or the more familiar
+        // TRANSACTIONAL_MAIL_ENCRYPTION (tls|ssl) and derive the scheme from it.
+        'scheme' => env('TRANSACTIONAL_MAIL_SCHEME')
+            ?: (env('TRANSACTIONAL_MAIL_ENCRYPTION') === 'ssl' ? 'smtps' : 'smtp'),
+        'timeout' => (int) env('TRANSACTIONAL_MAIL_TIMEOUT', 10),
+        'from_address' => env('TRANSACTIONAL_MAIL_FROM_ADDRESS', env('MAIL_FROM_ADDRESS')),
+        'from_name' => env('TRANSACTIONAL_MAIL_FROM_NAME', env('MAIL_FROM_NAME')),
+    ],
 
     /*
     |--------------------------------------------------------------------------
@@ -75,6 +99,20 @@ return [
             'channel' => env('MAIL_LOG_CHANNEL'),
         ],
 
+        // §1.1: the one-step provider switch. Paste the TRANSACTIONAL_MAIL_* credentials and
+        // set MAIL_MAILER=transactional — no code change. Preferred automatically when a host
+        // is present and MAIL_MAILER is left on its default.
+        'transactional' => [
+            'transport' => 'smtp',
+            'scheme' => config('mail.transactional.scheme'),
+            'host' => config('mail.transactional.host'),
+            'port' => config('mail.transactional.port'),
+            'username' => config('mail.transactional.username'),
+            'password' => config('mail.transactional.password'),
+            'timeout' => config('mail.transactional.timeout'),
+            'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
+        ],
+
         'array' => [
             'transport' => 'array',
         ],
@@ -111,8 +149,10 @@ return [
     */
 
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
-        'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
+        // The transactional block wins when it is configured, so switching provider needs the
+        // credentials only — not a second edit to the sender.
+        'address' => env('TRANSACTIONAL_MAIL_FROM_ADDRESS', env('MAIL_FROM_ADDRESS', 'hello@example.com')),
+        'name' => env('TRANSACTIONAL_MAIL_FROM_NAME', env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel'))),
     ],
 
 ];

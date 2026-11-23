@@ -18,7 +18,7 @@ final class InstantNavigationPayloadTest extends TestCase
 
     public function test_the_removed_inline_marker_is_no_longer_referenced(): void
     {
-        $this->assertStringNotContainsString('window.darkQuoraActivityPopup =', $this->script('instant-navigation.js'));
+        $this->assertStringNotContainsString('window.iMusePubActivityPopup =', $this->script('instant-navigation.js'));
         $this->assertStringContainsString('data-activity-popup-url', $this->script('instant-navigation.js'));
         $this->assertStringContainsString('data-ad-rotations-url', $this->script('instant-navigation.js'));
     }

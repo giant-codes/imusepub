@@ -1,10 +1,10 @@
 @extends('layouts.app')
 @section('title', $kind === 'question' ? 'Ask a question' : 'Write an answer')
-@section('page-heading', 'Dark Quora')
+@section('page-heading', 'iMusePub')
 @section('content')
 @php($answering = $kind === 'answer')
 <section class="q-composer{{ request()->routeIs('qa.ask') ? ' q-ask-composer' : '' }}">
-  @unless(request()->routeIs('qa.ask', 'qa.answer'))<header class="q-composer-header"><a class="q-button q-button-secondary" href="{{ $question ? app_url('dashboard?section=question&id='.$question->id) : app_url('dashboard') }}" aria-label="Back"><i class="bi bi-arrow-left" aria-hidden="true"></i></a><a class="q-brand-link" href="{{ app_url('') }}" aria-label="Dark Quora home">@include('layouts._brand')</a><button class="q-button q-button-secondary" form="qa-composer" name="intent" value="save" type="submit" formnovalidate><i class="bi bi-file-earmark" aria-hidden="true"></i> Save draft</button></header>@endunless
+  @unless(request()->routeIs('qa.ask', 'qa.answer'))<header class="q-composer-header"><a class="q-button q-button-secondary" href="{{ $question ? app_url('dashboard?section=question&id='.$question->id) : app_url('dashboard') }}" aria-label="Back"><i class="bi bi-arrow-left" aria-hidden="true"></i></a><a class="q-brand-link" href="{{ app_url('') }}" aria-label="iMusePub home">@include('layouts._brand')</a><button class="q-button q-button-secondary" form="qa-composer" name="intent" value="save" type="submit" formnovalidate><i class="bi bi-file-earmark" aria-hidden="true"></i> Save draft</button></header>@endunless
   <h1>{{ $answering ? 'Write an answer' : 'Ask a question' }}</h1><p class="q-muted">{{ $answering ? 'Provide clear context, reliable sources, and relevant dates. Avoid personal or financial information.' : 'Describe the security, privacy, or research question and include sources where available.' }}</p>
     @if($question)<section class="q-question-context q-glass" aria-label="Question context"><h2 class="q-question-title">{{ $question->title }}</h2><x-content-media :media-json="$question->media_json" /></section>@endif
   <form id="qa-composer" class="q-composer-form" action="{{ app_url('drafts/submit') }}" method="post" enctype="multipart/form-data" data-qa-composer>

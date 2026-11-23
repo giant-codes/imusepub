@@ -8,9 +8,9 @@
       <div class="q-profile-info">
         <div class="q-profile-title-row">
           <div class="q-profile-title">
-            <p class="q-eyebrow">Dark Quora profile</p>
+            <p class="q-eyebrow">iMusePub profile</p>
             <h1 id="profile-title"><x-user-identity :username="$identity->display_name" /></h1>
-            <p class="q-meta q-profile-joined">Joined {{ $joined ?? ($identity->created_at ? \Illuminate\Support\Carbon::parse($identity->created_at)->format('F Y') : 'Dark Quora') }}</p>
+            <p class="q-meta q-profile-joined">Joined {{ $joined ?? ($identity->created_at ? \Illuminate\Support\Carbon::parse($identity->created_at)->format('F Y') : 'iMusePub') }}</p>
           </div>
         </div>
       </div>

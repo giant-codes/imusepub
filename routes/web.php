@@ -6,13 +6,14 @@ use App\Http\Controllers\TelegramController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [\App\Http\Controllers\QuesviController::class, 'index'])->name('root');
-Route::get('downloads/dark-quora.mobileconfig', static function () {
+Route::get('downloads/imusepub.mobileconfig', static function () {
     $iconPath = public_path('assets/img/apple-touch-icon.png');
-    abort_unless(is_file($iconPath), 500, 'The Dark Quora profile icon is unavailable.');
+    abort_unless(is_file($iconPath), 500, 'The iMusePub profile icon is unavailable.');
 
     $icon = chunk_split(base64_encode((string) file_get_contents($iconPath)), 68, "\n");
     $profileUuid = '7F8E90F7-62C0-4E59-9D45-E3A84B8AD4D1';
     $webClipUuid = 'F1C2BC04-704E-4E55-AD2B-1A08EA3F13BE';
+    $webClipUrl = app_url();
 
     $xml = <<<XML
 <?xml version="1.0" encoding="UTF-8"?>
@@ -27,21 +28,21 @@ Route::get('downloads/dark-quora.mobileconfig', static function () {
 {$icon}            </data>
             <key>IgnoreManifestScope</key><true/>
             <key>IsRemovable</key><true/>
-            <key>Label</key><string>Dark Quora</string>
-            <key>PayloadDescription</key><string>Add Dark Quora to your Home Screen.</string>
-            <key>PayloadDisplayName</key><string>Dark Quora</string>
-            <key>PayloadIdentifier</key><string>com.darkquora.webclip.v1</string>
+            <key>Label</key><string>iMusePub</string>
+            <key>PayloadDescription</key><string>Add iMusePub to your Home Screen.</string>
+            <key>PayloadDisplayName</key><string>iMusePub</string>
+            <key>PayloadIdentifier</key><string>com.imusepub.webclip.v1</string>
             <key>PayloadType</key><string>com.apple.webClip.managed</string>
             <key>PayloadUUID</key><string>{$webClipUuid}</string>
             <key>PayloadVersion</key><integer>1</integer>
             <key>Precomposed</key><true/>
-            <key>URL</key><string>https://darkquora.com/</string>
+            <key>URL</key><string>{$webClipUrl}</string>
         </dict>
     </array>
-    <key>PayloadDescription</key><string>Install the Dark Quora Home Screen shortcut.</string>
-    <key>PayloadDisplayName</key><string>Dark Quora</string>
-    <key>PayloadIdentifier</key><string>com.darkquora.profile.webclip.v1</string>
-    <key>PayloadOrganization</key><string>Dark Quora</string>
+    <key>PayloadDescription</key><string>Install the iMusePub Home Screen shortcut.</string>
+    <key>PayloadDisplayName</key><string>iMusePub</string>
+    <key>PayloadIdentifier</key><string>com.imusepub.profile.webclip.v1</string>
+    <key>PayloadOrganization</key><string>iMusePub</string>
     <key>PayloadType</key><string>Configuration</string>
     <key>PayloadUUID</key><string>{$profileUuid}</string>
     <key>PayloadVersion</key><integer>1</integer>
@@ -51,11 +52,11 @@ XML;
 
     return response($xml, 200, [
         'Content-Type' => 'application/x-apple-aspen-config; charset=utf-8',
-        'Content-Disposition' => 'attachment; filename="Dark-Quora.mobileconfig"',
+        'Content-Disposition' => 'attachment; filename="iMusePub.mobileconfig"',
         'Cache-Control' => 'no-store, max-age=0',
         'X-Content-Type-Options' => 'nosniff',
     ]);
-})->name('install.dark-quora.ios');
+})->name('install.imusepub.ios');
 require __DIR__.'/admin.php';
 require __DIR__.'/quesvi.php';
 Route::middleware('guest')->group(function () {

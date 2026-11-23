@@ -14,12 +14,14 @@ function apex_url(string $url): string
 
 function app_url(string $path = ''): string
 {
-    $site = parse_url(config('app.url', 'http://localhost/darkquora'));
+    $site = parse_url(config('app.url', 'http://localhost/imusepub'));
     $base = rtrim((string) ($site['path'] ?? ''), '/');
     $origin = ($site['scheme'] ?? 'http').'://'.($site['host'] ?? 'localhost').(isset($site['port']) ? ':'.$site['port'] : '');
-    if (! app()->runningInConsole()) {
-        $origin = apex_url(request()->getSchemeAndHttpHost());
-    }
+    // Always use the configured origin, not the request host. On a copy (or behind a proxy
+    // whose host differs) a request to localhost must still emit the production canonical,
+    // otherwise every URL is a duplicate of the live one and the sitemap disagrees with the
+    // pages. `config('app.url')` is the single source of truth for the public origin.
+    $origin = apex_url($origin);
     $parts = parse_url($path);
     $route = (string) ($parts['path'] ?? '');
     foreach (array_unique([$base, '/giantpips']) as $prefix) {

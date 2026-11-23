@@ -21,10 +21,16 @@
             <div class="q-profile-info">
                 <div class="q-profile-title-row">
                     <div class="q-profile-title">
-                        <p class="q-eyebrow">Dark Quora profile</p>
+                        <p class="q-eyebrow">iMusePub profile</p>
                         <h1 id="profile-title"><x-user-identity :username="$author->username" :user-id="$author->id" :country-code="$author->country_code" /></h1>
                         <p class="q-profile-location">{{ $author->country_code ? \App\Support\CountryCatalog::name($author->country_code) : '' }}@if($author->location)@if($author->country_code) · @endif{{ $author->location }}@endif</p>
-                        <p class="q-meta q-profile-joined">Joined {{ $author->created_at ? \Illuminate\Support\Carbon::parse($author->created_at)->format('F Y') : 'Dark Quora' }}</p>
+                        @php
+    $joinedAt = \Illuminate\Support\Facades\Schema::hasColumn('realism_authors', 'joined_at_override')
+        ? \Illuminate\Support\Facades\DB::table('realism_authors')->where('user_id', $author->id)->value('joined_at_override')
+        : null;
+    $joinedAt ??= $author->created_at;
+@endphp
+<p class="q-meta q-profile-joined">Joined {{ $joinedAt ? \Illuminate\Support\Carbon::parse($joinedAt)->format('F Y') : 'iMusePub' }}</p>
                     </div>
 
                     @if($viewer && (int) $viewer->id !== (int) $author->id)

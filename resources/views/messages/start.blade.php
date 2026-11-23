@@ -5,7 +5,7 @@
     <section class="q-hero">
         <p class="q-eyebrow">INBOX</p>
         <h1>Start a conversation</h1>
-        <p>Write to a member — the Dark Quora team answers on their behalf, and moderators can review threads for safety.</p>
+        <p>Write to a member — the iMusePub team answers on their behalf, and moderators can review threads for safety.</p>
         <form method="post" action="{{ app_url('messages/start') }}">
             @csrf
             <label for="message-user">Choose a member</label>

@@ -22,3 +22,14 @@ Schedule::command('activity:refresh')->everyFiveMinutes()->withoutOverlapping();
 // Remind a member when an admin reply has stayed unread for an hour, so the
 // admin-mediated conversation still feels like a live conversation.
 Schedule::command('messages:remind --minutes=60')->everyTenMinutes()->withoutOverlapping();
+
+// Publish complete question/answer/reply bundles at their scheduled Kampala time.
+Schedule::command('discussions:publish-scheduled')->everyMinute()->withoutOverlapping(5);
+Schedule::command('discussions:boost-likes')->everyMinute()->withoutOverlapping(5);
+Schedule::command('discussions:backfill-monthly-like-boosts --recent')->everyFiveMinutes()->withoutOverlapping(10);
+
+// Realism layer: publish writes a dirty flag, the sitemap regenerates the affected
+// child group only, and post-publish life events trickle in.
+Schedule::command('realism:sitemap')->everyFiveMinutes()->withoutOverlapping(10);
+Schedule::command('realism:follow-up')->everyFifteenMinutes()->withoutOverlapping(10);
+Schedule::command('engagement:recompute --resume')->everyFifteenMinutes()->withoutOverlapping(10);

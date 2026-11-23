@@ -9,7 +9,7 @@
         <p class="q-static-lede">This page exists so you can tell, without guessing, where the words on this site come from, who is allowed to change them, and what the archive actually is.</p>
 
         <h2>What gets published</h2>
-        <p>Almost everything. Dark Quora is a community archive first and an edited publication second, so the bar for a member question or answer is "is this useful and legible", not "would an editor have written it".</p>
+        <p>Almost everything. iMusePub is a community archive first and an edited publication second, so the bar for a member question or answer is "is this useful and legible", not "would an editor have written it".</p>
         <p>Things that do get removed or hidden:</p>
         <ul>
             <li>Duplicates. The same question asked twice is merged rather than left to compete with itself (see <em>Merging and archiving</em> below).</li>

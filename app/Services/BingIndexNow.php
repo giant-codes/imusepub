@@ -25,7 +25,7 @@ class BingIndexNow
             ->where('q.id', $questionId)->where('q.audience', 'public')
             ->whereNotNull('q.published_at')->whereNull('q.hidden_at')
             ->whereNotExists(fn ($query) => $query->selectRaw('1')->from('question_seo as qs')->whereColumn('qs.question_id', 'q.id')->where('qs.noindex', true))
-            ->whereRaw('NOT ((SELECT COUNT(*) FROM answers a WHERE a.question_id = q.id AND a.hidden_at IS NULL AND a.published_at IS NOT NULL) = 0 AND CHAR_LENGTH(TRIM(COALESCE(q.body, \'\'))) < 120)')
+            ->whereRaw('NOT ((SELECT COUNT(*) FROM answers a WHERE a.question_id = q.id AND a.hidden_at IS NULL AND a.removed_at IS NULL AND a.published_at IS NOT NULL) = 0 AND CHAR_LENGTH(TRIM(COALESCE(q.body, \'\'))) < 120)')
             ->first(['q.id', 'q.title', 'q.slug']);
 
         if (! $question) {
@@ -54,7 +54,7 @@ class BingIndexNow
             ->where('a.id', $answerId)->where('a.audience', 'public')->whereNotNull('a.published_at')->whereNull('a.hidden_at')
             ->where('q.audience', 'public')->whereNotNull('q.published_at')->whereNull('q.hidden_at')
             ->whereNotExists(fn ($query) => $query->selectRaw('1')->from('question_seo as qs')->whereColumn('qs.question_id', 'q.id')->where('qs.noindex', true))
-            ->whereRaw('(SELECT COUNT(*) FROM answer_comments c WHERE c.answer_id = a.id AND c.hidden_at IS NULL) >= '.SitemapBuilder::REPLY_MIN)
+            ->whereRaw('(SELECT COUNT(*) FROM answer_comments c WHERE c.answer_id = a.id AND c.hidden_at IS NULL AND c.removed_at IS NULL) >= '.SitemapBuilder::REPLY_MIN)
             ->first(['a.id']);
 
         if ($answer) {

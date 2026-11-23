@@ -1,0 +1,27 @@
+# Dated trio batch (14 to 19 November 2026): one bank-log, one fullz and one cloned-card
+# discussion per day, three per day, 18 threads in total.
+# Format: slug|YYYY-MM-DD|title|question|topics|product|termX,termY|mode
+# The slug is always the title lowercased and hyphenated, so it matches the permalink the
+# backfill will assign. Mode g uses the carding voice (shop mentions carried), every thread is
+# dated on its own day and answers and replies stay inside that same day. Titles and slugs are
+# unique across the whole site. Topics stay on-brand (banks, fullz, cards) plus one topical hub.
+
+what-should-be-inside-a-bank-log-before-you-pay-for-it|2026-11-14|What Should Be Inside a Bank Log Before You Pay for It?|Before paying for a bank log, what should actually be inside it, and which field tells you whether the balance is real or just decorative?|bank-logs,banks|a bank log|otp,access|g
+how-do-you-read-a-bank-statement-without-misreading-it|2026-11-15|How Do You Read a Bank Statement Without Misreading It?|A statement is the only honest part of a log, so how do you read it properly instead of trusting the number the seller typed on top?|bank-logs,banks|a bank statement|velocity,balance|g
+why-do-bank-logs-with-otp-cost-more|2026-11-16|Why Do Bank Logs With OTP Cost More?|Logs with a live OTP fetch a clear premium, so is that premium actually worth paying or is it a tax on beginners?|bank-logs,opsec|an otp log|sim,forwarding|g
+credit-union-logs-vs-the-big-four-which-behave-better|2026-11-17|Credit Union Logs vs the Big Four, Which Behave Better?|Everyone insists the smaller institutions are softer, so do credit union logs really behave better than a Chase or a Wells log?|bank-logs,banks|a credit union log|limits,tolerance|g
+how-long-can-you-sit-on-a-bank-log-before-it-turns|2026-11-18|How Long Can You Sit on a Bank Log Before It Turns?|A log starts ageing the moment it is pulled, so how long can you realistically hold one before the access or the balance goes stale?|bank-logs,opsec|a fresh bank log|pull date,decay|g
+bank-log-with-a-balance-or-a-log-with-clean-access|2026-11-19|Bank Log With a Balance or a Log With Clean Access?|A fat balance looks great until the bank blocks you, so what is better, a log with money on it or a log that actually logs you in?|bank-logs,cashout|a bank log|balance,device|g
+what-separates-a-clean-fullz-from-a-messy-one|2026-11-14|What Separates a Clean Fullz From a Messy One?|Two fullz can cost the same and behave nothing alike, so what actually separates a clean file from a messy one before you buy?|fullz,cards|a fullz|credit file,reuse|g
+how-do-fullz-grades-get-decided-in-practice|2026-11-15|How Do Fullz Grades Get Decided in Practice?|A grade means nothing unless someone defines it, so how does a serious vendor actually grade a fullz rather than invent a label?|fullz,identity|a fullz grade|score,age|g
+fullz-that-come-with-a-card-vs-fullz-alone|2026-11-16|Fullz That Come With a Card vs Fullz Alone|Some fullz arrive with a card attached and some are the file only, so which is genuinely more useful for a first order?|fullz,cards|a fullz with a card|cvv,matching|g
+why-do-fresh-fullz-sell-out-first|2026-11-17|Why Do Fresh Fullz Sell Out First?|Fresh fullz vanish within hours while aged ones sit, so what is the actual reason freshness gets priced this hard?|fullz,identity|a fresh fullz|bureau pull,breach|g
+what-does-a-good-fullz-vendor-actually-do|2026-11-18|What Does a Good Fullz Vendor Actually Do?|Anyone can paste a spread out of a database, so what does a proper fullz vendor actually do that a plain reseller will not?|fullz,identity|a fullz vendor|verification,replacement|g
+how-do-you-test-a-fullz-without-wasting-it|2026-11-19|How Do You Test a Fullz Without Wasting It?|Testing quietly eats the value, so how do you check a fullz enough to trust it without burning the SSN or the card on the way?|fullz,cards|a fullz|ssn trace,avs|g
+what-does-cloning-a-card-actually-involve|2026-11-14|What Does Cloning a Card Actually Involve?|Cloning gets described as one step when it is really a chain, so what does cloning a card actually involve from blank to till?|clones,cards|a cloned card|msr,atr|g
+chip-and-pin-vs-magstripe-clones-which-still-works|2026-11-15|Chip and Pin vs Magstripe Clones, Which Still Works?|Magstripe clones are cheap and chip clones are fussy, so which one still actually works at a terminal this year?|clones,carding|a cloned card|emv,track two|g
+why-does-a-cloned-card-fail-at-the-till|2026-11-16|Why Does a Cloned Card Fail at the Till?|The clone is perfect at home and dead at the terminal, so what is actually killing the transaction when a cloned card fails?|clones,cards|a cloned card|pin,arqc|g
+is-emv-cloning-worth-the-hardware-in-2026|2026-11-17|Is EMV Cloning Worth the Hardware in 2026?|Chip cloning needs real hardware and endless patience, so is EMV cloning still worth the spend this year or has it gone niche?|clones,carding|an emv clone|jcop,writer|g
+how-do-you-cash-out-a-cloned-card-quietly|2026-11-18|How Do You Cash Out a Cloned Card Quietly?|A clone that works is only half the job, so how do you turn a cloned card into cash without lighting up the bank behind it?|clones,cashout|a cloned card|atm,split|g
+cloned-card-vs-card-data-which-do-you-need|2026-11-19|Cloned Card vs Card Data, Which Do You Need?|One is plastic and the other is a number, so when do you genuinely need a cloned card and when is plain card data enough?|clones,carding|a cloned card|plastic,cnp|g
+

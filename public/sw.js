@@ -2,8 +2,8 @@
    Navigations bypass the HTTP cache, because the anonymous feed is served with
    `max-age=120, stale-while-revalidate=600` and no validator — without this a reload can hand
    back a pre-deploy page for several minutes. */
-const CACHE_PREFIX = 'dark-quora-pwa-';
-const CACHE_VERSION = 'dark-quora-pwa-v2';
+const CACHE_PREFIX = 'imusepub-pwa-';
+const CACHE_VERSION = 'imusepub-pwa-v3';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(self.skipWaiting());
@@ -13,7 +13,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(keys
-        .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_VERSION)
+        .filter((key) => (key.startsWith(CACHE_PREFIX) && key !== CACHE_VERSION) || key.startsWith('dark-quora-pwa-'))
         .map((key) => caches.delete(key))))
       .then(() => self.clients.claim())
   );

@@ -18,7 +18,7 @@ const W = 1200;
 const H = 630;
 
 $out = 'public/assets/img/og-default.jpg';
-$src = 'public/assets/img/dark-quora-community-globe.png';
+$src = 'public/assets/img/imusepub-community-globe.png';
 
 $card = imagecreatetruecolor(W, H);
 imagealphablending($card, true);

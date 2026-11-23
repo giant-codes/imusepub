@@ -35,10 +35,8 @@ DirectoryIndex index.php
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    # Deliberately NO RewriteBase: every substitution below is relative, so the
-    # same file is correct both under XAMPP (http://localhost/darkquora) and at
-    # the domain apex on production. Absolute /darkquora/ paths here were what
-    # 404'd the whole site after deploy.
+    # This checkout is served from its iMusePub subdirectory in XAMPP.
+    RewriteBase /imusepub/
 
     # Canonical host: www -> apex, single hop, path and query preserved.
     RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
@@ -57,7 +55,7 @@ DirectoryIndex index.php
     RewriteRule ^(?:assets|images)/.*\.(?:php[0-9]?|phtml|phar)(?:/|$) - [R=404,L,NC]
 
     # Preserve legacy bookmarks and query strings using clean public URLs.
-    # `%1` captures the install prefix ('' at the apex, 'darkquora/' under
+    # `%1` captures the install prefix ('' at the apex, 'imusepub/' under
     # XAMPP) so the redirect target is right in both layouts.
     RewriteCond %{THE_REQUEST} \s/([^\s?]*?)(?:dashboard/)?communities/index\.php(?:[?\s]) [NC]
     RewriteRule ^(?:dashboard/)?communities/index\.php$ /%1communities [R=308,L,NE]
@@ -77,7 +75,7 @@ DirectoryIndex index.php
     # Public assets are served straight from public/. This list is about *assets*
     # (stable), not about application directories (which rot), so it is safe.
     RewriteCond %{DOCUMENT_ROOT}/public/$1 -f [OR]
-    RewriteCond %{DOCUMENT_ROOT}/darkquora/public/$1 -f
+    RewriteCond %{DOCUMENT_ROOT}/imusepub/public/$1 -f
     RewriteRule ^(assets/.*|images/.*|sitemap(?:-main|-users|-replies-[0-9]+)?\.xml|dashboard\.css|media\.js|telegram-posts\.js|favicon\.ico|robots\.txt|sw\.js|email-preview\.html)$ public/$1 [END]
 
     # A real file sitting directly in the install root (verification html, ...).

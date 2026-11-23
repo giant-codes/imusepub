@@ -7,7 +7,7 @@
   @foreach (['owned' => 'Telegram Channels (Owned)', 'followed' => 'Telegram Channels (Following)'] as $kind => $heading)
   <section class="dashboard-card"><h2>{{ $heading }}</h2><div class="community-list">
     @forelse ($$kind as $channel)
-    <a class="community-item community-link" href="{{ app_url('dashboard?section=channel&channel=' . rawurlencode($channel->telegram_username ?? '') . '&channel_id=' . $channel->id) }}"><div class="channel-meta"><strong>{{ $channel->title }}</strong><span>{{ $channel->telegram_username ? '@' . $channel->telegram_username : 'Private channel' }} · {{ format_compact_count((int) ($counts[$channel->id] ?? 0)) }} Dark Quora followers</span><span>Telegram subscriber estimate: {{ $channel->subscriber_count === null ? 'unavailable' : format_compact_count((int) $channel->subscriber_count) }}. These audiences may overlap.</span></div></a>
+    <a class="community-item community-link" href="{{ app_url('dashboard?section=channel&channel=' . rawurlencode($channel->telegram_username ?? '') . '&channel_id=' . $channel->id) }}"><div class="channel-meta"><strong>{{ $channel->title }}</strong><span>{{ $channel->telegram_username ? '@' . $channel->telegram_username : 'Private channel' }} · {{ format_compact_count((int) ($counts[$channel->id] ?? 0)) }} iMusePub followers</span><span>Telegram subscriber estimate: {{ $channel->subscriber_count === null ? 'unavailable' : format_compact_count((int) $channel->subscriber_count) }}. These audiences may overlap.</span></div></a>
     @empty <p class="auth-subtitle">{{ $kind === 'owned' ? 'No Telegram channels connected yet.' : 'You are not following any Telegram channels yet.' }}</p> @endforelse
   </div></section>
   @endforeach

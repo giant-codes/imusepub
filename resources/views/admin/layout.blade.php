@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="en">
 <head>
+    @include('layouts._google-tag')
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex,nofollow">
-    <title>@yield('title','Admin') · Dark Quora Admin</title>
+    <title>@yield('title','Admin') · iMusePub Admin</title>
     @include('layouts._fonts')
     <link rel="stylesheet" href="{{ app_url('assets/vendor/bootstrap-icons/bootstrap-icons.css') }}">
     <link rel="stylesheet" href="{{ app_url('assets/css/dark-quora.css?v='.filemtime(public_path('assets/css/dark-quora.css'))) }}">
@@ -15,14 +16,14 @@
 @include('components.matrix-background')
 @php($adminUnreadMessages = app(\App\Services\AdminUnreadMessageCount::class)->count())
 <header class="q-admin-top dashboard-topbar member-dashboard-topbar">
-    <a href="{{ app_url('admin') }}" class="q-admin-brand member-topbar-brand q-brand-link" aria-label="Dark Quora admin home">@include('layouts._brand')<span class="q-admin-brand-badge">ADMIN</span></a>
+    <a href="{{ app_url('admin') }}" class="q-admin-brand member-topbar-brand q-brand-link" aria-label="iMusePub admin home">@include('layouts._brand')<span class="q-admin-brand-badge">ADMIN</span></a>
     <a class="member-topbar-messages" href="{{ app_url('admin/messages') }}" aria-label="Admin messages{{ $adminUnreadMessages > 0 ? ', '.$adminUnreadMessages.' awaiting a reply' : '' }}" data-admin-unread-messages data-unread-url="{{ app_url('admin/messages/unread-count') }}" data-full-unread-count="{{ $adminUnreadMessages }}">
         <img class="messages-icon-image" src="{{ app_url('assets/img/messages-icon.webp') }}" alt="" aria-hidden="true" width="57" height="38" decoding="async">
         <span class="header-message-badge" data-unread-messages-badge @if($adminUnreadMessages < 1) hidden @endif @if($adminUnreadMessages > 0) aria-label="{{ $adminUnreadMessages }} conversations awaiting a reply" @endif>{{ $adminUnreadMessages > 99 ? '99+' : ($adminUnreadMessages > 0 ? $adminUnreadMessages : '') }}</span>
     </a>
 </header>
 <div class="q-admin-shell">
-    <aside class="q-admin-sidebar dashboard-sidebar member-dashboard-sidebar" aria-label="Dark Quora admin navigation">
+    <aside class="q-admin-sidebar dashboard-sidebar member-dashboard-sidebar" aria-label="iMusePub admin navigation">
         <p class="q-nav-label member-nav-label">ADMINISTRATION</p>
         <nav class="sidebar-nav member-primary-nav" aria-label="Admin tools">
             <a href="{{ app_url('admin') }}" @if(request()->routeIs('admin.dashboard')) class="active" aria-current="page" @endif><i class="bi bi-speedometer2" aria-hidden="true"></i>Dashboard</a>
@@ -30,6 +31,7 @@
             <a href="{{ app_url('admin/moderation') }}" @if(request()->routeIs('admin.moderation.*')) class="active" aria-current="page" @endif><i class="bi bi-check2-square" aria-hidden="true"></i>Pending review</a>
             <a href="{{ app_url('admin/reports') }}" @if(request()->routeIs('admin.reports.*')) class="active" aria-current="page" @endif><i class="bi bi-flag" aria-hidden="true"></i>Content reports</a>
             <a href="{{ app_url('admin/content') }}" @if(request()->routeIs('admin.content.*')) class="active" aria-current="page" @endif><i class="bi bi-chat-square-text" aria-hidden="true"></i>Discussions</a>
+            <a href="{{ app_url('admin/scheduled-discussions') }}" @if(request()->routeIs('admin.scheduled-discussions.*')) class="active" aria-current="page" @endif><i class="bi bi-calendar2-event" aria-hidden="true"></i>Scheduled</a>
             <a href="{{ app_url('admin/topics') }}" @if(request()->routeIs('admin.topics.*')) class="active" aria-current="page" @endif><i class="bi bi-grid" aria-hidden="true"></i>Topics</a>
             @if(request()->attributes->get('quesvi_admin')?->role === 'super_admin')<a href="{{ app_url('admin/advertisements') }}" @if(request()->routeIs('admin.advertisements.*')) class="active" aria-current="page" @endif><i class="bi bi-images" aria-hidden="true"></i>Advertisements</a>@endif
             <a href="{{ app_url('admin/messages') }}" @if(request()->routeIs('admin.messages.*')) class="active" aria-current="page" @endif><i class="bi bi-envelope" aria-hidden="true"></i>Messages</a>

@@ -1,4 +1,4 @@
-/* Messages page only: keeps the rest of the Dark Quora theme untouched. */
+/* Messages page only: keeps the rest of the iMusePub theme untouched. */
 body:has(.dq-messages-page) .dashboard-content { width:100%; max-width:none; min-width:0; padding:14px clamp(12px,1.5vw,24px) 24px; }
 body:has(.dq-messages-page) .q-mobile-bottom { display:none !important; }
 body.dashboard-page:has(.dq-inbox-page) .dq-matrix { opacity:.7; }

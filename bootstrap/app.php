@@ -9,6 +9,7 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 $app = Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -17,7 +18,15 @@ $app = Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
+    ->withCommands([__DIR__.'/../app/Console/Commands'])
     ->withMiddleware(function (Middleware $middleware): void {
+        // §1.3: the live site sits behind Cloudflare, so X-Forwarded-Proto / -Host must be
+        // honoured or every request looks like plain http from an unknown host.
+        $middleware->trustProxies(at: '*', headers: \Illuminate\Http\Request::HEADER_X_FORWARDED_FOR
+            | \Illuminate\Http\Request::HEADER_X_FORWARDED_HOST
+            | \Illuminate\Http\Request::HEADER_X_FORWARDED_PORT
+            | \Illuminate\Http\Request::HEADER_X_FORWARDED_PROTO
+            | \Illuminate\Http\Request::HEADER_X_FORWARDED_PREFIX);
         $middleware->redirectGuestsTo(fn () => app_url('login'));
         $middleware->redirectUsersTo(fn () => app_url('dashboard'));
         $middleware->alias([
@@ -36,6 +45,18 @@ $app = Application::configure(basePath: dirname(__DIR__))
             if (app_json_request($request)) {
                 return response()->json(['error' => 'Please sign in to continue.', 'login_url' => url('/login')], 401);
             }
+        });
+        $exceptions->render(function (NotFoundHttpException $error, Request $request) {
+            $acceptsHtml = str_contains(strtolower($request->header('Accept', '')), 'text/html');
+            if (! in_array($request->method(), ['GET', 'HEAD'], true)
+                || ! $acceptsHtml
+                || app_json_request($request)
+                || $request->is('api/*')
+                || $request->is('webhooks/*')) {
+                return null;
+            }
+
+            return redirect()->to(app_url(), 302);
         });
     })->create();
 

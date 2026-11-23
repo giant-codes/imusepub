@@ -27,7 +27,7 @@
         <ul>
             <li><strong>General questions about privacy, cybersecurity, or dark-web literacy.</strong> Post them on the site so the discussion and its sources can help other readers.</li>
             <li><strong>Urgent security incidents.</strong> Do not post passwords, payment details, personal data, or active vulnerability details publicly. Contact the relevant service provider through its verified security channel.</li>
-            <li><strong>Product or transaction support.</strong> Dark Quora does not sell products or handle third-party transactions.</li>
+            <li><strong>Product or transaction support.</strong> iMusePub does not sell products or handle third-party transactions.</li>
         </ul>
 
         <h2>What to include</h2>

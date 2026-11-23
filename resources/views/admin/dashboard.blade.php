@@ -1,7 +1,7 @@
 @extends('admin.layout')
 @section('title','Dashboard')
 @section('content')
-<header class="q-admin-heading"><p>OVERVIEW</p><h1>Admin dashboard</h1><span>Live totals from the current Dark Quora database.</span></header>
+<header class="q-admin-heading"><p>OVERVIEW</p><h1>Admin dashboard</h1><span>Live totals from the current iMusePub database.</span></header>
 <section class="q-admin-stats">
     @foreach(['users'=>'Registered users','users_today'=>'Users today','users_week'=>'Users this week','users_month'=>'Users this month','verified_users'=>'Verified users','unverified_users'=>'Unverified users','suspended_users'=>'Suspended / banned','questions'=>'Questions','published_questions'=>'Published questions','answers'=>'Answers','replies'=>'Replies','pending'=>'Pending review','pending_questions'=>'Questions awaiting review','pending_answers'=>'Answers awaiting review','pending_replies'=>'Replies awaiting review','rejected'=>'Rejected submissions','hidden'=>'Hidden content','topics'=>'Topics','likes'=>'Native likes','followers'=>'Follow relationships','conversations'=>'Conversations','messages'=>'Messages','reports'=>'Open reports','mail_failures'=>'Email failures'] as $key=>$label)
         <article class="q-admin-stat"><span>{{ $label }}</span><strong>{{ number_format($stats[$key]) }}</strong></article>

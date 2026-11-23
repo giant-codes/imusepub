@@ -31,6 +31,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // §1.2: every absolute URL must be https in production. Gated so a copy can opt in
+        // via APP_FORCE_HTTPS when it is asserting production-shaped output.
+        if ($this->app->environment('production') || env('APP_FORCE_HTTPS', false)) {
+            URL::forceScheme('https');
+        }
+
         View::composer(['layouts.public', 'layouts.app', 'layouts.auth', 'layouts.admin'], function ($view): void {
             // Only the first event: the markup is the no-JS fallback, the rest arrives from
             // /api/activity-popup.json.
@@ -44,11 +50,27 @@ class AppServiceProvider extends ServiceProvider
         if (config('quesvi.isolated')) {
             Http::preventStrayRequests();
         }
-        $sitePath = rtrim((string) parse_url(config('app.url'), PHP_URL_PATH), '/');
-        $urlRoot = app()->runningInConsole()
-            ? rtrim((string) config('app.url'), '/')
-            : request()->getSchemeAndHttpHost().$sitePath;
+        // The public origin comes from config('app.url'), not the request host: a copy served
+        // on localhost must still emit production URLs, or every asset and canonical points
+        // somewhere the crawler cannot reach.
+        $urlRoot = rtrim((string) config('app.url'), '/');
         URL::forceRootUrl($urlRoot);
+
+        // The paginator resolves its path from the request, so on a copy it emits
+        // http://localhost/...?page=N. Re-root it and strip the local mount prefix.
+        Paginator::currentPathResolver(function (): string {
+            $base = rtrim((string) config('app.url'), '/');
+            $path = '/'.ltrim((string) request()->path(), '/');
+            foreach (['/imusepub', '/darkquora', '/giantpips'] as $prefix) {
+                if ($path === $prefix || str_starts_with($path, $prefix.'/')) {
+                    $path = substr($path, strlen($prefix));
+
+                    break;
+                }
+            }
+
+            return $base.'/'.ltrim($path, '/');
+        });
         Paginator::useBootstrapFive();
     }
 }

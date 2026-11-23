@@ -200,13 +200,60 @@ class CommunityActivityFeed
         return $out;
     }
 
+    /**
+     * The four interaction sources in ONE pass: each branch is index-bounded and capped in
+     * its own derived table, then unioned, and the user / profile / thread joins happen once
+     * for all of them instead of four times. This is the fan-out fix — the card used to run
+     * eight independent joined queries per cache miss.
+     */
+    private function interactions(int $limit): Collection
+    {
+        $branches = [];
+        $bind = [];
+        if (Schema::hasTable('question_likes')) {
+            $branches[] = "(SELECT 'threadLiked' AS verb, x.user_id AS actor_id, x.created_at AS occurred_at, x.question_id AS question_id, x.question_id AS ref_id FROM question_likes x ORDER BY x.created_at DESC LIMIT {$limit})";
+        }
+        if (Schema::hasTable('answer_likes')) {
+            $branches[] = "(SELECT 'answerLiked' AS verb, x.user_id AS actor_id, x.created_at AS occurred_at, a.question_id AS question_id, x.answer_id AS ref_id FROM answer_likes x JOIN answers a ON a.id = x.answer_id WHERE a.audience = 'public' AND a.published_at IS NOT NULL AND a.hidden_at IS NULL ORDER BY x.created_at DESC LIMIT {$limit})";
+        }
+        if (Schema::hasTable('question_followers')) {
+            $branches[] = "(SELECT 'threadFollowed' AS verb, f.user_id AS actor_id, f.created_at AS occurred_at, f.question_id AS question_id, f.question_id AS ref_id FROM question_followers f ORDER BY f.created_at DESC LIMIT {$limit})";
+        }
+        if (Schema::hasTable('question_verifications')) {
+            $branches[] = "(SELECT 'corroborated' AS verb, v.user_id AS actor_id, v.created_at AS occurred_at, v.question_id AS question_id, v.id AS ref_id FROM question_verifications v ORDER BY v.created_at DESC LIMIT {$limit})";
+        }
+        if ($branches === []) {
+            return collect();
+        }
+
+        $rows = DB::select('SELECT lu.username, lp.country_code, u.occurred_at, u.question_id, u.ref_id, u.verb, q.title AS thread_title
+                FROM ('.implode(' UNION ALL ', $branches).') u
+                JOIN users lu ON lu.id = u.actor_id
+                LEFT JOIN user_profile_details lp ON lp.user_id = lu.id
+                JOIN questions q ON q.id = u.question_id
+                WHERE lu.email_verified_at IS NOT NULL
+                  AND q.audience = ? AND q.published_at IS NOT NULL AND q.published_at <= ? AND q.hidden_at IS NULL
+                ORDER BY u.occurred_at DESC
+                LIMIT ?', array_merge($bind, ['public', now(), $limit]));
+
+        $verbs = ['threadLiked' => 'liked a thread', 'answerLiked' => 'liked an answer', 'threadFollowed' => 'followed a question', 'corroborated' => 'corroborated'];
+
+        return collect($rows)->map(fn ($row) => $this->event(
+            (object) ['occurred_at' => $row->occurred_at, 'question_id' => $row->question_id, 'thread_title' => $row->thread_title, 'ref_id' => $row->ref_id, 'username' => $row->username, 'country_code' => $row->country_code],
+            $verbs[$row->verb],
+            $row->thread_title,
+            (int) $row->question_id,
+            (int) $row->ref_id
+        ));
+    }
+
     private function collect(int $limit): Collection
     {
         // Every source, side by side. `$limit` here is the POOL size — far wider than the few
         // cards the toast shows, so the selection has real choice across the whole archive.
         $events = collect();
 
-        foreach (['askedThreads', 'answers', 'replies', 'corroborations', 'threadLikes', 'answerLikes', 'questionFollows', 'shares'] as $source) {
+        foreach (['askedThreads', 'answers', 'replies', 'interactions', 'shares'] as $source) {
             $events = $events->concat($this->{$source}($limit));
         }
 
@@ -255,10 +302,10 @@ class CommunityActivityFeed
             ->leftJoin('user_profile_details as p', 'p.user_id', '=', 'u.id')
             ->whereNotNull('u.email_verified_at')
             ->where('q.audience', 'public')->whereNotNull('q.published_at')->whereNull('q.hidden_at')
-            ->where('a.audience', 'public')->whereNotNull('a.published_at')->whereNull('a.hidden_at')
+            ->where('a.audience', 'public')->whereNotNull('a.published_at')->whereNull('a.hidden_at')->whereNull('a.removed_at')
             ->whereIn('a.id', $ids)
             ->select('u.username', 'p.country_code', 'a.created_at as occurred_at', 'q.id as question_id', 'q.title as thread_title', 'a.id as ref_id')
-            ->selectRaw('(SELECT MIN(a2.id) FROM answers a2 WHERE a2.question_id = a.question_id) = a.id as is_first')
+            ->selectRaw('(SELECT MIN(a2.id) FROM answers a2 WHERE a2.question_id = a.question_id AND a2.removed_at IS NULL AND a2.hidden_at IS NULL) = a.id as is_first')
             ->orderByDesc('a.created_at')->limit($limit)->get()
             ->map(fn ($row) => $this->event($row, 'answered a thread', $row->thread_title, (int) $row->question_id, (int) $row->ref_id, (bool) $row->is_first));
     }
@@ -277,8 +324,8 @@ class CommunityActivityFeed
             ->leftJoin('user_profile_details as p', 'p.user_id', '=', 'u.id')
             ->whereNotNull('u.email_verified_at')
             ->where('q.audience', 'public')->whereNotNull('q.published_at')->whereNull('q.hidden_at')
-            ->where('a.audience', 'public')->whereNotNull('a.published_at')->whereNull('a.hidden_at')
-            ->whereNull('c.hidden_at')->whereIn('c.id', $ids)
+            ->where('a.audience', 'public')->whereNotNull('a.published_at')->whereNull('a.hidden_at')->whereNull('a.removed_at')
+            ->whereNull('c.hidden_at')->whereNull('c.removed_at')->whereIn('c.id', $ids)
             ->select('u.username', 'p.country_code', 'c.created_at as occurred_at', 'q.id as question_id', 'c.parent_id', 'q.title as thread_title', 'c.id as ref_id')
             ->orderByDesc('c.created_at')->limit($limit)->get()
             ->map(fn ($row) => $this->event($row, $row->parent_id ? 'replied in a thread' : 'replied to an answer', $row->thread_title, (int) $row->question_id, (int) $row->ref_id));
@@ -290,10 +337,17 @@ class CommunityActivityFeed
             return collect();
         }
 
+        $recent = DB::table('question_likes')->orderByDesc('created_at')->limit($limit * 6)
+            ->get(['question_id', 'user_id', 'created_at']);
+        if ($recent->isEmpty()) {
+            return collect();
+        }
+
         return $this->threadQuery()
             ->join('question_likes as x', 'x.question_id', '=', 'q.id')
             ->join('users as lu', 'lu.id', '=', 'x.user_id')
             ->leftJoin('user_profile_details as lp', 'lp.user_id', '=', 'lu.id')
+            ->whereIn('x.question_id', $recent->pluck('question_id')->unique()->values()->all())
             ->whereNotNull('lu.email_verified_at')
             ->select('lu.username', 'lp.country_code', 'x.created_at as occurred_at', 'q.id as question_id', 'q.title as thread_title', 'x.question_id as ref_id')
             ->orderByDesc('x.created_at')->limit($limit)->get()
@@ -306,11 +360,21 @@ class CommunityActivityFeed
             return collect();
         }
 
+        // Drive from the like table's created_at index and join a small id set, otherwise the
+        // optimiser starts from `questions` (~12k rows) and filesorts the whole pool — which
+        // is what made the activity card the slowest query on the site.
+        $recent = DB::table('answer_likes')->orderByDesc('created_at')->limit($limit * 6)
+            ->get(['answer_id', 'user_id', 'created_at']);
+        if ($recent->isEmpty()) {
+            return collect();
+        }
+
         return DB::table('answer_likes as x')
             ->join('answers as a', 'a.id', '=', 'x.answer_id')
             ->join('questions as q', 'q.id', '=', 'a.question_id')
             ->join('users as lu', 'lu.id', '=', 'x.user_id')
             ->leftJoin('user_profile_details as lp', 'lp.user_id', '=', 'lu.id')
+            ->whereIn('x.answer_id', $recent->pluck('answer_id')->unique()->values()->all())
             ->whereNotNull('lu.email_verified_at')
             ->where('q.audience', 'public')->whereNotNull('q.published_at')->whereNull('q.hidden_at')
             ->where('a.audience', 'public')->whereNotNull('a.published_at')->whereNull('a.hidden_at')

@@ -4,7 +4,7 @@
         : ($member ? app(\App\Services\UnreadMessageCount::class)->forUser((int) $member->id) : 0);
 @endphp
 <header class="dashboard-topbar member-dashboard-topbar">
-    <a class="member-topbar-brand q-brand-link" href="{{ app_url('dashboard') }}" aria-label="Dark Quora home">@include('layouts._brand')</a>
+    <a class="member-topbar-brand q-brand-link" href="{{ app_url('dashboard') }}" aria-label="iMusePub home">@include('layouts._brand')</a>
     <form class="member-topbar-search" method="get" action="{{ app_url('search') }}" role="search">
         <input name="q" type="search" maxlength="100" placeholder="Search questions, topics, or users..." aria-label="Search questions, topics, or users">
         <i class="bi bi-search" aria-hidden="true"></i>

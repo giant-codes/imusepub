@@ -1,6 +1,6 @@
 @php
     // Facts are counted, not asserted, and cached because the reply archive is large.
-    $footerStats = \Illuminate\Support\Facades\Cache::remember('pages.footer.stats', now()->addHours(6), fn () => [
+    $footerStats = \Illuminate\Support\Facades\Cache::remember('pages.footer.stats', now()->addMinute(), fn () => [
         'threads' => (int) \Illuminate\Support\Facades\DB::table('questions')->whereNotNull('published_at')->whereNull('hidden_at')->count(),
         'historical' => (int) \Illuminate\Support\Facades\DB::table('questions')->whereNotNull('published_at')->whereNull('hidden_at')->whereNotNull('historical_source_date')->count(),
         'answers' => (int) \Illuminate\Support\Facades\DB::table('answers')->whereNotNull('published_at')->whereNull('hidden_at')->count(),
@@ -11,13 +11,13 @@
     $footerSite = rtrim((string) config('app.url'), '/');
 @endphp
 <footer class="q-footer" role="contentinfo">
-    <h2 class="sr-only">Dark Quora: site information, policies and disclaimers</h2>
+    <h2 class="sr-only">iMusePub: site information, policies and disclaimers</h2>
     <div class="q-footer-inner">
         <div class="q-footer-grid">
             <div class="q-footer-brand">
-                <a class="q-brand-link" href="{{ app_url() }}" aria-label="Dark Quora home">@include('layouts._brand')</a>
+                <a class="q-brand-link" href="{{ app_url() }}" aria-label="iMusePub home">@include('layouts._brand')</a>
                 <p class="q-footer-tagline">Dark-web literacy, privacy, and digital security.</p>
-                <p class="q-footer-about">Dark Quora is a public archive covering online privacy, cybersecurity, cryptocurrency security, and dark-web topics. Posts are user-generated; some may discuss unlawful activity and may be outdated or inaccurate. Check sources, dates, and context before relying on claims.</p>
+                <p class="q-footer-about">iMusePub is a public archive covering online privacy, cybersecurity, cryptocurrency security, and dark-web topics. Posts are user-generated; some may discuss unlawful activity and may be outdated or inaccurate. Check sources, dates, and context before relying on claims.</p>
                 <p class="q-footer-stats"><span><strong>{{ number_format($footerStats['threads']) }}</strong> discussions</span><span><strong>{{ number_format($footerStats['answers']) }}</strong> answers</span><span><strong>{{ number_format($footerStats['topics']) }}</strong> topics</span><span><strong>{{ number_format($footerStats['members']) }}</strong> members</span></p>
                 <p class="q-footer-badges">@foreach((array) config('quesvi.footer.badges', []) as $badge)<span>{{ $badge }}</span>@endforeach</p>
                 <p class="q-footer-note">Statistics are calculated from current database records.</p>
@@ -48,7 +48,7 @@
             <nav class="q-footer-col" aria-labelledby="q-footer-publisher">
                 <h2 id="q-footer-publisher">Who we are</h2>
                 <ul>
-                    <li><a href="{{ app_url('about') }}">About Dark Quora</a></li>
+                    <li><a href="{{ app_url('about') }}">About iMusePub</a></li>
                     <li><a href="{{ app_url('editorial-policy') }}">Editorial policy</a></li>
                     <li><a href="{{ app_url('how-verification-works') }}">How member corroboration works</a></li>
                     <li><a href="{{ app_url('corrections') }}">Corrections &amp; updates</a></li>
@@ -72,11 +72,11 @@
             <p><strong>Community discussion, not professional advice.</strong> Posts are written by members and may be incomplete or outdated. They are not financial, investment, legal, or security advice; consult qualified professionals and current official sources for important decisions.</p>
             <p><strong>Member corroboration is not a guarantee.</strong> It records that readers recently reviewed a discussion; it does not establish accuracy, safety, or legality. Information can become outdated. <a href="{{ app_url('how-verification-works') }}">How member corroboration works</a> explains the review threshold and date flags.</p>
             <p><strong>Written over years, by members.</strong> Threads carry the date the discussion actually happened rather than the date the site went live, so older posts read old on purpose — the earliest run back to 2003. Every question, answer and reply is written by a member and links to the member who posted it. The <a href="{{ app_url('editorial-policy') }}">editorial policy</a> and the <a href="{{ app_url('about') }}">about page</a> explain the archive in full.</p>
-            <p><strong>Third-party names and links.</strong> Names and links mentioned in member discussions belong to their respective owners. Dark Quora is not affiliated with or an independent verifier of third-party services.</p>
+            <p><strong>Third-party names and links.</strong> Names and links mentioned in member discussions belong to their respective owners. iMusePub is not affiliated with or an independent verifier of third-party services.</p>
         </div>
 
         <div class="q-footer-bottom">
-            <p class="q-footer-copy">&copy; {{ date('Y') }} Dark Quora. All rights reserved.</p>
+            <p class="q-footer-copy">&copy; {{ date('Y') }} iMusePub. All rights reserved.</p>
             <p class="q-footer-contact">Independently operated. Editorial and legal enquiries: <a href="mailto:{{ $footerEmail }}">{{ $footerEmail }}</a></p>
             <ul class="q-footer-bottom-links">
                 <li><a href="{{ app_url('terms') }}">Terms</a></li>
@@ -91,11 +91,11 @@
     '@@context' => 'https://schema.org',
     '@type' => 'Organization',
     '@id' => $footerSite.'/#organization',
-    'name' => 'Dark Quora',
-    'alternateName' => 'DarkQuora',
+    'name' => 'iMusePub',
+    'alternateName' => 'iMusePub',
     'url' => $footerSite,
-    'logo' => ['@type' => 'ImageObject', 'url' => app_url('assets/img/dark-quora-logo.png'), 'width' => 2172, 'height' => 435],
-    'description' => 'Dark Quora is a public discussion archive covering dark-web literacy, online privacy, cybersecurity, cryptocurrency security, and fraud prevention.',
+    'logo' => ['@type' => 'ImageObject', 'url' => app_url('assets/img/imusepub-lockup.png'), 'width' => 2172, 'height' => 445],
+    'description' => 'iMusePub is a public discussion archive covering dark-web literacy, online privacy, cybersecurity, cryptocurrency security, and fraud prevention.',
     'foundingDate' => '2026-10',
     'email' => $footerEmail,
     'knowsAbout' => ['dark web literacy', 'cybersecurity', 'online privacy', 'fraud prevention', 'cryptocurrency security', 'threat research', 'operational security'],

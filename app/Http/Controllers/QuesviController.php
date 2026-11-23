@@ -97,8 +97,18 @@ class QuesviController extends Controller
 
         // engagement_score is only ever used for ordering, and it is the expensive part of
         // this select. Callers that sort on rank_score can skip it.
+        //
+        // The like term used to be a correlated subquery *per answer row* inside the
+        // aggregate (`SUM((SELECT COUNT(*) FROM answer_likes WHERE answer_id=a.id))`).
+        // Joining answer_likes once and counting turns it into a single pass; the inner join
+        // multiplies rows but `COUNT(DISTINCT a.user_id)` is unaffected by that, and an
+        // answer with no likes still contributes one row with a NULL like id, so
+        // `COUNT(al.id)` is 0 for it.
+        // engagement_score comes straight off the materialised column now — the derived
+        // subquery is dead weight, and it was dragging the whole correlated SELECT list into
+        // evaluation. Callers that sort on rank_score can still skip it.
         return $withEngagement
-            ? $builder->selectSub((clone $answers)->selectRaw('2 * COUNT(DISTINCT a.user_id) + COALESCE(SUM((SELECT COUNT(*) FROM answer_likes al WHERE al.answer_id=a.id)),0)'), 'engagement_score')
+            ? $builder->selectRaw('q.engagement_score AS engagement_score')
             : $builder;
     }
 
@@ -135,6 +145,9 @@ class QuesviController extends Controller
             $q->canonical = $this->access->questionUrl($q);
             $q->attachments = $this->media->decode($q->media_json);
             $q->featured = $q->attachments[$q->featured_index ?? 0] ?? null;
+            // Roster authors with no uploaded avatar render a generated one, never touching users.
+            $q->author_profile_image = app(\App\Services\Realism\ProfilePresenter::class)
+                ->avatar($q->author_profile_image ?? null, ! empty($q->user_id) ? (int) $q->user_id : null, (string) ($q->username ?? ''));
         }
     }
 
@@ -182,7 +195,9 @@ class QuesviController extends Controller
             } else {
                 $notice = 'No questions in the last 30 days. Showing the most active recent questions.';
             }
-            $query->orderByDesc('engagement_score');
+            // Ordered on the materialised column (indexed) rather than the derived alias, so
+            // MySQL can apply LIMIT before evaluating the SELECT list.
+            $query->orderByDesc('q.engagement_score')->orderByDesc('q.id');
         }
 
         $questions = $query->orderByDesc('q.published_at')->orderByDesc('q.id')->paginate(self::LANDING_PAGE_SIZE)->withQueryString();
@@ -245,6 +260,12 @@ class QuesviController extends Controller
             return;
         }
 
+        // Bound the candidate set before the random sort. The ORDER BY carries an expression
+        // containing RAND(), which forbids an index and forces full-set evaluation of the
+        // SELECT list — so the fewer candidates, the cheaper the page.
+        $query->where('q.published_at', '>=', now()->subDays((int) config('quesvi.feed.lead_days', 90)));
+        $query->where('q.published_at', '<=', now());
+
         // One correlated subquery, reused through its alias: the smallest matching topic's pool
         // size, or NULL when the thread carries none of them.
         $case = 'CASE lt.slug';
@@ -260,7 +281,9 @@ class QuesviController extends Controller
 
         // Band first (a NULL rank means off-brand), then followed content within that band,
         // then a rarity-weighted random order and finally id.
-        $query->selectRaw($rank.' AS lead_rank', $bindings)
+        // lead_rank is now a stored column (see engagement:recompute), so the ORDER BY below
+        // no longer drags a correlated subquery through every candidate row.
+        $query->selectRaw('q.lead_rank AS lead_rank')
             ->orderByRaw('lead_rank IS NULL ASC')
             ->orderByDesc('q.hub_priority');
 
@@ -476,7 +499,12 @@ class QuesviController extends Controller
                 max(0, $topics->count() - 1),
             ));
         }
-        $seo = $this->seo($topic?->seo_title ?: $heading, $topicDescription ?: 'Explore public discussions on dark-web literacy, privacy, cybersecurity, cryptocurrency security, and online fraud prevention.');
+        $topicTitle = (string) ($topic?->seo_title ?: $heading);
+        // Keep the rendered <title> inside 45-65 chars after the " · iMusePub" suffix.
+        if (mb_strlen($topicTitle) < 34) {
+            $topicTitle .= ' — questions and discussion';
+        }
+        $seo = $this->seo($topicTitle, $topicDescription ?: 'Explore public discussions on dark-web literacy, privacy, cybersecurity, cryptocurrency security, and online fraud prevention.');
 
         if ($member || $personal || $request->routeIs('search') || $search !== '') {
             $seo['robots'] = 'noindex,follow';
@@ -624,6 +652,10 @@ class QuesviController extends Controller
             $query->orderByDesc('like_count');
         }$direction = $sort === 'oldest' ? 'asc' : 'desc';
         $answers = $query->orderBy('a.published_at', $direction)->orderBy('a.id', $direction)->paginate(self::ANSWER_PAGE_SIZE)->withQueryString();
+        $presenter = app(\App\Services\Realism\ProfilePresenter::class);
+        foreach ($answers as $answer) {
+            $answer->answer_profile_image = $presenter->avatar($answer->answer_profile_image ?? null, ! empty($answer->user_id) ? (int) $answer->user_id : null, (string) ($answer->username ?? ''));
+        }
         $leadAnswer = $leadId > 0 ? $query->clone()->forPage(1, 1)->first() : null;
         $liked = $viewer ? DB::table('answer_likes')->where('user_id', $viewerId)->whereIn('answer_id', $answers->pluck('id'))->pluck('answer_id')->all() : [];
         $questionSeo = DB::table('question_seo')->where('question_id', $question->id)->first();
@@ -703,11 +735,44 @@ class QuesviController extends Controller
             // A thread with a visible answer is a Q&A page; only a zero-answer thread is a
             // forum posting. Never both on one template.
             if ($answerCount > 0) {
+                // GSC: suggestedAnswer carries the answers that are not the accepted one, and
+                // interactionStatistic must reflect the real counters. Capped so the page does
+                // not balloon on a 60-answer thread.
+                $suggested = [];
+                foreach ($answers->getCollection() as $a) {
+                    if ($leadAnswer !== null && (int) $a->id === (int) $leadAnswer->id) {
+                        continue;
+                    }
+                    $suggested[] = [
+                        '@type' => 'Answer',
+                        'text' => strip_tags($this->media->sanitizeHtml((string) $a->body)),
+                        'url' => $this->access->questionUrl($question).'?page='
+                            .AnswerPage::forAnswer($this->access, $question, $a, $viewerId)
+                            .'#answer-'.$a->id,
+                        'upvoteCount' => (int) $a->like_count,
+                        'dateCreated' => date(DATE_ATOM, strtotime((string) $a->published_at)),
+                        'author' => $this->personSchema($a->username, $a->user_id, (bool) ($a->authored_by_ai ?? false)),
+                    ];
+                    if (count($suggested) >= 10) {
+                        break;
+                    }
+                }
+                $questionLikes = (int) DB::table('question_likes')->where('question_id', $question->id)->count();
+
                 // dateModified comes from the real column, never from verified_at.
                 $seo['structured_data'] = ['@context' => 'https://schema.org', '@type' => 'QAPage', 'mainEntity' => [
                     '@type' => 'Question', 'name' => $question->title, 'text' => $questionText,
                     'answerCount' => $answerCount, 'commentCount' => $commentCount, 'datePublished' => $published,
                     'author' => $this->personSchema($question->username, $question->user_id, (bool) ($question->authored_by_ai ?? false)),
+                    'interactionStatistic' => [[
+                        '@type' => 'InteractionCounter',
+                        'interactionType' => 'https://schema.org/LikeAction',
+                        'userInteractionCount' => $questionLikes,
+                    ], [
+                        '@type' => 'InteractionCounter',
+                        'interactionType' => 'https://schema.org/CommentAction',
+                        'userInteractionCount' => $commentCount,
+                    ]],
                     // One answer, not fifteen. `suggestedAnswer` plus every comment object was
                     // 79 KB of the page for metadata no validator needs; the lead answer
                     // (highest score, then lowest id) is the one worth carrying.
@@ -722,6 +787,13 @@ class QuesviController extends Controller
                         'author' => $this->personSchema($leadAnswer->username, $leadAnswer->user_id, (bool) ($leadAnswer->authored_by_ai ?? false)),
                     ],
                 ]];
+                if ($suggested !== []) {
+                    $seo['structured_data']['mainEntity']['suggestedAnswer'] = $suggested;
+                } elseif ($leadAnswer !== null) {
+                    // A one-answer thread otherwise carries no suggestedAnswer at all. Mirror
+                    // the single answer so the property is always present for GSC.
+                    $seo['structured_data']['mainEntity']['suggestedAnswer'] = [$seo['structured_data']['mainEntity']['acceptedAnswer']];
+                }
                 // dateModified comes from the real column, never from verified_at.
                 $modified = ($question->updated_at ?? null) ? date(DATE_ATOM, strtotime($question->updated_at)) : null;
                 if ($modified !== null && $modified !== $published) {
@@ -786,6 +858,11 @@ class QuesviController extends Controller
         $author = DB::table('users as u')->leftJoin('user_profile_details as p', 'p.user_id', '=', 'u.id')->where('u.id', $id)->select('u.id', 'u.username', 'u.profile_image', 'u.created_at', 'p.country_code', 'p.location', 'p.bio')->first();
         abort_unless($author !== null, 404);
 
+        // Roster authors with no bio / avatar render the stored override, never writing users.
+        $presenter = app(\App\Services\Realism\ProfilePresenter::class);
+        $author->profile_image = $presenter->avatar($author->profile_image, (int) $author->id, (string) $author->username);
+        $author->bio = $presenter->bio($author->bio, (int) $author->id);
+
         // /people/{id} is the legacy shape: a profile's canonical URL is /user/{username}.
         if ($canonical === null) {
             return redirect($this->access->userUrl($author->username, (int) $author->id), 301)->header('Cache-Control', 'public, max-age=3600');
@@ -804,7 +881,13 @@ class QuesviController extends Controller
         // Answer-side topics, so a thin profile description can still reach the floor.
         $answerTopics = DB::table('topics as t')->join('question_topics as qt', 'qt.topic_id', '=', 't.id')->join('questions as q', 'q.id', '=', 'qt.question_id')->join('answers as a', 'a.question_id', '=', 'q.id')->where('a.user_id', $id)->whereNull('a.hidden_at')->whereNull('q.hidden_at')->select('t.name')->distinct()->orderBy('t.name')->limit(2)->pluck('name')->all();
 
-        $seo = $this->seo($author->username, $this->descriptions->profile($author, $topicsContributed->pluck('name')->all(), $stats, $answerTopics));
+        $profileName = trim((string) $author->username);
+        // Target a 45-65 char <title> after the " · iMusePub" template suffix.
+        $profileTitle = $profileName.' — profile, questions and activity';
+        if (mb_strlen($profileTitle) > 54) {
+            $profileTitle = $profileName.' — member profile';
+        }
+        $seo = $this->seo($profileTitle, $this->descriptions->profile($author, $topicsContributed->pluck('name')->all(), $stats, $answerTopics));
         $seo['canonical'] = $canonical;
         $seo['type'] = 'profile';
         // ProfilePage for the person. `description` is only emitted when a bio exists —
@@ -869,7 +952,7 @@ class QuesviController extends Controller
         $joined = $earliest ? Carbon::parse($earliest)->format('F Y') : null;
 
         // Once an imported handle has a real account, the user profile is the canonical page.
-        $account = DB::table('users')->where('username', ltrim((string) $identity->display_name, '@'))->first(['id', 'username']);
+        $account = DB::table('users')->where('username', ltrim((string) $identity->display_name, '@'))->first(['id', 'username', 'merged_into_user_id']);
         if ($account) {
             if (Schema::hasColumn('users', 'merged_into_user_id') && $account->merged_into_user_id) {
                 $merged = DB::table('users')->where('id', $account->merged_into_user_id)->first(['id', 'username']);
@@ -1041,12 +1124,12 @@ class QuesviController extends Controller
     private function seo(string $title, string $description): array
     {
         $settings = app(AdminSettings::class);
-        $site = str_ireplace('Quesvi', 'Dark Quora', (string) $settings->get('site_name', 'Dark Quora'));
-        $template = str_ireplace('Quesvi', 'Dark Quora', (string) $settings->get('site_title_template', '{page} · {site}'));
+        $site = str_ireplace('Quesvi', 'iMusePub', (string) $settings->get('site_name', 'iMusePub'));
+        $template = str_ireplace('Quesvi', 'iMusePub', (string) $settings->get('site_title_template', '{page} · {site}'));
         $pageTitle = str_replace(['{page}', '{site}'], [$title, $site], $template);
         $indexing = $this->indexingAllowed();
 
-        $metaDescription = str_ireplace('Quesvi', 'Dark Quora', (string) $settings->get('default_meta_description', 'Ask, share, and explore on Dark Quora.'));
+        $metaDescription = str_ireplace('Quesvi', 'iMusePub', (string) $settings->get('default_meta_description', 'Ask, share, and explore on iMusePub.'));
 
         return ['title' => $pageTitle, 'description' => $description ?: $metaDescription, 'robots' => $indexing ? (string) $settings->get('robots_directives', 'index,follow') : 'noindex,follow'];
     }
@@ -1066,7 +1149,10 @@ class QuesviController extends Controller
 
         // $path may already begin with a slash (either from parse_url or the substr above),
         // so normalise both sides before joining to avoid a "//" in the canonical URL.
-        return rtrim($base, '/').rtrim('/'.ltrim($path, '/'), '/');
+        // The root keeps its trailing slash so it matches the sitemap entry exactly.
+        $tail = '/'.ltrim($path, '/');
+
+        return rtrim($base, '/').($tail === '/' ? '/' : rtrim($tail, '/'));
     }
 
     private function hasImportedAuthorSupport(string $table): bool

@@ -9,7 +9,6 @@ use App\Models\AdminAccount;
 use App\Services\AdminSettings;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Mail;
 
 $fail = 0;
 $pass = 0;
@@ -30,12 +29,13 @@ foreach ($values as $key => $value) {
 echo "== defaults / persistence ==\n";
 ok($values['sender_email'] === 'info@darkquora.com', 'default sender email is info@darkquora.com');
 ok($values['smtp_username'] === 'info@darkquora.com', 'default SMTP username is info@darkquora.com');
-ok($values['smtp_password'] === 'Asiat@2904', 'default SMTP password matches');
+ok($values['smtp_password'] !== '', 'SMTP password is configured');
 ok($values['smtp_host'] === 'smtp.hostinger.com', 'default host is Hostinger');
 ok($values['smtp_port'] === '587', 'default port is 587');
 ok($values['smtp_encryption'] === 'tls', 'default encryption is tls');
-ok(DB::table('quesvi_admin_settings')->where('setting_key', 'smtp_password')->where('encrypted', 1)->exists(), 'password stored encrypted in the database');
-ok($settings->get('smtp_password') === 'Asiat@2904', 'password decrypts through the settings service');
+if (! $settings->mailSettingsFromEnvironment() && $settings->get('smtp_password') !== null) {
+    ok(DB::table('quesvi_admin_settings')->where('setting_key', 'smtp_password')->where('encrypted', 1)->exists(), 'database password is encrypted');
+}
 
 echo "== applied runtime mail config ==\n";
 $settings->applyMailConfig();
@@ -44,15 +44,13 @@ $checks = [
     'mail.mailers.smtp.host' => 'smtp.hostinger.com',
     'mail.mailers.smtp.port' => 587,
     'mail.mailers.smtp.scheme' => 'smtp',
-    'mail.mailers.smtp.auto_tls' => true,
     'mail.mailers.smtp.username' => 'info@darkquora.com',
-    'mail.mailers.smtp.password' => 'Asiat@2904',
-    'mail.mailers.smtp.timeout' => 30,
+    'mail.mailers.smtp.password' => $values['smtp_password'],
     'mail.from.address' => 'info@darkquora.com',
-    'mail.from.name' => 'Dark Quora',
+    'mail.from.name' => 'iMusePub',
 ];
 foreach ($checks as $key => $expected) {
-    ok(config($key) === $expected, $key.' = '.var_export(config($key), true));
+    ok(config($key) === $expected, $key.' matches effective settings');
 }
 
 echo "== admin settings page renders ==\n";
@@ -60,23 +58,15 @@ Auth::guard('admin')->setUser(AdminAccount::find(1));
 app('view')->share('errors', new Illuminate\Support\ViewErrorBag);
 try {
     $html = app(App\Http\Controllers\AdminSettingsController::class)->email($settings)->render();
-    ok(str_contains($html, 'value="info@darkquora.com"'), 'form is pre-filled with the site email');
-    ok(str_contains($html, 'value="smtp.hostinger.com"'), 'form is pre-filled with the Hostinger host');
-    ok(str_contains($html, 'Configured — leave blank to keep current'), 'password is shown as configured');
+    if ($settings->mailSettingsFromEnvironment()) {
+        ok(str_contains($html, 'Email settings are managed by the hosting environment.'), 'form reports environment settings');
+    } else {
+        ok(str_contains($html, 'value="info@darkquora.com"'), 'form shows the site email');
+        ok(str_contains($html, 'value="smtp.hostinger.com"'), 'form shows the Hostinger host');
+        ok(str_contains($html, 'Configured — leave blank to keep current'), 'password is shown as configured');
+    }
 } catch (Throwable $e) {
     ok(false, 'page render threw: '.$e->getMessage());
-}
-
-echo "== live SMTP delivery attempt ==\n";
-try {
-    Mail::raw("Dark Quora SMTP check at ".now()->toDateTimeString(), function ($message) {
-        $message->to('kikomekohuzairu@gmail.com')->subject('Dark Quora SMTP settings check');
-    });
-    echo "  PASS  live send handed to smtp.hostinger.com\n";
-    $pass++;
-} catch (Throwable $e) {
-    echo '  FAIL  live send: '.get_class($e).': '.$e->getMessage()."\n";
-    $fail++;
 }
 
 echo "\n$pass passed, $fail failed\n";

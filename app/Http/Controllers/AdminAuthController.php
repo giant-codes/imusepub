@@ -78,7 +78,7 @@ class AdminAuthController extends Controller
             $token = bin2hex(random_bytes(32));
             DB::table('admin_password_resets')->updateOrInsert(['email' => $email], ['token' => hash('sha256', $token), 'expires_at' => now()->addHour(), 'created_at' => now()]);
             $url = app_url('admin/reset?token='.$token);
-            app(MailDelivery::class)->send($email, 'admin_password_reset', 'Dark Quora administrator password reset', "Someone asked to reset the Dark Quora administrator password for this address. The link below is single-use and expires in one hour.\n\nIf it was not you, nothing has changed.", 'admin-password-reset:'.hash('sha256', $token), 'Reset administrator password', $url);
+            app(MailDelivery::class)->send($email, 'admin_password_reset', 'iMusePub administrator password reset', "Someone asked to reset the iMusePub administrator password for this address. The link below is single-use and expires in one hour.\n\nIf it was not you, nothing has changed.", 'admin-password-reset:'.hash('sha256', $token), 'Reset administrator password', $url);
         }
 
         return back()->with('status', 'If the administrator address exists, a reset link has been sent.');

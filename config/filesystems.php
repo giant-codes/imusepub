@@ -41,7 +41,7 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            'url' => rtrim((string) parse_url(env('APP_URL', '/darkquora'), PHP_URL_PATH), '/').'/storage',
+            'url' => rtrim((string) parse_url(env('APP_URL', '/imusepub'), PHP_URL_PATH), '/').'/storage',
             'visibility' => 'public',
             'throw' => false,
             'report' => false,

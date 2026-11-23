@@ -381,6 +381,36 @@ class QaInteractionController extends Controller
     /**
      * DiscussionForumPosting for the parent answer, with replies as comments.
      */
+    /**
+     * headline for a DiscussionForumPosting: the thread title for the lead answer, otherwise
+     * the answer's first sentence, collapsed to one line and cut at a word boundary (<=110
+     * chars, no trailing ellipsis). Null when nothing usable can be derived.
+     */
+    private function headlineFor(object $answer, object $question, string $plain): ?string
+    {
+        $isLead = ! DB::table('answers')->where('question_id', $question->id)
+            ->where('id', '<', $answer->id)->exists();
+
+        if ($isLead) {
+            $title = trim((string) $question->title);
+
+            return $title !== '' ? $title : null;
+        }
+
+        $first = preg_split('/[.!?]+(?:\s|$)/u', trim($plain))[0] ?? '';
+        $first = trim((string) preg_replace('/\s+/', ' ', $first));
+        if ($first === '') {
+            return null;
+        }
+        if (mb_strlen($first) <= 110) {
+            return $first;
+        }
+        $cut = mb_substr($first, 0, 110);
+        $space = mb_strrpos($cut, ' ');
+
+        return ($space !== false && $space > 60) ? mb_substr($cut, 0, $space) : $cut;
+    }
+
     private function replySchema(object $answer, object $question, object $comments, string $plain, string $threadUrl): array
     {
         $author = $this->answerAuthor($answer);
@@ -397,6 +427,17 @@ class QaInteractionController extends Controller
             'text' => $plain,
             'isPartOf' => ['@type' => 'Question', 'name' => $question->title, 'url' => $threadUrl],
         ];
+
+        // GSC wants url + headline on DiscussionForumPosting. Omit either only if it cannot be
+        // derived — never emit an empty string.
+        $headline = $this->headlineFor($answer, $question, $plain);
+        if ($headline !== null) {
+            $posting['headline'] = $headline;
+        }
+        $answerUrl = $this->access->answerUrl($answer);
+        if ($answerUrl !== '') {
+            $posting['url'] = $answerUrl;
+        }
 
         $nodes = [];
         foreach ($comments as $c) {

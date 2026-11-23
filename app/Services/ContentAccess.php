@@ -26,12 +26,15 @@ class ContentAccess
 
     public function scopeQuestions(Builder $query, ?int $viewerId, string $alias = 'q'): Builder
     {
-        return $query->whereNotNull($alias.'.published_at')->whereNull($alias.'.hidden_at');
+        return $query->whereNotNull($alias.'.published_at')->where($alias.'.published_at', '<=', now())->whereNull($alias.'.hidden_at');
     }
 
     public function scopeAnswers(Builder $query, ?int $viewerId, string $alias = 'a'): Builder
     {
-        $query->whereNotNull($alias.'.published_at')->whereNull($alias.'.hidden_at');
+        // removed_at is authoritative; hidden_at is stamped alongside so paths that only
+        // know hidden_at stay correct during the retrofit.
+        $query->whereNotNull($alias.'.published_at')->where($alias.'.published_at', '<=', now())
+            ->whereNull($alias.'.hidden_at')->whereNull($alias.'.removed_at');
 
         return $query->whereExists(function (Builder $q) use ($alias, $viewerId) {
             $q->selectRaw('1')->from('questions as eligible_parent')->whereColumn('eligible_parent.id', $alias.'.question_id');
@@ -73,7 +76,7 @@ class ContentAccess
 
     public function scopeComments(Builder $query, ?int $viewerId, string $alias = 'c'): Builder
     {
-        $query->whereNull($alias.'.hidden_at')->whereExists(function (Builder $q) use ($alias, $viewerId) {
+        $query->whereNull($alias.'.hidden_at')->whereNull($alias.'.removed_at')->whereExists(function (Builder $q) use ($alias, $viewerId) {
             $q->selectRaw('1')->from('answers as eligible_answer')->whereColumn('eligible_answer.id', $alias.'.answer_id');
             $this->scopeAnswers($q, $viewerId, 'eligible_answer');
         });

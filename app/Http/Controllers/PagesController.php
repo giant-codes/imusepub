@@ -32,22 +32,22 @@ class PagesController extends Controller
             'replyCount' => (int) DB::table('answer_comments')->whereNull('hidden_at')->count(),
         ]);
 
-        return $this->render($request, 'pages.about', 'About', 'About', 'What Dark Quora is, who runs it, when it started, and why the archive reaches back years before the site existed.', 'AboutPage', $counts, 'About Dark Quora');
+        return $this->render($request, 'pages.about', 'About', 'About', 'What iMusePub is, who runs it, when it started, and why the archive reaches back years before the site existed.', 'AboutPage', $counts, 'About iMusePub');
     }
 
     public function editorialPolicy(Request $request)
     {
-        return $this->render($request, 'pages.editorial-policy', 'Editorial policy', 'Editorial policy', 'What gets published on Dark Quora, how moderation works, what a moderator can and cannot do, how threads are merged or archived, and where the older threads come from.', 'WebPage');
+        return $this->render($request, 'pages.editorial-policy', 'Editorial policy', 'Editorial policy', 'What gets published on iMusePub, how moderation works, what a moderator can and cannot do, how threads are merged or archived, and where the older threads come from.', 'WebPage');
     }
 
     public function corrections(Request $request)
     {
-        return $this->render($request, 'pages.corrections', 'Corrections', 'Corrections and updates', 'How to report a dead method, a wrong BIN, or a broken link on Dark Quora, and exactly what happens to your report afterwards.', 'WebPage');
+        return $this->render($request, 'pages.corrections', 'Corrections', 'Corrections and updates', 'How to report a dead method, a wrong BIN, or a broken link on iMusePub, and exactly what happens to your report afterwards.', 'WebPage');
     }
 
     public function contact(Request $request)
     {
-        return $this->render($request, 'pages.contact', 'Contact', 'Contact', 'How to reach Dark Quora, the response time to expect, and what the address is and is not for.', 'ContactPage');
+        return $this->render($request, 'pages.contact', 'Contact', 'Contact', 'How to reach iMusePub, the response time to expect, and what the address is and is not for.', 'ContactPage');
     }
 
     public function howVerificationWorks(Request $request)
@@ -57,12 +57,12 @@ class PagesController extends Controller
 
     public function privacy(Request $request)
     {
-        return $this->render($request, 'pages.privacy', 'Privacy', 'Privacy policy', 'What Dark Quora collects when you read or post, the cookies used, where data is stored, how long it is kept, who processes it, and how to have it corrected or removed.', 'PrivacyPolicy', [], null, 'privacy');
+        return $this->render($request, 'pages.privacy', 'Privacy', 'Privacy policy', 'What iMusePub collects when you read or post, the cookies used, where data is stored, how long it is kept, who processes it, and how to have it corrected or removed.', 'PrivacyPolicy', [], null, 'privacy');
     }
 
     public function terms(Request $request)
     {
-        return $this->render($request, 'pages.terms', 'Terms', 'Terms of service', 'The rules for using Dark Quora: accounts, your content and the licence you grant, acceptable use, verification, the older archive, and the disclaimers that limit what the site promises.', 'WebPage', [], null, 'terms');
+        return $this->render($request, 'pages.terms', 'Terms', 'Terms of service', 'The rules for using iMusePub: accounts, your content and the licence you grant, acceptable use, verification, the older archive, and the disclaimers that limit what the site promises.', 'WebPage', [], null, 'terms');
     }
 
     /**
@@ -72,8 +72,8 @@ class PagesController extends Controller
      */
     private function render(Request $request, string $view, string $crumb, string $title, string $description, string $schemaType, array $extra = [], ?string $schemaName = null, ?string $path = null): \Illuminate\Http\Response
     {
-        $site = str_ireplace('Quesvi', 'Dark Quora', (string) $this->settings->get('site_name', 'Dark Quora'));
-        $template = str_ireplace('Quesvi', 'Dark Quora', (string) $this->settings->get('site_title_template', '{page} · {site}'));
+        $site = str_ireplace('Quesvi', 'iMusePub', (string) $this->settings->get('site_name', 'iMusePub'));
+        $template = str_ireplace('Quesvi', 'iMusePub', (string) $this->settings->get('site_title_template', '{page} · {site}'));
         $indexing = $this->settings->publicIndexingAllowed();
         $viewer = $this->access->viewer($request);
 

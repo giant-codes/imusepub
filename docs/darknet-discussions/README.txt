@@ -661,3 +661,28 @@ SERIES 14 - "carding3-specs" (400 discussions, mode g) - fullz and binz, the two
             committed tools/data/carding3-questions.txt + carding3-voice.php via deploy/cdx3-prod-run.sh.
 
 
+
+SERIES 15 - "dated-batch-specs" (18 discussions) - the 14-19 November trio batch
+  Spec file:  tools/data/dated-batch-specs.txt
+  Generator:  tools/generate-dated-batch.php -> unit-dated-<slug>.txt
+  Voice:      tools/data/carding-voice.php (mode g) merged over the shared pools
+  Coverage:   three threads per day for six consecutive days (14 to 19 November 2026), one each on
+              bank logs, fullz and cloned cards, so the freshest content reads like a live board
+              rather than one sitting. Titles and slugs are unique against every other series.
+  Stats:      16-26 answers per thread, 20-34 replies per answer, every answer carrying a 45-320
+              like floor, and all answers and replies inside the thread's own day. Topics stay
+              on-brand (banks, fullz, cards) plus a topical hub (bank-logs, clones); the shop is
+              named in most replies and in the Source sites line.
+  Question likes: floored by the default run; replies get 37-578 from backfill-zero-comment-likes.php.
+
+  POST-IMPORT ORDER (after tools/import-darknet-discussions.php "unit-dated-*.txt"):
+    1. php tools/backfill-question-slugs.php
+    2. php tools/backfill-zero-question-likes.php
+    3. php tools/backfill-zero-comment-likes.php
+    4. php artisan seo:rank-backfill, php artisan seo:sanitize-replies, php artisan seo:sitemaps
+    5. php tools/materialise-imported-users.php
+    6. php tools/_set_hub_priority.php <firstId> 7 <lastId>    float the batch on the landing feed
+    7. php artisan cache:forget pages.footer.stats feed.hero.stats pages.about.counts
+  Deployment: docs/darknet-discussions/ is git-ignored, so either upload the unit files or regenerate
+              them on the server from the committed tools/data/dated-batch-specs.txt.
+

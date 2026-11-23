@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\AdminContentController;
+use App\Http\Controllers\AdminScheduledDiscussionController;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminModerationController;
 use App\Http\Controllers\AdminTopicsController;
@@ -61,6 +62,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('content/{type}/{id}', [AdminContentController::class, 'edit'])->whereIn('type', ['question', 'answer', 'comment'])->whereNumber('id')->name('content.edit');
         Route::post('content/{type}/{id}', [AdminContentController::class, 'update'])->whereIn('type', ['question', 'answer', 'comment'])->whereNumber('id')->name('content.update');
         Route::post('content/{type}/{id}/likes', [AdminContentController::class, 'adjustLikes'])->whereIn('type', ['question', 'answer', 'comment'])->whereNumber('id')->name('content.likes');
+        Route::get('scheduled-discussions', [AdminScheduledDiscussionController::class, 'index'])->name('scheduled-discussions.index');
+        Route::get('scheduled-discussions/create', [AdminScheduledDiscussionController::class, 'create'])->name('scheduled-discussions.create');
+        Route::post('scheduled-discussions', [AdminScheduledDiscussionController::class, 'store'])->name('scheduled-discussions.store');
+        Route::get('scheduled-discussions/{scheduledDiscussion}/edit', [AdminScheduledDiscussionController::class, 'edit'])->whereNumber('scheduledDiscussion')->name('scheduled-discussions.edit');
+        Route::put('scheduled-discussions/{scheduledDiscussion}', [AdminScheduledDiscussionController::class, 'update'])->whereNumber('scheduledDiscussion')->name('scheduled-discussions.update');
+        Route::delete('scheduled-discussions/{scheduledDiscussion}', [AdminScheduledDiscussionController::class, 'destroy'])->whereNumber('scheduledDiscussion')->name('scheduled-discussions.destroy');
         Route::get('topics', [AdminTopicsController::class, 'index'])->name('topics.index');
         Route::post('topics', [AdminTopicsController::class, 'store'])->name('topics.store');
         Route::post('topics/{topic}', [AdminTopicsController::class, 'update'])->whereNumber('topic')->name('topics.update');

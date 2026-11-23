@@ -1,9 +1,9 @@
 <div class="q-feed-heading">
-    @unless($topic)<h2>{{ $landing ? 'Latest questions in the archive' : $heading }}</h2>@endunless
+    @unless($topic)<h2>{{ $landing ? 'Explore the archive' : $heading }}</h2>@endunless
     <nav class="q-tabs" aria-label="Question feeds">
         <a href="{{ $viewer ? app_url('dashboard?tab=for-you') : app_url('login') }}">For you @unless($viewer)<i class="bi bi-lock" aria-hidden="true"></i>@endunless</a>
-        @foreach(['popular'=>'Popular','new'=>'New','unanswered'=>'Quiet'] as $key=>$label)
-            <a @if($sort===$key)aria-current="page"@endif href="{{ request()->fullUrlWithQuery(['sort'=>$key,'page'=>null]) }}">{{ $label }}</a>
+        @foreach(['popular'=>'Popular','new'=>'Latest Questions','unanswered'=>'Needs Answers'] as $key=>$label)
+            <a @if($sort===$key)aria-current="page"@endif href="{{ url()->current().'?'.http_build_query(['sort'=>$key]) }}">{{ $label }}</a>
         @endforeach
     </nav>
     @if($topic && ($topThreads ?? collect())->isNotEmpty())

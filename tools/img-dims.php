@@ -1,6 +1,6 @@
 <?php
 
-$names = ['dark-quora-hero', 'dark-quora-community-globe', 'dark-quora-community-wide'];
+$names = ['dark-quora-hero', 'imusepub-community-globe', 'imusepub-community-wide'];
 
 foreach ($names as $name) {
     $png = "public/assets/img/{$name}.png";

@@ -1,16 +1,22 @@
+@include('layouts._google-tag')
 @php
     $pageSeo = $seo ?? [];
     $documentTitle = $pageSeo['title'] ?? trim($__env->yieldContent('title', 'Dark web security and privacy discussions'));
-    $documentTitle = preg_replace('/\s*[|·]\s*(?:Giant Pips|Quesvi|Dark Quora)$/iu', '', $documentTitle);
-    $description = $pageSeo['description'] ?? 'Dark Quora is a public discussion archive covering dark-web literacy, online privacy, cybersecurity, cryptocurrency security, and fraud prevention.';
+    $documentTitle = preg_replace('/\s*[|·]\s*(?:Giant Pips|Quesvi|iMusePub)$/iu', '', $documentTitle);
+    $description = $pageSeo['description'] ?? 'iMusePub is a public discussion archive covering dark-web literacy, online privacy, cybersecurity, cryptocurrency security, and fraud prevention.';
     // Self canonicalising by default, so every indexable page has one and query strings
     // from internal navigation cannot create duplicates. Paginated list pages keep their
     // own page parameter so page two is not canonicalised into page one.
     $page = (int) request()->query('page', 0);
     $canonical = $pageSeo['canonical'] ?? apex_url($page > 1 ? url()->full() : url()->current());
+    // url()->current() drops the trailing slash on the root; the sitemap keeps it, and the
+    // two must match exactly.
+    if ($canonical === rtrim((string) config('app.url'), '/')) {
+        $canonical .= '/';
+    }
     $ogImage = $pageSeo['image'] ?? app_url('assets/img/og-default.jpg');
     $breadcrumbs = $pageSeo['breadcrumbs'] ?? [];
-    $siteName = 'Dark Quora';
+    $siteName = 'iMusePub';
 @endphp
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -71,12 +77,12 @@
     ], $breadcrumbs, array_keys($breadcrumbs))),
 ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}</script>
 @endif
-<link rel="icon" type="image/png" href="{{ app_url('assets/img/favicon-48x48.png') }}" sizes="48x48">
-<link rel="icon" type="image/png" sizes="16x16" href="{{ app_url('assets/img/favicon-16x16.png') }}">
-<link rel="icon" type="image/png" sizes="32x32" href="{{ app_url('assets/img/favicon-32x32.png') }}">
-<link rel="icon" type="image/png" sizes="96x96" href="{{ app_url('assets/img/favicon-96x96.png') }}">
-<link rel="apple-touch-icon" sizes="180x180" href="{{ app_url('assets/img/apple-touch-icon.png') }}">
-<link rel="manifest" href="{{ app_url('assets/img/site.webmanifest') }}">
+<link rel="icon" type="image/png" href="{{ app_url('assets/img/favicon-48x48.png?v='.filemtime(public_path('assets/img/favicon-48x48.png'))) }}" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ app_url('assets/img/favicon-16x16.png?v='.filemtime(public_path('assets/img/favicon-16x16.png'))) }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ app_url('assets/img/favicon-32x32.png?v='.filemtime(public_path('assets/img/favicon-32x32.png'))) }}">
+<link rel="icon" type="image/png" sizes="96x96" href="{{ app_url('assets/img/favicon-96x96.png?v='.filemtime(public_path('assets/img/favicon-96x96.png'))) }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ app_url('assets/img/apple-touch-icon.png?v='.filemtime(public_path('assets/img/apple-touch-icon.png'))) }}">
+<link rel="manifest" href="{{ app_url('assets/img/site.webmanifest?v='.filemtime(public_path('assets/img/site.webmanifest'))) }}">
 <meta name="msapplication-TileColor" content="#000000">
 @include('layouts._fonts')
 <link rel="stylesheet" href="{{ app_url('assets/css/content-guard.css?v='.filemtime(public_path('assets/css/content-guard.css'))) }}">

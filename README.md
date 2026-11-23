@@ -1,10 +1,10 @@
-# Quesvi member dashboard
+# iMusePub local application
 
 Native Laravel 12 application for the existing XAMPP installation. PHP 8.2+, MariaDB/MySQL, and Apache mod_rewrite are required. The installed framework version is pinned in composer.lock.
 
 ## Local use
 
-Start Apache and MySQL in XAMPP, then open http://localhost/darkquora/login. No artisan server, npm process, or Apache document-root change is required. Root index.php bootstraps Laravel's public/index.php; the root .htaccess serves public assets and routes dynamic requests into Laravel while blocking private application directories.
+Start Apache and MySQL in XAMPP, then open http://localhost/imusepub/login. No artisan server, npm process, or Apache document-root change is required. Root index.php bootstraps Laravel's public/index.php; the root .htaccess serves public assets and routes dynamic requests into Laravel while blocking private application directories.
 
 The local .env contains the existing database connection and application key. Keep it private. Existing member accounts, password hashes, questions, answers, Telegram posts, and media have been retained. php artisan migrate adopts existing tables and adds the nullable remember_token field; it never replaces or truncates imported data. Do not use migrate:fresh or migrate:refresh against the member database.
 
@@ -21,19 +21,27 @@ Telegram dashboard pages read cached local posts without waiting for external AP
 ## Verification
 
 - php artisan test: focused Laravel route and authentication-entry tests.
-- php tools/check_local_dashboard.php: real HTTP integration against http://localhost/darkquora, with disposable accounts/uploads cleaned up afterward.
+- php tools/check_local_dashboard.php: real HTTP integration against http://localhost/imusepub, with disposable accounts/uploads cleaned up afterward.
 - php artisan view:cache: compile Blade templates.
 - composer audit: check installed dependency advisories.
 
 Application code is in app/Http/Controllers, app/Services, app/Models, routes, and resources/views. Responsive styling is public/assets/css/responsive.css. The previous standalone PHP source is preserved in a recovery folder outside the Apache web root.
 After changing .env (including mail or Telegram settings), run php artisan config:clear or php artisan config:cache before testing the new settings. Configuration is cached for the current XAMPP installation.
 
-## Hostinger deployment
+## Notes on mail, queue and scheduled publishing
 
-From PowerShell in this checkout, run `.\deploy\Deploy-DarkQuora.ps1`. The script checks that local `main` matches `hostinger/main`, fetches that branch into the server staging checkout, and displays a preview before asking for approval. Add your SSH public key to Hostinger; authentication uses OpenSSH and never stores a password or key passphrase. Use `.\deploy\Deploy-DarkQuora.ps1 -PreviewOnly` to stop after the preview.
+Publishing never blocks on SMTP: `discussions:publish-scheduled` flips the item and hands the
+side effects (follower emails + IndexNow) to `App\Jobs\SendScheduledDiscussionNotifications`,
+dispatched `afterCommit()`.
 
-The deployment copies only changed tracked application files. It excludes `.env`, all `.htaccess` files, Laravel `storage`, `vendor`, uploads, SQL/database backups, secrets, and the `deploy/` tooling. Deleted tracked files require a separate approval and are backed up before removal. Migrations included in a release are listed in the preview and run only after explicit approval. After copying, Laravel caches are rebuilt and the HTTPS home page is checked; only then is `.darkquora-deployed-commit` advanced. Local deployment logs are written under `deploy/logs/`, with server logs under the domain directory's `deployment-logs/`.
+- `QUEUE_CONNECTION` — `database`. Set it back to `sync` if you would rather not run a worker;
+  the job then executes inline during the command.
+- **Run a supervised worker.** With the database queue nothing is delivered until a worker runs:
+  `php artisan queue:work --tries=1 --max-time=120` under systemd/supervisor, restarted on exit.
+- **Alert on `failed_jobs`.** The job uses `tries=1` and logs a warning on failure. A growing
+  `failed_jobs` count means publish notifications are silently not being delivered — watch it.
+- Health probe: `php artisan realism:mail-check` sends one email, prints the wall time and exits
+  non-zero on failure. Run it after any mail/provider change.
+- Provider settings live in `config/mail.php` under `transactional` (env `TRANSACTIONAL_MAIL_*`).
 
-If the deployed commit already matches `hostinger/main` with no pending changes, the script prints `Already up to date — nothing to deploy.` and exits without asking for approval; the deployed marker is left unchanged. A newer commit that only touches protected or excluded paths is reported as having no deployable files, and its `.darkquora-deployed-commit` marker advances only after the reviewed approval.
 
-<!-- Hostinger Git deployment verification: 2026-11-03 -->

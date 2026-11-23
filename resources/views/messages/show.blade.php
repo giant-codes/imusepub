@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="{{ app_url('assets/css/messages.css?v='.filemtime(public_path('assets/css/messages.css')).'-'.filesize(public_path('assets/css/messages.css'))) }}">
 @endpush
 @section('content')
-@php $lastDate = null; $otherInitials = user_avatar_initials($other->username ?? 'Dark Quora Support'); @endphp
+@php $lastDate = null; $otherInitials = user_avatar_initials($other->username ?? 'iMusePub Support'); @endphp
 <div class="dq-messages-page dq-chat-workspace" data-chat-workspace data-inbox-url="{{ app_url('messages') }}">
   <aside class="dq-chat-sidebar" aria-label="Your conversations">
     <section class="dq-inbox-panel" data-chat-inbox>

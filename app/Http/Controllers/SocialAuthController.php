@@ -97,7 +97,7 @@ class SocialAuthController extends Controller
         }
 
         if (!empty($result['needs_signup'])) {
-            return redirect(app_url('signup'))->with('status', 'No Dark Quora account is linked to that '.ucfirst($provider).' account yet. Choose '.$provider.' on this page to create one.');
+            return redirect(app_url('signup'))->with('status', 'No iMusePub account is linked to that '.ucfirst($provider).' account yet. Choose '.$provider.' on this page to create one.');
         }
         if (!empty($result['conflict'])) {
             return redirect(app_url($mode))->with('error', 'This email is already connected to a different '.ucfirst($provider).' account. Sign in with your existing method or contact support.');

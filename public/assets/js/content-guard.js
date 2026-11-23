@@ -2,7 +2,7 @@
   'use strict';
 
   // Full document writes used by instant navigation can execute this script again.
-  window.darkQuoraContentGuard?.destroy();
+  window.iMusePubContentGuard?.destroy();
   const listeners = new AbortController();
   const originalAttributes = new WeakMap();
   const editableSelector = 'input,textarea,select,[contenteditable]:not([contenteditable="false"]),[data-copyable="true"]';
@@ -103,7 +103,7 @@
     }
   });
   observer.observe(document.documentElement, { childList: true, subtree: true });
-  window.darkQuoraContentGuard = {
+  window.iMusePubContentGuard = {
     destroy() { listeners.abort(); observer.disconnect(); }
   };
   sync();

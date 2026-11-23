@@ -136,13 +136,13 @@ class AdminOperationsController extends Controller
         $exchange = $mailer->exchange($conversation);
         if ($exchange) {
             $member = $exchange['member'];
-            DB::table('notifications')->insert(['user_id' => $member->id, 'title' => $exchange['acting_as']->username.' replied to your message', 'body' => 'You received a reply on Dark Quora.', 'link' => app_url('messages/'.$conversation), 'target_type' => 'message', 'target_id' => $id, 'is_read' => 0, 'created_at' => $now]);
+            DB::table('notifications')->insert(['user_id' => $member->id, 'title' => $exchange['acting_as']->username.' replied to your message', 'body' => 'You received a reply on iMusePub.', 'link' => app_url('messages/'.$conversation), 'target_type' => 'message', 'target_id' => $id, 'is_read' => 0, 'created_at' => $now]);
         }
         $mailer->notifyMemberOfReply($conversation, (int) $id);
 
-        $audit->record((int) Auth::guard('admin')->id(), 'message.support_reply', 'conversation', $conversation, null, ['message_id' => $id, 'sender_label' => $exchange['acting_as']->username ?? 'Dark Quora Support'], $auditReason);
+        $audit->record((int) Auth::guard('admin')->id(), 'message.support_reply', 'conversation', $conversation, null, ['message_id' => $id, 'sender_label' => $exchange['acting_as']->username ?? 'iMusePub Support'], $auditReason);
 
-        return back()->with('status', $exchange ? 'Reply delivered to '.$exchange['member']->username.' as '.$exchange['acting_as']->username.'.' : 'Reply sent as Dark Quora Support.');
+        return back()->with('status', $exchange ? 'Reply delivered to '.$exchange['member']->username.' as '.$exchange['acting_as']->username.'.' : 'Reply sent as iMusePub Support.');
     }
 
     public function resolveReport(Request $request, int $report, AdminAudit $audit)

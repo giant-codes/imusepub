@@ -104,9 +104,9 @@ ok(str_contains($home, 'width="56" height="56"'), 'avatar stays 56px while the f
 ok(str_contains($home, 'activity_popup') === false, 'no raw setting keys leaked');
 
 echo "== the mark asset is sane ==\n";
-$mark = getimagesize(public_path('assets/img/dark-quora-mark.png'));
+$mark = getimagesize(public_path('assets/img/imusepub-mark.png'));
 ok($mark !== false && $mark[0] === 112 && $mark[1] === 112, 'mark is 112x112 ('.($mark[0] ?? 0).'x'.($mark[1] ?? 0).')');
-ok(filesize(public_path('assets/img/dark-quora-mark.png')) < 40 * 1024, 'mark is under 40 KB ('.round(filesize(public_path('assets/img/dark-quora-mark.png')) / 1024).' KB, was 1909 KB)');
+ok(filesize(public_path('assets/img/imusepub-mark.png')) < 40 * 1024, 'mark is under 40 KB ('.round(filesize(public_path('assets/img/imusepub-mark.png')) / 1024).' KB, was 1909 KB)');
 
 echo "== client behaviour ==\n";
 $js = (string) file_get_contents('public/assets/js/community-activity-popup.js');

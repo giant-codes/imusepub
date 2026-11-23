@@ -26,7 +26,7 @@ class EnsureMemberVerified
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
-            return redirect(app_url('login'))->withErrors(['email' => 'This account is currently unavailable. Contact Dark Quora support.']);
+            return redirect(app_url('login'))->withErrors(['email' => 'This account is currently unavailable. Contact iMusePub support.']);
         }
         $telegramAuthenticated = DB::table('social_accounts')
             ->where('user_id', $user->id)

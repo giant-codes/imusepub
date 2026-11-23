@@ -227,7 +227,7 @@
       const basePath = inboxPath.pathname.replace(/\/start\/?$/, '');
       if (window.location.pathname.replace(/\/$/, '') === basePath.replace(/\/$/, '')) {
         restoreMobileInbox();
-        document.title = 'Messages | Dark Quora';
+        document.title = 'Messages | iMusePub';
         return;
       }
       if (mobileInboxRoot.isConnected || currentMobileWorkspace?.isConnected) {

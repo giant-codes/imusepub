@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
  * A member who writes to another member only ever reaches the admin inbox. The
  * admin answers on behalf of the other member, and this service keeps the member
  * convinced they are chatting with that member: emails are always worded as
- * "<member> replied to your message on Dark Quora".
+ * "<member> replied to your message on iMusePub".
  */
 class SupportConversationMailer
 {
@@ -40,13 +40,13 @@ class SupportConversationMailer
             ->doesntExist();
 
         $subject = $isNewConversation
-            ? 'New Dark Quora conversation from '.$sender->username
-            : $sender->username.' sent you a new Dark Quora message';
+            ? 'New iMusePub conversation from '.$sender->username
+            : $sender->username.' sent you a new iMusePub message';
 
         $body = implode("\n", [
-            'Hello Dark Quora team,',
+            'Hello iMusePub team,',
             '',
-            $sender->username.' has sent a new private message on Dark Quora.',
+            $sender->username.' has sent a new private message on iMusePub.',
             '',
             'Exchange:    '.$sender->username.($recipient ? '  ->  '.$recipient : ''),
             'Received:    '.now()->format('D, j M Y H:i'),
@@ -56,7 +56,7 @@ class SupportConversationMailer
             '',
             'The member sees your reply as if it came from '.($recipient ?: 'the other member').'.',
             '',
-            'Dark Quora',
+            'iMusePub',
         ]);
 
         return $this->dispatch($this->adminRecipients(), 'support_inbound', $subject, $body, 'support-inbound:'.$conversationId.':'.$messageId, 'Open the admin inbox', app_url('admin/messages/'.$conversationId));
@@ -72,7 +72,7 @@ class SupportConversationMailer
         $member = $exchange['member'];
         $acting = $exchange['acting_as'];
 
-        $subject = $acting->username.' replied to your message on Dark Quora';
+        $subject = $acting->username.' replied to your message on iMusePub';
 
         return $this->dispatch(
             [$member->email],
@@ -95,7 +95,7 @@ class SupportConversationMailer
         $member = $exchange['member'];
         $acting = $exchange['acting_as'];
 
-        $subject = 'Reminder: '.$acting->username.' replied to your message on Dark Quora';
+        $subject = 'Reminder: '.$acting->username.' replied to your message on iMusePub';
 
         return $this->dispatch(
             [$member->email],
@@ -152,8 +152,8 @@ class SupportConversationMailer
             'Hello '.$memberName.',',
             '',
             $reminder
-                ? 'This is a friendly reminder that you have not yet read the reply from '.$actingName.' on Dark Quora.'
-                : $actingName.' replied to your message on Dark Quora.',
+                ? 'This is a friendly reminder that you have not yet read the reply from '.$actingName.' on iMusePub.'
+                : $actingName.' replied to your message on iMusePub.',
             '',
             $actingName.' wrote:',
             '"'.$this->preview($reply, 600).'"',
@@ -168,9 +168,9 @@ class SupportConversationMailer
 
         $lines[] = '';
         $lines[] = 'Warm regards,';
-        $lines[] = 'The Dark Quora Team';
+        $lines[] = 'The iMusePub Team';
         $lines[] = '';
-        $lines[] = 'You received this email because you have a private conversation on Dark Quora.';
+        $lines[] = 'You received this email because you have a private conversation on iMusePub.';
 
         return implode("\n", $lines);
     }

@@ -1,6 +1,6 @@
 <?php
 
-$files = ['public/assets/img/dark-quora-community-wide.png', 'public/assets/img/dark-quora-community-globe.png'];
+$files = ['public/assets/img/imusepub-community-wide.png', 'public/assets/img/imusepub-community-globe.png'];
 
 echo 'gd loaded: ' . (extension_loaded('gd') ? 'yes' : 'no') . "\n";
 if (! extension_loaded('gd')) {

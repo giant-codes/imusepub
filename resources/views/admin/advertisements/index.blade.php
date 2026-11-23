@@ -220,7 +220,7 @@
     </div>
 </section>
 
-<aside class="dq-ads-policy-note"><strong>Before public launch:</strong> the existing Privacy page states that the site has no advertising pixel or advertising network, and Contact says Dark Quora does not sell products or handle third-party transactions. Review those statements and marketplace seller/support details before enabling advertisements publicly. This feature does not change either policy page.</aside>
+<aside class="dq-ads-policy-note"><strong>Before public launch:</strong> the existing Privacy page states that the site has no advertising pixel or advertising network, and Contact says iMusePub does not sell products or handle third-party transactions. Review those statements and marketplace seller/support details before enabling advertisements publicly. This feature does not change either policy page.</aside>
 
 @push('head')<link rel="stylesheet" href="{{ app_url('assets/css/marketplace-ads-admin.css?v='.filemtime(public_path('assets/css/marketplace-ads-admin.css'))) }}">@endpush
 @push('scripts')<script src="{{ app_url('assets/js/marketplace-ads-admin.js?v='.filemtime(public_path('assets/js/marketplace-ads-admin.js'))) }}" defer></script>@endpush

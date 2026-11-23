@@ -27,7 +27,7 @@ class AdminSignupNotifier
 
             $source = ucfirst((string) $user->signup_source);
             $verifiedAt = $user->email_verified_at->format('Y-m-d H:i:s T');
-            $body = "A new user signed up on Dark Quora and verified their email.\n\n"
+            $body = "A new user signed up on iMusePub and verified their email.\n\n"
                 .'Username: '.$user->username."\n"
                 .'Email: '.$user->email."\n"
                 .'Signup method: '.$source."\n"
@@ -36,7 +36,7 @@ class AdminSignupNotifier
             $notified += (int) app(MailDelivery::class)->send(
                 $adminEmail,
                 'admin_new_user',
-                'New verified user signed up on Dark Quora',
+                'New verified user signed up on iMusePub',
                 $body,
                 'admin-new-user-verified:user:'.$user->id.':admin:'.hash('sha256', mb_strtolower($adminEmail)),
             );

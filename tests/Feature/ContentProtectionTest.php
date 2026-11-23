@@ -96,7 +96,7 @@ class ContentProtectionTest extends TestCase
             ->assertSee('dq-content-protected', false)
             ->assertSee('assets/js/content-guard.js', false)
             ->assertSee('assets/css/content-guard.css', false)
-            ->assertSee('Log in to Dark Quora')
+            ->assertSee('Log in to iMusePub')
             ->assertSee('Username or email')
             ->assertSee('name="_token"', false);
 
@@ -104,7 +104,7 @@ class ContentProtectionTest extends TestCase
 
         $this->get('/login')->assertOk()
             ->assertDontSee('dq-content-protected', false)
-            ->assertSee('Log in to Dark Quora')
+            ->assertSee('Log in to iMusePub')
             ->assertSee('Username or email');
     }
 
@@ -112,7 +112,7 @@ class ContentProtectionTest extends TestCase
     {
         foreach (['Googlebot/2.1', 'bingbot/2.0', 'Wget/1.21.4'] as $userAgent) {
             $this->withHeader('User-Agent', $userAgent)->get('/login')->assertOk()
-                ->assertSee('Log in to Dark Quora')
+                ->assertSee('Log in to iMusePub')
                 ->assertHeaderMissing('Cf-Mitigated');
         }
     }

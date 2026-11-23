@@ -13,13 +13,13 @@ if (! extension_loaded('gd')) {
 
 $jobs = [
     // desktop / tablet hero (globe scene)
-    ['src' => 'public/assets/img/dark-quora-community-globe.png', 'out' => 'public/assets/img/dark-quora-community-globe', 'widths' => [836, 1672]],
+    ['src' => 'public/assets/img/imusepub-community-globe.png', 'out' => 'public/assets/img/imusepub-community-globe', 'widths' => [836, 1672]],
     // narrow viewport banner (wide scene), matches the <=760px CSS breakpoint
-    ['src' => 'public/assets/img/dark-quora-community-wide.png', 'out' => 'public/assets/img/dark-quora-community-wide', 'widths' => [780, 1560]],
+    ['src' => 'public/assets/img/imusepub-community-wide.png', 'out' => 'public/assets/img/imusepub-community-wide', 'widths' => [780, 1560]],
     // landing / member-welcome hero art, rendered at 64-82% width in a 300-390px box
-    ['src' => 'public/assets/img/dark-quora-hero.png', 'out' => 'public/assets/img/dark-quora-hero', 'widths' => [1024, 2048]],
+    ['src' => 'public/assets/img/imusepub-hero.png', 'out' => 'public/assets/img/dark-quora-hero', 'widths' => [1024, 2048]],
     // member sidebar note, a ~250px-wide x 110px box
-    ['src' => 'public/assets/img/dark-quora-hero.png', 'out' => 'public/assets/img/dark-quora-sidebar', 'widths' => [560, 1120]],
+    ['src' => 'public/assets/img/imusepub-hero.png', 'out' => 'public/assets/img/dark-quora-sidebar', 'widths' => [560, 1120]],
 ];
 
 $total = 0;

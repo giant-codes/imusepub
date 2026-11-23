@@ -31,7 +31,7 @@ class SeoDescription
     private const TITLE_BUDGET = 50;
 
     /** Last-resort suffix when every composed candidate stays under the floor. */
-    private const THREAD_PADDING = 'Full thread on Dark Quora.';
+    private const THREAD_PADDING = 'Full thread on iMusePub.';
 
     /**
      * Answer openers that read as filler. A tail starting with one of these is

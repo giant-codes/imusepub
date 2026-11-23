@@ -53,7 +53,7 @@ class NotificationController extends Controller
         $item->link = app_media_url($item->link ?? '');
         $title = trim((string) ($item->title ?? ''));
         $kind = strtolower((string) ($item->target_type ?? ''));
-        $item->display_actor = $title !== '' ? $title : 'Dark Quora';
+        $item->display_actor = $title !== '' ? $title : 'iMusePub';
         $item->display_action = match ($kind) {
             'message' => 'Private message',
             'answer' => 'Answer',

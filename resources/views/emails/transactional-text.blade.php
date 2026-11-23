@@ -11,11 +11,11 @@
         $lines[] = $action['url'];
         $lines[] = '';
     }
-    $lines[] = 'Dark Quora';
-    $lines[] = $contactEmail;
+    $lines[] = 'iMusePub';
     $lines[] = '';
     $lines[] = 'Editorial policy: '.app_url('editorial-policy');
     $lines[] = 'Privacy: '.app_url('privacy');
+    $lines[] = 'Contact: '.app_url('contact');
     $lines[] = 'Sent '.$issued;
 @endphp
 {!! implode("\n", $lines) !!}

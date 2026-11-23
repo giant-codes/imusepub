@@ -15,7 +15,7 @@ if (! extension_loaded('gd')) {
     exit(1);
 }
 
-$path = 'public/assets/img/dark-quora-hero.png';
+$path = 'public/assets/img/imusepub-hero.png';
 $budget = 200 * 1024;
 
 if (! is_file($path)) {

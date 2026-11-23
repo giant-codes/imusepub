@@ -5,7 +5,7 @@
 @unless($isAdminPage)
 @php
     $firstActivity = $events->first();
-    $logoUrl = app_url('assets/img/dark-quora-mark.png?v='.filemtime(public_path('assets/img/dark-quora-mark.png')));
+    $logoUrl = app_url('assets/img/imusepub-mark.png?v='.filemtime(public_path('assets/img/imusepub-mark.png')));
 @endphp
 <aside class="fb-notificationx fb-notificationx-{{ $options['desktopPosition'] }} fb-notificationx-mobile-{{ $options['mobilePosition'] }}" data-community-activity-popup data-activity-popup-url="{{ app_url('api/activity-popup.json') }}" role="status" aria-live="polite" aria-atomic="true">
     <a class="fb-notificationx-card" href="{{ $firstActivity['url'] }}" data-activity-link>

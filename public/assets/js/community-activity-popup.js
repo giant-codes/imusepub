@@ -5,8 +5,8 @@
   const boot = (config, popup) => {
   if (!config || !popup || !Array.isArray(config.events) || config.events.length === 0) return;
   const options = config.options || {};
-  const seenKey = 'darkQuoraActivityEventKeys';
-  const storageKey = 'darkQuoraActivitySoundMuted';
+  const seenKey = 'iMusePubActivityEventKeys';
+  const storageKey = 'iMusePubActivitySoundMuted';
   let seenEvents = [];
   try { seenEvents = JSON.parse(sessionStorage.getItem(seenKey) || '[]'); } catch (_) {}
 

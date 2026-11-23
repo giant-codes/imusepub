@@ -213,7 +213,7 @@ class QuestionController extends Controller
             DB::table('question_followers')->where($where)->delete();
         }
 
-return redirect(app_url('dashboard?section=question&id='.$data['question_id']))->with('status', $follow ? 'Question followed. You also follow its Dark Quora asker.' : 'Question unfollowed. Your author follow remains unchanged.');
+return redirect(app_url('dashboard?section=question&id='.$data['question_id']))->with('status', $follow ? 'Question followed. You also follow its iMusePub asker.' : 'Question unfollowed. Your author follow remains unchanged.');
     }
 
     public function suggestions(Request $request)

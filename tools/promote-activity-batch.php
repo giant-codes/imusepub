@@ -36,7 +36,7 @@ $reset = in_array('--reset', $argv, true);
 $titles = [];
 foreach (['activity-specs', 'human-specs', 'hova-specs', 'seo-specs', 'cyber-specs', 'cyber2-specs', 'fullz-specs',
     'heritage-specs', 'priority-specs', 'cardinghub-specs', 'cardingsecrets-specs', 'cardingsecrets-remaining-specs',
-    'carding2-specs'] as $specFile) {
+    'carding2-specs', 'dated-batch-specs'] as $specFile) {
     foreach (file($root.'/tools/data/'.$specFile.'.txt') ?: [] as $raw) {
         $line = trim($raw);
         if ($line === '' || $line[0] === '#') {

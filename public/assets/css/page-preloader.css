@@ -162,7 +162,7 @@ body > .dq-page-preloader .dq-page-preloader__brand {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: .26em;
+  gap: 0;
   color: #f6faf8;
   font-family: inherit;
   font-size: clamp(27px, 5vw, 36px);

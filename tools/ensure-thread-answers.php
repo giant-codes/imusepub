@@ -14,14 +14,18 @@ declare(strict_types=1);
  *      length (a blank thread comes back at about 60% of what it originally had, a thin one tops up
  *      to the floor). Nothing is written except hidden_at = NULL.
  *
- *   2. Populate. A handful of staged question rows were hidden with no answers at all. They are
- *      un-hidden and given freshly composed humanised answers and replies from the same carding and
- *      darkweb voice pools the generators use, so they read like the rest of the board.
+ *   2. Populate. Every thread still below the target visible answer count gets freshly composed
+ *      humanised answers and replies from the same carding and darkweb voice pools the generators
+ *      use, with the angle chosen from the title, so the new content is on topic. The target is
+ *      --topup-to (defaults to --floor), so a thread is only ever brought up to the floor.
+ *      --today dates every new answer and reply on the current day instead of near the question
+ *      date, which is what a fresh activity backfill needs.
  *
  * Every answer gets a like baseline in 168..2947 and every reply one in 37..578, scaled by the
  * thread, so nothing renders a bare 0. Deterministic per id; a rerun is a no-op.
  *
- * Usage: php tools/ensure-thread-answers.php [--dry] [--execute] [--floor=5] [--restore-only]
+ * Usage: php tools/ensure-thread-answers.php [--dry] [--execute] [--floor=5] [--topup-to=5]
+ *        [--today] [--restore-only]
  */
 
 require __DIR__.'/../vendor/autoload.php';
@@ -41,12 +45,18 @@ $app->make(Kernel::class)->bootstrap();
 
 $execute = in_array('--execute', $argv, true);
 $restoreOnly = in_array('--restore-only', $argv, true);
+$today = in_array('--today', $argv, true);
 $floor = 5;
+$topupTo = null;
 foreach ($argv as $arg) {
     if (preg_match('/^--floor=(\d+)$/', $arg, $m)) {
         $floor = max(1, (int) $m[1]);
     }
+    if (preg_match('/^--topup-to=(\d+)$/', $arg, $m)) {
+        $topupTo = max(1, (int) $m[1]);
+    }
 }
+$topupTo ??= $floor;
 $say = static function (string $line) use ($execute): void {
     echo $execute ? '' : '[dry] ', $line, PHP_EOL;
 };
@@ -205,12 +215,12 @@ $mintAuthor = static function () use ($scopeHash, &$freshNames): int {
     return (int) DB::table('imported_discussion_authors')->where('source_scope_hash', $scopeHash)->inRandomOrder()->value('id');
 };
 
+$visibleAnswers = '(SELECT COUNT(*) FROM answers a WHERE a.question_id = q.id AND a.hidden_at IS NULL AND a.published_at IS NOT NULL)';
 $staged = DB::table('questions as q')
-    ->selectRaw('q.id, q.title, q.created_at, q.published_at, q.hidden_at, q.audience,'
-        .' (SELECT COUNT(*) FROM answers a WHERE a.question_id = q.id) an')
-    ->whereRaw('(SELECT COUNT(*) FROM answers a WHERE a.question_id = q.id) < 10')
+    ->selectRaw('q.id, q.title, q.created_at, q.published_at, q.hidden_at, q.audience, '.$visibleAnswers.' an')
+    ->whereRaw($visibleAnswers.' < ?', [$topupTo])
     ->orderBy('q.id')->get();
-$say('questions with fewer than 10 answers (to top up): '.count($staged));
+$say('questions with fewer than '.$topupTo.' visible answers (to top up): '.count($staged));
 
 $createdAnswers = 0;
 $createdReplies = 0;
@@ -260,10 +270,15 @@ foreach ($staged as $q) {
         return (int) array_pop($authorPool);
     };
 
-    $answerCount = max(1, 10 - (int) $q->an);
-    $ts = $base;
+    $answerCount = max(1, $topupTo - (int) $q->an);
+    // --today spreads the new answers across the current day; otherwise they follow the question.
+    $dayStart = $today ? strtotime('today 07:30') : 0;
+    $gap = $today ? max(300, (int) floor(max(600, $now - 7200 - $dayStart) / max(1, $answerCount + 1))) : 0;
+    $ts = $today ? $dayStart : $base;
     for ($i = 0; $i < $answerCount; $i++) {
-        $ts = min($now - 7200, $ts + mt_rand(2, 20) * 3600);
+        $ts = $today
+            ? min($now - 7200, $dayStart + ($i + 1) * $gap + mt_rand(-180, 180))
+            : min($now - 7200, $ts + mt_rand(2, 20) * 3600);
         $lines = [];
         $angle = $angles[$i % count($angles)];
         $pool = $shuffle($voice['angles'][$angle]);
@@ -288,7 +303,7 @@ foreach ($staged as $q) {
         $createdReplies += $replyCount;
         $aTs = $ts;
         if (! $execute) {
-            $ts = min($now - 3600, $aTs + $replyCount * 15 * 60);
+            $ts = min($now - 7200, $aTs + $replyCount * 15 * 60);
             continue;
         }
 
@@ -304,7 +319,7 @@ foreach ($staged as $q) {
 
         $rTs = $aTs;
         for ($r = 0; $r < $replyCount; $r++) {
-            $rTs = min($now - 3600, $rTs + mt_rand(0, 40) * 60);
+            $rTs = min($now - 1800, $rTs + mt_rand(1, 25) * 60);
             $kind = $replyKinds[mt_rand(0, count($replyKinds) - 1)];
             $rBody = $fill($pick($voice['replies'][$kind] ?? $voice['replies']['add']));
             $cid = (int) DB::table('answer_comments')->insertGetId([
@@ -325,7 +340,7 @@ foreach ($staged as $q) {
     }
 }
 
-$say('created answers: '.$createdAnswers.' and replies: '.$createdReplies.' across '.count($staged).' staged questions');
+$say('created answers: '.$createdAnswers.' and replies: '.$createdReplies.' across '.count($staged).' topped up questions');
 
 /* ------------------------------------------------------------------- report -- */
 

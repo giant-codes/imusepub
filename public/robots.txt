@@ -1,4 +1,4 @@
-# Dark Quora. Everything public is crawlable; nothing blocked for search or AI crawlers.
+# iMusePub public pages are crawlable for search engines.
 
 User-agent: *
 Allow: /
@@ -25,47 +25,32 @@ Allow: /
 User-agent: PetalBot
 Allow: /
 
-# AI answer engines and assistants: explicitly welcome, so their answers can cite us
-User-agent: GPTBot
-Allow: /
+# Search crawlers for AI answer engines
 User-agent: OAI-SearchBot
-Allow: /
-User-agent: ChatGPT-User
-Allow: /
-User-agent: ClaudeBot
-Allow: /
-User-agent: Claude-Web
 Allow: /
 User-agent: Claude-SearchBot
 Allow: /
-User-agent: Claude-User
-Allow: /
-User-agent: anthropic-ai
-Allow: /
 User-agent: PerplexityBot
 Allow: /
+
+# Training crawlers and automated assistants
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-Web
+User-agent: Claude-User
+User-agent: anthropic-ai
 User-agent: Perplexity-User
-Allow: /
 User-agent: Google-Extended
-Allow: /
 User-agent: Applebot-Extended
-Allow: /
 User-agent: Bytespider
-Allow: /
 User-agent: CCBot
-Allow: /
 User-agent: cohere-ai
-Allow: /
 User-agent: Meta-ExternalAgent
-Allow: /
-User-agent: YouBot
-Allow: /
 User-agent: Amazonbot
-Allow: /
 User-agent: MistralAI-User
-Allow: /
 User-agent: DeepSeekBot
-Allow: /
+Disallow: /
 
 # Aggressive SEO crawlers kept out of the expensive pagination
 User-agent: AhrefsBot
@@ -75,5 +60,5 @@ User-agent: SemrushBot
 Allow: /
 Crawl-delay: 1
 
-Sitemap: https://darkquora.com/sitemap.xml
+Sitemap: http://localhost/imusepub/sitemap.xml
 

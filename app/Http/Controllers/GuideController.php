@@ -34,10 +34,10 @@ class GuideController extends Controller
 
         $this->attachTopics($guides);
 
-        $site = (string) $this->settings->get('site_name', 'Dark Quora');
+        $site = (string) $this->settings->get('site_name', 'iMusePub');
         $canonical = app_url('guides');
         $seo = $this->seo('Guides', $canonical);
-        $seo['description'] = 'Long-form editorial guides on topics in the Dark Quora archive. Review publication dates and sources; historical material may be incomplete or outdated.';
+        $seo['description'] = 'Long-form editorial guides on topics in the iMusePub archive. Review publication dates and sources; historical material may be incomplete or outdated.';
         $seo['breadcrumbs'] = [
             ['name' => 'Home', 'url' => app_url('')],
             ['name' => 'Guides', 'url' => $canonical],
@@ -83,7 +83,7 @@ class GuideController extends Controller
         }
 
         $canonical = app_url('guides/'.$guide->slug);
-        $site = (string) $this->settings->get('site_name', 'Dark Quora');
+        $site = (string) $this->settings->get('site_name', 'iMusePub');
         $seo = $this->seo($guide->title, $canonical);
 
         $crumbs = [
@@ -142,7 +142,7 @@ class GuideController extends Controller
     private function seo(string $title, string $canonical): array
     {
         $settings = app(AdminSettings::class);
-        $site = str_ireplace('Quesvi', 'Dark Quora', (string) $settings->get('site_name', 'Dark Quora'));
+        $site = str_ireplace('Quesvi', 'iMusePub', (string) $settings->get('site_name', 'iMusePub'));
         $template = (string) $settings->get('site_title_template', '{page} · {site}');
         $indexing = $settings->publicIndexingAllowed();
 

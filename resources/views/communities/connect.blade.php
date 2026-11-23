@@ -11,7 +11,7 @@
     <label for="telegram-proof-message">One-use verification message</label><textarea id="telegram-proof-message" readonly rows="3">{{ $challenge['message'] }}</textarea>
     <p role="status" aria-live="polite" data-proof-feedback>Waiting for the signed Telegram callback. You may delete the verification message from Telegram after connection succeeds.</p>
     <button class="auth-btn auth-btn--ghost" type="button" data-proof-check>Check connection</button>
-    <p>Real verification requires an explicitly configured reachable HTTPS callback. Localhost alone cannot receive Telegram callbacks. Dark Quora does not post or register a webhook for you.</p>
+    <p>Real verification requires an explicitly configured reachable HTTPS callback. Localhost alone cannot receive Telegram callbacks. iMusePub does not post or register a webhook for you.</p>
   </div>
   @elseif (($proofState['state'] ?? '') === 'connected')
     <p class="auth-notice">Channel control verified.</p><a class="auth-btn" href="{{ $proofState['url'] }}">Open channel</a>

@@ -155,7 +155,7 @@ class MessagingController extends Controller
         abort_unless(DB::table('private_messages')->where(['id' => $data['message_id'], 'conversation_id' => $conversation])->exists(), 404);
         DB::table('message_reports')->insert(['message_id' => $data['message_id'], 'reporter_id' => $current, 'reason' => $data['reason'], 'note' => $data['note'] ?? null, 'state' => 'open', 'created_at' => now()]);
 
-        return back()->with('status', 'Message report submitted privately to Dark Quora moderators.');
+        return back()->with('status', 'Message report submitted privately to iMusePub moderators.');
     }
 
     private function lastSeen(int $userId): string

@@ -21,10 +21,10 @@
 {{-- Always emitted, even with no ads: the payload is fetched, and an empty registry is harmless. --}}<body class="dashboard-page{{ app(\App\Services\AdminSettings::class)->contentProtectionEnabled() ? ' dq-content-protected' : '' }} app-body q-member-body member-topbar-page member-dashboard-page{{ isset($kind) && in_array($kind, ['question', 'answer'], true) ? ' q-composer-body' : '' }}">
 @include('components.matrix-background')
 <a class="skip-link" href="#main-content">Skip to content</a>
-<noscript><nav class="q-fallback-nav" aria-label="Dark Quora navigation"><a href="{{ app_url('dashboard') }}">Dashboard</a><a href="{{ app_url('topics') }}">Topics</a><a href="{{ app_url('ask') }}">Ask</a><a href="{{ app_url('drafts') }}">Drafts</a><a href="{{ $profileUrl }}">Profile</a><form method="post" action="{{ app_url('logout') }}">@csrf<button type="submit">Log out</button></form></nav></noscript>
+<noscript><nav class="q-fallback-nav" aria-label="iMusePub navigation"><a href="{{ app_url('dashboard') }}">Dashboard</a><a href="{{ app_url('topics') }}">Topics</a><a href="{{ app_url('ask') }}">Ask</a><a href="{{ app_url('drafts') }}">Drafts</a><a href="{{ $profileUrl }}">Profile</a><form method="post" action="{{ app_url('logout') }}">@csrf<button type="submit">Log out</button></form></nav></noscript>
 <div class="dashboard-layout">
     @include('layouts._member-topbar', ['member' => $member, 'avatar' => $avatar, 'unreadMessages' => $unreadMessages ?? app(\App\Services\UnreadMessageCount::class)->forUser((int) $member->id)])
-    <aside class="dashboard-sidebar member-dashboard-sidebar" id="dashboard-sidebar" aria-label="Dark Quora navigation">
+    <aside class="dashboard-sidebar member-dashboard-sidebar" id="dashboard-sidebar" aria-label="iMusePub navigation">
         <nav class="sidebar-nav member-primary-nav" aria-label="Main navigation">
             <a href="{{ app_url('dashboard') }}" @if(request()->routeIs('dashboard') && $currentSection === 'feed') class="active" aria-current="page" @endif><i class="bi bi-house-door" aria-hidden="true"></i>Dashboard</a>
             <a href="{{ app_url('ask') }}"><i class="bi bi-plus-circle" aria-hidden="true"></i>Ask a question</a>

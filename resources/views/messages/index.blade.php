@@ -21,7 +21,7 @@
         <div class="dq-conversation-list" data-conversation-list data-conversation-page="{{ $pageNumber }}">
             @forelse($rows as $row)
                 @php
-                    $otherName = $row->other->username ?? 'Dark Quora Support';
+                    $otherName = $row->other->username ?? 'iMusePub Support';
                     $preview = trim(strip_tags($row->latest ?? ''));
                     $initials = user_avatar_initials($otherName);
                     $updated = $row->updated_at ? \Illuminate\Support\Carbon::parse($row->updated_at) : null;
@@ -30,7 +30,7 @@
                 <a class="dq-conversation-row{{ $row->unread ? ' has-unread' : '' }}" href="{{ app_url('messages/'.$row->conversation_id) }}" data-conversation-row data-unread="{{ $row->unread ? '1' : '0' }}" data-search="{{ mb_strtolower($otherName.' '.$preview) }}">
                     <span class="dq-conversation-avatar" aria-hidden="true">{{ $initials }}</span>
                     <span class="dq-conversation-copy">
-                        <span class="dq-conversation-name">@if($row->other)<x-user-identity :username="$otherName" :user-id="$row->other->id" :show-country="true" :country-code="$row->other->country_code" />@else<strong>Dark Quora Support</strong>@endif</span>
+                        <span class="dq-conversation-name">@if($row->other)<x-user-identity :username="$otherName" :user-id="$row->other->id" :show-country="true" :country-code="$row->other->country_code" />@else<strong>iMusePub Support</strong>@endif</span>
                         <span class="dq-conversation-preview">{{ $preview !== '' ? \Illuminate\Support\Str::limit($preview, 110) : 'No messages yet.' }}</span>
                     </span>
                     <span class="dq-conversation-meta"><time datetime="{{ $updated?->toIso8601String() }}">{{ $dateLabel }}</time>@if($row->unread)<span class="dq-unread-badge">{{ $row->unread > 99 ? '99+' : $row->unread }}</span>@endif</span>

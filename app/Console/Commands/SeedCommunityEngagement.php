@@ -145,6 +145,12 @@ class SeedCommunityEngagement extends Command
             return 0;
         }
 
+        // B5 already materialised native question likes for the archive; adding more here
+        // would stack on top of the rebuilt counts. Return unless the flag is turned off.
+        if (config('realism.archive.likes_native_only', true)) {
+            return 0;
+        }
+
         $existing = DB::table('question_likes')->get(['user_id', 'question_id'])
             ->map(static fn ($r): string => $r->user_id.':'.$r->question_id)->flip()->all();
 
@@ -169,6 +175,11 @@ class SeedCommunityEngagement extends Command
     private function seedAnswerLikes(int $target, array $order, array $users, int $days): int
     {
         if ($order === [] || $target < 1) {
+            return 0;
+        }
+
+        // B5 already materialised native answer likes for the archive.
+        if (config('realism.archive.likes_native_only', true)) {
             return 0;
         }
 

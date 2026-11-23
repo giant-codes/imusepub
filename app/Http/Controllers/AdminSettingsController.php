@@ -98,9 +98,9 @@ class AdminSettingsController extends Controller
         foreach (['site_name', 'site_title_template', 'default_meta_description', 'canonical_domain', 'default_social_image', 'robots_directives', 'gsc_verification', 'bing_verification'] as $key) {
             $values[$key] = $settings->get($key, '');
         }
-        $values['site_name'] = str_ireplace('Quesvi', 'Dark Quora', (string) ($values['site_name'] ?: 'Dark Quora'));
-        $values['site_title_template'] = str_ireplace('Quesvi', 'Dark Quora', (string) ($values['site_title_template'] ?: '{page} · Dark Quora'));
-        $values['default_meta_description'] = str_ireplace('Quesvi', 'Dark Quora', (string) $values['default_meta_description']);
+        $values['site_name'] = str_ireplace('Quesvi', 'iMusePub', (string) ($values['site_name'] ?: 'iMusePub'));
+        $values['site_title_template'] = str_ireplace('Quesvi', 'iMusePub', (string) ($values['site_title_template'] ?: '{page} · iMusePub'));
+        $values['default_meta_description'] = str_ireplace('Quesvi', 'iMusePub', (string) $values['default_meta_description']);
         $values['public_indexing'] = $settings->enabled('public_indexing', (bool) config('quesvi.indexing'));
         $values['sitemap_enabled'] = $settings->enabled('sitemap_enabled', true);
         $health = [
@@ -131,9 +131,9 @@ class AdminSettingsController extends Controller
     public function email(AdminSettings $settings)
     {
         $values = $settings->mailValues();
-        $values['sender_name'] = str_ireplace('Quesvi', 'Dark Quora', $values['sender_name']);
         $values['password_configured'] = $values['smtp_password'] !== '';
-        $values['using_defaults'] = ! DB::table('quesvi_admin_settings')->where('setting_key', 'smtp_host')->exists();
+        unset($values['smtp_password']);
+        $values['managed_by_environment'] = $settings->mailSettingsFromEnvironment();
         $logs = DB::table('mail_delivery_logs')->orderByDesc('id')->paginate(25);
 
         return view('admin.settings.email', compact('values', 'logs'));
@@ -141,6 +141,10 @@ class AdminSettingsController extends Controller
 
     public function updateEmail(Request $request, AdminSettings $settings, AdminAudit $audit)
     {
+        if ($settings->mailSettingsFromEnvironment()) {
+            return back()->withErrors(['smtp' => 'Email settings are managed by the hosting environment.']);
+        }
+
         $data = $request->validate(['sender_name' => ['required', 'string', 'max:120'], 'sender_email' => ['required', 'email', 'max:190'], 'reply_to_email' => ['nullable', 'email', 'max:190'], 'smtp_host' => ['required', 'string', 'max:190'], 'smtp_port' => ['required', 'integer', 'between:1,65535'], 'smtp_username' => ['nullable', 'string', 'max:190'], 'smtp_password' => ['nullable', 'string', 'max:1000'], 'smtp_encryption' => ['nullable', 'in:tls,ssl,none'], 'smtp_timeout' => ['nullable', 'integer', 'between:5,120']]);
         $before = [];
         foreach (['sender_name','sender_email','reply_to_email','smtp_host','smtp_port','smtp_username','smtp_encryption','smtp_timeout'] as $key) {
@@ -162,10 +166,10 @@ class AdminSettingsController extends Controller
         $sent = app(MailDelivery::class)->send(
             $data['recipient'],
             'smtp_test',
-            'Dark Quora mail configuration test',
-            "This is a Dark Quora SMTP test message.\n\nIf you are reading this, transactional email is wired up and delivering from ".config('mail.from.address').".\n\nEvery send is listed in the delivery log on this screen, so you can see the result of this one too.",
+            'iMusePub mail configuration test',
+            "This is an iMusePub SMTP test message.\n\nIf you are reading this, transactional email is delivering successfully.\n\nEvery send is listed in the delivery log on this screen, so you can see the result of this one too.",
             'smtp-test:'.bin2hex(random_bytes(16)),
-            'Open Dark Quora',
+            'Open iMusePub',
             app_url('')
         );
         $audit->record((int) Auth::guard('admin')->id(), 'email.test_sent', 'email', 'smtp_test', null, ['recipient_hash' => hash('sha256', mb_strtolower($data['recipient'])), 'delivered' => $sent]);

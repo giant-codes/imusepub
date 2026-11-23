@@ -31,10 +31,10 @@ class SitemapTest extends TestCase
     {
         parent::setUp();
 
-        config(['app.url' => 'https://darkquora.com']);
+        config(['app.url' => 'https://imusepub.com']);
         // app.url alone is not enough: `url()` resolves against the request root, which in
-        // CLI carries the /darkquora base path, so `$this->get('/sitemap.xml')` would 404.
-        URL::forceRootUrl('https://darkquora.com');
+        // CLI carries the /imusepub base path, so `$this->get('/sitemap.xml')` would 404.
+        URL::forceRootUrl('https://imusepub.com');
 
         $this->dir = storage_path('app/_sitemap-test');
 
@@ -420,18 +420,18 @@ class SitemapTest extends TestCase
     {
         $index = '<?xml version="1.0" encoding="UTF-8"?>'
             .'<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-            .'<sitemap><loc>https://darkquora.com/sitemap-main.xml</loc></sitemap>'
-            .'<sitemap><loc>https://darkquora.com/sitemap-replies-2.xml</loc></sitemap>'
+            .'<sitemap><loc>http://localhost/imusepub/sitemap-main.xml</loc></sitemap>'
+            .'<sitemap><loc>http://localhost/imusepub/sitemap-replies-2.xml</loc></sitemap>'
             .'</sitemapindex>';
 
         Http::fake([
-            'https://darkquora.com/sitemap.xml' => Http::response($index, 200),
-            'https://darkquora.com/sitemap-main.xml' => Http::response($this->urlset(['https://darkquora.com/']), 200),
-            'https://darkquora.com/sitemap-replies-2.xml' => Http::response('', 404),
+            'http://localhost/imusepub/sitemap.xml' => Http::response($index, 200),
+            'http://localhost/imusepub/sitemap-main.xml' => Http::response($this->urlset(['http://localhost/imusepub/']), 200),
+            'http://localhost/imusepub/sitemap-replies-2.xml' => Http::response('', 404),
         ]);
 
         $this->artisan('sitemap:verify', ['--remote' => true])
-            ->expectsOutputToContain('HTTP 404 for https://darkquora.com/sitemap-replies-2.xml')
+            ->expectsOutputToContain('HTTP 404 for http://localhost/imusepub/sitemap-replies-2.xml')
             ->assertExitCode(1);
     }
 
@@ -440,14 +440,14 @@ class SitemapTest extends TestCase
     {
         $index = '<?xml version="1.0" encoding="UTF-8"?>'
             .'<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-            .'<sitemap><loc>https://darkquora.com/sitemap-main.xml</loc></sitemap>'
+            .'<sitemap><loc>http://localhost/imusepub/sitemap-main.xml</loc></sitemap>'
             .'</sitemapindex>';
 
         Http::fake([
-            'https://darkquora.com/sitemap.xml' => Http::response($index, 200),
-            'https://darkquora.com/sitemap-main.xml' => Http::response($this->urlset(['https://darkquora.com/', 'https://darkquora.com/topics']), 200),
-            'https://darkquora.com/' => Http::response('ok', 200),
-            'https://darkquora.com/topics' => Http::response('ok', 200),
+            'http://localhost/imusepub/sitemap.xml' => Http::response($index, 200),
+            'http://localhost/imusepub/sitemap-main.xml' => Http::response($this->urlset(['http://localhost/imusepub/', 'http://localhost/imusepub/topics']), 200),
+            'http://localhost/imusepub/' => Http::response('ok', 200),
+            'http://localhost/imusepub/topics' => Http::response('ok', 200),
         ]);
 
         $this->artisan('sitemap:verify', ['--remote' => true])->assertExitCode(0);

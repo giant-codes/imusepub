@@ -2,6 +2,7 @@
   'use strict';
 
   const installLink = document.querySelector('[data-android-install]');
+  const installHelp = document.querySelector('[data-pwa-install-help]');
   const appBase = document.querySelector('meta[name="application-base-url"]')?.content;
   const scriptVersion = document.currentScript ? new URL(document.currentScript.src).searchParams.get('v') : null;
   let installPrompt = null;
@@ -22,6 +23,10 @@
 
   window.addEventListener('appinstalled', () => {
     installPrompt = null;
+    if (installHelp) {
+      installHelp.textContent = 'iMusePub is installed on this device.';
+      installHelp.hidden = false;
+    }
   });
 
   if (installLink) {
@@ -42,6 +47,10 @@
     if (menu) {
       menu.open = true;
       menu.querySelector('summary')?.setAttribute('aria-expanded', 'true');
+    }
+    if (installHelp && !window.matchMedia('(display-mode: standalone)').matches) {
+      installHelp.textContent = 'To install iMusePub, open your browser menu and choose “Install app” or “Add to Home screen”.';
+      installHelp.hidden = false;
     }
   }
 })();

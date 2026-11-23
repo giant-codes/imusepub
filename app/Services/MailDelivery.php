@@ -52,7 +52,7 @@ class MailDelivery
         'followed_question_answer' => 'Read the answer',
         'followed_question_like' => 'Open the thread',
         'followed_user_question' => 'Read the question',
-        'smtp_test' => 'Open Dark Quora',
+        'smtp_test' => 'Open iMusePub',
     ];
 
     /**
@@ -73,8 +73,11 @@ class MailDelivery
         }
         try {
             $settings = app(AdminSettings::class);
-            $settings->applyMailConfig();
-            $replyTo = $settings->get('reply_to_email', AdminSettings::MAIL_DEFAULTS['reply_to_email']);
+            $mail = $settings->mailValues();
+            $settings->applyMailConfig($mail);
+            if (! Str::contains($subject, 'iMusePub', ignoreCase: true)) {
+                $subject = 'iMusePub | '.$subject;
+            }
 
             $blocks = $this->blocks($body);
             $action = $this->action($blocks, $actionUrl, $actionLabel, $template);
@@ -82,18 +85,17 @@ class MailDelivery
 
             $data = [
                 'subject' => $subject,
-                'eyebrow' => self::EYEBROWS[$template] ?? 'Dark Quora',
+                'eyebrow' => self::EYEBROWS[$template] ?? 'iMusePub',
                 'preheader' => $this->preheader($blocks, $subject),
                 'blocks' => $blocks,
                 'action' => $action,
-                'contactEmail' => (string) ($settings->get('sender_email') ?: config('mail.from.address', 'info@darkquora.com')),
                 'issued' => now()->format('D, j M Y H:i'),
             ];
 
-            Mail::send(['html' => self::HTML_VIEW, 'text' => self::TEXT_VIEW], $data, function ($message) use ($recipient, $subject, $replyTo) {
-                $message->to($recipient)->subject($subject);
-                if ($replyTo) {
-                    $message->replyTo($replyTo);
+            Mail::send(['html' => self::HTML_VIEW, 'text' => self::TEXT_VIEW], $data, function ($message) use ($recipient, $subject, $mail) {
+                $message->from($mail['sender_email'], $mail['sender_name'])->to($recipient)->subject($subject);
+                if ($mail['reply_to_email']) {
+                    $message->replyTo($mail['reply_to_email']);
                 }
             });
             DB::table('mail_delivery_logs')->where('dedupe_key', $key)->update(['status' => config('mail.default') === 'log' ? 'logged' : 'sent', 'attempts' => 1, 'sent_at' => now()]);
@@ -189,7 +191,7 @@ class MailDelivery
      */
     private function action(array &$blocks, ?string $url, ?string $label, string $template): ?array
     {
-        $label = $label ?: (self::ACTION_LABELS[$template] ?? 'Open Dark Quora');
+        $label = $label ?: (self::ACTION_LABELS[$template] ?? 'Open iMusePub');
         if ($url !== null && $url !== '') {
             return ['label' => $label, 'url' => $url];
         }

@@ -2,8 +2,8 @@
 
 /**
  * Builds brand images from the transparent logo files in public/assets/img:
- *   dark-quora-mark.png -> all 1:1 assets
- *   dark-quora-logo.png -> the transparent rectangular wordmark
+ *   imusepub-mark-transparent.png -> all 1:1 assets
+ *   imusepub-logo.png -> the transparent rectangular wordmark
  *
  * Run: php -d extension=gd tools/build-brand-assets.php
  */
@@ -12,8 +12,8 @@ if (! extension_loaded('gd')) {
     exit(1);
 }
 
-$square = $argv[1] ?? 'public/assets/img/dark-quora-mark.png';
-$rectangle = $argv[2] ?? 'public/assets/img/dark-quora-logo.png';
+$square = $argv[1] ?? 'public/assets/img/imusepub-mark-transparent.png';
+$rectangle = $argv[2] ?? 'public/assets/img/imusepub-logo.png';
 foreach ([$square, $rectangle] as $source) {
     if (! is_file($source)) {
         fwrite(STDERR, "missing source: $source\n");
@@ -152,7 +152,7 @@ foreach ([16, 32, 48, 96] as $size) {
 }
 writeIco('public/favicon.ico', $icoPngs);
 
-foreach ([[180, 'apple-touch-icon.png', 1.0], [192, 'android-chrome-192x192.png', 1.0], [512, 'android-chrome-512x512.png', 1.0], [512, 'maskable-512x512.png', 0.78]] as [$size, $name, $fill]) {
+foreach ([[180, 'apple-touch-icon.png', 1.0], [192, 'android-chrome-192x192.png', 1.0], [512, 'android-chrome-512x512.png', 1.0], [512, 'maskable-512x512.png', 0.78], [320, 'ios.png', 1.0], [480, 'android.png', 1.0]] as [$size, $name, $fill]) {
     $icon = squareIcon($sq, $sqBox, $size, $fill);
     savePng($icon, "public/assets/img/$name");
     imagedestroy($icon);
@@ -163,7 +163,7 @@ $logoHeight = 108;
 $logoWidth = (int) round($recBox[2] * ($logoHeight / $recBox[3]));
 $logo = canvas($logoWidth, $logoHeight);
 place($logo, $rec, $recBox, 0, 0, $logoWidth, $logoHeight, false);
-savePng($logo, 'public/assets/img/dark-quora-logo.png');
+savePng($logo, 'public/assets/img/imusepub-logo.png');
 imagedestroy($logo);
 
 $ogLogoWidth = 1040;
@@ -192,8 +192,8 @@ imagedestroy($rec);
 
 // ---- PWA manifest ---------------------------------------------------------------
 file_put_contents('public/assets/img/site.webmanifest', json_encode([
-    'name' => 'Dark Quora',
-    'short_name' => 'Dark Quora',
+    'name' => 'iMusePub',
+    'short_name' => 'iMusePub',
     'description' => 'Community discussions on dark web literacy, privacy, cybersecurity, cryptocurrency security and fraud prevention.',
     'start_url' => '../../',
     'scope' => '../../',
@@ -201,9 +201,9 @@ file_put_contents('public/assets/img/site.webmanifest', json_encode([
     'background_color' => '#050806',
     'theme_color' => '#000000',
     'icons' => [
-        ['src' => 'android-chrome-192x192.png', 'sizes' => '192x192', 'type' => 'image/png'],
-        ['src' => 'android-chrome-512x512.png', 'sizes' => '512x512', 'type' => 'image/png'],
-        ['src' => 'maskable-512x512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'maskable'],
+        ['src' => 'android-chrome-192x192.png?v=imusepub-37eb86', 'sizes' => '192x192', 'type' => 'image/png'],
+        ['src' => 'android-chrome-512x512.png?v=imusepub-37eb86', 'sizes' => '512x512', 'type' => 'image/png'],
+        ['src' => 'maskable-512x512.png?v=imusepub-37eb86', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'maskable'],
     ],
 ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)."\n");
 $written[] = ['public/assets/img/site.webmanifest', '-', filesize('public/assets/img/site.webmanifest')];

@@ -125,7 +125,7 @@ class SitemapBuilder
             .'SELECT STRAIGHT_JOIN a.id FROM answers a'
             .' JOIN questions q ON q.id = a.question_id'
             .' JOIN answer_comments c ON c.answer_id = a.id AND c.hidden_at IS NULL'
-            .' WHERE a.published_at IS NOT NULL AND a.hidden_at IS NULL'
+            .' WHERE a.published_at IS NOT NULL AND a.hidden_at IS NULL AND a.removed_at IS NULL'
             .' AND q.published_at IS NOT NULL AND q.hidden_at IS NULL AND q.audience = ?'
             .' AND NOT EXISTS (SELECT 1 FROM question_seo qs WHERE qs.question_id = q.id AND qs.noindex = 1)'
             .' GROUP BY a.id HAVING COUNT(c.id) >= '.self::REPLY_MIN
@@ -251,7 +251,7 @@ class SitemapBuilder
             ->whereNotNull('q.slug')->where('q.slug', '<>', '')
             // Mirror the controller's thin-thread noindex exactly: zero visible answers AND a
             // body under 120 chars. Submitting a noindexed URL is a mixed signal.
-            ->whereRaw('NOT ((SELECT COUNT(*) FROM answers thin_a WHERE thin_a.question_id = q.id AND thin_a.hidden_at IS NULL AND thin_a.published_at IS NOT NULL) = 0 AND CHAR_LENGTH(TRIM(COALESCE(q.body, \'\'))) < 120)')
+            ->whereRaw('NOT ((SELECT COUNT(*) FROM answers thin_a WHERE thin_a.question_id = q.id AND thin_a.hidden_at IS NULL AND thin_a.removed_at IS NULL AND thin_a.published_at IS NOT NULL) = 0 AND CHAR_LENGTH(TRIM(COALESCE(q.body, \'\'))) < 120)')
             ->whereNotExists(fn (Builder $sub) => $sub->selectRaw('1')->from('question_seo as qs')->whereColumn('qs.question_id', 'q.id')->where('qs.noindex', true))
             ->select('q.id', 'q.slug', 'q.updated_at', 'q.published_at');
 
@@ -299,7 +299,7 @@ class SitemapBuilder
                 $query->whereExists(fn (Builder $sub) => $sub->selectRaw('1')->from('questions as active_question')
                     ->whereColumn('active_question.user_id', 'u.id')->whereNotNull('active_question.published_at')->whereNull('active_question.hidden_at'))
                     ->orWhereExists(fn (Builder $sub) => $sub->selectRaw('1')->from('answers as active_answer')
-                        ->whereColumn('active_answer.user_id', 'u.id')->whereNotNull('active_answer.published_at')->whereNull('active_answer.hidden_at'))
+                        ->whereColumn('active_answer.user_id', 'u.id')->whereNotNull('active_answer.published_at')->whereNull('active_answer.hidden_at')->whereNull('active_answer.removed_at'))
                     ->orWhereExists(fn (Builder $sub) => $sub->selectRaw('1')->from('answer_comments as active_reply')
                         ->whereColumn('active_reply.user_id', 'u.id')->whereNull('active_reply.hidden_at'));
             }))

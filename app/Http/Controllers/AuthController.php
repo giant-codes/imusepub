@@ -148,7 +148,7 @@ class AuthController extends Controller
                 DB::table('password_resets')->insert(['user_id' => $user->id, 'token' => hash('sha256', $token), 'expires_at' => now()->addHour(), 'created_at' => now()]);
             });
             $link = $this->absoluteUrl('reset?token='.$token);
-            app(MailDelivery::class)->send($user->email, 'password_reset', 'Reset your Dark Quora password', "Someone asked to reset the password on your Dark Quora account. The link below is single-use and expires in one hour.\n\nIf it was not you, nothing has changed.", 'password-reset:'.hash('sha256', $token), 'Choose a new password', $link);
+            app(MailDelivery::class)->send($user->email, 'password_reset', 'Reset your iMusePub password', "Someone asked to reset the password on your iMusePub account. The link below is single-use and expires in one hour.\n\nIf it was not you, nothing has changed.", 'password-reset:'.hash('sha256', $token), 'Choose a new password', $link);
         }
 
         return back()->withInput($request->only('email'))->with('status', 'If that email exists, a password reset link has been requested. If it does not arrive, retry this form later. Your password has not changed.');
@@ -230,7 +230,7 @@ class AuthController extends Controller
         if (app()->isLocal() && config('mail.default') === 'log') {
             session(['local_verification_url' => $link, 'local_verification_user_id' => $user->id]);
         }
-        $sent = app(MailDelivery::class)->send($user->email, 'verification', 'Verify your Dark Quora account', "Welcome to Dark Quora.\n\nConfirm this address to unlock asking, answering and confirming that something still works. The link below is single-use and expires in one hour.\n\nIf you did not create this account, ignore this email.", 'verification:'.hash('sha256', $token), 'Confirm my email', $link);
+        $sent = app(MailDelivery::class)->send($user->email, 'verification', 'Verify your iMusePub account', "Welcome to iMusePub.\n\nConfirm this address to unlock asking, answering and confirming that something still works. The link below is single-use and expires in one hour.\n\nIf you did not create this account, ignore this email.", 'verification:'.hash('sha256', $token), 'Confirm my email', $link);
         if (! $sent) {
             session()->flash('error', 'Your verification request is saved, but email delivery failed. Sign in if needed and use Resend Verification Email to retry.');
         }

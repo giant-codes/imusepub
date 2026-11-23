@@ -61,11 +61,11 @@ $depth = $isBmp ? unpack('v', substr($ico, $entry['offset'] + 14, 2))[1] : $entr
 ok($entry['w'] === $entry['h'] && in_array($depth, [4, 8, 24, 32], true) && ($isPng || $isBmp), 'favicon.ico first image is a square '.($isPng ? 'PNG' : 'BMP').' payload at '.$entry['w'].'x'.$entry['h'].'x'.$depth.'-bit');
 
 echo "== rectangular assets ==\n";
-$logo = @getimagesize('public/assets/img/dark-quora-logo.png');
+$logo = @getimagesize('public/assets/img/imusepub-logo.png');
 ok($logo !== false, 'header wordmark exists');
 ok($logo !== false && $logo[0] > $logo[1] * 3, 'wordmark is wide ('.($logo[0] ?? 0).'x'.($logo[1] ?? 0).')');
 ok(($logo['mime'] ?? '') === 'image/png', 'wordmark is a PNG (alpha kept)');
-ok(filesize('public/assets/img/dark-quora-logo.png') < 120 * 1024, 'wordmark stays light for every-page use ('.round(filesize('public/assets/img/dark-quora-logo.png') / 1024).' KB)');
+ok(filesize('public/assets/img/imusepub-logo.png') < 120 * 1024, 'wordmark stays light for every-page use ('.round(filesize('public/assets/img/imusepub-logo.png') / 1024).' KB)');
 $og = @getimagesize('public/assets/img/og-default.jpg');
 ok($og !== false && $og[0] === 1200 && $og[1] === 630, 'social card is exactly 1200x630 ('.($og[0] ?? 0).'x'.($og[1] ?? 0).')');
 
@@ -81,7 +81,7 @@ foreach ($manifest['icons'] ?? [] as $icon) {
 echo "== headers render the rectangle, not the old mark ==\n";
 $home = app(QuesviController::class)->index($request('/', 'root'))->getContent();
 ok(str_contains($home, 'q-brand-logo'), 'home header uses the logo class');
-ok(str_contains($home, 'dark-quora-logo.png'), 'home header points at the wordmark');
+ok(str_contains($home, 'imusepub-logo.png'), 'home header points at the wordmark');
 ok(! str_contains($home, 'quesvi-mark.svg'), 'old SVG mark gone from the header');
 preg_match('#<img class="q-brand-logo" src="([^"]+)" alt="Dark Quora" width="(\d+)" height="(\d+)"#', $home, $img);
 ok($img !== [], 'logo img carries alt and intrinsic dimensions');
@@ -117,12 +117,12 @@ ok(substr_count($css, '.q-brand-logo') >= 6, 'per-surface sizes defined (header,
 echo "== member and admin headers too ==\n";
 Illuminate\Support\Facades\Auth::login(App\Models\User::find((int) Illuminate\Support\Facades\DB::table('users')->orderBy('id')->value('id')));
 $member = app(QuesviController::class)->index($request('/', 'root'))->getContent();
-ok(str_contains($member, 'dark-quora-logo.png'), 'signed-in header shows the wordmark');
+ok(str_contains($member, 'imusepub-logo.png'), 'signed-in header shows the wordmark');
 Illuminate\Support\Facades\Auth::logout();
 
 $adminView = app(App\Http\Controllers\AdminAuthController::class)->loginForm();
 $adminHtml = $adminView instanceof Illuminate\Http\Response ? $adminView->getContent() : '';
-ok($adminHtml === '' || str_contains($adminHtml, 'dark-quora-logo.png'), 'admin login header shows the wordmark');
+ok($adminHtml === '' || str_contains($adminHtml, 'imusepub-logo.png'), 'admin login header shows the wordmark');
 
 echo "\n$pass passed, $fail failed\n";
 exit($fail === 0 ? 0 : 1);

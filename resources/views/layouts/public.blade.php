@@ -25,7 +25,7 @@
 @if($publicMember && !request()->routeIs('root'))
 <div class="dashboard-layout">
 @include('layouts._member-topbar', ['member' => $publicMember, 'avatar' => $publicProfileAvatar, 'unreadMessages' => $publicUnreadMessages])
-<aside class="dashboard-sidebar member-dashboard-sidebar" id="dashboard-sidebar" aria-label="Dark Quora navigation">
+<aside class="dashboard-sidebar member-dashboard-sidebar" id="dashboard-sidebar" aria-label="iMusePub navigation">
     <nav class="sidebar-nav member-primary-nav" aria-label="Main navigation">
         <a href="{{ app_url('dashboard') }}" @if(request()->routeIs('dashboard')) class="active" aria-current="page" @endif><i class="bi bi-house-door" aria-hidden="true"></i>Dashboard</a>
         <a href="{{ app_url('ask') }}"><i class="bi bi-plus-circle" aria-hidden="true"></i>Ask a question</a>
@@ -45,7 +45,7 @@
 @else
 <header class="q-public-header">
     <div class="q-header-inner">
-        <a class="q-brand-link" href="{{ app_url() }}" aria-label="Dark Quora home">@include('layouts._brand')</a>
+        <a class="q-brand-link" href="{{ app_url() }}" aria-label="iMusePub home">@include('layouts._brand')</a>
         <form class="q-header-search" action="{{ app_url('search') }}" method="get" role="search"><label class="sr-only" for="header-search">Search questions</label><i class="bi bi-search" aria-hidden="true"></i><input id="header-search" name="q" type="search" maxlength="100" placeholder="Search dark web, privacy, and security…" value="{{ is_string(request()->query('q')) ? request()->query('q') : '' }}"><button type="submit" class="sr-only">Search</button></form>
         <div class="q-header-actions">
             @if($publicHeaderCanMessage)<a class="q-header-messages q-header-messages-desktop" href="{{ app_url('messages') }}" aria-label="Messages{{ $publicUnreadMessages > 0 ? ', '.$publicUnreadMessages.' unread' : '' }}" data-unread-messages-link data-full-unread-count="{{ $publicUnreadMessages }}">
@@ -77,9 +77,9 @@
                         <a href="{{ app_url('dashboard') }}">Dashboard</a>
                         <a href="{{ $publicProfileUrl }}">Profile</a>
                     @endif
-                    <div class="tm-menu-apps" aria-label="Mobile apps">
-                        <a href="{{ app_url('downloads/dark-quora.mobileconfig') }}" data-ios-profile-link aria-label="Install Dark Quora on iPhone or iPad"><img src="https://darkquora.com/assets/img/ios.png?v=3" alt="iOS app"></a>
-                        <a href="{{ app_url('?install=android') }}" data-android-install aria-label="Install Dark Quora on Android"><img src="https://darkquora.com/assets/img/android.png?v=2" alt="Android app"></a>
+                    <div class="tm-menu-apps" aria-label="Install iMusePub on your device">
+                        <a class="tm-app-install" href="{{ app_url('downloads/imusepub.mobileconfig') }}" data-ios-profile-link aria-label="Add iMusePub to the Home Screen on iPhone or iPad"><i class="bi bi-apple" aria-hidden="true"></i><span><small>iPhone &amp; iPad</small><strong>Add to Home Screen</strong></span></a>
+                        <a class="tm-app-install" href="{{ app_url('?install=android') }}" data-android-install aria-label="Install iMusePub on Android"><i class="bi bi-android" aria-hidden="true"></i><span><small>Android</small><strong>Install iMusePub</strong></span></a>
                     </div>
                     <p data-pwa-install-help role="status" aria-live="polite" hidden></p>
                 </nav>
