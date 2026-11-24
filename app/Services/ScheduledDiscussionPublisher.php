@@ -326,6 +326,17 @@ class ScheduledDiscussionPublisher
             // can't converge on it.
             $this->batchBodies['reply:'.$body] = true;
 
+            // A comment must never precede the answer it hangs off. The offset maths is
+            // answer-relative in intent but the slot order can drift, so clamp against the
+            // parent's actual created_at rather than trusting the index.
+            $parentAt = DB::table('answers')->where('id', $parentId)->value('created_at');
+            if ($parentAt !== null) {
+                $parentCarbon = Carbon::parse((string) $parentAt);
+                if ($when->lessThan($parentCarbon)) {
+                    $when = $parentCarbon->copy();
+                }
+            }
+
             $cid = DB::table('answer_comments')->insertGetId([
                 'answer_id' => $parentId, 'user_id' => $author['user_id'], 'imported_author_id' => null, 'imported_author_status' => null,
                 'parent_id' => null, 'body' => $body, 'depth' => 0, 'edited_once' => 0, 'created_at' => $when, 'hidden_at' => null,
