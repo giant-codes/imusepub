@@ -115,6 +115,30 @@ a DB that passes "row exists" checks and fails later on a missing FK target.
 because the dump is applied in table-name order and those sort after it.
 
 4. `AUTO_INCREMENT` on questions.id and answers.id > live MAX(id)
+## PHASE W — polling record (adapted for Windows)
+
+The prescribed Linux probes are not available: this import runs on **Windows**, so there is no
+`/proc/<pid>/fd`, no `ps -o stat=`, and `ReadTransferCount` reads 0 on both `mysql.exe` and the
+`cmd` wrapper because the shell performs the `<` redirect. Adaptation used:
+
+- identity: `Get-Process mysql` (client, PID 31216) and `Get-Process mysqld` (server, PID 18152)
+- liveness proxy: CPU delta per process per 120 s poll
+
+| poll | time | mysql CPU | mysqld CPU | mysqld ΔCPU in 120 s | class |
+|---|---|---|---|---|---|
+| P1 | 00:42:03 | 35.8 | 5292.0 | — | — |
+| P2 | 00:44:03 | 36.4 | 5393.5 | +101.5 (85 %) | WORKING |
+| P3 | 00:44:18 | 36.5 | 5408.0 | — | — |
+| P4 | 00:46:19 | 37.2 | 5526.5 | +118.5 (99 %) | WORKING |
+| P5 | 00:46:35 | 37.3 | 5542.3 | — | — |
+| P6 | 00:48:35 | 38.5 | 5660.6 | +118.3 (99 %) | WORKING |
+
+Three consecutive poll pairs all ≈85–99 % CPU on `mysqld` with `mysql` advancing: **no stall
+signature, no hang, `mysqld` alive throughout.** Classified WORKING, kept waiting. No STOP.
+
+Row-count gates deliberately not taken during the wait (per instruction, exact `COUNT(*)` only after
+`mysqld` exits).
+
 R2: `realism_authors WHERE active=1` count both sides; run `realism:roster` **only** where 0; then
 diff the active id+handle sets.
 R3: fixture needs `joined_at_override` earlier than the fixture's `question.created_at`; confirm the
