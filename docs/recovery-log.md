@@ -42,6 +42,78 @@ Blocked on R0. Planned order and the four R1 gates recorded here so they are not
 1. orphans: `questions WHERE user_id IS NULL OR NOT IN (SELECT id FROM users)` = 0
 2. `SHOW CREATE TABLE` diff local vs live for users/answers/questions/realism_authors/migrations
 3. `migrate:status` = 63 rows, all Ran, zero Pending, `create_users` with a plausible batch
+## R0 — evidence anchors (permanent)
+
+```
+local-deploy.sql   bytes = 3,285,129,086      mtime = 2026-11-24 03:24:31
+findstr /C:"directory_counts" local-deploy.sql   -> 22,099 matching lines (NON-ZERO)
+```
+
+**Schema direction is settled:** the dump **contains** `directory_counts`, so it post-dates that
+migration. Any absence of that column on local after the restore is **real damage**, not a stale
+snapshot. Secondary read: live was migrated before the 03:24 snapshot, so the snapshot is current —
+correcting my earlier worry in the opposite direction.
+
+## `questions-orphans.sql` — **captured empty, and why**
+
+```
+docs/evidence/questions-orphans.sql  = 3,980 bytes
+```
+
+Attempted before the import reached `questions`, but **the DROP+CREATE had already run** — the table
+existed and was empty (`COUNT(*) = 0`, `TABLE_ROWS = 0`) — so the snapshot holds only the header and
+`CREATE TABLE`, not the 24,391 orphan rows. The orphan **signature** is therefore only in this log,
+not in a file:
+
+```
+users=0  answers=0  admin_accounts=0  realism_authors=0
+questions=24,391 with 0 usable user_id        migrations rows matching %create_users% = 0
+```
+
+Mitigating point: the orphans' *content* is not lost — `local-deploy.sql` carries the same 24k
+questions **with** their `user_id` populated. What is lost is only the pre-restore damaged variant.
+
+## R0.3 — replaced (the original test was wrong)
+
+`local > live` is not a valid additive test, because **live kept publishing after the dump was
+taken** — local will legitimately come back short. Use a local-only signature:
+
+```sql
+SELECT slug, COUNT(*) c FROM questions GROUP BY slug HAVING c > 1;
+```
+
+Duplicates ⇒ the DROP did not run ⇒ additive ⇒ STOP. Single rows ⇒ clean. `MAX(id)` vs live is only
+a secondary signal.
+
+**Expected, not damage:** every live row with `created_at > 2026-11-24 03:24:31` is now missing on
+local. Local is a **snapshot, not a replica** — do not copy those rows down. Record the count, note
+it, move on.
+
+## Polling — corrected
+
+`information_schema.TABLE_ROWS` is an InnoDB estimate (±~50 %, refresh lag): fine as a progress
+signal, **not** a gate value. Gates use exact `COUNT(*)` **after mysqld exits**.
+A flat TABLE_ROWS across two polls is **not** a stall — the import is largely I/O-bound and `ps`
+would show `D`. Real progress signal: the dump process's file offset, e.g.
+`ls -l /proc/<pid>/fd` and `ps -o stat=`, plus the `.sql` file's own mtime.
+
+## R1 — resequenced, cheapest structural first
+
+1. **R1.3** `migrate:status` → 63 rows, all Ran, zero Pending; `create_users` must carry a plausible
+   batch, **not a fresh one**. If it looks re-executed, **stop here** — the schema diff adds nothing.
+2. **R1.4** `AUTO_INCREMENT` on `questions.id` / `answers.id` must exceed live `MAX(id)`.
+3. **R1.2** `SHOW CREATE TABLE` diff local vs live (users, answers, questions, realism_authors,
+   migrations), whitespace-normalised. Any local-only column ⇒ real damage (see the findstr result).
+4. **R1.1** orphan check last — it is a full scan of `questions` and `questions` will still be cold.
+
+**Added:** every table present in the dump must be non-empty after import. A truncated stream leaves
+a DB that passes "row exists" checks and fails later on a missing FK target.
+
+## R0 status at hand-off
+
+`mysql` still running; `answer_comments` ~3.1 M and climbing; `users`/`questions`/`answers` reading 0
+because the dump is applied in table-name order and those sort after it.
+
 4. `AUTO_INCREMENT` on questions.id and answers.id > live MAX(id)
 R2: `realism_authors WHERE active=1` count both sides; run `realism:roster` **only** where 0; then
 diff the active id+handle sets.
