@@ -179,6 +179,11 @@ class ScheduledDiscussionPublisher
         $title = unique_question_title(trim((string) $question['title']));
         $slug = $this->uniqueSlug($title);
 
+        // payload_version 2: every explicit value below wins when present; v1 payloads keep the
+        // old roster/engine behaviour untouched. This is what makes a payload reproduce the same
+        // thread on two different servers.
+        $v2 = (int) ($payload['payload_version'] ?? 1) >= 2;
+
         // Plan every child BEFORE dating the question, so the item's span (band-driven)
         // decides how far back the question is placed and no child lands in the future.
         $base = $this->engine->answerCount();
@@ -203,10 +208,10 @@ class ScheduledDiscussionPublisher
 
         $slots = [];
         for ($i = 0; $i < $answerCount; $i++) {
-            $slots[] = ['kind' => 'answer', 'index' => $i, 'op' => $i === $selfIndex, 'first' => false];
+            $slots[] = ['kind' => 'answer', 'index' => $i, 'r' => 0, 'op' => $i === $selfIndex, 'first' => false];
             $count = $replyCounts[$i] + ($i === $opReplyIndex ? 1 : 0);
             for ($r = 0; $r < $count; $r++) {
-                $slots[] = ['kind' => 'reply', 'index' => $i, 'op' => $i === $opReplyIndex && $r === $count - 1, 'first' => $r === 0];
+                $slots[] = ['kind' => 'reply', 'index' => $i, 'r' => $r, 'op' => $i === $opReplyIndex && $r === $count - 1, 'first' => $r === 0];
             }
         }
 
@@ -217,7 +222,16 @@ class ScheduledDiscussionPublisher
 
         $publishedAt = $this->backdateQuestion($at, $window);
 
+        // P2 — explicit question timestamp.
+        if ($v2 && ! empty($question['created_at'])) {
+            $publishedAt = Carbon::parse((string) $question['created_at']);
+        }
+
         $op = $this->pickAuthor($question, $topicIds, $publishedAt, []);
+        // P1 — explicit question author.
+        if ($v2 && ! empty($question['author_user_id'])) {
+            $op = $this->roster->authorFor((int) $question['author_user_id']);
+        }
         $opId = $op['user_id'];
 
         $questionId = DB::table('questions')->insertGetId([
@@ -255,6 +269,25 @@ class ScheduledDiscussionPublisher
             }
         }
 
+        // P3 — explicit per-answer / per-reply timestamps. Applied after the monotonic fix-up so
+        // a payload that is already monotonic is reproduced exactly.
+        if ($v2) {
+            foreach ($slots as $n => $slot) {
+                $pa = $payloadAnswers[$slot['index']] ?? [];
+                $t = $slot['kind'] === 'answer'
+                    ? ($pa['created_at'] ?? null)
+                    : ($pa['comments'][$slot['r']]['created_at'] ?? null);
+                if (! empty($t)) {
+                    $times[$n] = Carbon::parse((string) $t);
+                }
+            }
+            for ($k = 1; $k < count($times); $k++) {
+                if ($times[$k]->lessThanOrEqualTo($times[$k - 1])) {
+                    $times[$k] = $times[$k - 1]->copy()->addSecond();
+                }
+            }
+        }
+
         $payloadAnswers = array_values((array) ($payload['answers'] ?? []));
         $answerIds = [];
         $answerId = [];
@@ -269,6 +302,10 @@ class ScheduledDiscussionPublisher
                 $author = $slot['op']
                     ? ['user_id' => $opId, 'username' => $op['username'], 'voice' => $op['voice']]
                     : $authors[$authorCursor++];
+                // P4 — explicit answer author.
+                if ($v2 && ! empty($payloadAnswers[$i]['author_user_id'])) {
+                    $author = $this->roster->authorFor((int) $payloadAnswers[$i]['author_user_id']);
+                }
                 $seed = $payloadAnswers[$i]['body'] ?? null;
                 $body = is_string($seed) && trim($seed) !== ''
                     ? $this->voice->soften(trim(strip_tags($seed)), $author['voice'], 'answer')
@@ -298,7 +335,10 @@ class ScheduledDiscussionPublisher
                 $answerId[$i] = (int) $created;
                 $answerAuthor[$i] = (int) $author['user_id'];
 
-                $this->insertLikes('answer_likes', 'answer_id', (int) $created, $this->engine->answerLikes($answerCount), [$author['user_id']], $when, $at);
+                $wantAnswerLikes = $v2 && array_key_exists('likes', $payloadAnswers[$i] ?? [])
+                    ? (int) $payloadAnswers[$i]['likes']
+                    : $this->engine->answerLikes($answerCount);
+                $this->insertLikes('answer_likes', 'answer_id', (int) $created, $wantAnswerLikes, [$author['user_id']], $when, $at);
                 $this->scheduleMonthlyBoost('answer', (int) $created, $when);
                 continue;
             }
@@ -337,17 +377,33 @@ class ScheduledDiscussionPublisher
                 }
             }
 
+            // P5 — explicit reply body, author and likes. Overrides the generated body entirely.
+            $pc = $payloadAnswers[$slot['index']]['comments'][$slot['r']] ?? [];
+            if ($v2 && is_string($pc['body'] ?? null) && trim($pc['body']) !== '') {
+                $body = trim(strip_tags($pc['body']));
+            }
+            if ($v2 && ! empty($pc['author_user_id'])) {
+                $author = $this->roster->authorFor((int) $pc['author_user_id']);
+            }
+            $wantCommentLikes = $v2 && array_key_exists('likes', $pc)
+                ? (int) $pc['likes']
+                : $this->engine->answerLikes(1);
+
             $cid = DB::table('answer_comments')->insertGetId([
                 'answer_id' => $parentId, 'user_id' => $author['user_id'], 'imported_author_id' => null, 'imported_author_status' => null,
                 'parent_id' => null, 'body' => $body, 'depth' => 0, 'edited_once' => 0, 'created_at' => $when, 'hidden_at' => null,
             ]);
             $this->phrases->remember('reply', $body, (int) $cid);
             DB::statement('UPDATE answer_comments SET body_hash = MD5(LOWER(TRIM(body))) WHERE id = ?', [$cid]);
-            $this->insertLikes('comment_likes', 'comment_id', (int) $cid, $this->engine->answerLikes(1), [$author['user_id']], $when, $at);
+            $this->insertLikes('comment_likes', 'comment_id', (int) $cid, $wantCommentLikes, [$author['user_id']], $when, $at);
             $this->scheduleMonthlyBoost('comment', (int) $cid, $when);
         }
 
-        $this->insertLikes('question_likes', 'question_id', (int) $questionId, $this->engine->questionLikes($answerCount), [$opId], $publishedAt, $at);
+        // P6 — explicit question likes.
+        $wantQuestionLikes = $v2 && array_key_exists('likes', $question)
+            ? (int) $question['likes']
+            : $this->engine->questionLikes($answerCount);
+        $this->insertLikes('question_likes', 'question_id', (int) $questionId, $wantQuestionLikes, [$opId], $publishedAt, $at);
         $this->scheduleMonthlyBoost('question', (int) $questionId, $publishedAt);
         RankScore::recompute((int) $questionId);
 
