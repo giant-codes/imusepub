@@ -93,3 +93,7 @@ Homestead.yaml
 
 # Scratch scripts used while auditing/building the retrofit, kept for reference.
 /tmp_*.php
+
+# Deploy dump split parts (no extension, so *.sql does not cover them).
+/part-*
+

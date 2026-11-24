@@ -1,5 +1,53 @@
 # Archive retrofit — runbook
 
+## Deploy durability — learned the hard way
+
+**`public_html/assets/` lives OUTSIDE the release and is served from `public_html` directly.**
+`public_html/index.php` bootstraps `../current/public/index.php`, but `/assets/*` never reaches
+the release. A plain `git archive` + symlink flip therefore **silently omits every file the app
+references from `/assets/`** — including all 5,163 generated avatars. Either sync
+`releases/<stamp>/public/assets/.` into `public_html/assets/` on every deploy (what the
+2026-11-24 deploy did), or make `public_html/assets` a symlink into `shared/` once.
+
+**`git archive` size is not the code size.** `part-01..03` (the dump split) have no extension, so
+`*.sql`/`*.sql.gz` in `.gitignore` does not cover them — they were committed and inflated the
+archive from 25 MB to 706 MB. Delete the parts after a deploy, or add `/part-*` to `.gitignore`.
+
+**A single-file fix does not need a release.** The answer-relative clamp shipped by `scp` of one
+file into the live release, MD5-verified both ends. For one-file changes this beats a 700 MB
+upload.
+
+## Restore-test limitation (state it honestly)
+
+The hosting DB user **cannot create databases** — `CREATE DATABASE` is denied under every name
+tried; `SHOW DATABASES` returns only `information_schema` and `u709919885_imusepub`. There is
+**no accessible scratch DB** unless one is created in hPanel first. Until then treat the deploy
+itself as the restore-test: `--force` off, compare row counts immediately after import, hold the
+pre-deploy dump.
+
+## Transfer notes
+
+- `nohup … &` inside `ssh`, and `cmd /c … &`, both lose the child when the session closes — a
+  dump can write a 0-byte file and report success. Use an independent process handle.
+- Large single `scp` files stall at a fixed offset (489,062,400 B, twice, empty stderr, 9 TB
+  free). Split to ~300 MB, send one at a time with no concurrent ssh, md5 each part.
+- `\"` inside a PowerShell single-quoted ssh argument is dropped → any SQL containing `(` breaks.
+  Pipe SQL over stdin, or pipe a script to `sh -s` (strip CRLF first or `set -e` breaks).
+
+## Before the next deploy
+
+The local scheduler is **stopped** (stopped before the local dump so nothing moved mid-transfer).
+If it is left stopped and later restarted, anything it publishes is local-only. **Rule: if the
+local scheduler has been stopped, re-dump live immediately before the next deploy** instead of
+reusing an old dump, and re-run the divergence check (`MAX(id)`, `MAX(created_at)` on `users`) —
+live takes real registrations.
+
+## Retention — delete after 2026-12-01
+
+- `~/backups/imusepub-pre-deploy-20261124.sql.gz` (667 MB, pre-deploy live)
+- `~/domains/imusepub.com/current.bak-202611240217`
+- `~/domains/imusepub.com/incoming/{part-01,part-02,part-03,local-deploy.sql,deploy-code.tar.gz}`
+
 Soft-delete only: `answers.removed_at` / `answer_comments.removed_at` are **authoritative**;
 `hidden_at` is mirrored on the same rows purely so the ~21 read paths that already filter
 `hidden_at IS NULL` stay correct. Nothing is ever hard-deleted. Every question keeps >=1
