@@ -97,3 +97,7 @@ Homestead.yaml
 # Deploy dump split parts (no extension, so *.sql does not cover them).
 /part-*
 
+
+# Root-level deploy tarballs (code is in git; these are scratch).
+/*.tar.gz
+
