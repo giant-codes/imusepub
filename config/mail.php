@@ -104,12 +104,16 @@ return [
         // is present and MAIL_MAILER is left on its default.
         'transactional' => [
             'transport' => 'smtp',
-            'scheme' => config('mail.transactional.scheme'),
-            'host' => config('mail.transactional.host'),
-            'port' => config('mail.transactional.port'),
-            'username' => config('mail.transactional.username'),
-            'password' => config('mail.transactional.password'),
-            'timeout' => config('mail.transactional.timeout'),
+            // NOTE: use env() directly here, NOT config('mail.transactional.*') — a config()
+            // call inside the config file it belongs to resolves against the not-yet-set
+            // `mail` key on the first load, so it silently returns null.
+            'scheme' => env('TRANSACTIONAL_MAIL_SCHEME')
+                ?: (env('TRANSACTIONAL_MAIL_ENCRYPTION') === 'ssl' ? 'smtps' : 'smtp'),
+            'host' => env('TRANSACTIONAL_MAIL_HOST'),
+            'port' => (int) env('TRANSACTIONAL_MAIL_PORT', 587),
+            'username' => env('TRANSACTIONAL_MAIL_USERNAME'),
+            'password' => env('TRANSACTIONAL_MAIL_PASSWORD'),
+            'timeout' => (int) env('TRANSACTIONAL_MAIL_TIMEOUT', 10),
             'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
         ],
 
