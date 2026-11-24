@@ -149,6 +149,43 @@ So the dump carries **no post-INSERT index blocks**: indexes are defined inline 
 long index-build tail to expect** — correcting the earlier assumption. The INSERT stream is the
 entire cost, and the per-row rate above is the real throughput.
 
+## W1c — engine confirmed, "no tail" is now verified not assumed
+
+```
+live information_schema: COUNT(*) WHERE ENGINE <> 'InnoDB'   ->  0
+```
+
+Every table on live is InnoDB, and the dump is live's schema, so every `CREATE TABLE` block in the
+dump is `ENGINE=InnoDB`. `DISABLE KEYS` / `ENABLE KEYS` are therefore **no-ops**, and the earlier
+"no index-build tail" finding is **confirmed rather than inferred**. Consequence stands: the moment
+the import row leaves the processlist, the DB is fully indexed — there is no second pass.
+
+## W3 recheck — import has moved past the heavy tables
+
+```
+id=1006  state=Update  | INSERT INTO `content_monthly_like_boosts` VALUES (...)
+```
+
+`answer_comments` and `answers` are complete; the import is into the late alphabetical tables
+(`content_*` → `d…` → `z`). The heavy half is behind it.
+
+## W2.0 / W2.2 / W2.3 — noted, not yet run
+
+- **W2.0** wait for the processlist row to vanish **and** `mysql.exe` to exit before anything else.
+  The handle closing can precede the final commit by a few seconds — poll the row, not just CPU.
+- **W2.2 REPLACED** truncation test by **id anchor**: per table, highest id in the dump (via
+  `Select-String`, which handles the >8 KB extended-INSERT lines that `findstr` drops) vs imported
+  `MAX(id)`. Equal = complete, short = STOP. Fallback if too slow: statement counts (findstr is fine
+  for those — short lines) plus exact counts on FK-target tables only.
+- **W2.3** `ANALYZE TABLE questions, answers, answer_comments, users` **before R1.4** — bulk load
+  leaves InnoDB stats stale and R1.4 is a full scan on cold tables.
+
+## Throughput note
+
+My own `COUNT(*)` on `answer_comments` sat behind the import for 54 minutes (`Waiting for table
+flush`, `Time` 3,247 s) and the import then flushes *through* it. Keep the processlist poll (cheap)
+and run nothing else heavy until the row disappears.
+
 Caveat recorded: `findstr` warns `Line N is too long` (its 8 KB line limit) against the
 extended-INSERT lines. ALTER detection is unaffected (those lines are short), but any findstr match
 *inside* a giant INSERT line is unreliable — use `grep`/`Select-String` for those.
