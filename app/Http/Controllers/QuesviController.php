@@ -234,12 +234,10 @@ class QuesviController extends Controller
                 });
             })
             ->when(($search = trim((string) ($data['q'] ?? ''))) !== '', fn (Builder $query) => $query->where('u.username', 'like', '%'.addcslashes($search, '%_\\').'%'))
-            ->select('u.id', 'u.username', 'u.profile_image', 'u.created_at', 'p.country_code', 'p.location', 'p.bio')
-            ->selectSub($this->access->scopeQuestions(DB::table('questions as directory_questions'), null, 'directory_questions')->whereColumn('directory_questions.user_id', 'u.id')->selectRaw('COUNT(*)'), 'question_count')
-            ->selectSub($this->access->scopeAnswers(DB::table('answers as directory_answers'), null, 'directory_answers')->whereColumn('directory_answers.user_id', 'u.id')->selectRaw('COUNT(*)'), 'answer_count')
+            ->select('u.id', 'u.username', 'u.profile_image', 'u.created_at', 'u.question_count', 'u.answer_count', 'p.country_code', 'p.location', 'p.bio')
             ->selectSub(DB::table('user_followers as directory_followers')->selectRaw('COUNT(*)')->whereColumn('directory_followers.user_id', 'u.id'), 'follower_count')
             ->when($viewerId, fn (Builder $query) => $query->selectSub(DB::table('user_followers as directory_following')->selectRaw('COUNT(*)')->whereColumn('directory_following.user_id', 'u.id')->where('directory_following.follower_user_id', $viewerId), 'is_following'))
-            ->orderByDesc('question_count')->orderByDesc('answer_count')->orderBy('u.username')
+            ->orderByDesc('u.question_count')->orderByDesc('u.answer_count')->orderBy('u.username')
             ->paginate(18)->withQueryString();
 
         return response()->view('quesvi.people', compact('people', 'viewer', 'search') + ['seo' => $this->seo('People', 'Meet members sharing public questions and answers.')])->header('Cache-Control', 'private, no-store');
