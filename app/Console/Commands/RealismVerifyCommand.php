@@ -264,6 +264,30 @@ class RealismVerifyCommand extends Command
             $violations[] = "archive: {$stale}/50 sampled engagement_score values are stale (>10% drift) — run engagement:recompute";
         }
 
+        // Same rule for the /people directory counts, which are a second denormalised pair.
+        $staleUsers = 0;
+        $userSample = DB::table('users')->whereNotNull('email_verified_at')->inRandomOrder()->limit(50)->pluck('id');
+        if ($userSample->isNotEmpty()) {
+            $freshUsers = DB::select('SELECT u.id, u.question_count qc, u.answer_count ac,
+                    (SELECT COUNT(*) FROM questions q WHERE q.user_id = u.id AND q.published_at IS NOT NULL
+                       AND q.published_at <= NOW() AND q.hidden_at IS NULL) AS fresh_q,
+                    (SELECT COUNT(*) FROM answers a JOIN questions q2 ON q2.id = a.question_id
+                       WHERE a.user_id = u.id AND a.published_at IS NOT NULL AND a.published_at <= NOW()
+                         AND a.hidden_at IS NULL AND a.removed_at IS NULL
+                         AND q2.published_at IS NOT NULL AND q2.published_at <= NOW() AND q2.hidden_at IS NULL) AS fresh_a
+                FROM users u WHERE u.id IN ('.implode(',', $userSample->map(fn ($i) => (int) $i)->all()).')');
+            foreach ($freshUsers as $row) {
+                $drift = abs((int) $row->fresh_q - (int) $row->qc) > max(1, (int) round((int) $row->qc * 0.10))
+                    || abs((int) $row->fresh_a - (int) $row->ac) > max(1, (int) round((int) $row->ac * 0.10));
+                if ($drift) {
+                    $staleUsers++;
+                }
+            }
+        }
+        if ($staleUsers > 0) {
+            $violations[] = "archive: {$staleUsers}/50 sampled users directory counts are stale (>10% drift) — run directory:recompute";
+        }
+
         $total = max(1, (int) (clone $imported)->count());
 
         $zero = (int) (clone $imported)->whereRaw('(SELECT COUNT(*) FROM answers a WHERE a.question_id = questions.id AND a.hidden_at IS NULL AND a.published_at IS NOT NULL) = 0')->count();

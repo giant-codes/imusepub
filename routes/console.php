@@ -33,3 +33,4 @@ Schedule::command('discussions:backfill-monthly-like-boosts --recent')->everyFiv
 Schedule::command('realism:sitemap')->everyFiveMinutes()->withoutOverlapping(10);
 Schedule::command('realism:follow-up')->everyFifteenMinutes()->withoutOverlapping(10);
 Schedule::command('engagement:recompute --resume')->everyFifteenMinutes()->withoutOverlapping(10);
+Schedule::command('directory:recompute')->everyFifteenMinutes()->withoutOverlapping(10);
