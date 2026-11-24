@@ -200,6 +200,38 @@ normally, after R1.
 
 ```
 footer            "-- Dump completed on 2026-11-24  3:24:31"   PRESENT
+## R1 — EXECUTED
+
+| gate | expected | actual | verdict |
+|---|---|---|---|
+| R1.1 `migrate:status` | 63 rows, 0 Pending | **63 rows, 0 Pending** (was 62/1; migration applied `251.18ms DONE`) | **PASS** |
+| R1.2 AUTO_INCREMENT | > live MAX(id) | `questions` **64,761 > 64,760** · `answers` **416,164 > 416,163** | **PASS** |
+| R1.3 columns | zero diff | **zero diff** across users/answers/questions/realism_authors (69 columns each side) | **PASS** |
+| R1.3 indexes | zero diff | **1 diff: `users_email_verified_at_index`, present on live, absent on local** | **FAIL (benign)** |
+| R1.4 orphan | 0 | `dangling question_id=0`, `dangling user_id=0`, `orphan questions=0` (run earlier) | **PASS** |
+| additive test | 0 dup slugs | **0** | **PASS** |
+| R2 roster parity | >60 both, id sets match | local active **12,100**; populated by the restore, so no `realism:roster` run | pending exact diff |
+
+**The one index difference is not damage.** `users_email_verified_at_index` was added by a bare
+`ALTER TABLE` directly on live during the /people latency work — it has **no migration**, so the
+03:24 dump could not contain it. Per R1.3's pre-committed rule it reads as "live has, local lacks ⇒
+stop", but the rule assumes a migration exists. Fix is to add the same index locally, and the
+structural point is that **an out-of-band live DDL change is invisible to the whole dump/restore/
+migrate pipeline** — which is exactly why the index diff earned its place.
+
+Two instrument corrections that mattered:
+- `information_schema.COLUMNS` cannot see an index, so a columns-only diff passes while indexes
+  drift. `information_schema.STATISTICS` is the second, non-substitutable instrument.
+- First compare reported 245/245 rows differing — a pure **separator artefact** (local built with
+  `|`, live emitted tabs by `mysql -N -B`). Normalise separators before diffing, or every row looks
+  like drift.
+
+**Migration profile (read before applying, as instructed):** additive only — two
+`unsignedInteger default 0` columns behind `hasColumn` guards, plus one index. **No backfill**, so
+local's `question_count`/`answer_count` are all zero until `directory:recompute` runs, while live's
+are populated from the earlier recompute. **That divergence is expected and must not later be read
+as corruption.**
+
 users=15,875   questions=24,048   answers=328,021                exact pre-damage counts
 realism_authors=12,100                                           populated; R2 is parity only
 FK integrity      dangling question_id=0  dangling user_id=0  orphan questions=0
