@@ -116,6 +116,43 @@ because the dump is applied in table-name order and those sort after it.
 
 4. `AUTO_INCREMENT` on questions.id and answers.id > live MAX(id)
 ## PHASE W — polling record (adapted for Windows)
+## W3 REPLACED — poll record (processlist primary)
+
+Order used: `SHOW FULL PROCESSLIST` → `Get-Counter` I/O → `mysqld` CPU delta (tertiary).
+
+```
+id=1006  db=u709919885_imusepub  cmd=Query  state=Update
+  | INSERT INTO `answer_comments` VALUES (7266463,390524,1979,...)
++65s later, same row:
+id=1006  state=Update  | INSERT INTO `answer_comments` VALUES (7343701,398462,...)
+
+\Process(mysqld)\IO Write Bytes/sec = 19,904,747   (~19 MB/s)
+mysqld CPU delta over 60s = 54.8 s                  (91 % busy)
+```
+
+Import row **Info changed** (answer id 7,266,463 → 7,374,701, +108,238 rows in ~65 s ≈ 1,665 rows/s)
+and **State = Update** → **WORKING**. Non-primary, non-gate poll. mysqld alive throughout.
+
+Two rows reported `Waiting for table flush` with `Time` 3,247 s and 3,233 s — those are **my own
+earlier `COUNT(*)` on `answer_comments`**, still blocked. Confirms COUNT is unusable mid-import.
+
+## W1b — no index-build tail
+
+```
+findstr /N /C:"ALTER TABLE" local-deploy.sql   -> 189 matching lines
+  grep of those for ADD INDEX | ADD UNIQUE | ADD CONSTRAINT  ->  0
+  all 189 are /*!40000 ALTER TABLE ... DISABLE KEYS */  and  ... ENABLE KEYS */
+```
+
+So the dump carries **no post-INSERT index blocks**: indexes are defined inline in each
+`CREATE TABLE`, and `DISABLE/ENABLE KEYS` is a MyISAM idiom that is a no-op on InnoDB. **There is no
+long index-build tail to expect** — correcting the earlier assumption. The INSERT stream is the
+entire cost, and the per-row rate above is the real throughput.
+
+Caveat recorded: `findstr` warns `Line N is too long` (its 8 KB line limit) against the
+extended-INSERT lines. ALTER detection is unaffected (those lines are short), but any findstr match
+*inside* a giant INSERT line is unreliable — use `grep`/`Select-String` for those.
+
 
 The prescribed Linux probes are not available: this import runs on **Windows**, so there is no
 `/proc/<pid>/fd`, no `ps -o stat=`, and `ReadTransferCount` reads 0 on both `mysql.exe` and the
