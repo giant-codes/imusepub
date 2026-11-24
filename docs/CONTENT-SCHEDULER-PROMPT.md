@@ -145,3 +145,90 @@ answers first. ~15 % anonymous-style handles. Plausible country spread, never cl
 - a single item needs more than 3 retries;
 - the rotation map and the 14-day keyword rule cannot both be satisfied.
 
+
+# ADDENDUM — DETERMINISM AND THREAD COMPLETENESS
+
+## A. Payload key contract — **FINDING: the publisher must be extended first**
+
+Read `app/Services/ScheduledDiscussionPublisher.php` before generating anything. The contract you
+listed is **only partly honoured today**:
+
+| key | honoured? | where it actually comes from |
+|---|---|---|
+| `question.title` | **yes** | payload |
+| `question.body` | **yes** | payload |
+| `question.topic_ids` | **yes** | `$payload['topic_ids']` (lines 147, 177) |
+| `answers[].body` | **yes** | `$payloadAnswers[$i]['body']`, then `voice->soften()` (272-275) |
+| `question.author_user_id` | **no** | derived from the roster / op identity |
+| `question.likes` | **no** | `engine->questionLikes($answerCount)` (line 350) |
+| `answers[].author_user_id` | **no** | `roster->pick()` assigned by cursor (line 190) |
+| `answers[].created_at` | **no** | `$times[$n]`, offsets off a single `$at` (line 265) |
+| `answers[].likes` | **no** | `engine->answerLikes(...)` (line 301) |
+| `answers[].comments[].body` | **no** | `uniqueBody('reply', …)` / `renderCorrection()` |
+| `answers[].comments[].author_user_id` | **no** | `roster->pick()` (line 314) |
+| `answers[].comments[].created_at` | **no** | `$times[...]` |
+| `answers[].comments[].likes` | **no** | `engine->answerLikes(1)` (line 346) |
+
+**A single `$at = now()` is used for the whole thread** (line 61), then everything is offset from it.
+So without an extension, local and live *will* differ in authors, likes and every timestamp.
+
+**Extension required (do this before generating the schedule):** in `materialise()` and its helpers,
+prefer a payload value when present and fall back to today's behaviour:
+1. author selection — read `author_user_id` from payload `question` / `answers[]` /
+   `comments[]`; only call `roster->pick()` when absent;
+2. `created_at` — read per-record `created_at` from the payload; only use `backdateQuestion()` /
+   `$times[]` when absent;
+3. likes — read a per-record `likes` count from the payload; only use the engine when absent.
+Keep every existing guard (`assertPublishable`, the monotonic `$times` fix-up, self-like exclusion).
+Record the final honoured key list in `docs/content-plan.md`.
+
+## B. Completeness matrix
+Every item declares `shape`: `full | single | quiet`.
+- **quiet** (14–22 %): question + likes, no answers. Terminal, never backfilled.
+- **single** (30–40 %): question + likes + exactly 1 answer (with likes) + 0–2 replies.
+- **full**: question + likes + 2–6 answers, each with likes and 0–4 replies, max depth 2.
+No reply-to-reply unless a later publisher change supports it. No item publishes with a shape its
+payload does not satisfy.
+
+## C. Like model (heavily tailed, quality-correlated — never uniform)
+- question: 60 % 0–3, 30 % 4–22, 10 % 26–95; one item per ~150 may hit 200–350
+- answer: 70 % 0–2, 25 % 3–12, 5 % 14–40 · reply: 80 % 0–1, else 2–9
+- C2/C3/C4/C7 skew up, C20 skews to 0 · an answer's likes must never exceed the question's by >2x
+Explicit in the payload, identical on both sites.
+
+## D. Timestamp contract
+`question.created_at < answers[0].created_at < its comments[0].created_at`, monotonic within a
+thread, jittered, absolute UTC, never equal. **Reject if the publisher can only assign one timestamp
+to the whole thread** — that is today's behaviour, see A.
+
+## E. Pre-insert assertion (blocks the batch)
+Per item: slug unique in file and DB; title >= 20 chars and unique; body >= 120 chars; shape matches
+payload; every answer/reply has an author and a timestamp; timestamps monotonic; likes within the C
+bounds; 2–3 tags; author != question author. Print one line per item, abort the whole batch on the
+first failure.
+
+## F. Post-publish reconciliation (replaces Phase 3 step 1)
+Per day, on BOTH sides:
+1. For every question in the batch assert `answers_count == payload count`,
+   `sum(replies) == payload replies`, `sum(all likes) == payload total`, and every answer/reply
+   `created_at` matches payload to the second.
+2. Diff local vs live on title, body, answer bodies, reply bodies, like totals and all timestamps.
+   Any mismatch is a hard failure.
+3. Only then the URL fetch, `realism:verify --batch`, `realism:lint --batch`, sitemap check.
+
+## G. SQL completeness sweep (after each day, both sides — all must return 0 rows)
+- today's batch rows with zero answers where `shape != 'quiet'`
+- answers with no `user_id`; comments with no parent
+- questions whose answer count disagrees with `COUNT(answers)`
+- `rank_score` not recomputed
+
+## H. Amended STOP AND ASK IF
+- the payload cannot express per-answer/per-reply timestamps, likes, or explicit authors;
+- any item fails section E twice;
+- any row appears in F or G.
+Do not proceed to the next day until the failing day is clean on both sides.
+
+## I. Amended DEFINITION OF DONE
+- **canary day**: one full day published on local AND live, F and G clean, F step 2 diff empty;
+- every item in `content/schedule.json` carries a shape and passes E;
+- zero rows in G for every published day.
