@@ -42,7 +42,28 @@ local scheduler has been stopped, re-dump live immediately before the next deplo
 reusing an old dump, and re-run the divergence check (`MAX(id)`, `MAX(created_at)` on `users`) —
 live takes real registrations.
 
-## Retention — delete after 2026-12-01
+## Out-of-band patches: allowed, with one rule
+
+A one-file fix may be shipped with `scp` into the live release instead of a full release +
+flip — it is far faster than a 25 MB archive and avoids the flaky large-transfer path entirely.
+**The rule: the change must be committed locally in the same step.** An uncommitted live patch
+is invisible to the next `git archive` and will be silently reverted by the next flip.
+Verify with `md5sum` on both ends; that is the only evidence the patch landed.
+
+## Edge caching
+
+Cloudflare serves HTML **`cf-cache-status: DYNAMIC`** — pages are not edge-cached, so a deploy
+needs no purge and there is no stale-HIT risk. `Cache-Control: max-age=0, public,
+s-maxage=300, stale-while-revalidate=600` is present, so **if Cloudflare caching is ever
+enabled for HTML, purging after every deploy becomes mandatory** — otherwise a deploy can be
+invisible behind a 5-minute-stale edge copy.
+
+## Diarise: delete on 2026-12-01
+
+- `~/backups/imusepub-pre-deploy-20261124.sql.gz`
+- `~/domains/imusepub.com/current.bak-202611240217`
+- `~/domains/imusepub.com/incoming/` (part-*, local-deploy.sql, deploy-code.tar.gz)
+
 
 - `~/backups/imusepub-pre-deploy-20261124.sql.gz` (667 MB, pre-deploy live)
 - `~/domains/imusepub.com/current.bak-202611240217`
