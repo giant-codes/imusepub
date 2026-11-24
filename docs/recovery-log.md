@@ -173,6 +173,40 @@ id=1006  state=Update  | INSERT INTO `content_monthly_like_boosts` VALUES (...)
 
 - **W2.0** wait for the processlist row to vanish **and** `mysql.exe` to exit before anything else.
   The handle closing can precede the final commit by a few seconds — poll the row, not just CPU.
+## LIVE INCIDENT TRIAGE — resolved, live is healthy
+
+Trigger: local reported `users.directory_counts` absent, while the deploy's `migrate` had printed
+`... 39.44ms DONE` for that migration. Hypothesis was a wrong-DB or no-op migrate on live.
+
+```
+live  information_schema.COLUMNS users.question_count   -> PRESENT
+live  information_schema.COLUMNS users.answer_count     -> PRESENT
+live  /people                                           -> 200 in 1.65 s
+live  grep -rn directory_counts app/                    -> only the migration file itself
+```
+
+**The misread, and it was mine twice over:** `directory_counts` is an **index name**, not a column.
+The columns the migration adds are `question_count` and `answer_count`, and the `/people` controller
+reads those. Querying `COLUMN_NAME = 'directory_counts'` was therefore *expected* to return 0 — on
+both sides — and it was never evidence of anything. Two separate greps were both satisfied by string
+matches (`migrations` row text) rather than structure. The corrected instrument is the
+`information_schema.COLUMNS` diff in R1.3.
+
+**Decision-matrix cell:** live row present + live columns present ⇒ "fine, dump is stale". Live is
+**not** degraded, no hand-ALTER, **no `migrate:rollback`**. Local simply applies that migration
+normally, after R1.
+
+**Restore outcome (R0 complete, all green):**
+
+```
+footer            "-- Dump completed on 2026-11-24  3:24:31"   PRESENT
+users=15,875   questions=24,048   answers=328,021                exact pre-damage counts
+realism_authors=12,100                                           populated; R2 is parity only
+FK integrity      dangling question_id=0  dangling user_id=0  orphan questions=0
+REFERENTIAL_CONSTRAINTS   local 108 == live 108
+migrations=62, one Pending (directory_counts)                    pre-authorised, local-legit
+```
+
 - **W2.2 REPLACED** truncation test by **id anchor**: per table, highest id in the dump (via
   `Select-String`, which handles the >8 KB extended-INSERT lines that `findstr` drops) vs imported
   `MAX(id)`. Equal = complete, short = STOP. Fallback if too slow: statement counts (findstr is fine
