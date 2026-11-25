@@ -6,6 +6,8 @@ use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\RefreshDatabaseState;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Process;
 use PDO;
 use RuntimeException;
@@ -28,6 +30,8 @@ abstract class TestCase extends BaseTestCase
      */
     protected function refreshTestDatabase(): void
     {
+        $this->pinTestDatabase();
+
         if (! RefreshDatabaseState::$migrated) {
             $this->rebuildTestSchema();
             $this->app->make(Kernel::class)->setArtisan(null);
@@ -35,6 +39,25 @@ abstract class TestCase extends BaseTestCase
         }
 
         $this->beginDatabaseTransaction();
+    }
+
+    /**
+     * Force the suite onto the isolated schema named in phpunit.xml.
+     *
+     * `config:cache` bakes `database.connections.mysql.database` into bootstrap/cache/config.php,
+     * and a cached config ignores .env entirely — so phpunit's <env name="DB_DATABASE"> had no
+     * effect and `rebuildTestSchema()` DROPped/created the *application* database instead of the
+     * test one. That silently wiped the local app DB (and its restore) twice.
+     */
+    private function pinTestDatabase(): void
+    {
+        $test = (string) (env('DB_DATABASE') ?: ($_ENV['DB_DATABASE'] ?? ''));
+        if ($test === '' || $test === config('database.connections.mysql.database')) {
+            return;
+        }
+
+        config(['database.connections.mysql.database' => $test]);
+        DB::purge('mysql');
     }
 
     private function rebuildTestSchema(): void
@@ -63,7 +86,11 @@ abstract class TestCase extends BaseTestCase
         $schema = (string) file_get_contents(database_path('schema/quesvi.sql'));
         $this->runProcess(mysqlArgs($client, $auth, [$database]), "SET FOREIGN_KEY_CHECKS=0;\n".$schema."\nSET FOREIGN_KEY_CHECKS=1;\n");
 
-        $this->runProcess([PHP_BINARY, 'artisan', 'migrate', '--force', '--no-interaction'], '', base_path());
+        // Run the migrations IN-PROCESS. A child `artisan migrate` boots a fresh app, re-reads
+        // bootstrap/cache/config.php and therefore targets whatever DB the cached config names
+        // (the application database) — not the connection we just pinned. In-process, Artisan
+        // inherits the pinned connection.
+        Artisan::call('migrate', ['--force' => true]);
     }
 
     /**
