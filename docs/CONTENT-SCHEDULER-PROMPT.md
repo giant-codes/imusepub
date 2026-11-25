@@ -233,6 +233,23 @@ Do not proceed to the next day until the failing day is clean on both sides.
 - every item in `content/schedule.json` carries a shape and passes E;
 - zero rows in G for every published day.
 
+
+### J2. Preflight for every batch (run before inserting anything)
+
+1. **Code parity** — `powershell -File bin/md5-manifest.ps1` (writes an LF-normalised md5 of every
+   tracked php/json file), scp `manifest-lf.md5` to the release, then on live
+   `md5sum -c manifest-lf.md5` → **0 FAILED and 0 missing**. Live's tree must be LF; the earlier
+   mixed CRLF/LF tree made per-file md5 comparisons meaningless (they matched only by luck).
+2. **drift** — `TIMESTAMPDIFF(SECOND, UTC_TIMESTAMP(), NOW())` == 10800 on both sides.
+3. `DATABASE()` == `scratch_imusepub` (local) / `u709919885_imusepub` (live).
+4. Zero slug *and* title collisions for the batch, on both sides, plus zero prior batch rows.
+5. Both schedulers reachable: local `schedule:work`; live via `~/bin/pubtick.sh` (its panel cron
+   line is still unsaved — nothing fires unattended until it is).
+
+Then: insert the same JSON on both sides, publish, reconcile (F) against the payload per record,
+diff the two sides' reconcile output (must be EMPTY), then `realism:verify --batch=<ids>` (G) —
+regenerate sitemaps *before* G or the sitemap rule fires.
+
 ## J. LOCKED PAYLOAD CONTRACT (do not re-derive; the publisher asserts these)
 
 Confirmed key list (payload_version 2). Anything absent falls back to the realism engine:
