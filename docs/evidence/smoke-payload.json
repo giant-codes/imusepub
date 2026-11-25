@@ -1,36 +1,40 @@
 {
-    "payload_version": 2,
-    "smoke": true,
-    "slug": "smoke-20261125-3355",
-    "topic_ids": [],
-    "question": {
-        "title": "Smoke probe: does a v2 payload reproduce exactly across two servers here",
-        "body": "Determinism probe body text for the smoke fixture. Determinism probe body text for the smoke fixture. Determinism probe body text for the smoke fixture. Determinism probe body text for the smoke fixture. Determinism probe body text for the smoke fixture. Determinism probe body text for the smoke fixture. ",
-        "author_user_id": 3,
-        "created_at": "2026-11-25 02:25:13",
-        "likes": 37
-    },
-    "answers": [
-        {
-            "body": "First smoke answer body, comfortably over the minimum length. First smoke answer body, comfortably over the minimum length. First smoke answer body, comfortably over the minimum length. ",
-            "author_user_id": 4,
-            "created_at": "2026-11-25 02:42:13",
-            "likes": 9,
-            "comments": [
-                {
-                    "body": "Smoke reply body, short and blunt.",
-                    "author_user_id": 10,
-                    "created_at": "2026-11-25 03:06:13",
-                    "likes": 2
-                }
-            ]
+    "scheduled_at": "2026-11-25 16:22:11",
+    "payload": {
+        "payload_version": 2,
+        "slug": "smoke-20261125-a7c3",
+        "topic_ids": [
+            40073
+        ],
+        "question": {
+            "title": "Smoke check: does one payload reproduce the identical thread on both servers",
+            "body": "Smoke body used to prove a payload reproduces the same thread on both servers. Smoke body used to prove a payload reproduces the same thread on both servers. Smoke body used to prove a payload reproduces the same thread on both servers. ",
+            "author_user_id": 546,
+            "created_at": "2026-11-25 16:23:11",
+            "likes": 40
         },
-        {
-            "body": "Second smoke answer body, also over the minimum length here. Second smoke answer body, also over the minimum length here. Second smoke answer body, also over the minimum length here. ",
-            "author_user_id": 6,
-            "created_at": "2026-11-25 02:54:13",
-            "likes": 4,
-            "comments": []
-        }
-    ]
+        "answers": [
+            {
+                "author_user_id": 857,
+                "body": "First smoke answer body, long enough to clear validation.",
+                "created_at": "2026-11-25 16:27:11",
+                "likes": 6,
+                "comments": [
+                    {
+                        "author_user_id": 1143,
+                        "body": "Smoke reply body.",
+                        "created_at": "2026-11-25 16:32:11",
+                        "likes": 2
+                    }
+                ]
+            },
+            {
+                "author_user_id": 1440,
+                "body": "Second smoke answer body, also comfortably long enough.",
+                "created_at": "2026-11-25 16:39:11",
+                "likes": 9,
+                "comments": []
+            }
+        ]
+    }
 }

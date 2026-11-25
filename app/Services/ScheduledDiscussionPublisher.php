@@ -153,14 +153,38 @@ class ScheduledDiscussionPublisher
         }
 
         // If the payload names an author it must be a real, eligible, pre-existing user.
-        $authorId = ! empty($question['user_id']) ? (int) $question['user_id'] : null;
-        if ($authorId !== null) {
-            if (! $this->roster->isEligible($authorId)) {
-                throw PublishValidationException::for('author', 'Named author is not an eligible real user.');
+        // v2 may name one per record, and a wrong id here used to null-dereference deeper in
+        // materialise() — so every named author is resolved against the roster FIRST.
+        $v2 = (int) ($payload['payload_version'] ?? 1) >= 2;
+
+        $named = [];
+        $opId = ! empty($question['author_user_id'])
+            ? (int) $question['author_user_id']
+            : (! empty($question['user_id']) ? (int) $question['user_id'] : null);
+        if ($opId !== null) {
+            $named['question.author_user_id'] = [$opId, (string) ($question['created_at'] ?? '')];
+        }
+        if ($v2) {
+            foreach (array_values((array) ($payload['answers'] ?? [])) as $i => $answer) {
+                if (! empty($answer['author_user_id'])) {
+                    $named["answers.{$i}.author_user_id"] = [(int) $answer['author_user_id'], (string) ($answer['created_at'] ?? '')];
+                }
+                foreach (array_values((array) ($answer['comments'] ?? [])) as $r => $comment) {
+                    if (! empty($comment['author_user_id'])) {
+                        $named["answers.{$i}.comments.{$r}.author_user_id"] = [(int) $comment['author_user_id'], (string) ($comment['created_at'] ?? '')];
+                    }
+                }
             }
-            $joined = DB::table('users')->where('id', $authorId)->value('created_at');
-            if ($joined !== null && Carbon::parse((string) $joined)->greaterThan($at)) {
-                throw PublishValidationException::for('author', 'Named author joined after the item timestamp.');
+        }
+
+        foreach ($named as $field => [$userId, $when]) {
+            if (! $this->roster->isEligible($userId) || $this->roster->authorFor($userId) === null) {
+                throw PublishValidationException::for($field, "Named author {$userId} is not an eligible user on the realism roster (a roster row id is not a user id).");
+            }
+            $joined = DB::table('users')->where('id', $userId)->value('created_at');
+            $limit = $when !== '' ? Carbon::parse($when) : $at;
+            if ($joined !== null && Carbon::parse((string) $joined)->greaterThan($limit)) {
+                throw PublishValidationException::for($field, 'Named author joined after the record timestamp.');
             }
         }
     }
@@ -264,7 +288,7 @@ class ScheduledDiscussionPublisher
         $op = $this->pickAuthor($question, $topicIds, $publishedAt, []);
         // P1 — explicit question author.
         if ($v2 && ! empty($question['author_user_id'])) {
-            $op = $this->roster->authorFor((int) $question['author_user_id']);
+            $op = $this->roster->authorFor((int) $question['author_user_id']) ?? $op;
         }
         $opId = $op['user_id'];
 
@@ -337,7 +361,7 @@ class ScheduledDiscussionPublisher
                     : $authors[$authorCursor++];
                 // P4 — explicit answer author.
                 if ($v2 && ! empty($payloadAnswers[$i]['author_user_id'])) {
-                    $author = $this->roster->authorFor((int) $payloadAnswers[$i]['author_user_id']);
+                    $author = $this->roster->authorFor((int) $payloadAnswers[$i]['author_user_id']) ?? $author;
                 }
                 $seed = $payloadAnswers[$i]['body'] ?? null;
                 // An explicit body is honoured verbatim, matching the question body and P5's
@@ -419,7 +443,7 @@ class ScheduledDiscussionPublisher
                 $body = trim(strip_tags($pc['body']));
             }
             if ($v2 && ! empty($pc['author_user_id'])) {
-                $author = $this->roster->authorFor((int) $pc['author_user_id']);
+                $author = $this->roster->authorFor((int) $pc['author_user_id']) ?? $author;
             }
             $wantCommentLikes = $v2 && array_key_exists('likes', $pc)
                 ? (int) $pc['likes']
