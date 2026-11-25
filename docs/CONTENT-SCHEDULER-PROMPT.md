@@ -299,6 +299,27 @@ Two operational notes:
 - **`bin/ship.sh` replaces raw `scp -r`** (`sh bin/ship.sh`) — it copies, normalises live to LF,
   verifies the LF manifest and exits non-zero on any mismatch. Raw `scp` is forbidden.
 - **Local's minute-07 hook is a no-op until drip content exists** (its days are empty), so an
+
+### J6. C2 status and the 2026-11-26 shift (recorded)
+
+The host cron line is **not firing**: four a–e runs, each with a live-only probe due at
+`now-21min`, all report `ticks` unchanged and the probe still `scheduled`. The script itself is
+fine (`readlink -f` resolves into `releases/202611240217/bin/`, mode `+x`, `#!/bin/bash`, and a
+hand-run publishes). So the gap is purely the panel entry.
+
+While the line is missing, **2026-11-26's 60 rows were shifted +1 day on both sides**
+(`scheduled_at += 1 day`, payload timestamps untouched). Effect, verified identical on both
+sides after the shift: `2026-11-26 sched_rows=0`, `2026-11-27 sched_rows=120`,
+`2026-11-28 sched_rows=60`, `due=0`. Because `published_at` comes from the payload, the shifted
+items still belong to archive-day 2026-11-26 — only their publish moment moves, so no archive day
+doubles.
+
+Still unconfirmed (all need the cron): due rows draining on a tick, and the unattended minute-07
+line. Escalation ladder, in order: (1) a plan tier/subdomain with cron exposed; (2) hPanel API
+token to create the job programmatically, verified by the same a–e protocol; (3) a signed
+external-pinger route, which needs a secret path, a 60 s rate guard and a decision on whether that
+endpoint stays public.
+
   empty `~/logs/fg.log` on local is expected; only live's hook is meaningful pre-R6.
 - `bin/day-fg.php` passes `--prod` to verify explicitly: under cron there is no
   `PHPUNIT_COMPOSER_INSTALL`, so the guard would otherwise block and look like a real failure.
