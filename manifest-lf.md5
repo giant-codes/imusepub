@@ -26,7 +26,7 @@ c60067956ef0da169e7869fed85b6503  app/Console/Commands/RealismArchiveLongformCom
 ab5f78f604eca4ee4b784c4484b01b3c  app/Console/Commands/RealismReportCommand.php
 41e9ce034db5521440ad90a3b0cb0ab0  app/Console/Commands/RealismRosterCommand.php
 64dd028deca7ac95e454afd7229926b6  app/Console/Commands/RealismSitemapCommand.php
-3a4db04a8e4ee8b6f6ee6ea417adea05  app/Console/Commands/RealismVerifyCommand.php
+5f12ce53c1fb98ecbcc543c6386e9f26  app/Console/Commands/RealismVerifyCommand.php
 5bc0cee14099f0758abc9fa7abdd47a2  app/Console/Commands/RealismWatchCommand.php
 a363e2888edf1f8ec3f7ae1920e69ebe  app/Console/Commands/RecoverDiscussions.php
 a55798a3493bdad003097d494f6f7cce  app/Console/Commands/RefreshCommunityActivity.php
@@ -144,6 +144,7 @@ ebc3883b17065ae321360fa0ef744beb  app/Support/Realism/Weighted.php
 142ce680fda41853b7af881187988c48  app/Support/TopicIcons.php
 adec6060e35c1a8625727de3916fa1bf  app/Support/helpers.php
 881275297394ddcec4e0884f318d431a  app/View/Components/MarketplaceAd.php
+467f2f3b4148acb193e4962c40f332bb  bin/purge-probes.php
 8971984f0f61ec2ad850f7d2e8aae26e  bin/smoke-assert.php
 ef457ca4055566cc6842cf9b3af9dfe7  bin/smoke-generate.php
 4b26d1114eb721f2d5c093c5c0dd698a  bin/smoke-insert.php

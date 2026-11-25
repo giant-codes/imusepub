@@ -39,6 +39,20 @@ class RealismVerifyCommand extends Command
         $violations = [];
         $zeroOrphans = 0;
 
+        // A payload_version 2 item that declared `answers: []` is a legitimate "quiet" item
+        // (question + likes, terminal, never backfilled), so it must not be counted as an
+        // answer-less defect. Only a question with no declared shape is a real orphan.
+        $declaredQuiet = [];
+        if (! $archive && Schema::hasTable('scheduled_discussions')) {
+            foreach (DB::table('scheduled_discussions')->whereIn('published_question_id', $ids)
+                ->get(['published_question_id', 'payload']) as $row) {
+                $p = json_decode((string) $row->payload, true);
+                if (is_array($p) && array_key_exists('answers', $p) && $p['answers'] === []) {
+                    $declaredQuiet[(int) $row->published_question_id] = true;
+                }
+            }
+        }
+
         foreach ($ids as $qid) {
             $q = DB::table('questions')->where('id', $qid)->first(['id', 'slug', 'user_id', 'published_at', 'updated_at']);
             if (! $q) {
@@ -56,7 +70,7 @@ class RealismVerifyCommand extends Command
             }
 
             $answerCount = DB::table('answers')->where('question_id', $qid)->whereNull('hidden_at')->whereNull('removed_at')->whereNotNull('published_at')->count();
-            if ($answerCount === 0) {
+            if ($answerCount === 0 && ! isset($declaredQuiet[$qid])) {
                 $zeroOrphans++;
             }
 
