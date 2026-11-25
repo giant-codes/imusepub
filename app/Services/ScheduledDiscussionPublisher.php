@@ -73,9 +73,15 @@ class ScheduledDiscussionPublisher
                 return $result;
             }, 3);
         } catch (Throwable $exception) {
+            // Name the failing field when the gate rejected the item, so the batch runner's
+            // last_error says which rule tripped rather than just paraphrasing it.
+            $error = $exception instanceof PublishValidationException
+                ? $exception->field.': '.$exception->getMessage()
+                : $exception->getMessage();
+
             DB::table('scheduled_discussions')->where('id', $id)->where('status', 'scheduled')->update([
                 'status' => 'failed',
-                'last_error' => Str::limit($exception->getMessage(), 490),
+                'last_error' => Str::limit($error, 490),
                 'updated_at' => now(),
             ]);
             Log::error('Scheduled discussion publication failed.', ['scheduled_discussion_id' => $id, 'exception' => $exception]);
@@ -178,8 +184,14 @@ class ScheduledDiscussionPublisher
         }
 
         foreach ($named as $field => [$userId, $when]) {
-            if (! $this->roster->isEligible($userId) || $this->roster->authorFor($userId) === null) {
-                throw PublishValidationException::for($field, "Named author {$userId} is not an eligible user on the realism roster (a roster row id is not a user id).");
+            // Roster membership, NOT merely "a users row exists": a real user with no
+            // realism_authors row carries no voice profile and would render as the wrong person,
+            // and an id that is actually a roster row id resolves to nothing at all.
+            if ($this->roster->authorFor($userId) === null) {
+                throw PublishValidationException::for($field, "Named author user_id {$userId} has no active realism_authors row (a roster row id is not a user id).");
+            }
+            if (! $this->roster->isEligible($userId)) {
+                throw PublishValidationException::for($field, "Named author user_id {$userId} is not an eligible user.");
             }
             $joined = DB::table('users')->where('id', $userId)->value('created_at');
             $limit = $when !== '' ? Carbon::parse($when) : $at;

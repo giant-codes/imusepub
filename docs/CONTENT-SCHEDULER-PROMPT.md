@@ -232,3 +232,39 @@ Do not proceed to the next day until the failing day is clean on both sides.
 - **canary day**: one full day published on local AND live, F and G clean, F step 2 diff empty;
 - every item in `content/schedule.json` carries a shape and passes E;
 - zero rows in G for every published day.
+
+## J. LOCKED PAYLOAD CONTRACT (do not re-derive; the publisher asserts these)
+
+Confirmed key list (payload_version 2). Anything absent falls back to the realism engine:
+`question.{title,body,topic_ids,author_user_id,created_at,likes}`,
+`answers[].{body,author_user_id,created_at,likes}`,
+`answers[].comments[].{body,author_user_id,created_at,likes}`, plus top-level `slug`.
+
+Rules the gate now enforces — each one closed a real bug, so treat them as invariants:
+
+1. **`answers` must ALWAYS be present, `[]` for a quiet item.** The *presence* of the key
+   is what makes the payload authoritative over the band draw; an omitted key silently
+   reverts to random answer counts and random reply counts. The legacy v1 fixture is the one
+   exception — it deliberately omits `answers` to keep the engine-fallback path covered.
+2. **Spelling is the generator's job.** Bodies are stored verbatim, so `applyVoice()`'s
+   regional variants no longer run on explicit text. Bake per-author spelling at generation
+   time (`colour`/`color`, `cheque`/`check`, `-ise`/`-ize`) from the author's flag, or every
+   explicit answer reads American regardless of who wrote it.
+3. **Author fields are `user_id`, never `realism_authors.id`.** The validator resolves every
+   named author against the roster and rejects an id that exists in `users` but has no
+   *active* `realism_authors` row (no voice profile → wrong-sounding render). It also rejects
+   an author whose `created_at` is after that record's timestamp. The error names the field.
+4. **Explicit timestamps must ascend in slot order**: `question`, then per answer
+   `answer[i]`, `comments[0..n]`, then `answer[i+1]`. A non-ascending set is rewritten by the
+   monotonic fix-up, so the payload stops reproducing exactly. No two records may share a
+   timestamp, and all must be `<= now()`.
+5. `slug` is taken verbatim (lowercased, hyphenated, 80 chars). A collision **throws** rather
+   than suffixing — a silent `-2` on one side is what makes a cross-side diff diverge.
+6. Like counts are capped by roster size (`sampleUsers` returns at most one row per distinct
+   user), so keep payload likes below the eligible pool on the smaller side.
+7. `scheduled_at` and every `created_at` must be produced **through the framework** in app tz
+   (`+03:00`), never by SQL `NOW()` — the `mysql` CLI bypasses `DB_TIMEZONE`.
+
+`bin/smoke-generate.php` writes `docs/evidence/smoke-payload.json`;
+`bin/smoke-insert.php` inserts it. Both are committed and re-runnable.
+
