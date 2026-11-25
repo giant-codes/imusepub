@@ -285,6 +285,16 @@ On `--batch` the corpus rules print as `shape=informational …` and never fail.
 drawn from one cluster satisfies the contract but cannot satisfy a corpus expectation, so this
 is what keeps the nightly hook honest.
 
+
+### J5. Two hook gotchas found while wiring it
+
+- **`~/bin/pubtick.sh` is now a symlink** to `~/domains/imusepub.com/current/bin/pubtick.sh`. It
+  was a separate file, so `bin/ship.sh` was updating a copy the cron never ran — the live hook
+  silently lacked the minute-07 block. Symlinking means a ship keeps the cron target current.
+- **Pass the day to `day-fg.php` via `FG_DAY`, not argv.** `php artisan tinker <file> <arg>` does
+  not reliably populate `$argv` inside the script, so a forced run silently fell back to
+  "yesterday" and verified the wrong day. `day-fg.php` now reads `getenv('FG_DAY')` first.
+
 Two operational notes:
 - **`bin/ship.sh` replaces raw `scp -r`** (`sh bin/ship.sh`) — it copies, normalises live to LF,
   verifies the LF manifest and exits non-zero on any mismatch. Raw `scp` is forbidden.

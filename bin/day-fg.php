@@ -6,8 +6,11 @@
  * verdict line suitable for appending to a log.
  *
  *   php artisan tinker bin/day-fg.php 2026-11-24
+ *
+ * The date comes from FG_DAY when set (reliable under cron) and falls back to argv, then to
+ * yesterday — `$argv` is not dependable through `artisan tinker <file> <arg>`.
  */
-$date = $argv[1] ?? now()->subDay()->toDateString();
+$date = getenv('FG_DAY') ?: ($argv[1] ?? now()->subDay()->toDateString());
 $from = $date.' 00:00:00';
 $to = date('Y-m-d H:i:s', strtotime($from.' +1 day'));
 

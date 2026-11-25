@@ -14,6 +14,7 @@ flock -n /tmp/imusepub-publish.lock /opt/alt/php83/usr/bin/php artisan discussio
 # FORCE_FG=1 (and FORCE_FG_DATE=YYYY-MM-DD) make it hand-testable without waiting for the minute.
 if [ "$(date +%M)" = "07" ] || [ -n "$FORCE_FG" ]; then
   DAY="${FORCE_FG_DATE:-$(date -d yesterday +%Y-%m-%d)}"
+  printf 'FG-RUN %s day=%s\n' "$(date -u +%FT%TZ)" "$DAY" >> $HOME/logs/fg.log
   /usr/bin/php artisan sitemap:generate >> $HOME/logs/fg.log 2>&1
-  /opt/alt/php83/usr/bin/php artisan tinker bin/day-fg.php "$DAY" >> $HOME/logs/fg.log 2>&1
+  FG_DAY="$DAY" /opt/alt/php83/usr/bin/php artisan tinker bin/day-fg.php >> $HOME/logs/fg.log 2>&1
 fi

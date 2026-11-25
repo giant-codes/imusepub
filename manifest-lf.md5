@@ -24,6 +24,7 @@ f4e1e37692d7231d73f8e03f1133b490  app/Console/Commands/RealismArchiveJoinsComman
 8a3ee48c8f2732e2a7784d3d0e64d196  app/Console/Commands/RealismFollowUpCommand.php
 5b5ada483cf4e02f3568cce269c4f11e  app/Console/Commands/RealismLintCommand.php
 3b58a8219258317f78dc3874142879ea  app/Console/Commands/RealismMailCheckCommand.php
+6c55e0c05886d86fc80b356a17784d46  app/Console/Commands/RealismPlanCommand.php
 ab5f78f604eca4ee4b784c4484b01b3c  app/Console/Commands/RealismReportCommand.php
 41e9ce034db5521440ad90a3b0cb0ab0  app/Console/Commands/RealismRosterCommand.php
 64dd028deca7ac95e454afd7229926b6  app/Console/Commands/RealismSitemapCommand.php
@@ -153,7 +154,8 @@ fc7242dc146011d9aba984775585076d  bin/canary-insert.php
 a7f2aadabc4a7a5944fdde5156a29f64  bin/canary-preflight.php
 88cadc0242e7da81cbc9eaee6bc5b575  bin/canary-purge.php
 3fa0fcf935e2f09bb69a6135b835719d  bin/canary-reconcile.php
-e03bce3c5aad6124b785e31e2791043d  bin/day-fg.php
+82a9b63eca20889a265a3324b5a732bc  bin/day-fg.php
+805b93d3646be31d5d5c422a1839688d  bin/plan-insert.php
 467f2f3b4148acb193e4962c40f332bb  bin/purge-probes.php
 8971984f0f61ec2ad850f7d2e8aae26e  bin/smoke-assert.php
 ef457ca4055566cc6842cf9b3af9dfe7  bin/smoke-generate.php
