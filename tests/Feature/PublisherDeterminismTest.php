@@ -21,9 +21,11 @@ class PublisherDeterminismTest extends TestCase
             'email_verified_at' => $joined, 'created_at' => $joined,
         ]);
 
-        // The publisher picks from realism_authors, not users directly.
+        // The publisher picks from realism_authors, not users directly. Store this the way
+        // ensureRoster() would — tier 'core' needs no affinity, so the fixture is a valid row.
         DB::table('realism_authors')->insert([
-            'user_id' => $id, 'tier' => 'tail', 'seeded_answer_count' => 0, 'active' => 1,
+            'user_id' => $id, 'tier' => 'core', 'voice_profile' => json_encode([]),
+            'topic_affinity' => json_encode([]), 'seeded_answer_count' => 0, 'active' => 1,
             'created_at' => $joined,
         ]);
 
@@ -32,6 +34,12 @@ class PublisherDeterminismTest extends TestCase
 
     private function payload(array $overrides = []): array
     {
+        // The isolated test DB starts with no roster, and like counts are capped by how many
+        // distinct likers exist — so give it one big enough for the counts asserted below.
+        for ($i = 0; $i < 40; $i++) {
+            $this->user('bulk'.$i);
+        }
+
         return array_merge([
             'payload_version' => 2,
             'question' => [
@@ -39,14 +47,14 @@ class PublisherDeterminismTest extends TestCase
                 'body' => str_repeat('Body text for the determinism fixture. ', 6),
                 'author_user_id' => $this->user('detopa'),
                 'created_at' => '2026-11-20 09:00:00',
-                'likes' => 77,
+                'likes' => 30,
             ],
             'topic_ids' => [],
             'answers' => [[
                 'body' => 'A blunt first answer that is long enough to pass validation easily.',
                 'author_user_id' => $this->user('detans'),
                 'created_at' => '2026-11-20 09:30:00',
-                'likes' => 11,
+                'likes' => 8,
                 'comments' => [[
                     'body' => 'Replying in disagreement, briefly.',
                     'author_user_id' => $this->user('detrep'),

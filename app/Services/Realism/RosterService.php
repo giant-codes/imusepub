@@ -265,30 +265,42 @@ class RosterService
         $windowFrom = $at->copy()->subDays($windowDays);
         $cooldownBefore = $at->copy()->subMinutes($cooldownMinutes);
 
-        $pool = [];
-        foreach ($this->cache as $row) {
-            if (isset($excludeSet[$row['user_id']])) {
-                continue;
-            }
-            if ($row['joined_at']->greaterThan($at)) {
-                continue;
-            }
-            if ($tailNeedsAffinity && $row['tier'] === 'tail' && $row['affinity'] === []) {
-                continue;
-            }
-            $recent = 0;
-            foreach ($this->cacheSeedTimes[$row['user_id']] ?? [] as $seedAt) {
-                if ($seedAt->greaterThanOrEqualTo($windowFrom)) {
-                    $recent++;
+        $build = function (bool $strictTail) use ($excludeSet, $at, $windowFrom, $cooldownBefore, $cap, $tailNeedsAffinity): array {
+            $pool = [];
+            foreach ($this->cache as $row) {
+                if (isset($excludeSet[$row['user_id']])) {
+                    continue;
                 }
+                if ($row['joined_at']->greaterThan($at)) {
+                    continue;
+                }
+                if ($strictTail && $tailNeedsAffinity && $row['tier'] === 'tail' && $row['affinity'] === []) {
+                    continue;
+                }
+                $recent = 0;
+                foreach ($this->cacheSeedTimes[$row['user_id']] ?? [] as $seedAt) {
+                    if ($seedAt->greaterThanOrEqualTo($windowFrom)) {
+                        $recent++;
+                    }
+                }
+                if ($recent >= $cap) {
+                    continue;
+                }
+                if ($row['last_seeded_at'] !== null && $row['last_seeded_at']->greaterThan($cooldownBefore)) {
+                    continue;
+                }
+                $pool[] = $row;
             }
-            if ($recent >= $cap) {
-                continue;
-            }
-            if ($row['last_seeded_at'] !== null && $row['last_seeded_at']->greaterThan($cooldownBefore)) {
-                continue;
-            }
-            $pool[] = $row;
+
+            return $pool;
+        };
+
+        $pool = $build(true);
+        if ($pool === []) {
+            // Hardening: tail authors with no stored affinity are skipped by design, but if the
+            // whole pool is tail-with-no-affinity the item would otherwise be marked 'failed'.
+            // Relax only the affinity rule — cap and cooldown still hold.
+            $pool = $build(false);
         }
 
         if ($pool === []) {

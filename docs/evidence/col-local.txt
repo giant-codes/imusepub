@@ -1,0 +1,89 @@
+answers|audience|varchar(16)|NO|'public'|
+answers|authored_by_ai|tinyint(1)|NO|0|
+answers|body_hash|char(32)|YES|NULL|
+answers|body_orig|text|YES|NULL|
+answers|body|text|NO|~|
+answers|created_at|timestamp|YES|current_timestamp()|
+answers|edited_once|tinyint(1)|YES|0|
+answers|hidden_at|timestamp|YES|NULL|
+answers|historical_date_precision|varchar(16)|YES|NULL|
+answers|historical_source_date|varchar(64)|YES|NULL|
+answers|id|int(11)|NO|~|auto_increment
+answers|imported_author_id|int(11)|YES|NULL|
+answers|imported_author_status|varchar(32)|YES|NULL|
+answers|media_json|longtext|YES|NULL|
+answers|published_at|timestamp|YES|current_timestamp()|
+answers|question_id|int(11)|NO|~|
+answers|removed_at|timestamp|YES|NULL|
+answers|target_comments|smallint(5) unsigned|YES|NULL|
+answers|user_id|int(11)|YES|NULL|
+content_monthly_like_boosts|anchor_at|datetime|YES|NULL|
+content_monthly_like_boosts|content_id|bigint(20) unsigned|NO|~|
+content_monthly_like_boosts|content_type|varchar(16)|NO|~|
+content_monthly_like_boosts|created_at|timestamp|YES|NULL|
+content_monthly_like_boosts|id|bigint(20) unsigned|NO|~|auto_increment
+content_monthly_like_boosts|last_boosted_at|datetime|YES|NULL|
+content_monthly_like_boosts|next_boost_at|datetime|NO|~|
+content_monthly_like_boosts|next_month_number|int(10) unsigned|NO|1|
+content_monthly_like_boosts|total_boosts|int(10) unsigned|NO|0|
+content_monthly_like_boosts|updated_at|timestamp|YES|NULL|
+questions|audience|varchar(16)|NO|'public'|
+questions|authored_by_ai|tinyint(1)|NO|0|
+questions|body|text|NO|~|
+questions|created_at|timestamp|YES|current_timestamp()|
+questions|edited_once|tinyint(1)|YES|0|
+questions|engagement_score|int(11)|NO|0|
+questions|featured_index|int(11)|YES|NULL|
+questions|hidden_at|timestamp|YES|NULL|
+questions|historical_date_precision|varchar(16)|YES|NULL|
+questions|historical_source_date|varchar(64)|YES|NULL|
+questions|hub_priority|smallint(5) unsigned|NO|0|
+questions|id|int(11)|NO|~|auto_increment
+questions|imported_author_id|int(11)|YES|NULL|
+questions|imported_author_status|varchar(32)|YES|NULL|
+questions|lead_rank|int(11)|YES|NULL|
+questions|media_json|longtext|YES|NULL|
+questions|published_at|timestamp|YES|current_timestamp()|
+questions|rank_score|int(10) unsigned|NO|0|
+questions|slug|varchar(200)|YES|NULL|
+questions|target_answers|smallint(5) unsigned|YES|NULL|
+questions|title|varchar(180)|NO|~|
+questions|updated_at|timestamp|YES|NULL|
+questions|user_id|int(11)|YES|NULL|
+questions|verified_at|timestamp|YES|NULL|
+questions|verify_score|decimal(3,1)|YES|NULL|
+realism_authors|active|tinyint(1)|NO|1|
+realism_authors|avatar_ref|varchar(255)|YES|NULL|
+realism_authors|bio_override|text|YES|NULL|
+realism_authors|created_at|timestamp|YES|NULL|
+realism_authors|id|bigint(20) unsigned|NO|~|auto_increment
+realism_authors|joined_at_override|date|YES|NULL|
+realism_authors|last_seeded_at|timestamp|YES|NULL|
+realism_authors|seeded_answer_count|int(10) unsigned|NO|0|
+realism_authors|tier|varchar(8)|NO|'mid'|
+realism_authors|topic_affinity|longtext|YES|NULL|
+realism_authors|updated_at|timestamp|YES|NULL|
+realism_authors|user_id|int(11)|NO|~|
+realism_authors|voice_profile|longtext|YES|NULL|
+scheduled_discussions|created_at|timestamp|YES|NULL|
+scheduled_discussions|created_by_admin_id|bigint(20) unsigned|YES|NULL|
+scheduled_discussions|id|bigint(20) unsigned|NO|~|auto_increment
+scheduled_discussions|last_error|varchar(500)|YES|NULL|
+scheduled_discussions|payload|longtext|NO|~|
+scheduled_discussions|published_at|timestamp|YES|NULL|
+scheduled_discussions|published_question_id|int(11)|YES|NULL|
+scheduled_discussions|scheduled_at|datetime|NO|~|
+scheduled_discussions|status|varchar(20)|NO|'scheduled'|
+scheduled_discussions|updated_at|timestamp|YES|NULL|
+users|answer_count|int(10) unsigned|NO|0|
+users|created_at|timestamp|YES|current_timestamp()|
+users|email_verified_at|timestamp|YES|NULL|
+users|email|varchar(100)|YES|NULL|
+users|id|int(11)|NO|~|auto_increment
+users|merged_into_user_id|int(11)|YES|NULL|
+users|password|varchar(255)|NO|~|
+users|profile_image|varchar(255)|YES|NULL|
+users|question_count|int(10) unsigned|NO|0|
+users|remember_token|varchar(100)|YES|NULL|
+users|signup_source|varchar(24)|NO|'imported'|
+users|username|varchar(50)|NO|~|

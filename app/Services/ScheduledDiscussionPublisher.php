@@ -197,16 +197,33 @@ class ScheduledDiscussionPublisher
         // thread on two different servers.
         $v2 = (int) ($payload['payload_version'] ?? 1) >= 2;
 
+        // P3/P4/P5 read this before any timestamp planning below, so it has to be defined HERE.
+        // It used to be assigned further down, which silently disabled every explicit child
+        // timestamp (the v2 block read null and always fell through to the drawn $times[]).
+        $payloadAnswers = array_values((array) ($payload['answers'] ?? []));
+        // The PRESENCE of the key is what makes the payload authoritative over the band draw —
+        // an explicit empty array means a genuinely "quiet" item, not "roll the dice".
+        $explicitShape = $v2 && array_key_exists('answers', $payload);
+
         // Plan every child BEFORE dating the question, so the item's span (band-driven)
         // decides how far back the question is placed and no child lands in the future.
-        $base = $this->engine->answerCount();
-        $selfAnswer = $base > 0 && $this->engine->opSelfAnswer();
-        $answerCount = $base + ($selfAnswer ? 1 : 0);
-        $selfIndex = $selfAnswer ? $base : -1;
-        $needed = $answerCount - ($selfAnswer ? 1 : 0);
+        if ($explicitShape) {
+            // The payload declares the shape outright, so no band draw may add or drop an
+            // answer/reply — otherwise two servers render different thread sizes.
+            $answerCount = count($payloadAnswers);
+            $selfAnswer = false;
+            $selfIndex = -1;
+            $needed = $answerCount;
+        } else {
+            $base = $this->engine->answerCount();
+            $selfAnswer = $base > 0 && $this->engine->opSelfAnswer();
+            $answerCount = $base + ($selfAnswer ? 1 : 0);
+            $selfIndex = $selfAnswer ? $base : -1;
+            $needed = $answerCount - ($selfAnswer ? 1 : 0);
+        }
 
         $authors = $needed > 0 ? $this->roster->pick($needed, $topicIds, $at) : [];
-        if (count($authors) < $needed) {
+        if (! $explicitShape && count($authors) < $needed) {
             $answerCount = count($authors) + ($selfAnswer ? 1 : 0);
             $selfIndex = ($selfAnswer && $answerCount > 0) ? $answerCount - 1 : -1;
         }
@@ -214,10 +231,14 @@ class ScheduledDiscussionPublisher
         $replyCounts = [];
         $correctable = [];
         for ($i = 0; $i < $answerCount; $i++) {
-            $replyCounts[$i] = $this->engine->repliesForAnswer();
-            $correctable[$i] = $this->engine->isCorrectable();
+            $replyCounts[$i] = $explicitShape && is_array($payloadAnswers[$i]['comments'] ?? null)
+                ? count($payloadAnswers[$i]['comments'])
+                : $this->engine->repliesForAnswer();
+            $correctable[$i] = ! $explicitShape && $this->engine->isCorrectable();
         }
-        $opReplyIndex = ($answerCount > 0 && $this->engine->opReplies()) ? Weighted::int(0, $answerCount - 1) : -1;
+        $opReplyIndex = (! $explicitShape && $answerCount > 0 && $this->engine->opReplies())
+            ? Weighted::int(0, $answerCount - 1)
+            : -1;
 
         $slots = [];
         for ($i = 0; $i < $answerCount; $i++) {
@@ -301,7 +322,6 @@ class ScheduledDiscussionPublisher
             }
         }
 
-        $payloadAnswers = array_values((array) ($payload['answers'] ?? []));
         $answerIds = [];
         $answerId = [];
         $answerAuthor = [];
@@ -320,8 +340,11 @@ class ScheduledDiscussionPublisher
                     $author = $this->roster->authorFor((int) $payloadAnswers[$i]['author_user_id']);
                 }
                 $seed = $payloadAnswers[$i]['body'] ?? null;
+                // An explicit body is honoured verbatim, matching the question body and P5's
+                // replies. applyVoice() draws from random_int, so softening an explicit body
+                // would make the identical payload render differently on every server.
                 $body = is_string($seed) && trim($seed) !== ''
-                    ? $this->voice->soften(trim(strip_tags($seed)), $author['voice'], 'answer')
+                    ? trim(strip_tags($seed))
                     : $this->uniqueBody('answer', $author['voice'], $title, $topicName);
 
                 $created = DB::table('answers')->insertGetId([
