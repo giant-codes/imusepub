@@ -1,0 +1,36 @@
+{
+    "payload_version": 2,
+    "smoke": true,
+    "slug": "smoke-20261125-3355",
+    "topic_ids": [],
+    "question": {
+        "title": "Smoke probe: does a v2 payload reproduce exactly across two servers here",
+        "body": "Determinism probe body text for the smoke fixture. Determinism probe body text for the smoke fixture. Determinism probe body text for the smoke fixture. Determinism probe body text for the smoke fixture. Determinism probe body text for the smoke fixture. Determinism probe body text for the smoke fixture. ",
+        "author_user_id": 3,
+        "created_at": "2026-11-25 02:25:13",
+        "likes": 37
+    },
+    "answers": [
+        {
+            "body": "First smoke answer body, comfortably over the minimum length. First smoke answer body, comfortably over the minimum length. First smoke answer body, comfortably over the minimum length. ",
+            "author_user_id": 4,
+            "created_at": "2026-11-25 02:42:13",
+            "likes": 9,
+            "comments": [
+                {
+                    "body": "Smoke reply body, short and blunt.",
+                    "author_user_id": 10,
+                    "created_at": "2026-11-25 03:06:13",
+                    "likes": 2
+                }
+            ]
+        },
+        {
+            "body": "Second smoke answer body, also over the minimum length here. Second smoke answer body, also over the minimum length here. Second smoke answer body, also over the minimum length here. ",
+            "author_user_id": 6,
+            "created_at": "2026-11-25 02:54:13",
+            "likes": 4,
+            "comments": []
+        }
+    ]
+}

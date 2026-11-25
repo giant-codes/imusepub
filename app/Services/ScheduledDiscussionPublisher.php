@@ -177,7 +177,20 @@ class ScheduledDiscussionPublisher
         $topicIds = array_values(array_unique(array_map('intval', $payload['topic_ids'] ?? [])));
         $topicName = $topicIds === [] ? 'general' : (string) DB::table('topics')->where('id', $topicIds[0])->value('name');
         $title = unique_question_title(trim((string) $question['title']));
-        $slug = $this->uniqueSlug($title);
+
+        // P8 — an explicit payload slug wins and is taken verbatim (normalised). A collision
+        // THROWS rather than suffixing: uniqueSlug()'s "-2" is exactly what makes a cross-side
+        // diff diverge silently, whereas a failed publish is visible and fixable.
+        $explicit = $payload['slug'] ?? null;
+        if (is_string($explicit) && trim($explicit) !== '') {
+            $slug = trim(preg_replace('/-+/', '-', mb_strtolower(preg_replace('/[^a-z0-9]+/i', '-', $explicit))), '-');
+            $slug = mb_substr($slug, 0, 80);
+            if (DB::table('questions')->where('slug', $slug)->exists()) {
+                throw new \RuntimeException("Payload slug '{$slug}' is already taken on this side — free it or change it rather than letting uniqueSlug suffix.");
+            }
+        } else {
+            $slug = $this->uniqueSlug($title);
+        }
 
         // payload_version 2: every explicit value below wins when present; v1 payloads keep the
         // old roster/engine behaviour untouched. This is what makes a payload reproduce the same
