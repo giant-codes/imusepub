@@ -52,7 +52,13 @@ class RealismVerifyCommand extends Command
         }
 
         $base = rtrim((string) ($this->option('base') ?: app_url('')), '/');
-        $httpSample = $archive ? (int) $this->option('sample-http') : count($ids);
+        // --sample-http bounds the HTTP work in BOTH modes. The batch default is every item, which
+        // for a 100-item day is ~600 requests (each item plus each author profile) and can push the
+        // account into its per-user connection ceiling, 500ing and looking like a content failure.
+        $httpSample = (int) $this->option('sample-http');
+        if ($httpSample <= 0) {
+            $httpSample = $archive ? 0 : count($ids);
+        }
         $httpIds = $httpSample > 0 ? array_slice($ids, 0, $httpSample) : ($archive ? [] : $ids);
 
         $violations = [];

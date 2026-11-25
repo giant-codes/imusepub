@@ -22,8 +22,21 @@ if ($ids === []) {
 
 $fail = [];
 
+// Payload map, so F is anchored to the payload the item was published from rather than to raw
+// counts — local lacks live's post-dump rows, so a count comparison across sides would report
+// phantom differences.
+$payloads = [];
+if (\Illuminate\Support\Facades\Schema::hasTable('scheduled_discussions')) {
+    foreach (DB::table('scheduled_discussions')->whereIn('published_question_id', $ids)->get(['published_question_id', 'payload']) as $row) {
+        $p = json_decode((string) $row->payload, true);
+        if (is_array($p)) {
+            $payloads[(int) $row->published_question_id] = $p;
+        }
+    }
+}
+
 foreach ($ids as $qid) {
-    $q = DB::table('questions')->where('id', $qid)->first(['created_at', 'published_at', 'updated_at']);
+    $q = DB::table('questions')->where('id', $qid)->first(['slug', 'created_at', 'published_at', 'updated_at']);
     if ($q === null) {
         $fail[] = "#{$qid} missing";
 
@@ -35,6 +48,19 @@ foreach ($ids as $qid) {
     }
     if ($q->updated_at !== null && strtotime((string) $q->updated_at) < strtotime((string) $q->published_at)) {
         $fail[] = "#{$qid} updated<published";
+    }
+
+    $payload = $payloads[$qid] ?? null;
+    if ($payload !== null) {
+        if (isset($payload['slug']) && (string) $payload['slug'] !== (string) $q->slug) {
+            $fail[] = "#{$qid} slug!=payload";
+        }
+        if (is_array($payload['answers'] ?? null)) {
+            $got = DB::table('answers')->where('question_id', $qid)->count();
+            if ($got !== count($payload['answers'])) {
+                $fail[] = "#{$qid} answer count {$got}!=payload";
+            }
+        }
     }
 
     $aids = DB::table('answers')->where('question_id', $qid)->pluck('id')->all();
@@ -60,7 +86,7 @@ foreach ($ids as $qid) {
 // PHPUNIT_COMPOSER_INSTALL and the env is production, so a guarded command would block and the
 // failure would look identical to a real one. Regenerate sitemaps before this when a publish
 // has just happened. (Local's hook is a no-op until drip content exists.)
-Artisan::call('realism:verify', ['--batch' => implode(',', $ids), '--prod' => true]);
+Artisan::call('realism:verify', ['--batch' => implode(',', $ids), '--prod' => true, '--sample-http' => 12]);
 $gOut = Artisan::output();
 $gPass = str_contains($gOut, 'Verify passed');
 $shape = '';
