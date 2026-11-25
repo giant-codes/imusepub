@@ -58,26 +58,40 @@ class RealismVerifyCommand extends Command
         $violations = [];
         $zeroOrphans = 0;
 
-        // A payload_version 2 item that declared `answers: []` is a legitimate "quiet" item
-        // (question + likes, terminal, never backfilled), so it must not be counted as an
-        // answer-less defect. Only a question with no declared shape is a real orphan.
-        $declaredQuiet = [];
-        if (! $archive && Schema::hasTable('scheduled_discussions')) {
+        // Payload map for the batch. A payload_version 2 item declares its own slug, counts,
+        // authors and timestamps, so all of those become CONTRACT checks against it. Imported
+        // archive rows have no scheduled row, so the map is simply empty there.
+        $payloads = [];
+        if (Schema::hasTable('scheduled_discussions')) {
             foreach (DB::table('scheduled_discussions')->whereIn('published_question_id', $ids)
                 ->get(['published_question_id', 'payload']) as $row) {
                 $p = json_decode((string) $row->payload, true);
-                if (is_array($p) && array_key_exists('answers', $p) && $p['answers'] === []) {
-                    $declaredQuiet[(int) $row->published_question_id] = true;
+                if (is_array($p)) {
+                    $payloads[(int) $row->published_question_id] = $p;
                 }
             }
         }
 
+        // A payload_version 2 item that declared `answers: []` is a legitimate "quiet" item
+        // (question + likes, terminal, never backfilled), so it must not count as an orphan.
+        $declaredQuiet = [];
+        foreach ($payloads as $pid => $p) {
+            if (array_key_exists('answers', $p) && $p['answers'] === []) {
+                $declaredQuiet[$pid] = true;
+            }
+        }
+
         foreach ($ids as $qid) {
-            $q = DB::table('questions')->where('id', $qid)->first(['id', 'slug', 'user_id', 'published_at', 'updated_at']);
+            $q = DB::table('questions')->where('id', $qid)->first(['id', 'slug', 'user_id', 'created_at', 'published_at', 'updated_at']);
             if (! $q) {
                 $violations[] = "#{$qid} missing row";
 
                 continue;
+            }
+
+            // CONTRACT: an item's publish moment is its identity — the two must agree.
+            if ((string) $q->created_at !== (string) $q->published_at) {
+                $violations[] = "#{$qid} published_at != created_at";
             }
 
             if ($q->updated_at !== null && $q->published_at !== null && strtotime((string) $q->updated_at) < strtotime((string) $q->published_at)) {
@@ -110,6 +124,68 @@ class RealismVerifyCommand extends Command
                 $violations[] = "#{$qid} duplicate child timestamp";
             }
 
+            // CONTRACT: the item must match the payload it was published from, exactly.
+            $payload = $payloads[$qid] ?? null;
+            if ($payload !== null) {
+                if (isset($payload['slug']) && (string) $payload['slug'] !== (string) $q->slug) {
+                    $violations[] = "#{$qid} slug != payload slug";
+                }
+                $wq = is_array($payload['question'] ?? null) ? $payload['question'] : [];
+                if (isset($wq['author_user_id']) && (int) $q->user_id !== (int) $wq['author_user_id']) {
+                    $violations[] = "#{$qid} question author != payload";
+                }
+                if (isset($wq['created_at']) && (string) $q->published_at !== (string) $wq['created_at']) {
+                    $violations[] = "#{$qid} published_at != payload created_at";
+                }
+                if (array_key_exists('likes', $wq) && DB::table('question_likes')->where('question_id', $qid)->count() !== (int) $wq['likes']) {
+                    $violations[] = "#{$qid} question likes != payload";
+                }
+
+                $wantA = is_array($payload['answers'] ?? null) ? $payload['answers'] : null;
+                if ($wantA !== null) {
+                    $gotA = DB::table('answers')->where('question_id', $qid)->orderBy('id')->get(['id', 'user_id', 'created_at']);
+                    if ($gotA->count() !== count($wantA)) {
+                        $violations[] = "#{$qid} answer count {$gotA->count()} != payload ".count($wantA);
+                    }
+                    foreach ($gotA as $i => $a) {
+                        $w = $wantA[$i] ?? null;
+                        if ($w === null) {
+                            continue;
+                        }
+                        if ((int) $a->user_id !== (int) ($w['author_user_id'] ?? 0)) {
+                            $violations[] = "#{$qid} answer {$i} author != payload";
+                        }
+                        if (isset($w['created_at']) && (string) $a->created_at !== (string) $w['created_at']) {
+                            $violations[] = "#{$qid} answer {$i} created_at != payload";
+                        }
+                        if (array_key_exists('likes', $w) && DB::table('answer_likes')->where('answer_id', $a->id)->count() !== (int) $w['likes']) {
+                            $violations[] = "#{$qid} answer {$i} likes != payload";
+                        }
+
+                        $gotC = DB::table('answer_comments')->where('answer_id', $a->id)->orderBy('id')->get(['id', 'user_id', 'created_at']);
+                        $wantC = is_array($w['comments'] ?? null) ? $w['comments'] : [];
+                        if ($gotC->count() !== count($wantC)) {
+                            $violations[] = "#{$qid} answer {$i} reply count != payload";
+                        }
+                        foreach ($gotC as $k => $c) {
+                            $wc = $wantC[$k] ?? null;
+                            if ($wc === null) {
+                                continue;
+                            }
+                            if ((int) $c->user_id !== (int) ($wc['author_user_id'] ?? 0)) {
+                                $violations[] = "#{$qid} reply {$i}.{$k} author != payload";
+                            }
+                            if (isset($wc['created_at']) && (string) $c->created_at !== (string) $wc['created_at']) {
+                                $violations[] = "#{$qid} reply {$i}.{$k} created_at != payload";
+                            }
+                            if (array_key_exists('likes', $wc) && DB::table('comment_likes')->where('comment_id', $c->id)->count() !== (int) $wc['likes']) {
+                                $violations[] = "#{$qid} reply {$i}.{$k} likes != payload";
+                            }
+                        }
+                    }
+                }
+            }
+
             // authors joined before the item (override wins over users.created_at)
             $authors = DB::table('answers')->where('question_id', $qid)->pluck('user_id')->push($q->user_id)->filter()->unique();
             foreach ($authors as $uid) {
@@ -120,19 +196,34 @@ class RealismVerifyCommand extends Command
             }
         }
 
-        // at least 3 single-answer items per 20 (i.e. ~15% of the batch)
+        // ── CORPUS rules. These describe the shape of a corpus, not one item, so they only FAIL
+        // on --archive. On a --batch day they are reported as shape= and never fail: a 100-item
+        // day drawn from one cluster could otherwise never satisfy a corpus expectation.
         $singleRequired = (int) floor(count($ids) * 3 / 20);
         $singles = 0;
         foreach ($ids as $qid) {
-            if (DB::table('answers')->where('question_id', $qid)->whereNull('hidden_at')->whereNull('removed_at')->whereNotNull('published_at')->count() === 1) {
+            $count = DB::table('answers')->where('question_id', $qid)->whereNull('hidden_at')->whereNull('removed_at')->whereNotNull('published_at')->count();
+            if ($count === 1) {
                 $singles++;
             }
         }
-        if ($singleRequired > 0 && $singles < $singleRequired) {
-            $violations[] = "only {$singles} single-answer items (need {$singleRequired} for ".count($ids).' items)';
-        }
-        if ($zeroOrphans > 0) {
-            $violations[] = "{$zeroOrphans} answer-less item(s) — every question must have >=1 answer";
+
+        $shape = sprintf(
+            'shape=%s zero-answer %d, single-answer %d/%d',
+            $archive ? 'corpus' : 'informational',
+            $zeroOrphans,
+            $singles,
+            count($ids)
+        );
+        $this->line($shape);
+
+        if ($archive) {
+            if ($singleRequired > 0 && $singles < $singleRequired) {
+                $violations[] = "only {$singles} single-answer items (need {$singleRequired} for ".count($ids).' items)';
+            }
+            if ($zeroOrphans > 0) {
+                $violations[] = "{$zeroOrphans} answer-less item(s) — every question must have >=1 answer";
+            }
         }
 
         if (! $archive || $httpIds !== []) {

@@ -1,0 +1,4 @@
+shape=corpus zero-answer 0, single-answer 3979/17882
+archive: 17882 items, zero-answer 0, single-answer 22.3%, collisions 0, negative gaps 0, updated<published 0, dup answers 0, dup comments 0, link ratio 0.012
+Verify passed for 17882 item(s) (archive) — zero orphans: 0.
+DONE  

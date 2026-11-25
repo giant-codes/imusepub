@@ -56,10 +56,18 @@ foreach ($ids as $qid) {
     }
 }
 
-// G: the batch verifier. Regenerate sitemaps before this when a publish has just happened.
-Artisan::call('realism:verify', ['--batch' => implode(',', $ids)]);
-$gPass = str_contains(Artisan::output(), 'Verify passed');
+// G: the batch verifier, contract rules only. --prod is mandatory here: under cron there is no
+// PHPUNIT_COMPOSER_INSTALL and the env is production, so a guarded command would block and the
+// failure would look identical to a real one. Regenerate sitemaps before this when a publish
+// has just happened. (Local's hook is a no-op until drip content exists.)
+Artisan::call('realism:verify', ['--batch' => implode(',', $ids), '--prod' => true]);
+$gOut = Artisan::output();
+$gPass = str_contains($gOut, 'Verify passed');
+$shape = '';
+if (preg_match('/shape=\S+[^\r\n]*/', $gOut, $m)) {
+    $shape = trim($m[0]);
+}
 
 $verdict = ($fail === [] && $gPass) ? 'PASS' : 'FAIL';
 echo 'FG '.$date.' items='.count($ids).' F='.($fail === [] ? 'pass' : 'fail:'.implode('; ', array_slice($fail, 0, 5)))
-    .' G='.($gPass ? 'pass' : 'fail').' verdict='.$verdict.PHP_EOL;
+    .' G='.($gPass ? 'pass' : 'fail').($shape !== '' ? ' '.$shape : '').' verdict='.$verdict.PHP_EOL;

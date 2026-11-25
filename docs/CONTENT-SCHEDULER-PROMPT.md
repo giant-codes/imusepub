@@ -269,6 +269,30 @@ Confirmed key list (payload_version 2). Anything absent falls back to the realis
   `published_at`; note the imported archive predates today, so an archive baseline runs without it.
 
 
+
+### J4. Rule classes, and the daily hook
+
+`realism:verify` has two rule classes:
+
+- **CONTRACT** (per item; run on `--batch` *and* `--archive`): published_at == created_at,
+  no answer before published_at, no duplicate child timestamps, like parity, author joined
+  before the item, and — when a payload exists — slug, counts, authors, timestamps and likes
+  must match the payload exactly.
+- **CORPUS** (shape of a corpus; `--archive` only): single-answer presence, zero-answer,
+  duplicate bodies, same-second collisions, negative gaps, staleness.
+
+On `--batch` the corpus rules print as `shape=informational …` and never fail. A 100-item day
+drawn from one cluster satisfies the contract but cannot satisfy a corpus expectation, so this
+is what keeps the nightly hook honest.
+
+Two operational notes:
+- **`bin/ship.sh` replaces raw `scp -r`** (`sh bin/ship.sh`) — it copies, normalises live to LF,
+  verifies the LF manifest and exits non-zero on any mismatch. Raw `scp` is forbidden.
+- **Local's minute-07 hook is a no-op until drip content exists** (its days are empty), so an
+  empty `~/logs/fg.log` on local is expected; only live's hook is meaningful pre-R6.
+- `bin/day-fg.php` passes `--prod` to verify explicitly: under cron there is no
+  `PHPUNIT_COMPOSER_INSTALL`, so the guard would otherwise block and look like a real failure.
+
 Rules the gate now enforces — each one closed a real bug, so treat them as invariants:
 
 1. **`answers` must ALWAYS be present, `[]` for a quiet item.** The *presence* of the key

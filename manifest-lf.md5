@@ -27,7 +27,7 @@ f4e1e37692d7231d73f8e03f1133b490  app/Console/Commands/RealismArchiveJoinsComman
 ab5f78f604eca4ee4b784c4484b01b3c  app/Console/Commands/RealismReportCommand.php
 41e9ce034db5521440ad90a3b0cb0ab0  app/Console/Commands/RealismRosterCommand.php
 64dd028deca7ac95e454afd7229926b6  app/Console/Commands/RealismSitemapCommand.php
-7e466126f785d790ec683daa38e39798  app/Console/Commands/RealismVerifyCommand.php
+c04265219e59d76754c2f8ea68a1db0f  app/Console/Commands/RealismVerifyCommand.php
 5bc0cee14099f0758abc9fa7abdd47a2  app/Console/Commands/RealismWatchCommand.php
 a363e2888edf1f8ec3f7ae1920e69ebe  app/Console/Commands/RecoverDiscussions.php
 a55798a3493bdad003097d494f6f7cce  app/Console/Commands/RefreshCommunityActivity.php
@@ -140,6 +140,8 @@ c3b392592c4990d3691faebc7c3f72d8  app/Services/TelegramService.php
 5906242cea54495126c0aeaf92920f00  app/Support/RankScore.php
 b6db0d06c9025bfd380158b38f37e29e  app/Support/ReaderPulse.php
 508d1316f8c2610801af991f8a5753b5  app/Support/Realism/DiurnalClock.php
+9999f4bc4339d774c536140445c3b74b  app/Support/Realism/DuplicateBodies.php
+222439cd8af687153a091d696208ce52  app/Support/Realism/EnvGuard.php
 ebc3883b17065ae321360fa0ef744beb  app/Support/Realism/Weighted.php
 66a4e2ee9446807908005aad297fe91d  app/Support/SitemapLock.php
 142ce680fda41853b7af881187988c48  app/Support/TopicIcons.php
@@ -151,6 +153,7 @@ fc7242dc146011d9aba984775585076d  bin/canary-insert.php
 a7f2aadabc4a7a5944fdde5156a29f64  bin/canary-preflight.php
 88cadc0242e7da81cbc9eaee6bc5b575  bin/canary-purge.php
 3fa0fcf935e2f09bb69a6135b835719d  bin/canary-reconcile.php
+7a0e8af0532e8d16f3323acf99c90be9  bin/day-fg.php
 467f2f3b4148acb193e4962c40f332bb  bin/purge-probes.php
 8971984f0f61ec2ad850f7d2e8aae26e  bin/smoke-assert.php
 ef457ca4055566cc6842cf9b3af9dfe7  bin/smoke-generate.php
