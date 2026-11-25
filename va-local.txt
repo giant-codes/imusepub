@@ -1,0 +1,3 @@
+archive: 17882 items, zero-answer 0, single-answer 22.3%, collisions 0, negative gaps 0, updated<published 0, dup answers 0, dup comments 15, link ratio 0.013
+archive: 15 duplicated comment body string(s) (visible scope)
+Verify failed: 1 violation(s).

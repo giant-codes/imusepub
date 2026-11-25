@@ -1,0 +1,6 @@
+archive: 17882 items, zero-answer 0, single-answer 22.3%, collisions 31, negative gaps 0, updated<published 0, dup answers 19, dup comments 9, link ratio 0.012
+archive: 31 same-second child group(s)
+archive: 19 duplicated answer body string(s) (visible scope)
+archive: 9 duplicated comment body string(s) (visible scope)
+archive: 5/50 sampled users directory counts are stale (>10% drift) — run directory:recompute
+Verify failed: 4 violation(s).
