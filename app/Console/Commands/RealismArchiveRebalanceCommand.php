@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands;
 
+use App\Support\Realism\EnvGuard;
+
 use App\Services\Realism\ArchiveRetrofit;
 use App\Support\LikeCount;
 use Illuminate\Console\Command;
@@ -23,11 +25,9 @@ class RealismArchiveRebalanceCommand extends Command
         $apply = (bool) $this->option('apply');
         $chunk = max(20, (int) $this->option('chunk'));
 
-        if (app()->environment('production') && ! $this->option('prod') && ! $this->option('force')) {
-            $this->error('Environment is production. Re-run with --prod (or --force).');
-
-            return self::FAILURE;
-        }
+        if (EnvGuard::blocked($this)) {
+                return EnvGuard::refuse($this);
+            }
         $limit = max(0, (int) $this->option('limit'));
         $run = (string) $this->option('run');
         $targets = (array) config('realism.archive.bucket_targets');

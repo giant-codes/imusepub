@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands;
 
+use App\Support\Realism\EnvGuard;
+
 use App\Services\Realism\RealismState;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -20,11 +22,9 @@ class EngagementScoreRecomputeCommand extends Command
 
     public function handle(RealismState $state): int
     {
-        if (app()->environment('production') && ! $this->option('prod') && ! $this->option('force')) {
-            $this->error('Environment is production. Re-run with --prod (or --force).');
-
-            return self::FAILURE;
-        }
+        if (EnvGuard::blocked($this)) {
+                return EnvGuard::refuse($this);
+            }
 
         $chunk = max(50, (int) $this->option('chunk'));
 

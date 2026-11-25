@@ -3,7 +3,9 @@
 namespace App\Console\Commands;
 
 use App\Support\LikeCount;
+use App\Support\Realism\DuplicateBodies;
 use Illuminate\Console\Command;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Http;
@@ -15,7 +17,7 @@ use Illuminate\Support\Facades\Http;
  */
 class RealismVerifyCommand extends Command
 {
-    protected $signature = 'realism:verify {--batch= : Comma-separated published question ids} {--archive : Verify the whole imported archive} {--base= : Base URL override} {--sample-http=0 : For --archive, run HTTP checks on this many random items}';
+    protected $signature = 'realism:verify {--batch= : Comma-separated published question ids} {--archive : Verify the whole imported archive} {--base= : Base URL override} {--sample-http=0 : For --archive, run HTTP checks on this many random items} {--since= : Only questions published on/after this date (Y-m-d)} {--prod : Accepted for convention — verify is read-only} {--force : Alias for --prod}';
 
     protected $description = 'Verify invariants on a published batch or the archive';
 
@@ -30,6 +32,23 @@ class RealismVerifyCommand extends Command
             $this->error('Pass --batch=<id,id,...> or --archive.');
 
             return self::FAILURE;
+        }
+
+        // --since scopes the archive to recently published questions, so a first run over 11k
+        // items can be done a day at a time without a multi-hour pass.
+        $since = trim((string) $this->option('since'));
+        if ($since !== '') {
+            $cut = Carbon::parse($since)->startOfDay()->format('Y-m-d H:i:s');
+            $before = count($ids);
+            $ids = DB::table('questions')->whereIn('id', $ids)->where('published_at', '>=', $cut)
+                ->pluck('id')->map(fn ($i) => (int) $i)->all();
+            $this->line("since {$cut}: {$before} → ".count($ids).' item(s)');
+        }
+
+        if ($ids === []) {
+            $this->line('Verify passed: nothing published since '.$since.'.');
+
+            return self::SUCCESS;
         }
 
         $base = rtrim((string) ($this->option('base') ?: app_url('')), '/');
@@ -240,17 +259,14 @@ class RealismVerifyCommand extends Command
         // Duplicate bodies are judged on the VISIBLE scope: hidden rows keep whatever the
         // import gave them and are cleaned by `realism:archive:dedupe --scope=all`, which is
         // a multi-hour pass. The label says so, so a green verify is honest rather than
-        // silently narrowed.
-        $dupAnswers = (int) (DB::selectOne(
-            'SELECT COUNT(*) AS c FROM (SELECT LOWER(TRIM(body)) b FROM answers WHERE removed_at IS NULL AND hidden_at IS NULL AND body IS NOT NULL AND CHAR_LENGTH(TRIM(body)) > 40 GROUP BY b HAVING COUNT(*) > 1) x'
-        )->c ?? 0);
+        // silently narrowed. The predicate itself is shared with dedupe (DuplicateBodies) so
+        // the two can never disagree on what a duplicate is.
+        $dupAnswers = DuplicateBodies::countGroups('answers', true);
         if ($dupAnswers > 0) {
             $violations[] = "archive: {$dupAnswers} duplicated answer body string(s) (visible scope)";
         }
 
-        $dupComments = (int) (DB::selectOne(
-            'SELECT COUNT(*) AS c FROM (SELECT LOWER(TRIM(body)) b FROM answer_comments WHERE removed_at IS NULL AND hidden_at IS NULL AND body IS NOT NULL AND CHAR_LENGTH(TRIM(body)) > 40 GROUP BY b HAVING COUNT(*) > 1) x'
-        )->c ?? 0);
+        $dupComments = DuplicateBodies::countGroups('answer_comments', true);
         if ($dupComments > 0) {
             $violations[] = "archive: {$dupComments} duplicated comment body string(s) (visible scope)";
         }

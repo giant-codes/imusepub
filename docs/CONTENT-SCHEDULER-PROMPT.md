@@ -256,6 +256,18 @@ Confirmed key list (payload_version 2). Anything absent falls back to the realis
 `question.{title,body,topic_ids,author_user_id,created_at,likes}`,
 `answers[].{body,author_user_id,created_at,likes}`,
 `answers[].comments[].{body,author_user_id,created_at,likes}`, plus top-level `slug`.
+### J3. Two conventions worth stating once
+
+- **LF normalisation is part of shipping.** The working tree is CRLF; live must be LF. Any
+  `scp`/`scp -r` of local files re-introduces CRLF, so run
+  `find app config database resources routes bin -name '*.php' -print0 | xargs -0 sed -i 's/\r$//'`
+  on live *after* every ship, then `md5sum -c manifest-lf.md5` → 0 FAILED / 0 missing.
+- **Guards:** every realism command accepts `--prod` and `--force` (uniform call sites) and all
+  of them go through `App\Support\Realism\EnvGuard`, which never blocks under the test runner
+  (a cached config reports `production` inside tests). Read-only commands are unblocked.
+  `realism:verify` is the only command that takes `--since` — it scopes `--batch`/`--archive` by
+  `published_at`; note the imported archive predates today, so an archive baseline runs without it.
+
 
 Rules the gate now enforces — each one closed a real bug, so treat them as invariants:
 

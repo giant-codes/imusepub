@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands;
 
+use App\Support\Realism\EnvGuard;
+
 use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -29,11 +31,9 @@ class RealismArchiveLikesCommand extends Command
 
     public function handle(): int
     {
-        if (app()->environment('production') && ! $this->option('prod') && ! $this->option('force')) {
-            $this->error('Environment is production. Re-run with --prod (or --force).');
-
-            return self::FAILURE;
-        }
+        if (EnvGuard::blocked($this)) {
+                return EnvGuard::refuse($this);
+            }
 
         $apply = (bool) $this->option('apply');
         $chunk = max(20, (int) $this->option('chunk'));

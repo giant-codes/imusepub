@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands;
 
+use App\Support\Realism\EnvGuard;
+
 use App\Services\Realism\RealismState;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -64,11 +66,9 @@ class RealismArchiveLongformCommand extends Command
 
     public function handle(RealismState $state): int
     {
-        if (app()->environment('production') && ! $this->option('prod') && ! $this->option('force')) {
-            $this->error('Environment is production. Re-run with --prod (or --force).');
-
-            return self::FAILURE;
-        }
+        if (EnvGuard::blocked($this)) {
+                return EnvGuard::refuse($this);
+            }
 
         $apply = (bool) $this->option('apply');
         $limit = max(0, (int) $this->option('limit'));

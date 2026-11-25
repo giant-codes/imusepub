@@ -8,3 +8,12 @@ cd /home/u709919885/domains/imusepub.com/current || exit 1
 printf "TICK %s\n" "$(date -u +%FT%TZ)" >> $HOME/logs/schedule.log
 flock -n /tmp/imusepub-publish.lock /opt/alt/php83/usr/bin/php artisan discussions:publish-scheduled >> $HOME/logs/publish-scheduled.log 2>&1
 /usr/bin/php artisan schedule:run >> $HOME/logs/schedule.log 2>&1
+
+# Daily post-publish F/G at minute 07, so a divergence is found the day it happens rather than
+# on day 90. Sitemaps first (a publish may have added URLs), then the day-scoped verdict line.
+# FORCE_FG=1 (and FORCE_FG_DATE=YYYY-MM-DD) make it hand-testable without waiting for the minute.
+if [ "$(date +%M)" = "07" ] || [ -n "$FORCE_FG" ]; then
+  DAY="${FORCE_FG_DATE:-$(date -d yesterday +%Y-%m-%d)}"
+  /usr/bin/php artisan sitemap:generate >> $HOME/logs/fg.log 2>&1
+  /opt/alt/php83/usr/bin/php artisan tinker bin/day-fg.php "$DAY" >> $HOME/logs/fg.log 2>&1
+fi

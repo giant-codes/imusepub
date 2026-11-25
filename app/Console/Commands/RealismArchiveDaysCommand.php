@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands;
 
+use App\Support\Realism\EnvGuard;
+
 use App\Support\RankScore;
 use App\Support\Realism\DiurnalClock;
 use Carbon\Carbon;
@@ -23,11 +25,9 @@ class RealismArchiveDaysCommand extends Command
 
     public function handle(): int
     {
-        if (app()->environment('production') && ! $this->option('prod') && ! $this->option('force')) {
-            $this->error('Environment is production. Re-run with --prod (or --force).');
-
-            return self::FAILURE;
-        }
+        if (EnvGuard::blocked($this)) {
+                return EnvGuard::refuse($this);
+            }
 
         $apply = (bool) $this->option('apply');
         $cap = max(1, (int) $this->option('cap'));

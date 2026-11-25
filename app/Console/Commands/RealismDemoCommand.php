@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Services\Realism\RealismLint;
 use App\Services\Realism\RealismState;
 use App\Support\Realism\Weighted;
+use App\Support\Realism\EnvGuard;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
@@ -29,10 +30,8 @@ class RealismDemoCommand extends Command
 
     public function handle(RealismState $state): int
     {
-        if (app()->environment('production') && ! $this->option('prod') && ! $this->option('force')) {
-            $this->error('Environment is production. Re-run with --prod (or --force) to proceed.');
-
-            return self::FAILURE;
+        if (EnvGuard::blocked($this)) {
+            return EnvGuard::refuse($this);
         }
 
         if ($this->option('purge')) {

@@ -2,6 +2,9 @@
 
 namespace App\Console\Commands;
 
+use App\Support\Realism\EnvGuard;
+
+use App\Support\Realism\DuplicateBodies;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
@@ -28,11 +31,9 @@ class RealismArchiveDedupeCommand extends Command
 
     public function handle(): int
     {
-        if (app()->environment('production') && ! $this->option('prod') && ! $this->option('force')) {
-            $this->error('Environment is production. Re-run with --prod (or --force).');
-
-            return self::FAILURE;
-        }
+        if (EnvGuard::blocked($this)) {
+                return EnvGuard::refuse($this);
+            }
 
         $apply = (bool) $this->option('apply');
         $chunk = max(50, (int) $this->option('chunk'));
@@ -40,21 +41,16 @@ class RealismArchiveDedupeCommand extends Command
         $resume = (bool) $this->option('resume');
         $tables = array_map('trim', explode(',', (string) $this->option('tables')));
         $all = (string) $this->option('scope') === 'all';
-        $scopeSql = $all ? '' : ' removed_at IS NULL AND hidden_at IS NULL AND ';
+        // Visibility is expressed through DuplicateBodies::scope() so verify and dedupe agree.
 
         foreach ($tables as $which) {
             $table = $which === 'answers' ? 'answers' : 'answer_comments';
             $cursor = $resume ? (int) DB::table('realism_state')->where('state_key', 'dedupe_cursor_'.$table)->value('state_value') : 0;
-            $sql = 'SELECT body_hash h, COUNT(*) c FROM '.$table
-                .' WHERE '.$scopeSql.'body_hash IS NOT NULL AND LENGTH(TRIM(body)) > 40';
-            $bind = [];
-            if ($cursor > 0) {
-                // state_value is numeric, so the cursor is the first 7 hex chars as an int.
-                $sql .= ' AND CONV(SUBSTRING(body_hash, 1, 7), 16, 10) >= ?';
-                $bind[] = $cursor;
-            }
-            $sql .= ' GROUP BY body_hash HAVING c > 1 ORDER BY h';
-            $groups = DB::select($sql, $bind);
+            // Shared predicate — the identical call realism:verify makes, so the two commands
+            // can never disagree about what a duplicate group is. Grouping is on
+            // MD5(LOWER(TRIM(body))) rather than the stored body_hash, so a stale or NULL hash
+            // can no longer hide a group from the repair.
+            $groups = DuplicateBodies::groups($table, ! $all, $cursor);
             $rows = array_sum(array_map(fn ($g) => (int) $g->c - 1, $groups));
             $this->line(sprintf('%s duplicate groups=%d rows_to_change=%d (tier 2=%d, tier3+=%d)',
                 $table, count($groups), $rows,
@@ -72,7 +68,7 @@ class RealismArchiveDedupeCommand extends Command
             $pendingIds = [];
             $lastHash = $cursor;
             foreach ($groups as $g) {
-                $ids = DB::table($table)->where('body_hash', $g->h)
+                $ids = DB::table($table)->whereRaw(DuplicateBodies::key().' = ?', [$g->k])
                     ->when(! $all, fn ($q) => $q->whereNull('removed_at')->whereNull('hidden_at'))
                     ->orderBy('id')->pluck('id')->all();
                 array_shift($ids);                                  // keep the first verbatim
@@ -92,7 +88,7 @@ class RealismArchiveDedupeCommand extends Command
                     $pendingIds[] = $id;
                 }
                 $done++;
-                $lastHash = $g->h;
+                $lastHash = $g->k;
                 if ($sinceLog >= $chunk) {
                     $this->rehashIds($table, $pendingIds);
                     $pendingIds = [];
@@ -100,7 +96,7 @@ class RealismArchiveDedupeCommand extends Command
                         ['state_key' => 'dedupe_cursor_'.$table],
                         ['state_value' => hexdec(substr($lastHash, 0, 7)), 'updated_at' => now()]
                     );
-                    $this->line(sprintf('  …%s rows changed=%d remaining_duplicate_rows=%d', $table, $changed, $this->remaining($table, $scopeSql, $lastHash)));
+                    $this->line(sprintf('  …%s rows changed=%d remaining_duplicate_rows=%d', $table, $changed, $this->remaining($table, ! $all, (string) $lastHash)));
                     $sinceLog = 0;
                 }
                 if ($limit > 0 && $changed >= $limit) {
@@ -113,7 +109,7 @@ class RealismArchiveDedupeCommand extends Command
             );
             // Canonical rehash, scoped to the ids just written (not a full-table scan).
             $this->rehashIds($table, $pendingIds);
-            $this->line($table.' changed='.$changed.' remaining_duplicate_rows='.$this->remaining($table, $scopeSql, ''));
+            $this->line($table.' changed='.$changed.' remaining_duplicate_rows='.$this->remaining($table, ! $all, ''));
         }
 
         return self::SUCCESS;
@@ -132,19 +128,12 @@ class RealismArchiveDedupeCommand extends Command
         }
     }
 
-    /** Duplicate rows still present for the table (optionally after a hash cursor). */
-    private function remaining(string $table, string $scopeSql, string $after): int
+    /** Duplicate groups still present for the table (optionally from an inclusive hash cursor). */
+    private function remaining(string $table, bool $visible, string $after): int
     {
-        $sql = 'SELECT COUNT(*) c FROM (SELECT body_hash h FROM '.$table
-            .' WHERE '.$scopeSql.'body_hash IS NOT NULL AND LENGTH(TRIM(body)) > 40';
-        $bind = [];
-        if ($after !== '') {
-            $sql .= ' AND body_hash > ?';
-            $bind[] = $after;
-        }
-        $sql .= ' GROUP BY body_hash HAVING COUNT(*) > 1) x';
+        $cursor = ($after === '' || $after === '0') ? 0 : (int) hexdec(substr($after, 0, 7));
 
-        return (int) (DB::selectOne($sql, $bind)->c ?? 0);
+        return DuplicateBodies::countGroups($table, $visible, $cursor);
     }
 
     /** @param array<string,bool> $used */

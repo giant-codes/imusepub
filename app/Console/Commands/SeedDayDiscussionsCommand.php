@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands;
 
+use App\Support\Realism\EnvGuard;
+
 use App\Support\RankScore;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
@@ -71,11 +73,9 @@ class SeedDayDiscussionsCommand extends Command
 
     public function handle(): int
     {
-        if (app()->environment('production') && ! $this->option('prod') && ! $this->option('force')) {
-            $this->error('Environment is production. Re-run with --prod (or --force).');
-
-            return self::FAILURE;
-        }
+        if (EnvGuard::blocked($this)) {
+                return EnvGuard::refuse($this);
+            }
 
         $pool = DB::table('users')
             ->whereNotNull('email_verified_at')->whereNull('merged_into_user_id')

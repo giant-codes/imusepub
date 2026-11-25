@@ -6,6 +6,7 @@ use App\Services\Realism\ArchiveRetrofit;
 use App\Services\Realism\RealismState;
 use App\Support\LikeCount;
 use App\Support\RankScore;
+use App\Support\Realism\EnvGuard;
 use Illuminate\Console\Command;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -36,11 +37,10 @@ class RealismArchiveCommand extends Command
         $apply = (bool) $this->option('apply');
         $chunk = max(1, (int) $this->option('chunk'));
 
-        if (app()->environment('production') && ! $this->option('prod') && ! $this->option('force')) {
-            $this->error('Environment is production. Re-run with --prod (or --force).');
+        if (EnvGuard::blocked($this)) {
             $this->line('Dry-run is still safe: pass --dry-run (default) with --prod to inspect first.');
 
-            return self::FAILURE;
+            return EnvGuard::refuse($this);
         }
         $limit = max(0, (int) $this->option('limit'));
         $run = (string) ($this->option('run') ?: now()->format('YmdHis'));
