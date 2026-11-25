@@ -24,7 +24,7 @@ Schedule::command('activity:refresh')->everyFiveMinutes()->withoutOverlapping();
 Schedule::command('messages:remind --minutes=60')->everyTenMinutes()->withoutOverlapping();
 
 // Publish complete question/answer/reply bundles at their scheduled Kampala time.
-Schedule::command('discussions:publish-scheduled')->everyMinute()->withoutOverlapping(5);
+Schedule::command('discussions:publish-scheduled')->everyMinute()->withoutOverlapping(5)->appendOutputTo(storage_path('logs/publish-scheduled.log'));
 Schedule::command('discussions:boost-likes')->everyMinute()->withoutOverlapping(5);
 Schedule::command('discussions:backfill-monthly-like-boosts --recent')->everyFiveMinutes()->withoutOverlapping(10);
 
