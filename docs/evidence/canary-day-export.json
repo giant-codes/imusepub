@@ -1,0 +1,2315 @@
+{
+    "exported_at": "2026-11-25 19:39:08",
+    "db": "u709919885_imusepub",
+    "items": [
+        {
+            "index": 0,
+            "scheduled_at": "2026-11-25 06:00:00",
+            "payload": {
+                "payload_version": 2,
+                "slug": "what-actually-breaks-first-when-standards-support-gets-load-put-on-it",
+                "topic_ids": [
+                    24502
+                ],
+                "question": {
+                    "title": "What actually breaks first when Standards support gets load put on it",
+                    "body": "Been running into this with standards support and every write-up stops at the obvious part. Happy to be corrected if the usual answer is right and it is only me. Anyone dealt with this properly?",
+                    "author_user_id": 17056,
+                    "created_at": "2026-11-25 05:15:00",
+                    "likes": 21
+                },
+                "answers": [
+                    {
+                        "author_user_id": 1458,
+                        "body": "Worth separating the setup from the behaviour here, because they fail differently. Cheaper to test than to argue about.",
+                        "created_at": "2026-11-25 06:04:00",
+                        "likes": 0,
+                        "comments": [
+                            {
+                                "author_user_id": 16543,
+                                "body": "Not sure that holds under load.",
+                                "created_at": "2026-11-25 06:22:00",
+                                "likes": 1
+                            }
+                        ]
+                    }
+                ]
+            },
+            "question": {
+                "id": 65378,
+                "slug": "what-actually-breaks-first-when-standards-support-gets-load-put-on-it",
+                "title": "What actually breaks first when Standards support gets load put on it",
+                "user_id": 17056,
+                "created_at": "2026-11-25 05:15:00",
+                "updated_at": "2026-11-25 05:15:00",
+                "published_at": "2026-11-25 05:15:00",
+                "likes": 21
+            },
+            "answers": [
+                {
+                    "id": 420837,
+                    "user_id": 1458,
+                    "body": "Worth separating the setup from the behaviour here, because they fail differently. Cheaper to test than to argue about.",
+                    "created_at": "2026-11-25 06:04:00",
+                    "likes": 0,
+                    "comments": [
+                        {
+                            "id": 7511004,
+                            "user_id": 16543,
+                            "body": "Not sure that holds under load.",
+                            "created_at": "2026-11-25 06:22:00",
+                            "likes": 1
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "index": 1,
+            "scheduled_at": "2026-11-25 06:32:13",
+            "payload": {
+                "payload_version": 2,
+                "slug": "what-actually-breaks-first-when-context-gets-load-put-on-it",
+                "topic_ids": [
+                    9795
+                ],
+                "question": {
+                    "title": "What actually breaks first when Context gets load put on it",
+                    "body": "Been running into this with context and every write-up stops at the obvious part. Most of the advice assumes everything is clean, and it never is. How do you handle it?",
+                    "author_user_id": 15634,
+                    "created_at": "2026-11-25 05:47:13",
+                    "likes": 8
+                },
+                "answers": [
+                    {
+                        "author_user_id": 17686,
+                        "body": "Worth separating the setup from the behaviour here, because they fail differently. That is the pattern I would analyse before committing anything.",
+                        "created_at": "2026-11-25 06:20:13",
+                        "likes": 0,
+                        "comments": [
+                            {
+                                "author_user_id": 16429,
+                                "body": "Depends how you measure it.",
+                                "created_at": "2026-11-25 06:26:13",
+                                "likes": 9
+                            }
+                        ]
+                    },
+                    {
+                        "author_user_id": 16034,
+                        "body": "Worth separating the setup from the behaviour here, because they fail differently. Cheaper to test than to argue about.",
+                        "created_at": "2026-11-25 06:49:13",
+                        "likes": 1,
+                        "comments": []
+                    },
+                    {
+                        "author_user_id": 1171,
+                        "body": "The honest answer is that it depends on how you measure it, and nobody does. Worth organising around the recovery path rather than the happy one.",
+                        "created_at": "2026-11-25 07:44:13",
+                        "likes": 1,
+                        "comments": [
+                            {
+                                "author_user_id": 15180,
+                                "body": "Agreed, and the behaviour is the same for me.",
+                                "created_at": "2026-11-25 07:48:13",
+                                "likes": 0
+                            }
+                        ]
+                    },
+                    {
+                        "author_user_id": 18298,
+                        "body": "Worth separating the setup from the behaviour here, because they fail differently. The favourite approach is usually the one that scales worst.",
+                        "created_at": "2026-11-25 08:01:13",
+                        "likes": 7,
+                        "comments": []
+                    },
+                    {
+                        "author_user_id": 18224,
+                        "body": "In practice the failure is nearly always the same thing, and it is not the context. The favourite approach is usually the one that scales worst.",
+                        "created_at": "2026-11-25 08:02:13",
+                        "likes": 0,
+                        "comments": [
+                            {
+                                "author_user_id": 15145,
+                                "body": "Agreed, and the behavior is the same for me.",
+                                "created_at": "2026-11-25 08:02:14",
+                                "likes": 8
+                            },
+                            {
+                                "author_user_id": 15884,
+                                "body": "Agreed, and the behaviour is the same for me.",
+                                "created_at": "2026-11-25 08:02:15",
+                                "likes": 1
+                            },
+                            {
+                                "author_user_id": 15774,
+                                "body": "Agreed, and the behaviour is the same for me.",
+                                "created_at": "2026-11-25 08:02:16",
+                                "likes": 1
+                            }
+                        ]
+                    }
+                ]
+            },
+            "question": {
+                "id": 65379,
+                "slug": "what-actually-breaks-first-when-context-gets-load-put-on-it",
+                "title": "What actually breaks first when Context gets load put on it",
+                "user_id": 15634,
+                "created_at": "2026-11-25 05:47:13",
+                "updated_at": "2026-11-25 05:47:13",
+                "published_at": "2026-11-25 05:47:13",
+                "likes": 8
+            },
+            "answers": [
+                {
+                    "id": 420838,
+                    "user_id": 17686,
+                    "body": "Worth separating the setup from the behaviour here, because they fail differently. That is the pattern I would analyse before committing anything.",
+                    "created_at": "2026-11-25 06:20:13",
+                    "likes": 0,
+                    "comments": [
+                        {
+                            "id": 7511005,
+                            "user_id": 16429,
+                            "body": "Depends how you measure it.",
+                            "created_at": "2026-11-25 06:26:13",
+                            "likes": 9
+                        }
+                    ]
+                },
+                {
+                    "id": 420839,
+                    "user_id": 16034,
+                    "body": "Worth separating the setup from the behaviour here, because they fail differently. Cheaper to test than to argue about.",
+                    "created_at": "2026-11-25 06:49:13",
+                    "likes": 1,
+                    "comments": []
+                },
+                {
+                    "id": 420840,
+                    "user_id": 1171,
+                    "body": "The honest answer is that it depends on how you measure it, and nobody does. Worth organising around the recovery path rather than the happy one.",
+                    "created_at": "2026-11-25 07:44:13",
+                    "likes": 1,
+                    "comments": [
+                        {
+                            "id": 7511006,
+                            "user_id": 15180,
+                            "body": "Agreed, and the behaviour is the same for me.",
+                            "created_at": "2026-11-25 07:48:13",
+                            "likes": 0
+                        }
+                    ]
+                },
+                {
+                    "id": 420841,
+                    "user_id": 18298,
+                    "body": "Worth separating the setup from the behaviour here, because they fail differently. The favourite approach is usually the one that scales worst.",
+                    "created_at": "2026-11-25 08:01:13",
+                    "likes": 7,
+                    "comments": []
+                },
+                {
+                    "id": 420842,
+                    "user_id": 18224,
+                    "body": "In practice the failure is nearly always the same thing, and it is not the context. The favourite approach is usually the one that scales worst.",
+                    "created_at": "2026-11-25 08:02:13",
+                    "likes": 0,
+                    "comments": [
+                        {
+                            "id": 7511007,
+                            "user_id": 15145,
+                            "body": "Agreed, and the behavior is the same for me.",
+                            "created_at": "2026-11-25 08:02:14",
+                            "likes": 8
+                        },
+                        {
+                            "id": 7511008,
+                            "user_id": 15884,
+                            "body": "Agreed, and the behaviour is the same for me.",
+                            "created_at": "2026-11-25 08:02:15",
+                            "likes": 1
+                        },
+                        {
+                            "id": 7511009,
+                            "user_id": 15774,
+                            "body": "Agreed, and the behaviour is the same for me.",
+                            "created_at": "2026-11-25 08:02:16",
+                            "likes": 1
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "index": 2,
+            "scheduled_at": "2026-11-25 07:04:26",
+            "payload": {
+                "payload_version": 2,
+                "slug": "is-observability-still-worth-it-this-year-or-has-it-moved-on",
+                "topic_ids": [
+                    4286
+                ],
+                "question": {
+                    "title": "Is Observability still worth it this year or has it moved on",
+                    "body": "Settling an argument about observability here rather than guessing again. Most of the advice assumes everything is clean, and it never is. How do you handle it?",
+                    "author_user_id": 15338,
+                    "created_at": "2026-11-25 06:19:26",
+                    "likes": 17
+                },
+                "answers": [
+                    {
+                        "author_user_id": 1617,
+                        "body": "Roughly the opposite of the accepted wisdom on observability, in my experience. If the license terms matter, check them before the behavior does.",
+                        "created_at": "2026-11-25 06:50:26",
+                        "likes": 21,
+                        "comments": []
+                    },
+                    {
+                        "author_user_id": 17610,
+                        "body": "Most of the observability advice gets the ordering wrong, which is why people give up. The favourite approach is usually the one that scales worst.",
+                        "created_at": "2026-11-25 07:29:26",
+                        "likes": 2,
+                        "comments": [
+                            {
+                                "author_user_id": 18415,
+                                "body": "Agreed, and the behavior is the same for me.",
+                                "created_at": "2026-11-25 07:55:26",
+                                "likes": 1
+                            }
+                        ]
+                    }
+                ]
+            },
+            "question": {
+                "id": 65380,
+                "slug": "is-observability-still-worth-it-this-year-or-has-it-moved-on",
+                "title": "Is Observability still worth it this year or has it moved on",
+                "user_id": 15338,
+                "created_at": "2026-11-25 06:19:26",
+                "updated_at": "2026-11-25 06:19:26",
+                "published_at": "2026-11-25 06:19:26",
+                "likes": 17
+            },
+            "answers": [
+                {
+                    "id": 420843,
+                    "user_id": 1617,
+                    "body": "Roughly the opposite of the accepted wisdom on observability, in my experience. If the license terms matter, check them before the behavior does.",
+                    "created_at": "2026-11-25 06:50:26",
+                    "likes": 21,
+                    "comments": []
+                },
+                {
+                    "id": 420844,
+                    "user_id": 17610,
+                    "body": "Most of the observability advice gets the ordering wrong, which is why people give up. The favourite approach is usually the one that scales worst.",
+                    "created_at": "2026-11-25 07:29:26",
+                    "likes": 2,
+                    "comments": [
+                        {
+                            "id": 7511010,
+                            "user_id": 18415,
+                            "body": "Agreed, and the behavior is the same for me.",
+                            "created_at": "2026-11-25 07:55:26",
+                            "likes": 1
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "index": 3,
+            "scheduled_at": "2026-11-25 07:36:39",
+            "payload": {
+                "payload_version": 2,
+                "slug": "is-l2-still-worth-it-this-year-or-has-it-moved-on",
+                "topic_ids": [
+                    3686
+                ],
+                "question": {
+                    "title": "Is L2 still worth it this year or has it moved on",
+                    "body": "Been running into this with l2 and every write-up stops at the obvious part. Most of the advice assumes everything is clean, and it never is. How do you handle it?",
+                    "author_user_id": 15241,
+                    "created_at": "2026-11-25 06:51:39",
+                    "likes": 89
+                },
+                "answers": [
+                    {
+                        "author_user_id": 17056,
+                        "body": "Roughly the opposite of the accepted wisdom on l2, in my experience. Worth organising around the recovery path rather than the happy one.",
+                        "created_at": "2026-11-25 07:41:39",
+                        "likes": 4,
+                        "comments": [
+                            {
+                                "author_user_id": 18754,
+                                "body": "Opposite experience here.",
+                                "created_at": "2026-11-25 07:46:39",
+                                "likes": 1
+                            }
+                        ]
+                    },
+                    {
+                        "author_user_id": 17005,
+                        "body": "The honest answer is that it depends on how you measure it, and nobody does. The favorite approach is usually the one that scales worst.",
+                        "created_at": "2026-11-25 07:53:39",
+                        "likes": 2,
+                        "comments": []
+                    },
+                    {
+                        "author_user_id": 14607,
+                        "body": "Two things matter and the rest is noise: the failure mode and how you recover. Cheaper to test than to argue about.",
+                        "created_at": "2026-11-25 08:39:39",
+                        "likes": 1,
+                        "comments": [
+                            {
+                                "author_user_id": 17955,
+                                "body": "Agreed, and the behavior is the same for me.",
+                                "created_at": "2026-11-25 08:59:39",
+                                "likes": 0
+                            },
+                            {
+                                "author_user_id": 15903,
+                                "body": "Depends how you measure it.",
+                                "created_at": "2026-11-25 09:06:39",
+                                "likes": 3
+                            }
+                        ]
+                    },
+                    {
+                        "author_user_id": 16955,
+                        "body": "Worth separating the setup from the behavior here, because they fail differently. That is the pattern I would analyze before committing anything.",
+                        "created_at": "2026-11-25 09:06:40",
+                        "likes": 1,
+                        "comments": [
+                            {
+                                "author_user_id": 15319,
+                                "body": "This is the answer.",
+                                "created_at": "2026-11-25 09:06:41",
+                                "likes": 1
+                            },
+                            {
+                                "author_user_id": 17622,
+                                "body": "Agreed, and the behaviour is the same for me.",
+                                "created_at": "2026-11-25 09:06:42",
+                                "likes": 0
+                            }
+                        ]
+                    },
+                    {
+                        "author_user_id": 16211,
+                        "body": "Roughly the opposite of the accepted wisdom on l2, in my experience. Worth organising around the recovery path rather than the happy one.",
+                        "created_at": "2026-11-25 09:06:43",
+                        "likes": 17,
+                        "comments": []
+                    }
+                ]
+            },
+            "question": {
+                "id": 65381,
+                "slug": "is-l2-still-worth-it-this-year-or-has-it-moved-on",
+                "title": "Is L2 still worth it this year or has it moved on",
+                "user_id": 15241,
+                "created_at": "2026-11-25 06:51:39",
+                "updated_at": "2026-11-25 06:51:39",
+                "published_at": "2026-11-25 06:51:39",
+                "likes": 89
+            },
+            "answers": [
+                {
+                    "id": 420845,
+                    "user_id": 17056,
+                    "body": "Roughly the opposite of the accepted wisdom on l2, in my experience. Worth organising around the recovery path rather than the happy one.",
+                    "created_at": "2026-11-25 07:41:39",
+                    "likes": 4,
+                    "comments": [
+                        {
+                            "id": 7511011,
+                            "user_id": 18754,
+                            "body": "Opposite experience here.",
+                            "created_at": "2026-11-25 07:46:39",
+                            "likes": 1
+                        }
+                    ]
+                },
+                {
+                    "id": 420846,
+                    "user_id": 17005,
+                    "body": "The honest answer is that it depends on how you measure it, and nobody does. The favorite approach is usually the one that scales worst.",
+                    "created_at": "2026-11-25 07:53:39",
+                    "likes": 2,
+                    "comments": []
+                },
+                {
+                    "id": 420847,
+                    "user_id": 14607,
+                    "body": "Two things matter and the rest is noise: the failure mode and how you recover. Cheaper to test than to argue about.",
+                    "created_at": "2026-11-25 08:39:39",
+                    "likes": 1,
+                    "comments": [
+                        {
+                            "id": 7511012,
+                            "user_id": 17955,
+                            "body": "Agreed, and the behavior is the same for me.",
+                            "created_at": "2026-11-25 08:59:39",
+                            "likes": 0
+                        },
+                        {
+                            "id": 7511013,
+                            "user_id": 15903,
+                            "body": "Depends how you measure it.",
+                            "created_at": "2026-11-25 09:06:39",
+                            "likes": 3
+                        }
+                    ]
+                },
+                {
+                    "id": 420848,
+                    "user_id": 16955,
+                    "body": "Worth separating the setup from the behavior here, because they fail differently. That is the pattern I would analyze before committing anything.",
+                    "created_at": "2026-11-25 09:06:40",
+                    "likes": 1,
+                    "comments": [
+                        {
+                            "id": 7511014,
+                            "user_id": 15319,
+                            "body": "This is the answer.",
+                            "created_at": "2026-11-25 09:06:41",
+                            "likes": 1
+                        },
+                        {
+                            "id": 7511015,
+                            "user_id": 17622,
+                            "body": "Agreed, and the behaviour is the same for me.",
+                            "created_at": "2026-11-25 09:06:42",
+                            "likes": 0
+                        }
+                    ]
+                },
+                {
+                    "id": 420849,
+                    "user_id": 16211,
+                    "body": "Roughly the opposite of the accepted wisdom on l2, in my experience. Worth organising around the recovery path rather than the happy one.",
+                    "created_at": "2026-11-25 09:06:43",
+                    "likes": 17,
+                    "comments": []
+                }
+            ]
+        },
+        {
+            "index": 4,
+            "scheduled_at": "2026-11-25 08:08:52",
+            "payload": {
+                "payload_version": 2,
+                "slug": "the-part-of-cd-backups-nobody-explains-properly-at-the-start",
+                "topic_ids": [
+                    23785
+                ],
+                "question": {
+                    "title": "The part of Cd backups nobody explains properly at the start",
+                    "body": "Been running into this with cd backups and every write-up stops at the obvious part. What I care about is the failure behavior, not the happy path. How do you handle it?",
+                    "author_user_id": 1085,
+                    "created_at": "2026-11-25 07:23:52",
+                    "likes": 2
+                },
+                "answers": [
+                    {
+                        "author_user_id": 14879,
+                        "body": "Roughly the opposite of the accepted wisdom on cd backups, in my experience. If the license terms matter, check them before the behavior does.",
+                        "created_at": "2026-11-25 08:18:52",
+                        "likes": 6,
+                        "comments": []
+                    },
+                    {
+                        "author_user_id": 14854,
+                        "body": "Worth separating the setup from the behaviour here, because they fail differently. If the licence terms matter, check them before the behaviour does.",
+                        "created_at": "2026-11-25 09:12:52",
+                        "likes": 0,
+                        "comments": []
+                    },
+                    {
+                        "author_user_id": 16600,
+                        "body": "Two things matter and the rest is noise: the failure mode and how you recover. Worth organising around the recovery path rather than the happy one.",
+                        "created_at": "2026-11-25 09:38:52",
+                        "likes": 0,
+                        "comments": [
+                            {
+                                "author_user_id": 17212,
+                                "body": "The colour of the outcome changes if you are at scale.",
+                                "created_at": "2026-11-25 09:38:53",
+                                "likes": 1
+                            }
+                        ]
+                    },
+                    {
+                        "author_user_id": 16181,
+                        "body": "Two things matter and the rest is noise: the failure mode and how you recover. That is the pattern I would analyze before committing anything.",
+                        "created_at": "2026-11-25 09:38:54",
+                        "likes": 2,
+                        "comments": []
+                    },
+                    {
+                        "author_user_id": 15243,
+                        "body": "Most of the cd backups advice gets the ordering wrong, which is why people give up. Worth organising around the recovery path rather than the happy one.",
+                        "created_at": "2026-11-25 09:38:55",
+                        "likes": 2,
+                        "comments": [
+                            {
+                                "author_user_id": 15133,
+                                "body": "That matches what I see.",
+                                "created_at": "2026-11-25 09:38:56",
+                                "likes": 0
+                            },
+                            {
+                                "author_user_id": 16758,
+                                "body": "Agreed, and the behaviour is the same for me.",
+                                "created_at": "2026-11-25 09:38:57",
+                                "likes": 4
+                            },
+                            {
+                                "author_user_id": 1177,
+                                "body": "Agreed, and the behavior is the same for me.",
+                                "created_at": "2026-11-25 09:38:58",
+                                "likes": 1
+                            }
+                        ]
+                    },
+                    {
+                        "author_user_id": 668,
+                        "body": "The honest answer is that it depends on how you measure it, and nobody does. Cheaper to test than to argue about.",
+                        "created_at": "2026-11-25 09:38:59",
+                        "likes": 0,
+                        "comments": [
+                            {
+                                "author_user_id": 17709,
+                                "body": "Agreed, and the behavior is the same for me.",
+                                "created_at": "2026-11-25 09:39:00",
+                                "likes": 1
+                            },
+                            {
+                                "author_user_id": 15293,
+                                "body": "Opposite experience here.",
+                                "created_at": "2026-11-25 09:39:01",
+                                "likes": 0
+                            }
+                        ]
+                    }
+                ]
+            },
+            "question": {
+                "id": 65382,
+                "slug": "the-part-of-cd-backups-nobody-explains-properly-at-the-start",
+                "title": "The part of Cd backups nobody explains properly at the start",
+                "user_id": 1085,
+                "created_at": "2026-11-25 07:23:52",
+                "updated_at": "2026-11-25 07:23:52",
+                "published_at": "2026-11-25 07:23:52",
+                "likes": 2
+            },
+            "answers": [
+                {
+                    "id": 420850,
+                    "user_id": 14879,
+                    "body": "Roughly the opposite of the accepted wisdom on cd backups, in my experience. If the license terms matter, check them before the behavior does.",
+                    "created_at": "2026-11-25 08:18:52",
+                    "likes": 6,
+                    "comments": []
+                },
+                {
+                    "id": 420851,
+                    "user_id": 14854,
+                    "body": "Worth separating the setup from the behaviour here, because they fail differently. If the licence terms matter, check them before the behaviour does.",
+                    "created_at": "2026-11-25 09:12:52",
+                    "likes": 0,
+                    "comments": []
+                },
+                {
+                    "id": 420852,
+                    "user_id": 16600,
+                    "body": "Two things matter and the rest is noise: the failure mode and how you recover. Worth organising around the recovery path rather than the happy one.",
+                    "created_at": "2026-11-25 09:38:52",
+                    "likes": 0,
+                    "comments": [
+                        {
+                            "id": 7511016,
+                            "user_id": 17212,
+                            "body": "The colour of the outcome changes if you are at scale.",
+                            "created_at": "2026-11-25 09:38:53",
+                            "likes": 1
+                        }
+                    ]
+                },
+                {
+                    "id": 420853,
+                    "user_id": 16181,
+                    "body": "Two things matter and the rest is noise: the failure mode and how you recover. That is the pattern I would analyze before committing anything.",
+                    "created_at": "2026-11-25 09:38:54",
+                    "likes": 2,
+                    "comments": []
+                },
+                {
+                    "id": 420854,
+                    "user_id": 15243,
+                    "body": "Most of the cd backups advice gets the ordering wrong, which is why people give up. Worth organising around the recovery path rather than the happy one.",
+                    "created_at": "2026-11-25 09:38:55",
+                    "likes": 2,
+                    "comments": [
+                        {
+                            "id": 7511017,
+                            "user_id": 15133,
+                            "body": "That matches what I see.",
+                            "created_at": "2026-11-25 09:38:56",
+                            "likes": 0
+                        },
+                        {
+                            "id": 7511018,
+                            "user_id": 16758,
+                            "body": "Agreed, and the behaviour is the same for me.",
+                            "created_at": "2026-11-25 09:38:57",
+                            "likes": 4
+                        },
+                        {
+                            "id": 7511019,
+                            "user_id": 1177,
+                            "body": "Agreed, and the behavior is the same for me.",
+                            "created_at": "2026-11-25 09:38:58",
+                            "likes": 1
+                        }
+                    ]
+                },
+                {
+                    "id": 420855,
+                    "user_id": 668,
+                    "body": "The honest answer is that it depends on how you measure it, and nobody does. Cheaper to test than to argue about.",
+                    "created_at": "2026-11-25 09:38:59",
+                    "likes": 0,
+                    "comments": [
+                        {
+                            "id": 7511020,
+                            "user_id": 17709,
+                            "body": "Agreed, and the behavior is the same for me.",
+                            "created_at": "2026-11-25 09:39:00",
+                            "likes": 1
+                        },
+                        {
+                            "id": 7511021,
+                            "user_id": 15293,
+                            "body": "Opposite experience here.",
+                            "created_at": "2026-11-25 09:39:01",
+                            "likes": 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "index": 5,
+            "scheduled_at": "2026-11-25 08:41:05",
+            "payload": {
+                "payload_version": 2,
+                "slug": "what-actually-breaks-first-when-cross-site-scripting-gets-load-put-on",
+                "topic_ids": [
+                    21418
+                ],
+                "question": {
+                    "title": "What actually breaks first when Cross-site scripting gets load put on it",
+                    "body": "Trying to get a straight answer about cross-site scripting without the usual hand-waving. Most of the advice assumes everything is clean, and it never is. How do you handle it?",
+                    "author_user_id": 18233,
+                    "created_at": "2026-11-25 07:56:05",
+                    "likes": 18
+                },
+                "answers": [
+                    {
+                        "author_user_id": 17882,
+                        "body": "The honest answer is that it depends on how you measure it, and nobody does. Worth organising around the recovery path rather than the happy one.",
+                        "created_at": "2026-11-25 08:03:05",
+                        "likes": 1,
+                        "comments": [
+                            {
+                                "author_user_id": 18121,
+                                "body": "Depends how you measure it.",
+                                "created_at": "2026-11-25 08:18:05",
+                                "likes": 1
+                            }
+                        ]
+                    }
+                ]
+            },
+            "question": {
+                "id": 65383,
+                "slug": "what-actually-breaks-first-when-cross-site-scripting-gets-load-put-on",
+                "title": "What actually breaks first when Cross-site scripting gets load put on it",
+                "user_id": 18233,
+                "created_at": "2026-11-25 07:56:05",
+                "updated_at": "2026-11-25 07:56:05",
+                "published_at": "2026-11-25 07:56:05",
+                "likes": 18
+            },
+            "answers": [
+                {
+                    "id": 420856,
+                    "user_id": 17882,
+                    "body": "The honest answer is that it depends on how you measure it, and nobody does. Worth organising around the recovery path rather than the happy one.",
+                    "created_at": "2026-11-25 08:03:05",
+                    "likes": 1,
+                    "comments": [
+                        {
+                            "id": 7511022,
+                            "user_id": 18121,
+                            "body": "Depends how you measure it.",
+                            "created_at": "2026-11-25 08:18:05",
+                            "likes": 1
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "index": 6,
+            "scheduled_at": "2026-11-25 09:13:18",
+            "payload": {
+                "payload_version": 2,
+                "slug": "what-is-an-honest-baseline-for-remote-desktops-before-spending-anythin",
+                "topic_ids": [
+                    20596
+                ],
+                "question": {
+                    "title": "What is an honest baseline for Remote desktops before spending anything",
+                    "body": "Been running into this with remote desktops and every write-up stops at the obvious part. The detail that matters is what it does under real load rather than in a demo. How do you handle it?",
+                    "author_user_id": 1685,
+                    "created_at": "2026-11-25 08:28:18",
+                    "likes": 1
+                },
+                "answers": [
+                    {
+                        "author_user_id": 16390,
+                        "body": "The honest answer is that it depends on how you measure it, and nobody does. Cheaper to test than to argue about.",
+                        "created_at": "2026-11-25 09:15:18",
+                        "likes": 0,
+                        "comments": []
+                    },
+                    {
+                        "author_user_id": 18109,
+                        "body": "In practice the failure is nearly always the same thing, and it is not the remote desktops. If the license terms matter, check them before the behavior does.",
+                        "created_at": "2026-11-25 09:31:18",
+                        "likes": 1,
+                        "comments": []
+                    }
+                ]
+            },
+            "question": {
+                "id": 65384,
+                "slug": "what-is-an-honest-baseline-for-remote-desktops-before-spending-anythin",
+                "title": "What is an honest baseline for Remote desktops before spending anything",
+                "user_id": 1685,
+                "created_at": "2026-11-25 08:28:18",
+                "updated_at": "2026-11-25 08:28:18",
+                "published_at": "2026-11-25 08:28:18",
+                "likes": 1
+            },
+            "answers": [
+                {
+                    "id": 420857,
+                    "user_id": 16390,
+                    "body": "The honest answer is that it depends on how you measure it, and nobody does. Cheaper to test than to argue about.",
+                    "created_at": "2026-11-25 09:15:18",
+                    "likes": 0,
+                    "comments": []
+                },
+                {
+                    "id": 420858,
+                    "user_id": 18109,
+                    "body": "In practice the failure is nearly always the same thing, and it is not the remote desktops. If the license terms matter, check them before the behavior does.",
+                    "created_at": "2026-11-25 09:31:18",
+                    "likes": 1,
+                    "comments": []
+                }
+            ]
+        },
+        {
+            "index": 7,
+            "scheduled_at": "2026-11-25 09:45:31",
+            "payload": {
+                "payload_version": 2,
+                "slug": "how-do-you-tell-a-good-device-policies-setup-from-a-cheap-one",
+                "topic_ids": [
+                    29212
+                ],
+                "question": {
+                    "title": "how do you tell a good Device policies setup from a cheap one",
+                    "body": "Trying to get a straight answer about device policies without the usual hand-waving. Happy to be corrected if the usual answer is right and it is only me. How do you handle it?",
+                    "author_user_id": 17258,
+                    "created_at": "2026-11-25 09:00:31",
+                    "likes": 17
+                },
+                "answers": [
+                    {
+                        "author_user_id": 17544,
+                        "body": "The honest answer is that it depends on how you measure it, and nobody does. That is the pattern I would analyse before committing anything.",
+                        "created_at": "2026-11-25 09:13:31",
+                        "likes": 0,
+                        "comments": [
+                            {
+                                "author_user_id": 2251,
+                                "body": "This is the answer.",
+                                "created_at": "2026-11-25 09:34:31",
+                                "likes": 1
+                            },
+                            {
+                                "author_user_id": 1025,
+                                "body": "This is the answer.",
+                                "created_at": "2026-11-25 09:54:31",
+                                "likes": 1
+                            }
+                        ]
+                    }
+                ]
+            },
+            "question": {
+                "id": 65385,
+                "slug": "how-do-you-tell-a-good-device-policies-setup-from-a-cheap-one",
+                "title": "how do you tell a good Device policies setup from a cheap one",
+                "user_id": 17258,
+                "created_at": "2026-11-25 09:00:31",
+                "updated_at": "2026-11-25 09:00:31",
+                "published_at": "2026-11-25 09:00:31",
+                "likes": 17
+            },
+            "answers": [
+                {
+                    "id": 420859,
+                    "user_id": 17544,
+                    "body": "The honest answer is that it depends on how you measure it, and nobody does. That is the pattern I would analyse before committing anything.",
+                    "created_at": "2026-11-25 09:13:31",
+                    "likes": 0,
+                    "comments": [
+                        {
+                            "id": 7511023,
+                            "user_id": 2251,
+                            "body": "This is the answer.",
+                            "created_at": "2026-11-25 09:34:31",
+                            "likes": 1
+                        },
+                        {
+                            "id": 7511024,
+                            "user_id": 1025,
+                            "body": "This is the answer.",
+                            "created_at": "2026-11-25 09:54:31",
+                            "likes": 1
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "index": 8,
+            "scheduled_at": "2026-11-25 10:17:44",
+            "payload": {
+                "payload_version": 2,
+                "slug": "what-is-an-honest-baseline-for-digital-evidence-preservation-before-sp",
+                "topic_ids": [
+                    20001
+                ],
+                "question": {
+                    "title": "What is an honest baseline for Digital evidence preservation before spending anything",
+                    "body": "Every guide on digital evidence preservation starts the same way and skips the bit that actually costs money. The detail that matters is what it does under real load rather than in a demo. How do you handle it?",
+                    "author_user_id": 16656,
+                    "created_at": "2026-11-25 09:32:44",
+                    "likes": 1
+                },
+                "answers": [
+                    {
+                        "author_user_id": 16531,
+                        "body": "Worth separating the setup from the behavior here, because they fail differently. The favorite approach is usually the one that scales worst.",
+                        "created_at": "2026-11-25 09:56:44",
+                        "likes": 2,
+                        "comments": [
+                            {
+                                "author_user_id": 16031,
+                                "body": "The color of the outcome changes if you are at scale.",
+                                "created_at": "2026-11-25 10:08:44",
+                                "likes": 2
+                            },
+                            {
+                                "author_user_id": 16017,
+                                "body": "Roughly right, with one caveat.",
+                                "created_at": "2026-11-25 10:32:44",
+                                "likes": 0
+                            }
+                        ]
+                    }
+                ]
+            },
+            "question": {
+                "id": 65386,
+                "slug": "what-is-an-honest-baseline-for-digital-evidence-preservation-before-sp",
+                "title": "What is an honest baseline for Digital evidence preservation before spending anything",
+                "user_id": 16656,
+                "created_at": "2026-11-25 09:32:44",
+                "updated_at": "2026-11-25 09:32:44",
+                "published_at": "2026-11-25 09:32:44",
+                "likes": 1
+            },
+            "answers": [
+                {
+                    "id": 420860,
+                    "user_id": 16531,
+                    "body": "Worth separating the setup from the behavior here, because they fail differently. The favorite approach is usually the one that scales worst.",
+                    "created_at": "2026-11-25 09:56:44",
+                    "likes": 2,
+                    "comments": [
+                        {
+                            "id": 7511025,
+                            "user_id": 16031,
+                            "body": "The color of the outcome changes if you are at scale.",
+                            "created_at": "2026-11-25 10:08:44",
+                            "likes": 2
+                        },
+                        {
+                            "id": 7511026,
+                            "user_id": 16017,
+                            "body": "Roughly right, with one caveat.",
+                            "created_at": "2026-11-25 10:32:44",
+                            "likes": 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "index": 9,
+            "scheduled_at": "2026-11-25 10:49:57",
+            "payload": {
+                "payload_version": 2,
+                "slug": "the-part-of-gambling-nobody-explains-properly-at-the-start",
+                "topic_ids": [
+                    5781
+                ],
+                "question": {
+                    "title": "The part of Gambling nobody explains properly at the start",
+                    "body": "Every guide on gambling starts the same way and skips the bit that actually costs money. What I care about is the failure behavior, not the happy path. Anyone dealt with this properly?",
+                    "author_user_id": 2245,
+                    "created_at": "2026-11-25 10:04:57",
+                    "likes": 0
+                },
+                "answers": [
+                    {
+                        "author_user_id": 17764,
+                        "body": "Most of the gambling advice gets the ordering wrong, which is why people give up. Worth organising around the recovery path rather than the happy one.",
+                        "created_at": "2026-11-25 10:17:57",
+                        "likes": 1,
+                        "comments": []
+                    },
+                    {
+                        "author_user_id": 15193,
+                        "body": "Roughly the opposite of the accepted wisdom on gambling, in my experience. The favorite approach is usually the one that scales worst.",
+                        "created_at": "2026-11-25 10:45:57",
+                        "likes": 1,
+                        "comments": [
+                            {
+                                "author_user_id": 15405,
+                                "body": "Agreed, and the behavior is the same for me.",
+                                "created_at": "2026-11-25 10:48:57",
+                                "likes": 0
+                            },
+                            {
+                                "author_user_id": 16125,
+                                "body": "Agreed, and the behavior is the same for me.",
+                                "created_at": "2026-11-25 11:01:57",
+                                "likes": 1
+                            },
+                            {
+                                "author_user_id": 18741,
+                                "body": "This is the answer.",
+                                "created_at": "2026-11-25 11:12:57",
+                                "likes": 0
+                            }
+                        ]
+                    },
+                    {
+                        "author_user_id": 17999,
+                        "body": "Two things matter and the rest is noise: the failure mode and how you recover. The favorite approach is usually the one that scales worst.",
+                        "created_at": "2026-11-25 11:50:57",
+                        "likes": 0,
+                        "comments": [
+                            {
+                                "author_user_id": 1160,
+                                "body": "Depends how you measure it.",
+                                "created_at": "2026-11-25 11:58:57",
+                                "likes": 1
+                            },
+                            {
+                                "author_user_id": 1176,
+                                "body": "Opposite experience here.",
+                                "created_at": "2026-11-25 12:19:57",
+                                "likes": 1
+                            }
+                        ]
+                    },
+                    {
+                        "author_user_id": 17093,
+                        "body": "Two things matter and the rest is noise: the failure mode and how you recover. Worth organising around the recovery path rather than the happy one.",
+                        "created_at": "2026-11-25 12:19:58",
+                        "likes": 2,
+                        "comments": []
+                    }
+                ]
+            },
+            "question": {
+                "id": 65387,
+                "slug": "the-part-of-gambling-nobody-explains-properly-at-the-start",
+                "title": "The part of Gambling nobody explains properly at the start",
+                "user_id": 2245,
+                "created_at": "2026-11-25 10:04:57",
+                "updated_at": "2026-11-25 10:04:57",
+                "published_at": "2026-11-25 10:04:57",
+                "likes": 0
+            },
+            "answers": [
+                {
+                    "id": 420861,
+                    "user_id": 17764,
+                    "body": "Most of the gambling advice gets the ordering wrong, which is why people give up. Worth organising around the recovery path rather than the happy one.",
+                    "created_at": "2026-11-25 10:17:57",
+                    "likes": 1,
+                    "comments": []
+                },
+                {
+                    "id": 420862,
+                    "user_id": 15193,
+                    "body": "Roughly the opposite of the accepted wisdom on gambling, in my experience. The favorite approach is usually the one that scales worst.",
+                    "created_at": "2026-11-25 10:45:57",
+                    "likes": 1,
+                    "comments": [
+                        {
+                            "id": 7511027,
+                            "user_id": 15405,
+                            "body": "Agreed, and the behavior is the same for me.",
+                            "created_at": "2026-11-25 10:48:57",
+                            "likes": 0
+                        },
+                        {
+                            "id": 7511028,
+                            "user_id": 16125,
+                            "body": "Agreed, and the behavior is the same for me.",
+                            "created_at": "2026-11-25 11:01:57",
+                            "likes": 1
+                        },
+                        {
+                            "id": 7511029,
+                            "user_id": 18741,
+                            "body": "This is the answer.",
+                            "created_at": "2026-11-25 11:12:57",
+                            "likes": 0
+                        }
+                    ]
+                },
+                {
+                    "id": 420863,
+                    "user_id": 17999,
+                    "body": "Two things matter and the rest is noise: the failure mode and how you recover. The favorite approach is usually the one that scales worst.",
+                    "created_at": "2026-11-25 11:50:57",
+                    "likes": 0,
+                    "comments": [
+                        {
+                            "id": 7511030,
+                            "user_id": 1160,
+                            "body": "Depends how you measure it.",
+                            "created_at": "2026-11-25 11:58:57",
+                            "likes": 1
+                        },
+                        {
+                            "id": 7511031,
+                            "user_id": 1176,
+                            "body": "Opposite experience here.",
+                            "created_at": "2026-11-25 12:19:57",
+                            "likes": 1
+                        }
+                    ]
+                },
+                {
+                    "id": 420864,
+                    "user_id": 17093,
+                    "body": "Two things matter and the rest is noise: the failure mode and how you recover. Worth organising around the recovery path rather than the happy one.",
+                    "created_at": "2026-11-25 12:19:58",
+                    "likes": 2,
+                    "comments": []
+                }
+            ]
+        },
+        {
+            "index": 10,
+            "scheduled_at": "2026-11-25 11:22:10",
+            "payload": {
+                "payload_version": 2,
+                "slug": "is-non-vbv-cards-still-worth-it-this-year-or-has-it-moved-on",
+                "topic_ids": [
+                    17
+                ],
+                "question": {
+                    "title": "Is Non vbv cards still worth it this year or has it moved on",
+                    "body": "Settling an argument about non vbv cards here rather than guessing again. Happy to be corrected if the usual answer is right and it is only me. Anyone dealt with this properly?",
+                    "author_user_id": 559,
+                    "created_at": "2026-11-25 10:37:10",
+                    "likes": 17
+                },
+                "answers": [
+                    {
+                        "author_user_id": 17148,
+                        "body": "In practice the failure is nearly always the same thing, and it is not the non vbv cards. The favourite approach is usually the one that scales worst.",
+                        "created_at": "2026-11-25 10:42:10",
+                        "likes": 8,
+                        "comments": []
+                    },
+                    {
+                        "author_user_id": 1176,
+                        "body": "Roughly the opposite of the accepted wisdom on non vbv cards, in my experience. If the licence terms matter, check them before the behaviour does.",
+                        "created_at": "2026-11-25 11:34:10",
+                        "likes": 10,
+                        "comments": [
+                            {
+                                "author_user_id": 1132,
+                                "body": "Agreed, and the behaviour is the same for me.",
+                                "created_at": "2026-11-25 11:59:10",
+                                "likes": 0
+                            }
+                        ]
+                    },
+                    {
+                        "author_user_id": 1634,
+                        "body": "In practice the failure is nearly always the same thing, and it is not the non vbv cards. Worth organising around the recovery path rather than the happy one.",
+                        "created_at": "2026-11-25 12:23:10",
+                        "likes": 2,
+                        "comments": [
+                            {
+                                "author_user_id": 1845,
+                                "body": "Agreed, and the behavior is the same for me.",
+                                "created_at": "2026-11-25 12:30:10",
+                                "likes": 0
+                            }
+                        ]
+                    },
+                    {
+                        "author_user_id": 729,
+                        "body": "Most of the non vbv cards advice gets the ordering wrong, which is why people give up. The favorite approach is usually the one that scales worst.",
+                        "created_at": "2026-11-25 12:52:10",
+                        "likes": 11,
+                        "comments": [
+                            {
+                                "author_user_id": 2104,
+                                "body": "Opposite experience here.",
+                                "created_at": "2026-11-25 12:52:11",
+                                "likes": 1
+                            }
+                        ]
+                    }
+                ]
+            },
+            "question": {
+                "id": 65388,
+                "slug": "is-non-vbv-cards-still-worth-it-this-year-or-has-it-moved-on",
+                "title": "Is Non vbv cards still worth it this year or has it moved on",
+                "user_id": 559,
+                "created_at": "2026-11-25 10:37:10",
+                "updated_at": "2026-11-25 10:37:10",
+                "published_at": "2026-11-25 10:37:10",
+                "likes": 17
+            },
+            "answers": [
+                {
+                    "id": 420865,
+                    "user_id": 17148,
+                    "body": "In practice the failure is nearly always the same thing, and it is not the non vbv cards. The favourite approach is usually the one that scales worst.",
+                    "created_at": "2026-11-25 10:42:10",
+                    "likes": 8,
+                    "comments": []
+                },
+                {
+                    "id": 420866,
+                    "user_id": 1176,
+                    "body": "Roughly the opposite of the accepted wisdom on non vbv cards, in my experience. If the licence terms matter, check them before the behaviour does.",
+                    "created_at": "2026-11-25 11:34:10",
+                    "likes": 10,
+                    "comments": [
+                        {
+                            "id": 7511032,
+                            "user_id": 1132,
+                            "body": "Agreed, and the behaviour is the same for me.",
+                            "created_at": "2026-11-25 11:59:10",
+                            "likes": 0
+                        }
+                    ]
+                },
+                {
+                    "id": 420867,
+                    "user_id": 1634,
+                    "body": "In practice the failure is nearly always the same thing, and it is not the non vbv cards. Worth organising around the recovery path rather than the happy one.",
+                    "created_at": "2026-11-25 12:23:10",
+                    "likes": 2,
+                    "comments": [
+                        {
+                            "id": 7511033,
+                            "user_id": 1845,
+                            "body": "Agreed, and the behavior is the same for me.",
+                            "created_at": "2026-11-25 12:30:10",
+                            "likes": 0
+                        }
+                    ]
+                },
+                {
+                    "id": 420868,
+                    "user_id": 729,
+                    "body": "Most of the non vbv cards advice gets the ordering wrong, which is why people give up. The favorite approach is usually the one that scales worst.",
+                    "created_at": "2026-11-25 12:52:10",
+                    "likes": 11,
+                    "comments": [
+                        {
+                            "id": 7511034,
+                            "user_id": 2104,
+                            "body": "Opposite experience here.",
+                            "created_at": "2026-11-25 12:52:11",
+                            "likes": 1
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "index": 11,
+            "scheduled_at": "2026-11-25 11:54:23",
+            "payload": {
+                "payload_version": 2,
+                "slug": "is-exchange-still-worth-it-this-year-or-has-it-moved-on",
+                "topic_ids": [
+                    2868
+                ],
+                "question": {
+                    "title": "Is Exchange still worth it this year or has it moved on",
+                    "body": "Settling an argument about exchange here rather than guessing again. Most of the advice assumes everything is clean, and it never is. How do you handle it?",
+                    "author_user_id": 17108,
+                    "created_at": "2026-11-25 11:09:23",
+                    "likes": 9
+                },
+                "answers": [
+                    {
+                        "author_user_id": 1780,
+                        "body": "Worth separating the setup from the behaviour here, because they fail differently. That is the pattern I would analyse before committing anything.",
+                        "created_at": "2026-11-25 11:35:23",
+                        "likes": 2,
+                        "comments": []
+                    },
+                    {
+                        "author_user_id": 16480,
+                        "body": "Two things matter and the rest is noise: the failure mode and how you recover. Cheaper to test than to argue about.",
+                        "created_at": "2026-11-25 11:43:23",
+                        "likes": 0,
+                        "comments": []
+                    }
+                ]
+            },
+            "question": {
+                "id": 65389,
+                "slug": "is-exchange-still-worth-it-this-year-or-has-it-moved-on",
+                "title": "Is Exchange still worth it this year or has it moved on",
+                "user_id": 17108,
+                "created_at": "2026-11-25 11:09:23",
+                "updated_at": "2026-11-25 11:09:23",
+                "published_at": "2026-11-25 11:09:23",
+                "likes": 9
+            },
+            "answers": [
+                {
+                    "id": 420869,
+                    "user_id": 1780,
+                    "body": "Worth separating the setup from the behaviour here, because they fail differently. That is the pattern I would analyse before committing anything.",
+                    "created_at": "2026-11-25 11:35:23",
+                    "likes": 2,
+                    "comments": []
+                },
+                {
+                    "id": 420870,
+                    "user_id": 16480,
+                    "body": "Two things matter and the rest is noise: the failure mode and how you recover. Cheaper to test than to argue about.",
+                    "created_at": "2026-11-25 11:43:23",
+                    "likes": 0,
+                    "comments": []
+                }
+            ]
+        },
+        {
+            "index": 12,
+            "scheduled_at": "2026-11-25 12:26:36",
+            "payload": {
+                "payload_version": 2,
+                "slug": "what-actually-breaks-first-when-shell-commands-gets-load-put-on-it",
+                "topic_ids": [
+                    20686
+                ],
+                "question": {
+                    "title": "What actually breaks first when Shell commands gets load put on it",
+                    "body": "Trying to get a straight answer about shell commands without the usual hand-waving. Most of the advice assumes everything is clean, and it never is. What baseline would you accept?",
+                    "author_user_id": 16991,
+                    "created_at": "2026-11-25 11:41:36",
+                    "likes": 11
+                },
+                "answers": [
+                    {
+                        "author_user_id": 15383,
+                        "body": "Two things matter and the rest is noise: the failure mode and how you recover. That is the pattern I would analyze before committing anything.",
+                        "created_at": "2026-11-25 11:48:36",
+                        "likes": 6,
+                        "comments": []
+                    },
+                    {
+                        "author_user_id": 14693,
+                        "body": "Worth separating the setup from the behavior here, because they fail differently. Cheaper to test than to argue about.",
+                        "created_at": "2026-11-25 12:40:36",
+                        "likes": 0,
+                        "comments": []
+                    },
+                    {
+                        "author_user_id": 14684,
+                        "body": "Two things matter and the rest is noise: the failure mode and how you recover. The favourite approach is usually the one that scales worst.",
+                        "created_at": "2026-11-25 13:23:36",
+                        "likes": 0,
+                        "comments": []
+                    },
+                    {
+                        "author_user_id": 1176,
+                        "body": "The honest answer is that it depends on how you measure it, and nobody does. If the licence terms matter, check them before the behaviour does.",
+                        "created_at": "2026-11-25 13:56:36",
+                        "likes": 2,
+                        "comments": []
+                    },
+                    {
+                        "author_user_id": 17165,
+                        "body": "Two things matter and the rest is noise: the failure mode and how you recover. If the license terms matter, check them before the behavior does.",
+                        "created_at": "2026-11-25 13:56:37",
+                        "likes": 2,
+                        "comments": [
+                            {
+                                "author_user_id": 16592,
+                                "body": "Opposite experience here.",
+                                "created_at": "2026-11-25 13:56:38",
+                                "likes": 0
+                            }
+                        ]
+                    }
+                ]
+            },
+            "question": {
+                "id": 65390,
+                "slug": "what-actually-breaks-first-when-shell-commands-gets-load-put-on-it",
+                "title": "What actually breaks first when Shell commands gets load put on it",
+                "user_id": 16991,
+                "created_at": "2026-11-25 11:41:36",
+                "updated_at": "2026-11-25 11:41:36",
+                "published_at": "2026-11-25 11:41:36",
+                "likes": 11
+            },
+            "answers": [
+                {
+                    "id": 420871,
+                    "user_id": 15383,
+                    "body": "Two things matter and the rest is noise: the failure mode and how you recover. That is the pattern I would analyze before committing anything.",
+                    "created_at": "2026-11-25 11:48:36",
+                    "likes": 6,
+                    "comments": []
+                },
+                {
+                    "id": 420872,
+                    "user_id": 14693,
+                    "body": "Worth separating the setup from the behavior here, because they fail differently. Cheaper to test than to argue about.",
+                    "created_at": "2026-11-25 12:40:36",
+                    "likes": 0,
+                    "comments": []
+                },
+                {
+                    "id": 420873,
+                    "user_id": 14684,
+                    "body": "Two things matter and the rest is noise: the failure mode and how you recover. The favourite approach is usually the one that scales worst.",
+                    "created_at": "2026-11-25 13:23:36",
+                    "likes": 0,
+                    "comments": []
+                },
+                {
+                    "id": 420874,
+                    "user_id": 1176,
+                    "body": "The honest answer is that it depends on how you measure it, and nobody does. If the licence terms matter, check them before the behaviour does.",
+                    "created_at": "2026-11-25 13:56:36",
+                    "likes": 2,
+                    "comments": []
+                },
+                {
+                    "id": 420875,
+                    "user_id": 17165,
+                    "body": "Two things matter and the rest is noise: the failure mode and how you recover. If the license terms matter, check them before the behavior does.",
+                    "created_at": "2026-11-25 13:56:37",
+                    "likes": 2,
+                    "comments": [
+                        {
+                            "id": 7511035,
+                            "user_id": 16592,
+                            "body": "Opposite experience here.",
+                            "created_at": "2026-11-25 13:56:38",
+                            "likes": 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "index": 13,
+            "scheduled_at": "2026-11-25 12:58:49",
+            "payload": {
+                "payload_version": 2,
+                "slug": "what-actually-breaks-first-when-computer-repair-and-diagnostics-gets-l",
+                "topic_ids": [
+                    19719
+                ],
+                "question": {
+                    "title": "What actually breaks first when Computer repair and diagnostics gets load put on it",
+                    "body": "Settling an argument about computer repair and diagnostics here rather than guessing again. Most of the advice assumes everything is clean, and it never is. Anyone dealt with this properly?",
+                    "author_user_id": 15715,
+                    "created_at": "2026-11-25 12:13:49",
+                    "likes": 1
+                },
+                "answers": [
+                    {
+                        "author_user_id": 16518,
+                        "body": "Most of the computer repair and diagnostics advice gets the ordering wrong, which is why people give up. Cheaper to test than to argue about.",
+                        "created_at": "2026-11-25 12:27:49",
+                        "likes": 2,
+                        "comments": []
+                    }
+                ]
+            },
+            "question": {
+                "id": 65391,
+                "slug": "what-actually-breaks-first-when-computer-repair-and-diagnostics-gets-l",
+                "title": "What actually breaks first when Computer repair and diagnostics gets load put on it",
+                "user_id": 15715,
+                "created_at": "2026-11-25 12:13:49",
+                "updated_at": "2026-11-25 12:13:49",
+                "published_at": "2026-11-25 12:13:49",
+                "likes": 1
+            },
+            "answers": [
+                {
+                    "id": 420876,
+                    "user_id": 16518,
+                    "body": "Most of the computer repair and diagnostics advice gets the ordering wrong, which is why people give up. Cheaper to test than to argue about.",
+                    "created_at": "2026-11-25 12:27:49",
+                    "likes": 2,
+                    "comments": []
+                }
+            ]
+        },
+        {
+            "index": 14,
+            "scheduled_at": "2026-11-25 13:31:02",
+            "payload": {
+                "payload_version": 2,
+                "slug": "what-is-an-honest-baseline-for-portfolio-projects-before-spending-anyt",
+                "topic_ids": [
+                    19738
+                ],
+                "question": {
+                    "title": "What is an honest baseline for Portfolio projects before spending anything",
+                    "body": "Settling an argument about portfolio projects here rather than guessing again. What I care about is the failure behaviour, not the happy path. How do you handle it?",
+                    "author_user_id": 18342,
+                    "created_at": "2026-11-25 12:46:02",
+                    "likes": 85
+                },
+                "answers": [
+                    {
+                        "author_user_id": 14858,
+                        "body": "Two things matter and the rest is noise: the failure mode and how you recover. If the licence terms matter, check them before the behaviour does.",
+                        "created_at": "2026-11-25 13:01:02",
+                        "likes": 1,
+                        "comments": [
+                            {
+                                "author_user_id": 2125,
+                                "body": "The color of the outcome changes if you are at scale.",
+                                "created_at": "2026-11-25 13:15:02",
+                                "likes": 1
+                            },
+                            {
+                                "author_user_id": 18536,
+                                "body": "This is the answer.",
+                                "created_at": "2026-11-25 13:35:02",
+                                "likes": 1
+                            }
+                        ]
+                    }
+                ]
+            },
+            "question": {
+                "id": 65392,
+                "slug": "what-is-an-honest-baseline-for-portfolio-projects-before-spending-anyt",
+                "title": "What is an honest baseline for Portfolio projects before spending anything",
+                "user_id": 18342,
+                "created_at": "2026-11-25 12:46:02",
+                "updated_at": "2026-11-25 12:46:02",
+                "published_at": "2026-11-25 12:46:02",
+                "likes": 85
+            },
+            "answers": [
+                {
+                    "id": 420877,
+                    "user_id": 14858,
+                    "body": "Two things matter and the rest is noise: the failure mode and how you recover. If the licence terms matter, check them before the behaviour does.",
+                    "created_at": "2026-11-25 13:01:02",
+                    "likes": 1,
+                    "comments": [
+                        {
+                            "id": 7511036,
+                            "user_id": 2125,
+                            "body": "The color of the outcome changes if you are at scale.",
+                            "created_at": "2026-11-25 13:15:02",
+                            "likes": 1
+                        },
+                        {
+                            "id": 7511037,
+                            "user_id": 18536,
+                            "body": "This is the answer.",
+                            "created_at": "2026-11-25 13:35:02",
+                            "likes": 1
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "index": 15,
+            "scheduled_at": "2026-11-25 14:03:15",
+            "payload": {
+                "payload_version": 2,
+                "slug": "what-actually-breaks-first-when-drivers-license-gets-load-put-on-it",
+                "topic_ids": [
+                    39986
+                ],
+                "question": {
+                    "title": "What actually breaks first when Drivers License gets load put on it",
+                    "body": "Trying to get a straight answer about Drivers License without the usual hand-waving. What I care about is the failure behavior, not the happy path. Anyone dealt with this properly?",
+                    "author_user_id": 15061,
+                    "created_at": "2026-11-25 13:18:15",
+                    "likes": 3
+                },
+                "answers": []
+            },
+            "question": {
+                "id": 65393,
+                "slug": "what-actually-breaks-first-when-drivers-license-gets-load-put-on-it",
+                "title": "What actually breaks first when Drivers License gets load put on it",
+                "user_id": 15061,
+                "created_at": "2026-11-25 13:18:15",
+                "updated_at": "2026-11-25 13:18:15",
+                "published_at": "2026-11-25 13:18:15",
+                "likes": 3
+            },
+            "answers": []
+        },
+        {
+            "index": 16,
+            "scheduled_at": "2026-11-25 14:35:28",
+            "payload": {
+                "payload_version": 2,
+                "slug": "what-actually-breaks-first-when-us-business-bank-drop-gets-load-put-on",
+                "topic_ids": [
+                    40006
+                ],
+                "question": {
+                    "title": "What actually breaks first when Us Business Bank Drop gets load put on it, and why the usual advice makes it worse",
+                    "body": "Been running into this with Us Business Bank Drop and every write-up stops at the obvious part. Most of the advice assumes everything is clean, and it never is. Anyone dealt with this properly?",
+                    "author_user_id": 27773,
+                    "created_at": "2026-11-25 13:50:28",
+                    "likes": 0
+                },
+                "answers": [
+                    {
+                        "author_user_id": 17096,
+                        "body": "Worth separating the setup from the behaviour here, because they fail differently. Cheaper to test than to argue about.",
+                        "created_at": "2026-11-25 14:10:28",
+                        "likes": 2,
+                        "comments": []
+                    }
+                ]
+            },
+            "question": {
+                "id": 65394,
+                "slug": "what-actually-breaks-first-when-us-business-bank-drop-gets-load-put-on",
+                "title": "What actually breaks first when Us Business Bank Drop gets load put on it, and why the usual advice makes it worse",
+                "user_id": 27773,
+                "created_at": "2026-11-25 13:50:28",
+                "updated_at": "2026-11-25 13:50:28",
+                "published_at": "2026-11-25 13:50:28",
+                "likes": 0
+            },
+            "answers": [
+                {
+                    "id": 420878,
+                    "user_id": 17096,
+                    "body": "Worth separating the setup from the behaviour here, because they fail differently. Cheaper to test than to argue about.",
+                    "created_at": "2026-11-25 14:10:28",
+                    "likes": 2,
+                    "comments": []
+                }
+            ]
+        },
+        {
+            "index": 17,
+            "scheduled_at": "2026-11-25 15:07:41",
+            "payload": {
+                "payload_version": 2,
+                "slug": "what-is-an-honest-baseline-for-status-messages-before-spending-anythin",
+                "topic_ids": [
+                    20749
+                ],
+                "question": {
+                    "title": "What is an honest baseline for Status messages before spending anything",
+                    "body": "Trying to get a straight answer about status messages without the usual hand-waving. What I care about is the failure behavior, not the happy path. Anyone dealt with this properly?",
+                    "author_user_id": 16583,
+                    "created_at": "2026-11-25 14:22:41",
+                    "likes": 8
+                },
+                "answers": [
+                    {
+                        "author_user_id": 14697,
+                        "body": "Roughly the opposite of the accepted wisdom on status messages, in my experience. That is the pattern I would analyze before committing anything.",
+                        "created_at": "2026-11-25 15:15:41",
+                        "likes": 2,
+                        "comments": [
+                            {
+                                "author_user_id": 17078,
+                                "body": "The colour of the outcome changes if you are at scale.",
+                                "created_at": "2026-11-25 15:17:41",
+                                "likes": 1
+                            },
+                            {
+                                "author_user_id": 16490,
+                                "body": "Opposite experience here.",
+                                "created_at": "2026-11-25 15:21:41",
+                                "likes": 6
+                            }
+                        ]
+                    },
+                    {
+                        "author_user_id": 17543,
+                        "body": "In practice the failure is nearly always the same thing, and it is not the status messages. If the license terms matter, check them before the behavior does.",
+                        "created_at": "2026-11-25 16:13:41",
+                        "likes": 1,
+                        "comments": [
+                            {
+                                "author_user_id": 14574,
+                                "body": "Opposite experience here.",
+                                "created_at": "2026-11-25 16:37:41",
+                                "likes": 0
+                            }
+                        ]
+                    },
+                    {
+                        "author_user_id": 17520,
+                        "body": "The honest answer is that it depends on how you measure it, and nobody does. Worth organising around the recovery path rather than the happy one.",
+                        "created_at": "2026-11-25 16:37:42",
+                        "likes": 2,
+                        "comments": []
+                    },
+                    {
+                        "author_user_id": 16860,
+                        "body": "Worth separating the setup from the behaviour here, because they fail differently. Cheaper to test than to argue about.",
+                        "created_at": "2026-11-25 16:37:43",
+                        "likes": 1,
+                        "comments": []
+                    },
+                    {
+                        "author_user_id": 17448,
+                        "body": "In practice the failure is nearly always the same thing, and it is not the status messages. Worth organising around the recovery path rather than the happy one.",
+                        "created_at": "2026-11-25 16:37:44",
+                        "likes": 14,
+                        "comments": []
+                    }
+                ]
+            },
+            "question": {
+                "id": 65395,
+                "slug": "what-is-an-honest-baseline-for-status-messages-before-spending-anythin",
+                "title": "What is an honest baseline for Status messages before spending anything",
+                "user_id": 16583,
+                "created_at": "2026-11-25 14:22:41",
+                "updated_at": "2026-11-25 14:22:41",
+                "published_at": "2026-11-25 14:22:41",
+                "likes": 8
+            },
+            "answers": [
+                {
+                    "id": 420879,
+                    "user_id": 14697,
+                    "body": "Roughly the opposite of the accepted wisdom on status messages, in my experience. That is the pattern I would analyze before committing anything.",
+                    "created_at": "2026-11-25 15:15:41",
+                    "likes": 2,
+                    "comments": [
+                        {
+                            "id": 7511038,
+                            "user_id": 17078,
+                            "body": "The colour of the outcome changes if you are at scale.",
+                            "created_at": "2026-11-25 15:17:41",
+                            "likes": 1
+                        },
+                        {
+                            "id": 7511039,
+                            "user_id": 16490,
+                            "body": "Opposite experience here.",
+                            "created_at": "2026-11-25 15:21:41",
+                            "likes": 6
+                        }
+                    ]
+                },
+                {
+                    "id": 420880,
+                    "user_id": 17543,
+                    "body": "In practice the failure is nearly always the same thing, and it is not the status messages. If the license terms matter, check them before the behavior does.",
+                    "created_at": "2026-11-25 16:13:41",
+                    "likes": 1,
+                    "comments": [
+                        {
+                            "id": 7511040,
+                            "user_id": 14574,
+                            "body": "Opposite experience here.",
+                            "created_at": "2026-11-25 16:37:41",
+                            "likes": 0
+                        }
+                    ]
+                },
+                {
+                    "id": 420881,
+                    "user_id": 17520,
+                    "body": "The honest answer is that it depends on how you measure it, and nobody does. Worth organising around the recovery path rather than the happy one.",
+                    "created_at": "2026-11-25 16:37:42",
+                    "likes": 2,
+                    "comments": []
+                },
+                {
+                    "id": 420882,
+                    "user_id": 16860,
+                    "body": "Worth separating the setup from the behaviour here, because they fail differently. Cheaper to test than to argue about.",
+                    "created_at": "2026-11-25 16:37:43",
+                    "likes": 1,
+                    "comments": []
+                },
+                {
+                    "id": 420883,
+                    "user_id": 17448,
+                    "body": "In practice the failure is nearly always the same thing, and it is not the status messages. Worth organising around the recovery path rather than the happy one.",
+                    "created_at": "2026-11-25 16:37:44",
+                    "likes": 14,
+                    "comments": []
+                }
+            ]
+        },
+        {
+            "index": 18,
+            "scheduled_at": "2026-11-25 15:39:54",
+            "payload": {
+                "payload_version": 2,
+                "slug": "is-linux-drivers-still-worth-it-this-year-or-has-it-moved-on",
+                "topic_ids": [
+                    21733
+                ],
+                "question": {
+                    "title": "Is Linux drivers still worth it this year or has it moved on",
+                    "body": "Been running into this with linux drivers and every write-up stops at the obvious part. Happy to be corrected if the usual answer is right and it is only me. What baseline would you accept?",
+                    "author_user_id": 17734,
+                    "created_at": "2026-11-25 14:54:54",
+                    "likes": 14
+                },
+                "answers": [
+                    {
+                        "author_user_id": 16805,
+                        "body": "The honest answer is that it depends on how you measure it, and nobody does. That is the pattern I would analyze before committing anything.",
+                        "created_at": "2026-11-25 15:12:54",
+                        "likes": 6,
+                        "comments": []
+                    },
+                    {
+                        "author_user_id": 16286,
+                        "body": "In practice the failure is nearly always the same thing, and it is not the linux drivers. That is the pattern I would analyse before committing anything.",
+                        "created_at": "2026-11-25 15:28:54",
+                        "likes": 10,
+                        "comments": []
+                    }
+                ]
+            },
+            "question": {
+                "id": 65396,
+                "slug": "is-linux-drivers-still-worth-it-this-year-or-has-it-moved-on",
+                "title": "Is Linux drivers still worth it this year or has it moved on",
+                "user_id": 17734,
+                "created_at": "2026-11-25 14:54:54",
+                "updated_at": "2026-11-25 14:54:54",
+                "published_at": "2026-11-25 14:54:54",
+                "likes": 14
+            },
+            "answers": [
+                {
+                    "id": 420884,
+                    "user_id": 16805,
+                    "body": "The honest answer is that it depends on how you measure it, and nobody does. That is the pattern I would analyze before committing anything.",
+                    "created_at": "2026-11-25 15:12:54",
+                    "likes": 6,
+                    "comments": []
+                },
+                {
+                    "id": 420885,
+                    "user_id": 16286,
+                    "body": "In practice the failure is nearly always the same thing, and it is not the linux drivers. That is the pattern I would analyse before committing anything.",
+                    "created_at": "2026-11-25 15:28:54",
+                    "likes": 10,
+                    "comments": []
+                }
+            ]
+        },
+        {
+            "index": 19,
+            "scheduled_at": "2026-11-25 16:12:07",
+            "payload": {
+                "payload_version": 2,
+                "slug": "what-is-an-honest-baseline-for-hsm-before-spending-anything",
+                "topic_ids": [
+                    5327
+                ],
+                "question": {
+                    "title": "What is an honest baseline for Hsm before spending anything",
+                    "body": "Every guide on hsm starts the same way and skips the bit that actually costs money. The detail that matters is what it does under real load rather than in a demo. How do you handle it?",
+                    "author_user_id": 15760,
+                    "created_at": "2026-11-25 15:27:07",
+                    "likes": 2
+                },
+                "answers": [
+                    {
+                        "author_user_id": 17297,
+                        "body": "In practice the failure is nearly always the same thing, and it is not the hsm. The favorite approach is usually the one that scales worst.",
+                        "created_at": "2026-11-25 16:20:07",
+                        "likes": 5,
+                        "comments": [
+                            {
+                                "author_user_id": 1776,
+                                "body": "Agreed, and the behaviour is the same for me.",
+                                "created_at": "2026-11-25 16:47:07",
+                                "likes": 0
+                            },
+                            {
+                                "author_user_id": 15874,
+                                "body": "Agreed, and the behaviour is the same for me.",
+                                "created_at": "2026-11-25 16:55:07",
+                                "likes": 0
+                            }
+                        ]
+                    },
+                    {
+                        "author_user_id": 16064,
+                        "body": "Worth separating the setup from the behaviour here, because they fail differently. That is the pattern I would analyse before committing anything.",
+                        "created_at": "2026-11-25 17:25:07",
+                        "likes": 1,
+                        "comments": [
+                            {
+                                "author_user_id": 16042,
+                                "body": "The colour of the outcome changes if you are at scale.",
+                                "created_at": "2026-11-25 17:42:07",
+                                "likes": 0
+                            }
+                        ]
+                    },
+                    {
+                        "author_user_id": 17006,
+                        "body": "The honest answer is that it depends on how you measure it, and nobody does. That is the pattern I would analyse before committing anything.",
+                        "created_at": "2026-11-25 17:42:08",
+                        "likes": 1,
+                        "comments": [
+                            {
+                                "author_user_id": 15720,
+                                "body": "This is the answer.",
+                                "created_at": "2026-11-25 17:42:09",
+                                "likes": 2
+                            }
+                        ]
+                    }
+                ]
+            },
+            "question": {
+                "id": 65397,
+                "slug": "what-is-an-honest-baseline-for-hsm-before-spending-anything",
+                "title": "What is an honest baseline for Hsm before spending anything",
+                "user_id": 15760,
+                "created_at": "2026-11-25 15:27:07",
+                "updated_at": "2026-11-25 15:27:07",
+                "published_at": "2026-11-25 15:27:07",
+                "likes": 2
+            },
+            "answers": [
+                {
+                    "id": 420886,
+                    "user_id": 17297,
+                    "body": "In practice the failure is nearly always the same thing, and it is not the hsm. The favorite approach is usually the one that scales worst.",
+                    "created_at": "2026-11-25 16:20:07",
+                    "likes": 5,
+                    "comments": [
+                        {
+                            "id": 7511041,
+                            "user_id": 1776,
+                            "body": "Agreed, and the behaviour is the same for me.",
+                            "created_at": "2026-11-25 16:47:07",
+                            "likes": 0
+                        },
+                        {
+                            "id": 7511042,
+                            "user_id": 15874,
+                            "body": "Agreed, and the behaviour is the same for me.",
+                            "created_at": "2026-11-25 16:55:07",
+                            "likes": 0
+                        }
+                    ]
+                },
+                {
+                    "id": 420887,
+                    "user_id": 16064,
+                    "body": "Worth separating the setup from the behaviour here, because they fail differently. That is the pattern I would analyse before committing anything.",
+                    "created_at": "2026-11-25 17:25:07",
+                    "likes": 1,
+                    "comments": [
+                        {
+                            "id": 7511043,
+                            "user_id": 16042,
+                            "body": "The colour of the outcome changes if you are at scale.",
+                            "created_at": "2026-11-25 17:42:07",
+                            "likes": 0
+                        }
+                    ]
+                },
+                {
+                    "id": 420888,
+                    "user_id": 17006,
+                    "body": "The honest answer is that it depends on how you measure it, and nobody does. That is the pattern I would analyse before committing anything.",
+                    "created_at": "2026-11-25 17:42:08",
+                    "likes": 1,
+                    "comments": [
+                        {
+                            "id": 7511044,
+                            "user_id": 15720,
+                            "body": "This is the answer.",
+                            "created_at": "2026-11-25 17:42:09",
+                            "likes": 2
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "index": 20,
+            "scheduled_at": "2026-11-25 16:44:20",
+            "payload": {
+                "payload_version": 2,
+                "slug": "the-part-of-javascript-on-old-websites-nobody-explains-properly-at-the",
+                "topic_ids": [
+                    19896
+                ],
+                "question": {
+                    "title": "The part of Javascript on old websites nobody explains properly at the start",
+                    "body": "Settling an argument about javascript on old websites here rather than guessing again. What I care about is the failure behaviour, not the happy path. How do you handle it?",
+                    "author_user_id": 1106,
+                    "created_at": "2026-11-25 15:59:20",
+                    "likes": 19
+                },
+                "answers": [
+                    {
+                        "author_user_id": 15644,
+                        "body": "Worth separating the setup from the behaviour here, because they fail differently. Worth organising around the recovery path rather than the happy one.",
+                        "created_at": "2026-11-25 16:44:20",
+                        "likes": 0,
+                        "comments": [
+                            {
+                                "author_user_id": 17212,
+                                "body": "The colour of the outcome changes if you are at scale.",
+                                "created_at": "2026-11-25 17:10:20",
+                                "likes": 0
+                            }
+                        ]
+                    },
+                    {
+                        "author_user_id": 1743,
+                        "body": "Worth separating the setup from the behavior here, because they fail differently. Cheaper to test than to argue about.",
+                        "created_at": "2026-11-25 17:40:20",
+                        "likes": 1,
+                        "comments": [
+                            {
+                                "author_user_id": 14599,
+                                "body": "This is the answer.",
+                                "created_at": "2026-11-25 17:47:20",
+                                "likes": 0
+                            }
+                        ]
+                    },
+                    {
+                        "author_user_id": 16873,
+                        "body": "Worth separating the setup from the behavior here, because they fail differently. That is the pattern I would analyze before committing anything.",
+                        "created_at": "2026-11-25 18:04:20",
+                        "likes": 1,
+                        "comments": []
+                    }
+                ]
+            },
+            "question": {
+                "id": 65398,
+                "slug": "the-part-of-javascript-on-old-websites-nobody-explains-properly-at-the",
+                "title": "The part of Javascript on old websites nobody explains properly at the start",
+                "user_id": 1106,
+                "created_at": "2026-11-25 15:59:20",
+                "updated_at": "2026-11-25 15:59:20",
+                "published_at": "2026-11-25 15:59:20",
+                "likes": 19
+            },
+            "answers": [
+                {
+                    "id": 420889,
+                    "user_id": 15644,
+                    "body": "Worth separating the setup from the behaviour here, because they fail differently. Worth organising around the recovery path rather than the happy one.",
+                    "created_at": "2026-11-25 16:44:20",
+                    "likes": 0,
+                    "comments": [
+                        {
+                            "id": 7511045,
+                            "user_id": 17212,
+                            "body": "The colour of the outcome changes if you are at scale.",
+                            "created_at": "2026-11-25 17:10:20",
+                            "likes": 0
+                        }
+                    ]
+                },
+                {
+                    "id": 420890,
+                    "user_id": 1743,
+                    "body": "Worth separating the setup from the behavior here, because they fail differently. Cheaper to test than to argue about.",
+                    "created_at": "2026-11-25 17:40:20",
+                    "likes": 1,
+                    "comments": [
+                        {
+                            "id": 7511046,
+                            "user_id": 14599,
+                            "body": "This is the answer.",
+                            "created_at": "2026-11-25 17:47:20",
+                            "likes": 0
+                        }
+                    ]
+                },
+                {
+                    "id": 420891,
+                    "user_id": 16873,
+                    "body": "Worth separating the setup from the behavior here, because they fail differently. That is the pattern I would analyze before committing anything.",
+                    "created_at": "2026-11-25 18:04:20",
+                    "likes": 1,
+                    "comments": []
+                }
+            ]
+        },
+        {
+            "index": 21,
+            "scheduled_at": "2026-11-25 17:16:33",
+            "payload": {
+                "payload_version": 2,
+                "slug": "what-is-an-honest-baseline-for-venmo-linkable-before-spending-anything",
+                "topic_ids": [
+                    39966
+                ],
+                "question": {
+                    "title": "What is an honest baseline for Venmo Linkable before spending anything",
+                    "body": "Trying to get a straight answer about Venmo Linkable without the usual hand-waving. What I care about is the failure behaviour, not the happy path. Anyone dealt with this properly?",
+                    "author_user_id": 15204,
+                    "created_at": "2026-11-25 16:31:33",
+                    "likes": 1
+                },
+                "answers": [
+                    {
+                        "author_user_id": 18595,
+                        "body": "The honest answer is that it depends on how you measure it, and nobody does. Worth organising around the recovery path rather than the happy one.",
+                        "created_at": "2026-11-25 16:43:33",
+                        "likes": 29,
+                        "comments": [
+                            {
+                                "author_user_id": 17761,
+                                "body": "Roughly right, with one caveat.",
+                                "created_at": "2026-11-25 16:56:33",
+                                "likes": 1
+                            },
+                            {
+                                "author_user_id": 18290,
+                                "body": "Depends how you measure it.",
+                                "created_at": "2026-11-25 17:20:33",
+                                "likes": 1
+                            }
+                        ]
+                    }
+                ]
+            },
+            "question": {
+                "id": 65399,
+                "slug": "what-is-an-honest-baseline-for-venmo-linkable-before-spending-anything",
+                "title": "What is an honest baseline for Venmo Linkable before spending anything",
+                "user_id": 15204,
+                "created_at": "2026-11-25 16:31:33",
+                "updated_at": "2026-11-25 16:31:33",
+                "published_at": "2026-11-25 16:31:33",
+                "likes": 1
+            },
+            "answers": [
+                {
+                    "id": 420892,
+                    "user_id": 18595,
+                    "body": "The honest answer is that it depends on how you measure it, and nobody does. Worth organising around the recovery path rather than the happy one.",
+                    "created_at": "2026-11-25 16:43:33",
+                    "likes": 29,
+                    "comments": [
+                        {
+                            "id": 7511047,
+                            "user_id": 17761,
+                            "body": "Roughly right, with one caveat.",
+                            "created_at": "2026-11-25 16:56:33",
+                            "likes": 1
+                        },
+                        {
+                            "id": 7511048,
+                            "user_id": 18290,
+                            "body": "Depends how you measure it.",
+                            "created_at": "2026-11-25 17:20:33",
+                            "likes": 1
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "index": 22,
+            "scheduled_at": "2026-11-25 17:48:46",
+            "payload": {
+                "payload_version": 2,
+                "slug": "the-part-of-online-marketplaces-history-nobody-explains-properly-at-th",
+                "topic_ids": [
+                    19989
+                ],
+                "question": {
+                    "title": "The part of Online marketplaces history nobody explains properly at the start, and why the usual advice makes it worse",
+                    "body": "Settling an argument about online marketplaces history here rather than guessing again. What I care about is the failure behavior, not the happy path. What baseline would you accept?",
+                    "author_user_id": 14629,
+                    "created_at": "2026-11-25 17:03:46",
+                    "likes": 1
+                },
+                "answers": [
+                    {
+                        "author_user_id": 18202,
+                        "body": "The honest answer is that it depends on how you measure it, and nobody does. Worth organising around the recovery path rather than the happy one.",
+                        "created_at": "2026-11-25 17:58:46",
+                        "likes": 0,
+                        "comments": [
+                            {
+                                "author_user_id": 18084,
+                                "body": "Opposite experience here.",
+                                "created_at": "2026-11-25 18:07:46",
+                                "likes": 2
+                            }
+                        ]
+                    }
+                ]
+            },
+            "question": {
+                "id": 65400,
+                "slug": "the-part-of-online-marketplaces-history-nobody-explains-properly-at-th",
+                "title": "The part of Online marketplaces history nobody explains properly at the start, and why the usual advice makes it worse",
+                "user_id": 14629,
+                "created_at": "2026-11-25 17:03:46",
+                "updated_at": "2026-11-25 17:03:46",
+                "published_at": "2026-11-25 17:03:46",
+                "likes": 1
+            },
+            "answers": [
+                {
+                    "id": 420893,
+                    "user_id": 18202,
+                    "body": "The honest answer is that it depends on how you measure it, and nobody does. Worth organising around the recovery path rather than the happy one.",
+                    "created_at": "2026-11-25 17:58:46",
+                    "likes": 0,
+                    "comments": [
+                        {
+                            "id": 7511049,
+                            "user_id": 18084,
+                            "body": "Opposite experience here.",
+                            "created_at": "2026-11-25 18:07:46",
+                            "likes": 2
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "index": 23,
+            "scheduled_at": "2026-11-25 18:20:59",
+            "payload": {
+                "payload_version": 2,
+                "slug": "is-browsers-still-worth-it-this-year-or-has-it-moved-on",
+                "topic_ids": [
+                    2054
+                ],
+                "question": {
+                    "title": "Is Browsers still worth it this year or has it moved on",
+                    "body": "Trying to get a straight answer about browsers without the usual hand-waving. What I care about is the failure behavior, not the happy path. What baseline would you accept?",
+                    "author_user_id": 17391,
+                    "created_at": "2026-11-25 17:35:59",
+                    "likes": 2
+                },
+                "answers": [
+                    {
+                        "author_user_id": 16045,
+                        "body": "Most of the browsers advice gets the ordering wrong, which is why people give up. If the license terms matter, check them before the behavior does.",
+                        "created_at": "2026-11-25 17:44:59",
+                        "likes": 2,
+                        "comments": [
+                            {
+                                "author_user_id": 16115,
+                                "body": "Depends how you measure it.",
+                                "created_at": "2026-11-25 18:06:59",
+                                "likes": 1
+                            }
+                        ]
+                    }
+                ]
+            },
+            "question": {
+                "id": 65401,
+                "slug": "is-browsers-still-worth-it-this-year-or-has-it-moved-on",
+                "title": "Is Browsers still worth it this year or has it moved on",
+                "user_id": 17391,
+                "created_at": "2026-11-25 17:35:59",
+                "updated_at": "2026-11-25 17:35:59",
+                "published_at": "2026-11-25 17:35:59",
+                "likes": 2
+            },
+            "answers": [
+                {
+                    "id": 420894,
+                    "user_id": 16045,
+                    "body": "Most of the browsers advice gets the ordering wrong, which is why people give up. If the license terms matter, check them before the behavior does.",
+                    "created_at": "2026-11-25 17:44:59",
+                    "likes": 2,
+                    "comments": [
+                        {
+                            "id": 7511050,
+                            "user_id": 16115,
+                            "body": "Depends how you measure it.",
+                            "created_at": "2026-11-25 18:06:59",
+                            "likes": 1
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
