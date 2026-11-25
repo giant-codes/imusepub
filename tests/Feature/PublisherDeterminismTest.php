@@ -32,13 +32,19 @@ class PublisherDeterminismTest extends TestCase
         return $id;
     }
 
+    /** Enough distinct authors that a randomly drawn thread shape can always be staffed. */
+    private function roster(int $n = 40): void
+    {
+        for ($i = 0; $i < $n; $i++) {
+            $this->user('bulk'.$i);
+        }
+    }
+
     private function payload(array $overrides = []): array
     {
         // The isolated test DB starts with no roster, and like counts are capped by how many
         // distinct likers exist — so give it one big enough for the counts asserted below.
-        for ($i = 0; $i < 40; $i++) {
-            $this->user('bulk'.$i);
-        }
+        $this->roster();
 
         return array_merge([
             'payload_version' => 2,
@@ -113,6 +119,7 @@ class PublisherDeterminismTest extends TestCase
             'topic_ids' => [],
             'answers' => [['body' => 'Legacy answer body that is comfortably long enough.']],
         ];
+        $this->roster();
         $this->user('v1op');
         $this->user('v1ans');
 
