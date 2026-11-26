@@ -39,6 +39,14 @@ esac
 rc=$?
 [ "$rc" -ne 0 ] && printf 'FAIL schedule:run rc=%s\n' "$rc" >> "$LOG"
 
+# Staleness alarm: a backlog this deep means ticks cannot keep up — or, more often, that nothing is
+# driving them. Alert-only; the drip resumes on its own once ticks come back.
+DUE=$("$ARTISAN" artisan realism:due 2>/dev/null | tr -dc '0-9')
+STALE_OVER="${PUBTICK_STALE:-120}"
+if [ -n "$DUE" ] && [ "$DUE" -gt "$STALE_OVER" ]; then
+  printf 'STALE due=%s over=%s %s\n' "$DUE" "$STALE_OVER" "$(date -u +%FT%TZ)" >> "$LOG"
+fi
+
 # Daily post-publish F/G at minute 07, so a divergence is found the day it happens.
 if [ "$(date +%M)" = "07" ] || [ -n "$FORCE_FG" ]; then
   DAY="${FG_DAY:-${FORCE_FG_DATE:-$(date -d yesterday +%Y-%m-%d)}}"

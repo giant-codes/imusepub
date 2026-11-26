@@ -328,6 +328,27 @@ endpoint stays public.
 `/_tick` 404 on the first live test while working locally. Add it to any deploy that touches
 `routes/`. (`bin/ship.sh` copies the files; it does not clear caches.)
 
+### J8. Drivers, keepalive, staleness
+
+- **Primary driver**: `.github/workflows/tick.yml`, every 5 minutes (GitHub's minimum), plus
+  `workflow_dispatch`. Fails the job on any non-2xx.
+- **Second, independent driver**: `.github/workflows/tick-backup.yml` on an offset minute
+  (`2-59/5`). Two callers landing inside one 60 s window is deliberate — the loser must produce a
+  clean `noop window<60s>` 200, never an error and never a double publish. Verified by hand: three
+  consecutive calls gave `published=1`, then two no-ops, all 200.
+- **Keepalive** (`.github/workflows/keepalive.yml`): GitHub disables a scheduled workflow after
+  ~60 days of repository inactivity, and a disabled schedule is indistinguishable from a dead
+  host. It commits one line to `docs/tick-heartbeat.md` monthly. **If the newest heartbeat is over
+  ~2 months old, assume the drip is un-scheduled** and check `Actions → tick`.
+- **`STALE due=N`** in `~/logs/schedule.log` means more than `PUBTICK_STALE` (default 120)
+  unpublished rows are past due — ticks are not keeping up, or (far more often) nothing is ticking.
+  It is alert-only: the drip self-heals once ticks resume. Check it daily for the first week.
+  Threshold is overridable for testing (`PUBTICK_STALE=0 …`).
+
+F1 hygiene: `.env` is gitignored and untracked; the only credential appearing in tracked files is
+the DB password, in a few docs and `mail_remote.sh` (fine for a private repo, worth knowing).
+
+
 The hPanel cron has never fired, so publishing is driven by an external HTTP call instead:
 
 ```

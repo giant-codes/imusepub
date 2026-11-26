@@ -1,0 +1,29 @@
+name: tick-backup
+
+# Second, independent driver on an offset minute. Two callers inside the same 60 s window is the
+# point: the loser must get a clean no-op, never an error or a double publish. The route's cache
+# window and flock make that safe, and this workflow proves it keeps happening.
+
+on:
+  schedule:
+    - cron: '2-59/5 * * * *' # same 5-minute cadence, offset by 2 minutes
+  workflow_dispatch:
+
+concurrency:
+  group: tick-backup
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Hit the signed tick route (backup driver)
+        env:
+          TICK_SECRET: ${{ secrets.TICK_SECRET }}
+        run: |
+          set -euo pipefail
+          code=$(curl -sS --max-time 90 -o /tmp/tick.out -w '%{http_code}' \
+            "https://imusepub.com/_tick/${TICK_SECRET}") || { cat /tmp/tick.out; exit 1; }
+          echo "http=${code}"; cat /tmp/tick.out
+          [ "${code}" = "200" ]

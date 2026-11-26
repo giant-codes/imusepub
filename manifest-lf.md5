@@ -89,6 +89,7 @@ b2cb278d22701a3874d1b2d4982700f1  app/Http/Controllers/QuesviController.php
 173b60dfef17b95d5854ad2cbed28fcd  app/Http/Controllers/SettingsController.php
 617964640e24fe71a5f46856e151993c  app/Http/Controllers/SocialAuthController.php
 0be0f90660e9a590a64e51d289c5e5ed  app/Http/Controllers/TelegramController.php
+32c84c15cd2dd3f5839b67eabe411e61  app/Http/Controllers/TickController.php
 fa233a6564fee991c3dc4fd103d2be70  app/Http/Middleware/EnsureAdminAccess.php
 0346506930b3af9acbbc0f18155a1a7e  app/Http/Middleware/EnsureMemberCanWrite.php
 ef2c6f03de41e7c06b168809fc9b02f1  app/Http/Middleware/EnsureMemberVerified.php

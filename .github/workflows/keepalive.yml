@@ -1,0 +1,35 @@
+name: keepalive
+
+# GitHub disables a scheduled workflow after ~60 days of repository inactivity, and a disabled
+# schedule is indistinguishable from a dead host. This commits one line a month so the repo never
+# goes quiet, and doubles as the evidence that schedules are alive.
+
+on:
+  schedule:
+    - cron: '17 4 1 * *' # 1st of the month, 04:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: keepalive
+  cancel-in-progress: false
+
+jobs:
+  beat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Append heartbeat
+        run: |
+          set -euo pipefail
+          mkdir -p docs
+          printf '%s keepalive: scheduled workflows confirmed alive\n' "$(date -u +%FT%TZ)" >> docs/tick-heartbeat.md
+          git config user.name  'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add docs/tick-heartbeat.md
+          git diff --cached --quiet && { echo "no change"; exit 0; } || true
+          git commit -m "chore: tick keepalive heartbeat"
+          git push
