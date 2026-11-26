@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Database\QueryException;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -12,10 +14,9 @@ use Throwable;
 /**
  * Signed tick endpoint: GET /_tick/<secret>.
  *
- * The host cron has never fired, so this is the production scheduler: an external driver (or the
- * panel, if the line is ever saved) hits it. The secret is compared with hash_equals, a 60 second
- * cache window makes a second call inside the minute a no-op, and the publisher runs under flock
- * on the same lock file pubtick.sh uses so a web tick and a cron tick cannot overlap.
+ * This backs up the host cron. The secret is compared with hash_equals, a 60 second cache window
+ * makes a second call inside the minute a no-op, and the publisher runs under flock on the same
+ * lock file pubtick.sh uses so a web tick and a cron tick cannot overlap.
  *
  * noindex via X-Robots-Tag; it is not a question/tag/user so the sitemap never lists it.
  */
@@ -33,8 +34,7 @@ class TickController extends Controller
 
     public function __invoke(string $secret)
     {
-        $expected = (string) config('services.tick.secret');
-        if ($expected === '' || ! hash_equals($expected, $secret)) {
+        if (! $this->matchesSecret($secret)) {
             abort(404);
         }
 
@@ -100,6 +100,43 @@ class TickController extends Controller
         } finally {
             fclose($handle);
         }
+    }
+
+    public function status(Request $request): JsonResponse
+    {
+        $headers = [
+            'X-Robots-Tag' => 'noindex, nofollow',
+            'Cache-Control' => 'no-store, max-age=0',
+        ];
+
+        if (! $this->matchesSecret($request->bearerToken() ?? '')) {
+            return response()->json(['message' => 'Not Found'], 404, $headers);
+        }
+
+        $heartbeat = @filemtime(storage_path('logs/pubtick-heartbeat'));
+        $maintenance = app()->isDownForMaintenance();
+
+        try {
+            $due = DB::table('scheduled_discussions')
+                ->where('status', 'scheduled')
+                ->where('scheduled_at', '<=', now())
+                ->count();
+        } catch (QueryException) {
+            $due = null;
+        }
+
+        return response()->json([
+            'due' => $due,
+            'last_tick_age_seconds' => $heartbeat === false ? null : max(0, time() - $heartbeat),
+            'maintenance' => $maintenance,
+        ], $due === null ? 503 : 200, $headers);
+    }
+
+    private function matchesSecret(string $secret): bool
+    {
+        $expected = (string) config('services.tick.secret');
+
+        return $expected !== '' && hash_equals($expected, $secret);
     }
 
     private function publishedCount(): int

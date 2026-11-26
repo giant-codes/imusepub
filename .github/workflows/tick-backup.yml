@@ -1,11 +1,11 @@
 name: tick-backup
 
-# Second GitHub Actions backup on an offset minute. The route's cache window and flock let
-# overlapping callers return a clean no-op without double publishing.
+# Last-resort backup on offset minutes. The route's cache window and flock let overlapping
+# callers return a clean no-op without double publishing.
 
 on:
   schedule:
-    - cron: '2-59/5 * * * *' # same 5-minute cadence, offset by 2 minutes
+    - cron: '2,32 * * * *'
   workflow_dispatch:
 
 concurrency:

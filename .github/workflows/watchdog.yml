@@ -1,0 +1,81 @@
+name: watchdog
+
+on:
+  schedule:
+    - cron: '13 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check the read-only tick status
+        env:
+          TICK_SECRET: ${{ secrets.TICK_SECRET }}
+        run: |
+          set -euo pipefail
+          if [ -z "${TICK_SECRET:-}" ]; then
+            echo '::error::TICK_SECRET repo secret is not set.'
+            exit 1
+          fi
+
+          response=$(mktemp)
+          trap 'rm -f "$response"' EXIT
+          if ! http=$(printf 'Authorization: Bearer %s\n' "$TICK_SECRET" | curl \
+            --silent --connect-timeout 10 --max-time 20 --max-filesize 8192 \
+            --header @- --header 'Accept: application/json' \
+            --output "$response" --write-out '%{http_code}' \
+            https://imusepub.com/_tick/status); then
+            echo "::error::Could not read tick status (HTTP ${http:-000})."
+            exit 1
+          fi
+          if [ "$http" != 200 ]; then
+            echo "::error::Tick status returned HTTP $http."
+            exit 1
+          fi
+
+          python3 - "$response" <<'PY'
+          import json
+          import sys
+
+          def invalid_response():
+              print("::error::Tick status returned malformed JSON or an invalid schema.")
+              sys.exit(1)
+
+          try:
+              with open(sys.argv[1], encoding="utf-8") as response:
+                  payload = json.load(response)
+          except (OSError, ValueError):
+              invalid_response()
+
+          if not isinstance(payload, dict) or set(payload) != {"due", "last_tick_age_seconds", "maintenance"}:
+              invalid_response()
+
+          due = payload["due"]
+          age = payload["last_tick_age_seconds"]
+          maintenance = payload["maintenance"]
+          if type(due) is not int or due < 0 or type(maintenance) is not bool:
+              invalid_response()
+          if age is not None and (type(age) is not int or age < 0):
+              invalid_response()
+
+          age_text = "null" if age is None else str(age)
+          print(f"http=200 due={due} last_tick_age_seconds={age_text} maintenance={str(maintenance).lower()}")
+
+          errors = []
+          if age is None:
+              errors.append("Hostinger tick heartbeat is missing.")
+          elif age > 900:
+              errors.append("Hostinger tick heartbeat is older than 900 seconds.")
+          if due > 120:
+              errors.append("Publishing backlog is above 120 due items.")
+          if maintenance:
+              errors.append("Laravel maintenance mode is on.")
+
+          for error in errors:
+              print(f"::error::{error}")
+          sys.exit(1 if errors else 0)
+          PY

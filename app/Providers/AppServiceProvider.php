@@ -6,6 +6,7 @@ use App\Services\ActivityPopupPayload;
 use App\Services\AdminSettings;
 use App\Services\MarketplaceAdService;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Http;
@@ -31,6 +32,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        PreventRequestsDuringMaintenance::except('_tick/status');
+
         // §1.2: every absolute URL must be https in production. Gated so a copy can opt in
         // via APP_FORCE_HTTPS when it is asserting production-shaped output.
         if ($this->app->environment('production') || env('APP_FORCE_HTTPS', false)) {

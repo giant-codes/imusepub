@@ -5,6 +5,8 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\TelegramController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/_tick/status', [\App\Http\Controllers\TickController::class, 'status'])
+    ->withoutMiddleware('web')->name('tick.status');
 Route::get('/_tick/{secret}', \App\Http\Controllers\TickController::class)->name('tick');
 Route::get('/', [\App\Http\Controllers\QuesviController::class, 'index'])->name('root');
 Route::get('downloads/imusepub.mobileconfig', static function () {

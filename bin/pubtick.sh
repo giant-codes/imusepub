@@ -27,12 +27,15 @@ cd "$REL" || { rc=$?; printf 'FAIL cd resolution=%s rc=%s\n' "$REL" "$rc" >> "$L
 
 mkdir -p "$HOME/logs" 2>/dev/null
 
-# Publisher. flock -n returning 1 means another tick holds the lock: a skip, not a failure.
-flock -n /tmp/imusepub-publish.lock "$ARTISAN" artisan discussions:publish-scheduled >> "$PUBLOG" 2>&1
+# Use a distinct flock conflict code so a publisher exit of 1 is recorded as a failure.
+flock -n -E 75 /tmp/imusepub-publish.lock "$ARTISAN" artisan discussions:publish-scheduled >> "$PUBLOG" 2>&1
 rc=$?
 case "$rc" in
-  0) : ;;
-  1) printf 'SKIP publish (lock held) %s\n' "$(date -u +%FT%TZ)" >> "$LOG" ;;
+  0)
+    # Shared with the read-only watchdog and preserved across releases.
+    touch -- storage/logs/pubtick-heartbeat || printf 'FAIL publisher heartbeat write\n' >> "$LOG"
+    ;;
+  75) printf 'SKIP publish (lock held) %s\n' "$(date -u +%FT%TZ)" >> "$LOG" ;;
   *) printf 'FAIL publish rc=%s\n' "$rc" >> "$LOG" ;;
 esac
 
