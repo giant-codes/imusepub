@@ -333,6 +333,32 @@ endpoint stays public.
 - **Primary driver**: `.github/workflows/tick.yml`, every 5 minutes (GitHub's minimum), plus
   `workflow_dispatch`. Fails the job on any non-2xx.
 - **Second, independent driver**: `.github/workflows/tick-backup.yml` on an offset minute
+
+### J9. GitHub mirror: large files live in history, not the tree
+
+The first push was rejected by GitHub's `pre-receive hook` — not for the working tree (74 MB) but
+for **history**: `part-01`/`part-02` (300 MB each), `part-03` (74.7 MB), `fix-comments.tar.gz`
+(706 MB) and `deploy-code.tar.gz` (24.8 MB) were committed during the split-upload deploy, then
+later `git rm --cached`. `.gitignore` only stops *new* commits, so the blobs stayed.
+
+Fixed once with a history rewrite (the repo was brand new, so no collaborator impact):
+
+```sh
+git filter-branch --force --index-filter \
+  'git rm -r --cached --ignore-unmatch fix-comments.tar.gz deploy-code.tar.gz ship-stale.tar.gz part-01 part-02 part-03' \
+  --prune-empty -- --all
+rm -rf .git/refs/original
+git reflog expire --expire=now --all
+git gc --prune=now
+```
+
+`.git` went 1.4 GB → 30 MB, 200 → 198 commits (two empty ones pruned), 6,917 tracked files
+unchanged. **Rule: never `git add` a .tar.gz or a split part.** If a big file is ever needed,
+decide then whether it goes in history at all — GitHub's hard limit is 100 MB per file.
+
+Note the repo was created **public** (the plan was private); the DB password appears in a few
+tracked docs, so flipping it to private is worth a click.
+
   (`2-59/5`). Two callers landing inside one 60 s window is deliberate — the loser must produce a
   clean `noop window<60s>` 200, never an error and never a double publish. Verified by hand: three
   consecutive calls gave `published=1`, then two no-ops, all 200.
