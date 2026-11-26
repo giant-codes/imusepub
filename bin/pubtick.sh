@@ -4,6 +4,7 @@
 # `schedule:run` spawns each event as a detached child; on this host those children exit silently
 # (no output, no publish), so the publisher is invoked DIRECTLY under flock and `schedule:run`
 # still handles every other job. publish() is idempotent, so a double call is harmless.
+# Use --skip-schedule when hPanel already has a separate Laravel scheduler entry.
 #
 # PUBTICK_PHP / PUBTICK_ARTISAN are overridable so the failure paths can be simulated.
 # FORCE_FG=1 (FG_DAY=YYYY-MM-DD) exercises the daily F/G block without waiting for minute 07.
@@ -35,9 +36,11 @@ case "$rc" in
   *) printf 'FAIL publish rc=%s\n' "$rc" >> "$LOG" ;;
 esac
 
-"$PHP" artisan schedule:run >> "$LOG" 2>&1
-rc=$?
-[ "$rc" -ne 0 ] && printf 'FAIL schedule:run rc=%s\n' "$rc" >> "$LOG"
+if [ "${1:-}" != --skip-schedule ]; then
+  "$PHP" artisan schedule:run >> "$LOG" 2>&1
+  rc=$?
+  [ "$rc" -ne 0 ] && printf 'FAIL schedule:run rc=%s\n' "$rc" >> "$LOG"
+fi
 
 # Staleness alarm: a backlog this deep means ticks cannot keep up — or, more often, that nothing is
 # driving them. Alert-only; the drip resumes on its own once ticks come back.
