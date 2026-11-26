@@ -168,7 +168,7 @@ fi
 
 prior="$(readlink "$root/current" || true)"
 if [[ -n "$prior" ]]; then
-    [[ "$prior" =~ ^releases/[0-9]{14}-[0-9a-f]{12}$ && -d "$root/$prior/public" ]] || fail 'Unexpected current release link.'
+    [[ "$prior" =~ ^releases/([0-9]{14}-[0-9a-f]{12}|[0-9]{12})$ && -d "$root/$prior/public" ]] || fail 'Unexpected current release link.'
     if [[ "$action" == activate && "$prior" > "releases/$release_id" ]]; then
         fail 'A newer release is already active. Stage a fresh release.'
     fi
