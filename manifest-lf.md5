@@ -173,7 +173,7 @@ a0aff571f44ded918c9db88c181802bb  config/mail.php
 b83de81962cf098df65ff9c12f10871c  config/quesvi.php
 f98ce92e7bf51db1fabaf8a30e12fc5a  config/queue.php
 c632cd624ad2aba181b26ee084c14324  config/realism.php
-daf099e417363744ecab6b36d3bae948  config/services.php
+449eabb571c88028138c92854edae977  config/services.php
 c72f256a7ffc559d57f18ab0dd42e46e  config/session.php
 250a520b4780a24571cd65c4d79c84f2  database/factories/UserFactory.php
 af9b09b576097ce4d3b06b9b7ef3dde2  database/migrations/2026_10_29_000000_adopt_member_dashboard.php
@@ -367,4 +367,4 @@ e2543f41ca415cc688cfe5b5ea501bcc  routes/qa-public.php
 108946fed3c285cc18f507e8f5636c67  routes/qa-write.php
 6b64125b2bea0d7c91416557b0bfd8d1  routes/quesvi.php
 bd644c562f8daec8cf1268b98d08c92a  routes/telegram-repairs.php
-374dc98bcc30432e6e4c79190669187e  routes/web.php
+1fd8502996352bac91a4daad11321991  routes/web.php

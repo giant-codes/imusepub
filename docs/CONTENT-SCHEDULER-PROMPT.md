@@ -320,6 +320,46 @@ token to create the job programmatically, verified by the same a–e protocol; (
 external-pinger route, which needs a secret path, a 60 s rate guard and a decision on whether that
 endpoint stays public.
 
+### J7. The tick route is now the production scheduler
+
+The hPanel cron has never fired, so publishing is driven by an external HTTP call instead:
+
+```
+GET https://imusepub.com/_tick/<TICK_SECRET>      # 200 always when the secret matches
+```
+
+- `TICK_SECRET` lives in `.env` (and `config/services.php` → `services.tick.secret`). The value is
+  compared with `hash_equals`, so a wrong secret is a plain 404.
+- A 60 second cache window makes a second hit inside the minute a no-op, and the publisher runs
+  under `flock` on the same lock file `pubtick.sh` uses, so a web tick and a shell tick cannot
+  overlap. The response body reports `published=N` or `noop …`.
+- `noindex` via `X-Robots-Tag`, and it is not a question/tag/user so the sitemap never lists it.
+- `.github/workflows/tick.yml` drives it every 5 minutes (GitHub's minimum). It needs the code
+  pushed to a **GitHub** repo and one repo secret, `TICK_SECRET`. Note the git remotes currently
+  point at a self-hosted bare repo, so GitHub is an additional target, not the deploy path.
+- **The panel line is optional redundancy, not a gate.** If it is ever saved, `pubtick.sh` and the
+  route simply take turns under the same lock; the route must stay, because it is the one proven
+  to run.
+
+**If config is ever cached on live (`config:cache`), a secret change needs `config:cache` again
+there** — `config('services.tick.secret')` is baked. Live currently runs uncached.
+
+**Secret rotation**
+
+```sh
+php -r 'echo bin2hex(random_bytes(24)), PHP_EOL;'      # new secret
+# local .env: TICK_SECRET=<new>  →  php artisan config:cache
+# live  .env: TICK_SECRET=<new>  →  (config:cache only if live is cached)
+# GitHub repo secret TICK_SECRET = <new>
+curl -s -o /dev/null -w '%{http_code}\n' https://imusepub.com/_tick/<new>   # expect 200
+curl -s -o /dev/null -w '%{http_code}\n' https://imusepub.com/_tick/<old>   # expect 404
+```
+Rotate during a quiet minute; the 60 s window is keyed in the cache and is unaffected.
+
+**Recovery if the driver stops:** `~/bin/pubtick.sh` (or any `curl` of the route) is a full tick —
+the drip is never dependent on GitHub specifically.
+
+
   empty `~/logs/fg.log` on local is expected; only live's hook is meaningful pre-R6.
 - `bin/day-fg.php` passes `--prod` to verify explicitly: under cron there is no
   `PHPUNIT_COMPOSER_INSTALL`, so the guard would otherwise block and look like a real failure.

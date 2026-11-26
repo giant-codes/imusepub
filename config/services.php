@@ -58,4 +58,9 @@ return [
         ],
     ],
 
+    // Signed tick endpoint (GET /_tick/<secret>). Treat the value as a bearer secret.
+    'tick' => [
+        'secret' => env('TICK_SECRET'),
+    ],
+
 ];

@@ -1,0 +1,36 @@
+name: tick
+
+# The production scheduler. The host's hPanel cron has never fired, so an external driver hits the
+# signed route instead. GitHub's minimum schedule interval is 5 minutes; the route's own 60 s guard
+# absorbs the overlap and GitHub's imprecision.
+#
+# Requires one repo secret: TICK_SECRET (the same value as .env's TICK_SECRET on the server).
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: tick
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Hit the signed tick route
+        env:
+          TICK_SECRET: ${{ secrets.TICK_SECRET }}
+        run: |
+          set -euo pipefail
+          if [ -z "${TICK_SECRET:-}" ]; then
+            echo "TICK_SECRET repo secret is not set"; exit 1
+          fi
+          code=$(curl -sS --max-time 90 -o /tmp/tick.out -w '%{http_code}' \
+            "https://imusepub.com/_tick/${TICK_SECRET}") || { echo "curl failed"; cat /tmp/tick.out; exit 1; }
+          echo "http=${code}"
+          cat /tmp/tick.out
+          # The route returns 200 for both a real run and a no-op inside its window.
+          [ "${code}" = "200" ]
