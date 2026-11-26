@@ -322,6 +322,12 @@ endpoint stays public.
 
 ### J7. The tick route is now the production scheduler
 
+
+**Deploy note:** live runs a **route cache** (`bootstrap/cache/routes-v7.php`). A new route returns
+404 until `php artisan route:clear && php artisan route:cache` is run on live — that is what made
+`/_tick` 404 on the first live test while working locally. Add it to any deploy that touches
+`routes/`. (`bin/ship.sh` copies the files; it does not clear caches.)
+
 The hPanel cron has never fired, so publishing is driven by an external HTTP call instead:
 
 ```
