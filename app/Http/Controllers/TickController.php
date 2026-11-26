@@ -159,10 +159,23 @@ class TickController extends Controller
 
     private function recordExhaustedDatabaseRetry(): void
     {
+        $path = $this->scheduleLogPath();
+        // This stable lock is shared with pubtick.sh and survives rotation of the log itself.
+        $lock = @fopen($path.'.lock', 'c');
+        if ($lock === false) {
+            Log::warning('Could not acquire the schedule log lock for the exhausted tick retry');
+
+            return;
+        }
+
         $line = 'FAIL '.gmdate('Y-m-d\TH:i:s\Z')." tick database retry exhausted\n";
 
-        if (@file_put_contents($this->scheduleLogPath(), $line, FILE_APPEND | LOCK_EX) !== strlen($line)) {
-            Log::warning('Could not record the exhausted tick retry in the schedule log');
+        try {
+            if (! flock($lock, LOCK_EX) || @file_put_contents($path, $line, FILE_APPEND) !== strlen($line)) {
+                Log::warning('Could not record the exhausted tick retry in the schedule log');
+            }
+        } finally {
+            fclose($lock);
         }
     }
 
