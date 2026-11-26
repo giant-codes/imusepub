@@ -16,14 +16,18 @@ REL=/home/u709919885/domains/imusepub.com/current
 PHP="${PUBTICK_PHP:-/usr/bin/php}"
 ARTISAN="${PUBTICK_ARTISAN:-/opt/alt/php83/usr/bin/php}"
 
+log_failure() {
+  printf 'FAIL %s %s\n' "$(date -u +%FT%TZ)" "$*" >> "$LOG"
+}
+
 # FIRST action, before anything can fail, so a broken cd still leaves a heartbeat.
 printf 'TICK %s\n' "$(date -u +%FT%TZ)" >> "$LOG"
 
-cd "$REL" || { rc=$?; printf 'FAIL cd resolution=%s rc=%s\n' "$REL" "$rc" >> "$LOG"; exit 1; }
+cd "$REL" || { rc=$?; log_failure "cd resolution=$REL rc=$rc"; exit 1; }
 
-[ -x "$PHP" ] || printf 'FAIL php missing=%s\n' "$PHP" >> "$LOG"
-[ -x "$ARTISAN" ] || printf 'FAIL artisan php missing=%s\n' "$ARTISAN" >> "$LOG"
-[ -f artisan ] || printf 'FAIL artisan file missing in %s\n' "$REL" >> "$LOG"
+[ -x "$PHP" ] || log_failure "php missing=$PHP"
+[ -x "$ARTISAN" ] || log_failure "artisan php missing=$ARTISAN"
+[ -f artisan ] || log_failure "artisan file missing in $REL"
 
 mkdir -p "$HOME/logs" 2>/dev/null
 
@@ -33,16 +37,16 @@ rc=$?
 case "$rc" in
   0)
     # Shared with the read-only watchdog and preserved across releases.
-    touch -- storage/logs/pubtick-heartbeat || printf 'FAIL publisher heartbeat write\n' >> "$LOG"
+    touch -- storage/logs/pubtick-heartbeat || log_failure 'publisher heartbeat write'
     ;;
   75) printf 'SKIP publish (lock held) %s\n' "$(date -u +%FT%TZ)" >> "$LOG" ;;
-  *) printf 'FAIL publish rc=%s\n' "$rc" >> "$LOG" ;;
+  *) log_failure "publish rc=$rc" ;;
 esac
 
 if [ "${1:-}" != --skip-schedule ]; then
   "$PHP" artisan schedule:run >> "$LOG" 2>&1
   rc=$?
-  [ "$rc" -ne 0 ] && printf 'FAIL schedule:run rc=%s\n' "$rc" >> "$LOG"
+  [ "$rc" -ne 0 ] && log_failure "schedule:run rc=$rc"
 fi
 
 # Staleness alarm: a backlog this deep means ticks cannot keep up — or, more often, that nothing is

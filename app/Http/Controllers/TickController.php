@@ -26,6 +26,10 @@ class TickController extends Controller
 
     private const CACHE_KEY = 'imusepub:tick';
 
+    private const FAILURE_WINDOW = 3600;
+
+    private const SCHEDULE_LOG_TAIL_BYTES = 128 * 1024;
+
     /** Must match pubtick.sh's /tmp/imusepub-publish.lock on Linux (sys_get_temp_dir() == /tmp). */
     private function lockFile(): string
     {
@@ -84,6 +88,7 @@ class TickController extends Controller
                     return response('published='.$published.' '.$out."\n", 200, $headers);
                 } catch (QueryException $e) {
                     if (! $canRetry) {
+                        $this->recordExhaustedDatabaseRetry();
                         Log::warning('tick route database unavailable after retry', ['exception' => $e]);
 
                         return response("error: database temporarily unavailable\n", 503, $headers);
@@ -125,11 +130,108 @@ class TickController extends Controller
             $due = null;
         }
 
+        $now = time();
+        [$failures, $lastFailureAge, $completeLog] = $this->recentFailures($now);
+
         return response()->json([
             'due' => $due,
-            'last_tick_age_seconds' => $heartbeat === false ? null : max(0, time() - $heartbeat),
+            'last_tick_age_seconds' => $heartbeat === false ? null : max(0, $now - $heartbeat),
             'maintenance' => $maintenance,
-        ], $due === null ? 503 : 200, $headers);
+            'fails_last_hour' => $failures,
+            'last_fail_age_seconds' => $lastFailureAge,
+        ], $due === null || ! $completeLog ? 503 : 200, $headers);
+    }
+
+    private function scheduleLogPath(): string
+    {
+        // Web PHP may not have HOME. The current release points storage at the account's shared tree.
+        $storage = realpath(storage_path());
+        if ($storage !== false
+            && basename(dirname($storage)) === 'shared'
+            && basename(dirname($storage, 3)) === 'domains') {
+            return dirname($storage, 4).'/logs/schedule.log';
+        }
+
+        $home = getenv('HOME') ?: getenv('USERPROFILE');
+
+        return $home ? rtrim($home, '/\\').'/logs/schedule.log' : storage_path('logs/schedule.log');
+    }
+
+    private function recordExhaustedDatabaseRetry(): void
+    {
+        $line = 'FAIL '.gmdate('Y-m-d\TH:i:s\Z')." tick database retry exhausted\n";
+
+        if (@file_put_contents($this->scheduleLogPath(), $line, FILE_APPEND | LOCK_EX) !== strlen($line)) {
+            Log::warning('Could not record the exhausted tick retry in the schedule log');
+        }
+    }
+
+    /** @return array{int, ?int, bool} Count, newest age, and whether the log covers the full hour. */
+    private function recentFailures(int $now): array
+    {
+        $handle = @fopen($this->scheduleLogPath(), 'rb');
+        if ($handle === false) {
+            return [0, null, false];
+        }
+
+        try {
+            $stat = fstat($handle);
+            if ($stat === false) {
+                return [0, null, false];
+            }
+            $size = $stat['size'];
+            $start = max(0, $size - self::SCHEDULE_LOG_TAIL_BYTES);
+            // Include the previous byte so a whole first line is kept if the cutoff lands on a boundary.
+            $offset = max(0, $start - 1);
+            if (fseek($handle, $offset) !== 0) {
+                return [0, null, false];
+            }
+            $bytes = $size - $offset;
+            $tail = stream_get_contents($handle, $bytes);
+            if ($tail === false || strlen($tail) !== $bytes) {
+                return [0, null, false];
+            }
+        } finally {
+            fclose($handle);
+        }
+
+        if ($start > 0) {
+            $firstNewline = strpos($tail, "\n");
+            $tail = $firstNewline === false ? '' : substr($tail, $firstNewline + 1);
+        }
+
+        $cutoff = $now - self::FAILURE_WINDOW;
+        $complete = $start === 0;
+        $lastTick = null;
+        $lastFailure = null;
+        $count = 0;
+
+        foreach (explode("\n", $tail) as $line) {
+            if (preg_match('/^(TICK|FAIL) (\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z)(?:\s|$)/', $line, $match)) {
+                $stamp = strtotime($match[2]);
+                $eventTime = $stamp !== false && $stamp <= $now ? $stamp : null;
+                if ($eventTime !== null && $eventTime < $cutoff) {
+                    $complete = true;
+                }
+                if ($match[1] === 'TICK') {
+                    $lastTick = $eventTime;
+
+                    continue;
+                }
+            } elseif (preg_match('/^FAIL (?:cd resolution=|php missing=|artisan (?:php )?missing=|artisan file missing\s*$|publisher heartbeat write\s*$|publish rc=|schedule:run rc=)/', $line)) {
+                // These older shell failures were undated and belong to the preceding TICK.
+                $eventTime = $lastTick;
+            } else {
+                continue;
+            }
+
+            if ($eventTime !== null && $eventTime >= $cutoff) {
+                $count++;
+                $lastFailure = max($lastFailure ?? $eventTime, $eventTime);
+            }
+        }
+
+        return [$count, $lastFailure === null ? null : $now - $lastFailure, $complete];
     }
 
     private function matchesSecret(string $secret): bool

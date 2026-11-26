@@ -51,19 +51,32 @@ jobs:
           except (OSError, ValueError):
               invalid_response()
 
-          if not isinstance(payload, dict) or set(payload) != {"due", "last_tick_age_seconds", "maintenance"}:
+          expected_fields = {
+              "due", "last_tick_age_seconds", "maintenance", "fails_last_hour", "last_fail_age_seconds",
+          }
+          if not isinstance(payload, dict) or set(payload) != expected_fields:
               invalid_response()
 
           due = payload["due"]
           age = payload["last_tick_age_seconds"]
           maintenance = payload["maintenance"]
+          failures = payload["fails_last_hour"]
+          failure_age = payload["last_fail_age_seconds"]
           if type(due) is not int or due < 0 or type(maintenance) is not bool:
               invalid_response()
           if age is not None and (type(age) is not int or age < 0):
               invalid_response()
+          if type(failures) is not int or failures < 0:
+              invalid_response()
+          if failure_age is not None and (type(failure_age) is not int or failure_age < 0):
+              invalid_response()
 
           age_text = "null" if age is None else str(age)
-          print(f"http=200 due={due} last_tick_age_seconds={age_text} maintenance={str(maintenance).lower()}")
+          failure_age_text = "null" if failure_age is None else str(failure_age)
+          print(
+              f"http=200 due={due} last_tick_age_seconds={age_text} maintenance={str(maintenance).lower()} "
+              f"fails_last_hour={failures} last_fail_age_seconds={failure_age_text}"
+          )
 
           errors = []
           if age is None:
@@ -74,6 +87,10 @@ jobs:
               errors.append("Publishing backlog is above 120 due items.")
           if maintenance:
               errors.append("Laravel maintenance mode is on.")
+          if failures > 3:
+              errors.append(f"Schedule log recorded {failures} failures in the last hour (limit 3).")
+          if failure_age is not None and failure_age < 600:
+              errors.append(f"Schedule log recorded a failure {failure_age} seconds ago (within 10 minutes).")
 
           for error in errors:
               print(f"::error::{error}")
