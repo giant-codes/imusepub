@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Throwable;
 
 /**
  * Signed tick endpoint: GET /_tick/<secret>.
@@ -20,6 +22,8 @@ use Illuminate\Support\Facades\Log;
 class TickController extends Controller
 {
     private const WINDOW = 60;
+
+    private const CACHE_KEY = 'imusepub:tick';
 
     /** Must match pubtick.sh's /tmp/imusepub-publish.lock on Linux (sys_get_temp_dir() == /tmp). */
     private function lockFile(): string
@@ -40,44 +44,66 @@ class TickController extends Controller
             'Content-Type' => 'text/plain; charset=utf-8',
         ];
 
-        // 60s rate guard — atomic add, so two concurrent hits cannot both start work.
-        if (! Cache::add('imusepub:tick', now()->getTimestamp(), self::WINDOW)) {
-            return response('noop window<'.self::WINDOW.'s'."\n", 200, $headers);
-        }
-
         // Same lock file as pubtick.sh, so a web tick and a cron tick are mutually exclusive.
         $handle = @fopen($this->lockFile(), 'c');
         if ($handle === false) {
-            Cache::forget('imusepub:tick');
-
             return response("error: cannot open lockfile\n", 500, $headers);
         }
-        if (! flock($handle, LOCK_EX | LOCK_NB)) {
-            fclose($handle);
-            Cache::forget('imusepub:tick');
-
-            return response("noop flock held\n", 200, $headers);
-        }
-
-        $before = (int) DB::table('scheduled_discussions')->where('status', 'published')->count();
 
         try {
-            Artisan::call('discussions:publish-scheduled');
-            $out = trim(Artisan::output());
-        } catch (\Throwable $e) {
-            Cache::forget('imusepub:tick');
-            flock($handle, LOCK_UN);
-            fclose($handle);
+            if (! flock($handle, LOCK_EX | LOCK_NB)) {
+                return response("noop flock held\n", 200, $headers);
+            }
+
+            $startedAt = now()->toImmutable();
+            $before = null;
+            $out = null;
+            $canRetry = true;
+
+            while (true) {
+                try {
+                    if ($before === null) {
+                        if (Cache::has(self::CACHE_KEY)) {
+                            return response('noop window<'.self::WINDOW.'s'."\n", 200, $headers);
+                        }
+
+                        $before = $this->publishedCount();
+                    }
+
+                    // If post-publish accounting fails, retry it without running the command again.
+                    if ($out === null) {
+                        Artisan::call('discussions:publish-scheduled');
+                        $out = trim(Artisan::output());
+                    }
+
+                    $published = $this->publishedCount() - $before;
+
+                    // Record the window only on success so a failed attempt does not mask a retry.
+                    Cache::put(self::CACHE_KEY, $startedAt->getTimestamp(), $startedAt->addSeconds(self::WINDOW));
+
+                    return response('published='.$published.' '.$out."\n", 200, $headers);
+                } catch (QueryException $e) {
+                    if (! $canRetry) {
+                        Log::warning('tick route database unavailable after retry', ['exception' => $e]);
+
+                        return response("error: database temporarily unavailable\n", 503, $headers);
+                    }
+
+                    $canRetry = false;
+                    usleep(300_000);
+                }
+            }
+        } catch (Throwable $e) {
             Log::error('tick route failed', ['exception' => $e]);
 
-            return response('error: '.$e->getMessage()."\n", 500, $headers);
+            return response("error: tick failed\n", 500, $headers);
+        } finally {
+            fclose($handle);
         }
+    }
 
-        $published = (int) DB::table('scheduled_discussions')->where('status', 'published')->count() - $before;
-
-        flock($handle, LOCK_UN);
-        fclose($handle);
-
-        return response('published='.$published.' '.$out."\n", 200, $headers);
+    private function publishedCount(): int
+    {
+        return (int) DB::table('scheduled_discussions')->where('status', 'published')->count();
     }
 }

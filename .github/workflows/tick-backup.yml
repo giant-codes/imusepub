@@ -1,8 +1,7 @@
 name: tick-backup
 
-# Second, independent driver on an offset minute. Two callers inside the same 60 s window is the
-# point: the loser must get a clean no-op, never an error or a double publish. The route's cache
-# window and flock make that safe, and this workflow proves it keeps happening.
+# Second GitHub Actions backup on an offset minute. The route's cache window and flock let
+# overlapping callers return a clean no-op without double publishing.
 
 on:
   schedule:
@@ -16,14 +15,33 @@ concurrency:
 jobs:
   tick:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 6
     steps:
       - name: Hit the signed tick route (backup driver)
         env:
           TICK_SECRET: ${{ secrets.TICK_SECRET }}
         run: |
           set -euo pipefail
-          code=$(curl -sS --max-time 90 -o /tmp/tick.out -w '%{http_code}' \
-            "https://imusepub.com/_tick/${TICK_SECRET}") || { cat /tmp/tick.out; exit 1; }
-          echo "http=${code}"; cat /tmp/tick.out
-          [ "${code}" = "200" ]
+          if [ -z "${TICK_SECRET:-}" ]; then
+            echo "TICK_SECRET repo secret is not set"; exit 1
+          fi
+          for attempt in 1 2 3; do
+            echo "Tick attempt ${attempt}/3"
+            if code=$(curl -s --max-time 90 -o /tmp/tick.out -w '%{http_code}' \
+              "https://imusepub.com/_tick/${TICK_SECRET}"); then
+              echo "http=${code}"
+              if [ "${code}" = "200" ]; then
+                cat /tmp/tick.out
+                exit 0
+              fi
+            else
+              curl_status=$?
+              echo "curl failed: exit=${curl_status} http=${code:-000}" >&2
+            fi
+
+            if [ "${attempt}" -lt 3 ]; then
+              sleep 20
+            fi
+          done
+          echo "Signed tick failed after 3 attempts." >&2
+          exit 1

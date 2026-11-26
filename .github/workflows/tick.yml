@@ -1,8 +1,7 @@
 name: tick
 
-# The production scheduler. The host's hPanel cron has never fired, so an external driver hits the
-# signed route instead. GitHub's minimum schedule interval is 5 minutes; the route's own 60 s guard
-# absorbs the overlap and GitHub's imprecision.
+# GitHub Actions backup for the external production scheduler. The route's 60 s guard absorbs
+# overlap between callers and variations in GitHub's scheduling.
 #
 # Requires one repo secret: TICK_SECRET (the same value as .env's TICK_SECRET on the server).
 
@@ -18,7 +17,7 @@ concurrency:
 jobs:
   tick:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 6
     steps:
       - name: Hit the signed tick route
         env:
@@ -28,9 +27,23 @@ jobs:
           if [ -z "${TICK_SECRET:-}" ]; then
             echo "TICK_SECRET repo secret is not set"; exit 1
           fi
-          code=$(curl -sS --max-time 90 -o /tmp/tick.out -w '%{http_code}' \
-            "https://imusepub.com/_tick/${TICK_SECRET}") || { echo "curl failed"; cat /tmp/tick.out; exit 1; }
-          echo "http=${code}"
-          cat /tmp/tick.out
-          # The route returns 200 for both a real run and a no-op inside its window.
-          [ "${code}" = "200" ]
+          for attempt in 1 2 3; do
+            echo "Tick attempt ${attempt}/3"
+            if code=$(curl -s --max-time 90 -o /tmp/tick.out -w '%{http_code}' \
+              "https://imusepub.com/_tick/${TICK_SECRET}"); then
+              echo "http=${code}"
+              if [ "${code}" = "200" ]; then
+                cat /tmp/tick.out
+                exit 0
+              fi
+            else
+              curl_status=$?
+              echo "curl failed: exit=${curl_status} http=${code:-000}" >&2
+            fi
+
+            if [ "${attempt}" -lt 3 ]; then
+              sleep 20
+            fi
+          done
+          echo "Signed tick failed after 3 attempts." >&2
+          exit 1
